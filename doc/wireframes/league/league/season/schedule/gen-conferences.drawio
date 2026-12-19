@@ -37,13 +37,13 @@
         <mxCell id="m_cgl" parent="m0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;" value="Conference Games" vertex="1">
           <mxGeometry height="14" width="340" x="20" y="232" as="geometry" />
         </mxCell>
-        <mxCell id="m_cgi" parent="m0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="4" vertex="1">
+        <mxCell id="m_cgi" parent="m0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="2" vertex="1">
           <mxGeometry height="32" width="340" x="20" y="250" as="geometry" />
         </mxCell>
         <mxCell id="m_xgl" parent="m0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;" value="Cross-Conference Games" vertex="1">
           <mxGeometry height="14" width="340" x="20" y="300" as="geometry" />
         </mxCell>
-        <mxCell id="m_xgi" parent="m0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="3" vertex="1">
+        <mxCell id="m_xgi" parent="m0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="2" vertex="1">
           <mxGeometry height="32" width="340" x="20" y="318" as="geometry" />
         </mxCell>
         <mxCell id="m_poS" parent="m0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=10;" value="PLAYOFF OPTIONS" vertex="1">
@@ -61,11 +61,11 @@
         <mxCell id="m_pc1b" parent="m0" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=12;fontColor=#333333;align=center;verticalAlign=middle;" value="✓" vertex="1">
           <mxGeometry height="18" width="18" x="20" y="454" as="geometry" />
         </mxCell>
-        <mxCell id="m_pc1l" parent="m0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Seed teams per conference" vertex="1">
+        <mxCell id="m_pc1l" parent="m0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Conference brackets" vertex="1">
           <mxGeometry height="18" width="300" x="46" y="454" as="geometry" />
         </mxCell>
-        <mxCell id="m_pc1h" parent="m0" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;" value="Each conference runs its own bracket; conference champions meet in the final" vertex="1">
-          <mxGeometry height="14" width="314" x="46" y="472" as="geometry" />
+        <mxCell id="m_pc1h" parent="m0" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;html=1;whiteSpace=wrap;" value="Each conference runs its own bracket; champions meet in a winners bracket. Needs conferences of equal size. Off: one combined bracket." vertex="1">
+          <mxGeometry height="24" width="314" x="46" y="472" as="geometry" />
         </mxCell>
         <mxCell id="m_pc2b" parent="m0" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=12;fontColor=#333333;align=center;verticalAlign=middle;" value="✓" vertex="1">
           <mxGeometry height="18" width="18" x="20" y="496" as="geometry" />
@@ -154,13 +154,13 @@
         <mxCell id="d_cgl" parent="d0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;" value="Conference Games" vertex="1">
           <mxGeometry height="14" width="440" x="170" y="196" as="geometry" />
         </mxCell>
-        <mxCell id="d_cgi" parent="d0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="4" vertex="1">
+        <mxCell id="d_cgi" parent="d0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="2" vertex="1">
           <mxGeometry height="32" width="440" x="170" y="214" as="geometry" />
         </mxCell>
         <mxCell id="d_xgl" parent="d0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;" value="Cross-Conference Games" vertex="1">
           <mxGeometry height="14" width="440" x="170" y="264" as="geometry" />
         </mxCell>
-        <mxCell id="d_xgi" parent="d0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="3" vertex="1">
+        <mxCell id="d_xgi" parent="d0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="2" vertex="1">
           <mxGeometry height="32" width="440" x="170" y="282" as="geometry" />
         </mxCell>
         <mxCell id="d_poS" parent="d0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=10;" value="PLAYOFF OPTIONS" vertex="1">
@@ -178,11 +178,11 @@
         <mxCell id="d_pc1b" parent="d0" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=12;fontColor=#333333;align=center;verticalAlign=middle;" value="✓" vertex="1">
           <mxGeometry height="18" width="18" x="170" y="418" as="geometry" />
         </mxCell>
-        <mxCell id="d_pc1l" parent="d0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Seed teams per conference" vertex="1">
+        <mxCell id="d_pc1l" parent="d0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Conference brackets" vertex="1">
           <mxGeometry height="18" width="300" x="196" y="418" as="geometry" />
         </mxCell>
-        <mxCell id="d_pc1h" parent="d0" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;" value="Each conference runs its own bracket; conference champions meet in the final" vertex="1">
-          <mxGeometry height="14" width="414" x="196" y="436" as="geometry" />
+        <mxCell id="d_pc1h" parent="d0" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;html=1;whiteSpace=wrap;" value="Each conference runs its own bracket; champions meet in a winners bracket. Needs conferences of equal size. Off: one combined bracket." vertex="1">
+          <mxGeometry height="24" width="414" x="196" y="436" as="geometry" />
         </mxCell>
         <mxCell id="d_pc2b" parent="d0" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=12;fontColor=#333333;align=center;verticalAlign=middle;" value="✓" vertex="1">
           <mxGeometry height="18" width="18" x="170" y="460" as="geometry" />

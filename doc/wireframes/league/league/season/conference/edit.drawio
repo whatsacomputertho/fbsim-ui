@@ -1,0 +1,142 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="edit-conference" name="Page-1">
+    <mxGraphModel dx="1373" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="w1" parent="1" style="swimlane;startSize=24;" value="Edit Conference (Mobile)" vertex="1">
+          <mxGeometry height="498" width="380" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="w2" parent="w1" style="fillColor=#e0e0e0;strokeColor=#aaaaaa;" value="" vertex="1">
+          <mxGeometry height="46" width="380" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w3" parent="w1" style="text;fontSize=18;fontColor=#444444;align=left;spacingLeft=14;verticalAlign=middle;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4" parent="w1" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="280" x="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w5" parent="w1" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="← Seasons / 2025 / Teams" vertex="1">
+          <mxGeometry height="14" width="380" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="w6" parent="w1" style="text;fontSize=18;fontStyle=1;align=left;spacingLeft=10;" value="Edit Conference" vertex="1">
+          <mxGeometry height="26" width="320" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="w7" parent="w1" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="2025 Season · Pre-Season" vertex="1">
+          <mxGeometry height="14" width="380" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="w8" parent="w1" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=0;verticalAlign=middle;" value="CONFERENCE INFO" vertex="1">
+          <mxGeometry height="16" width="360" x="10" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w9" parent="w1" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Conference Name" vertex="1">
+          <mxGeometry height="14" width="360" x="10" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="w10" parent="w1" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="East Conference" vertex="1">
+          <mxGeometry height="32" width="360" x="10" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="w11" parent="w1" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=0;verticalAlign=middle;" value="DIVISIONS" vertex="1">
+          <mxGeometry height="16" width="360" x="10" y="234" as="geometry" />
+        </mxCell>
+        <mxCell id="w12" parent="w1" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;" value="Only empty divisions can be removed. Divisions need equal team counts to schedule." vertex="1">
+          <mxGeometry height="14" width="360" x="10" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="w13" parent="w1" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Division 1" vertex="1">
+          <mxGeometry height="14" width="324" x="10" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="w14" parent="w1" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="North Division" vertex="1">
+          <mxGeometry height="32" width="324" x="10" y="288" as="geometry" />
+        </mxCell>
+        <mxCell id="w15" parent="w1" style="text;fontSize=12;fontColor=#888888;align=center;verticalAlign=middle;opacity=40;" value="✕" vertex="1">
+          <mxGeometry height="32" width="28" x="338" y="288" as="geometry" />
+        </mxCell>
+        <mxCell id="w16" parent="w1" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Division 2" vertex="1">
+          <mxGeometry height="14" width="324" x="10" y="336" as="geometry" />
+        </mxCell>
+        <mxCell id="w17" parent="w1" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="South Division" vertex="1">
+          <mxGeometry height="32" width="324" x="10" y="354" as="geometry" />
+        </mxCell>
+        <mxCell id="w18" parent="w1" style="text;fontSize=12;fontColor=#888888;align=center;verticalAlign=middle;opacity=40;" value="✕" vertex="1">
+          <mxGeometry height="32" width="28" x="338" y="354" as="geometry" />
+        </mxCell>
+        <mxCell id="w19" parent="w1" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=10;fontColor=#333333;" value="+ Add Division" vertex="1">
+          <mxGeometry height="26" width="120" x="10" y="398" as="geometry" />
+        </mxCell>
+        <mxCell id="w20" parent="w1" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=11;fontColor=#333333;" value="Cancel" vertex="1">
+          <mxGeometry height="36" width="170" x="10" y="442" as="geometry" />
+        </mxCell>
+        <mxCell id="w21" parent="w1" style="rounded=1;fillColor=#333333;strokeColor=#333333;fontColor=#ffffff;fontStyle=1;fontSize=11;" value="Save Changes" vertex="1">
+          <mxGeometry height="36" width="170" x="200" y="442" as="geometry" />
+        </mxCell>
+        <mxCell id="w22" parent="1" style="swimlane;startSize=24;" value="Edit Conference (Desktop)" vertex="1">
+          <mxGeometry height="460" width="620" x="420" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="w23" parent="w22" style="fillColor=#3a3a3a;strokeColor=#3a3a3a;" value="" vertex="1">
+          <mxGeometry height="436" width="160" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w24" parent="w22" style="fillColor=#2a2a2a;strokeColor=#2a2a2a;fontColor=#ffffff;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" value="FootballSim" vertex="1">
+          <mxGeometry height="48" width="160" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w25" parent="w22" style="text;fontColor=#aaaaaa;fontSize=11;align=left;spacingLeft=20;verticalAlign=middle;" value="Game" vertex="1">
+          <mxGeometry height="36" width="160" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="w26" parent="w22" style="fillColor=#555555;strokeColor=#555555;fontColor=#ffffff;fontSize=11;fontStyle=1;align=left;spacingLeft=20;verticalAlign=middle;" value="League" vertex="1">
+          <mxGeometry height="36" width="160" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="w27" parent="w22" style="fillColor=#ffffff;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="436" width="460" x="160" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w28" parent="w22" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="← Seasons / 2025 / Teams" vertex="1">
+          <mxGeometry height="14" width="460" x="160" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="w29" parent="w22" style="text;fontSize=16;fontStyle=1;align=left;spacingLeft=10;" value="Edit Conference" vertex="1">
+          <mxGeometry height="26" width="400" x="160" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="w30" parent="w22" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="2025 Season · Pre-Season" vertex="1">
+          <mxGeometry height="14" width="460" x="160" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="w31" parent="w22" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=0;verticalAlign=middle;" value="CONFERENCE INFO" vertex="1">
+          <mxGeometry height="16" width="440" x="170" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="w32" parent="w22" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Conference Name" vertex="1">
+          <mxGeometry height="14" width="440" x="170" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="w33" parent="w22" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="East Conference" vertex="1">
+          <mxGeometry height="32" width="440" x="170" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="w34" parent="w22" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=0;verticalAlign=middle;" value="DIVISIONS" vertex="1">
+          <mxGeometry height="16" width="440" x="170" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="w35" parent="w22" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;" value="Only empty divisions can be removed. Divisions need equal team counts to schedule." vertex="1">
+          <mxGeometry height="14" width="440" x="170" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="w36" parent="w22" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Division 1" vertex="1">
+          <mxGeometry height="14" width="404" x="170" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="w37" parent="w22" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="North Division" vertex="1">
+          <mxGeometry height="32" width="404" x="170" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="w38" parent="w22" style="text;fontSize=12;fontColor=#888888;align=center;verticalAlign=middle;opacity=40;" value="✕" vertex="1">
+          <mxGeometry height="32" width="28" x="578" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="w39" parent="w22" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Division 2" vertex="1">
+          <mxGeometry height="14" width="404" x="170" y="298" as="geometry" />
+        </mxCell>
+        <mxCell id="w40" parent="w22" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="South Division" vertex="1">
+          <mxGeometry height="32" width="404" x="170" y="316" as="geometry" />
+        </mxCell>
+        <mxCell id="w41" parent="w22" style="text;fontSize=12;fontColor=#888888;align=center;verticalAlign=middle;opacity=40;" value="✕" vertex="1">
+          <mxGeometry height="32" width="28" x="578" y="316" as="geometry" />
+        </mxCell>
+        <mxCell id="w42" parent="w22" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=10;fontColor=#333333;" value="+ Add Division" vertex="1">
+          <mxGeometry height="26" width="120" x="170" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="w43" parent="w22" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=11;fontColor=#333333;" value="Cancel" vertex="1">
+          <mxGeometry height="36" width="130" x="290" y="404" as="geometry" />
+        </mxCell>
+        <mxCell id="w44" parent="w22" style="rounded=1;fillColor=#333333;strokeColor=#333333;fontColor=#ffffff;fontStyle=1;fontSize=11;" value="Save Changes" vertex="1">
+          <mxGeometry height="36" width="180" x="430" y="404" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

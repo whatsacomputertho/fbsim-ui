@@ -5,10 +5,10 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="d0" parent="1" style="swimlane;startSize=24;fillColor=#ffffff;strokeColor=#444444;fontStyle=1;fontSize=11;rounded=1;" value="Desktop" vertex="1">
-          <mxGeometry height="360" width="620" x="20" y="60" as="geometry" />
+          <mxGeometry height="536" width="620" x="20" y="60" as="geometry" />
         </mxCell>
         <mxCell id="d1" parent="d0" style="fillColor=#3a3a3a;strokeColor=#3a3a3a;" value="" vertex="1">
-          <mxGeometry height="336" width="160" y="24" as="geometry" />
+          <mxGeometry height="512" width="160" y="24" as="geometry" />
         </mxCell>
         <mxCell id="d2" parent="d0" style="fillColor=#2a2a2a;strokeColor=#2a2a2a;" value="" vertex="1">
           <mxGeometry height="50" width="160" y="24" as="geometry" />
@@ -29,7 +29,7 @@
           <mxGeometry height="34" width="148" x="6" y="116" as="geometry" />
         </mxCell>
         <mxCell id="d8" parent="d0" style="fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
-          <mxGeometry height="336" width="460" x="160" y="24" as="geometry" />
+          <mxGeometry height="512" width="460" x="160" y="24" as="geometry" />
         </mxCell>
         <mxCell id="d9" parent="d0" style="rounded=1;fillColor=#f0f0f0;strokeColor=#bbbbbb;" value="" vertex="1">
           <mxGeometry height="188" width="200" x="176" y="76" as="geometry" />
@@ -61,8 +61,47 @@
         <mxCell id="d18" parent="d0" style="text;fontSize=22;fontColor=#cccccc;align=right;spacingRight=14;verticalAlign=bottom;" value="→" vertex="1">
           <mxGeometry height="188" width="200" x="392" y="76" as="geometry" />
         </mxCell>
+        <mxCell id="d_rS" parent="d0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=16;" value="RECENT" vertex="1">
+          <mxGeometry height="14" width="440" x="160" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r0" parent="d0" style="rounded=1;fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="44" width="416" x="176" y="302" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r0t" parent="d0" style="text;fontSize=12;fontStyle=1;align=left;spacingLeft=12;verticalAlign=middle;" value="Dynasty League" vertex="1">
+          <mxGeometry height="20" width="376" x="176" y="306" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r0s" parent="d0" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=12;verticalAlign=middle;" value="dynasty.json · Local file · Opened today" vertex="1">
+          <mxGeometry height="16" width="376" x="176" y="324" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r0c" parent="d0" style="text;fontSize=14;fontColor=#888888;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="36" x="556" y="302" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r1" parent="d0" style="rounded=1;fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="44" width="416" x="176" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r1t" parent="d0" style="text;fontSize=12;fontStyle=1;align=left;spacingLeft=12;verticalAlign=middle;" value="Office League" vertex="1">
+          <mxGeometry height="20" width="376" x="176" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r1s" parent="d0" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=12;verticalAlign=middle;" value="office-league.json · Local file · Opened Dec 12" vertex="1">
+          <mxGeometry height="16" width="376" x="176" y="374" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r1c" parent="d0" style="text;fontSize=14;fontColor=#888888;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="36" x="556" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r2" parent="d0" style="rounded=1;fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="44" width="416" x="176" y="402" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r2t" parent="d0" style="text;fontSize=12;fontStyle=1;align=left;spacingLeft=12;verticalAlign=middle;" value="Test League" vertex="1">
+          <mxGeometry height="20" width="376" x="176" y="406" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r2s" parent="d0" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=12;verticalAlign=middle;" value="league.json · Local file · Opened Nov 30" vertex="1">
+          <mxGeometry height="16" width="376" x="176" y="424" as="geometry" />
+        </mxCell>
+        <mxCell id="d_r2c" parent="d0" style="text;fontSize=14;fontColor=#888888;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="36" x="556" y="402" as="geometry" />
+        </mxCell>
         <mxCell id="m0" parent="1" style="swimlane;startSize=24;fillColor=#ffffff;strokeColor=#444444;fontStyle=1;fontSize=11;rounded=1;" value="Mobile" vertex="1">
-          <mxGeometry height="452" width="320" x="680" y="60" as="geometry" />
+          <mxGeometry height="628" width="320" x="680" y="60" as="geometry" />
         </mxCell>
         <mxCell id="m1" parent="m0" style="fillColor=#e0e0e0;strokeColor=#aaaaaa;" value="" vertex="1">
           <mxGeometry height="46" width="320" y="24" as="geometry" />
@@ -70,7 +109,7 @@
         <mxCell id="m2" parent="m0" style="text;fontSize=18;fontColor=#444444;align=left;spacingLeft=14;verticalAlign=middle;" value="☰" vertex="1">
           <mxGeometry height="46" width="50" y="24" as="geometry" />
         </mxCell>
-        <mxCell id="m3" parent="m0" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;" value="League Sim" vertex="1">
+        <mxCell id="m3" parent="m0" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;" value="FootballSim" vertex="1">
           <mxGeometry height="46" width="220" x="50" y="24" as="geometry" />
         </mxCell>
         <mxCell id="m4" parent="m0" style="rounded=1;fillColor=#f0f0f0;strokeColor=#bbbbbb;" value="" vertex="1">
@@ -102,6 +141,45 @@
         </mxCell>
         <mxCell id="m13" parent="m0" style="text;fontSize=22;fontColor=#cccccc;align=right;spacingRight=14;verticalAlign=bottom;" value="→" vertex="1">
           <mxGeometry height="152" width="288" x="16" y="252" as="geometry" />
+        </mxCell>
+        <mxCell id="m_rS" parent="m0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=16;" value="RECENT" vertex="1">
+          <mxGeometry height="14" width="320" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="m_r0" parent="m0" style="rounded=1;fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="44" width="288" x="16" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="m_r0t" parent="m0" style="text;fontSize=12;fontStyle=1;align=left;spacingLeft=12;verticalAlign=middle;" value="Dynasty League" vertex="1">
+          <mxGeometry height="20" width="248" x="16" y="444" as="geometry" />
+        </mxCell>
+        <mxCell id="m_r0s" parent="m0" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=12;verticalAlign=middle;" value="dynasty.json · Local file · Opened today" vertex="1">
+          <mxGeometry height="16" width="248" x="16" y="462" as="geometry" />
+        </mxCell>
+        <mxCell id="m_r0c" parent="m0" style="text;fontSize=14;fontColor=#888888;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="36" x="268" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="m_r1" parent="m0" style="rounded=1;fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="44" width="288" x="16" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="m_r1t" parent="m0" style="text;fontSize=12;fontStyle=1;align=left;spacingLeft=12;verticalAlign=middle;" value="Office League" vertex="1">
+          <mxGeometry height="20" width="248" x="16" y="494" as="geometry" />
+        </mxCell>
+        <mxCell id="m_r1s" parent="m0" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=12;verticalAlign=middle;" value="office-league.json · Local file · Opened Dec 12" vertex="1">
+          <mxGeometry height="16" width="248" x="16" y="512" as="geometry" />
+        </mxCell>
+        <mxCell id="m_r1c" parent="m0" style="text;fontSize=14;fontColor=#888888;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="36" x="268" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="m_r2" parent="m0" style="rounded=1;fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="44" width="288" x="16" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="m_r2t" parent="m0" style="text;fontSize=12;fontStyle=1;align=left;spacingLeft=12;verticalAlign=middle;" value="Test League" vertex="1">
+          <mxGeometry height="20" width="248" x="16" y="544" as="geometry" />
+        </mxCell>
+        <mxCell id="m_r2s" parent="m0" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=12;verticalAlign=middle;" value="league.json · Local file · Opened Nov 30" vertex="1">
+          <mxGeometry height="16" width="248" x="16" y="562" as="geometry" />
+        </mxCell>
+        <mxCell id="m_r2c" parent="m0" style="text;fontSize=14;fontColor=#888888;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="36" x="268" y="540" as="geometry" />
         </mxCell>
         <mxCell id="mo0" parent="1" style="swimlane;startSize=24;fillColor=#ffffff;strokeColor=#444444;fontStyle=1;fontSize=11;rounded=1;" value="Mobile — Menu Open" vertex="1">
           <mxGeometry height="452" width="320" x="1050" y="60" as="geometry" />
@@ -141,6 +219,225 @@
         </mxCell>
         <mxCell id="mo12" parent="mo0" style="text;fontSize=12;fontStyle=1;fontColor=#ffffff;align=left;spacingLeft=12;verticalAlign=middle;" value="League" vertex="1">
           <mxGeometry height="34" width="208" x="6" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="rom0" parent="1" style="swimlane;startSize=24;fillColor=#ffffff;strokeColor=#444444;fontStyle=1;fontSize=11;rounded=1;" value="Mobile — Reopen, Choose File" vertex="1">
+          <mxGeometry height="628" width="320" x="680" y="738" as="geometry" />
+        </mxCell>
+        <mxCell id="rom1" parent="rom0" style="fillColor=#e0e0e0;strokeColor=#aaaaaa;" value="" vertex="1">
+          <mxGeometry height="46" width="320" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="rom2" parent="rom0" style="text;fontSize=18;fontColor=#444444;align=left;spacingLeft=14;verticalAlign=middle;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="rom3" parent="rom0" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="220" x="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="rom4" parent="rom0" style="rounded=1;fillColor=#f0f0f0;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="152" width="288" x="16" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="rom5" parent="rom0" style="text;fontSize=13;fontStyle=1;align=left;spacingLeft=14;verticalAlign=top;" value="New League" vertex="1">
+          <mxGeometry height="22" width="288" x="16" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="rom6" parent="rom0" style="text;fontSize=10;fontColor=#777777;align=left;spacingLeft=14;whiteSpace=wrap;verticalAlign=top;" value="Start a new league from scratch" vertex="1">
+          <mxGeometry height="30" width="288" x="16" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="rom7" parent="rom0" style="text;fontSize=22;fontColor=#444444;align=right;spacingRight=14;verticalAlign=bottom;" value="→" vertex="1">
+          <mxGeometry height="152" width="288" x="16" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="rom8" parent="rom0" style="rounded=1;fillColor=#f8f8f8;strokeColor=#cccccc;" value="" vertex="1">
+          <mxGeometry height="152" width="288" x="16" y="252" as="geometry" />
+        </mxCell>
+        <mxCell id="rom9" parent="rom0" style="text;fontSize=13;fontStyle=1;align=left;spacingLeft=14;fontColor=#888888;verticalAlign=top;" value="Open from File" vertex="1">
+          <mxGeometry height="22" width="288" x="16" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="rom10" parent="rom0" style="text;fontSize=10;fontColor=#aaaaaa;align=left;spacingLeft=14;whiteSpace=wrap;verticalAlign=top;" value="Load a saved league from your computer" vertex="1">
+          <mxGeometry height="30" width="288" x="16" y="288" as="geometry" />
+        </mxCell>
+        <mxCell id="rom11" parent="rom0" style="rounded=1;fillColor=#e0e0e0;strokeColor=#cccccc;fontSize=13;fontColor=#999999;align=center;verticalAlign=middle;" value="⬆" vertex="1">
+          <mxGeometry height="30" width="30" x="28" y="364" as="geometry" />
+        </mxCell>
+        <mxCell id="rom12" parent="rom0" style="text;fontSize=10;fontColor=#bbbbbb;align=left;spacingLeft=6;verticalAlign=middle;" value="No file selected" vertex="1">
+          <mxGeometry height="30" width="140" x="62" y="364" as="geometry" />
+        </mxCell>
+        <mxCell id="rom13" parent="rom0" style="text;fontSize=22;fontColor=#cccccc;align=right;spacingRight=14;verticalAlign=bottom;" value="→" vertex="1">
+          <mxGeometry height="152" width="288" x="16" y="252" as="geometry" />
+        </mxCell>
+        <mxCell id="rom_rS" parent="rom0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=16;" value="RECENT" vertex="1">
+          <mxGeometry height="14" width="320" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="rom_r0" parent="rom0" style="rounded=1;fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="44" width="288" x="16" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="rom_r0t" parent="rom0" style="text;fontSize=12;fontStyle=1;align=left;spacingLeft=12;verticalAlign=middle;" value="Dynasty League" vertex="1">
+          <mxGeometry height="20" width="248" x="16" y="444" as="geometry" />
+        </mxCell>
+        <mxCell id="rom_r0s" parent="rom0" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=12;verticalAlign=middle;" value="dynasty.json · Local file · Opened today" vertex="1">
+          <mxGeometry height="16" width="248" x="16" y="462" as="geometry" />
+        </mxCell>
+        <mxCell id="rom_r0c" parent="rom0" style="text;fontSize=14;fontColor=#888888;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="36" x="268" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="rom_r1" parent="rom0" style="rounded=1;fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="44" width="288" x="16" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="rom_r1t" parent="rom0" style="text;fontSize=12;fontStyle=1;align=left;spacingLeft=12;verticalAlign=middle;" value="Office League" vertex="1">
+          <mxGeometry height="20" width="248" x="16" y="494" as="geometry" />
+        </mxCell>
+        <mxCell id="rom_r1s" parent="rom0" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=12;verticalAlign=middle;" value="office-league.json · Local file · Opened Dec 12" vertex="1">
+          <mxGeometry height="16" width="248" x="16" y="512" as="geometry" />
+        </mxCell>
+        <mxCell id="rom_r1c" parent="rom0" style="text;fontSize=14;fontColor=#888888;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="36" x="268" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="rom_r2" parent="rom0" style="rounded=1;fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="44" width="288" x="16" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="rom_r2t" parent="rom0" style="text;fontSize=12;fontStyle=1;align=left;spacingLeft=12;verticalAlign=middle;" value="Test League" vertex="1">
+          <mxGeometry height="20" width="248" x="16" y="544" as="geometry" />
+        </mxCell>
+        <mxCell id="rom_r2s" parent="rom0" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=12;verticalAlign=middle;" value="league.json · Local file · Opened Nov 30" vertex="1">
+          <mxGeometry height="16" width="248" x="16" y="562" as="geometry" />
+        </mxCell>
+        <mxCell id="rom_r2c" parent="rom0" style="text;fontSize=14;fontColor=#888888;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="36" x="268" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd0" parent="1" style="swimlane;startSize=24;fillColor=#ffffff;strokeColor=#444444;fontStyle=1;fontSize=11;rounded=1;" value="Desktop — Reopen, Choose File" vertex="1">
+          <mxGeometry height="536" width="620" x="20" y="738" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd1" parent="rodd0" style="fillColor=#3a3a3a;strokeColor=#3a3a3a;" value="" vertex="1">
+          <mxGeometry height="512" width="160" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd2" parent="rodd0" style="fillColor=#2a2a2a;strokeColor=#2a2a2a;" value="" vertex="1">
+          <mxGeometry height="50" width="160" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd3" parent="rodd0" style="fillColor=#666666;strokeColor=#666666;rounded=1;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="10" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd4" parent="rodd0" style="text;fontSize=12;fontStyle=1;fontColor=#ffffff;align=left;verticalAlign=middle;" value="FootballSim" vertex="1">
+          <mxGeometry height="28" width="108" x="44" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd6a" parent="rodd0" style="text;fontSize=12;fontColor=#888888;align=left;spacingLeft=12;verticalAlign=middle;" value="Game" vertex="1">
+          <mxGeometry height="34" width="148" x="6" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd6" parent="rodd0" style="rounded=1;fillColor=#555555;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="34" width="148" x="6" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd7" parent="rodd0" style="text;fontSize=12;fontStyle=1;fontColor=#ffffff;align=left;spacingLeft=12;verticalAlign=middle;" value="League" vertex="1">
+          <mxGeometry height="34" width="148" x="6" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd8" parent="rodd0" style="fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="512" width="460" x="160" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd9" parent="rodd0" style="rounded=1;fillColor=#f0f0f0;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="188" width="200" x="176" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd10" parent="rodd0" style="text;fontSize=13;fontStyle=1;align=left;spacingLeft=14;verticalAlign=top;" value="New League" vertex="1">
+          <mxGeometry height="22" width="200" x="176" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd11" parent="rodd0" style="text;fontSize=10;fontColor=#777777;align=left;spacingLeft=14;whiteSpace=wrap;verticalAlign=top;" value="Start a new league from scratch" vertex="1">
+          <mxGeometry height="40" width="200" x="176" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd12" parent="rodd0" style="text;fontSize=22;fontColor=#444444;align=right;spacingRight=14;verticalAlign=bottom;" value="→" vertex="1">
+          <mxGeometry height="188" width="200" x="176" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd13" parent="rodd0" style="rounded=1;fillColor=#f8f8f8;strokeColor=#cccccc;" value="" vertex="1">
+          <mxGeometry height="188" width="200" x="392" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd14" parent="rodd0" style="text;fontSize=13;fontStyle=1;align=left;spacingLeft=14;fontColor=#888888;verticalAlign=top;" value="Open from File" vertex="1">
+          <mxGeometry height="22" width="200" x="392" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd15" parent="rodd0" style="text;fontSize=10;fontColor=#aaaaaa;align=left;spacingLeft=14;whiteSpace=wrap;verticalAlign=top;" value="Load a saved league from your computer" vertex="1">
+          <mxGeometry height="40" width="200" x="392" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd16" parent="rodd0" style="rounded=1;fillColor=#e0e0e0;strokeColor=#cccccc;fontSize=13;fontColor=#999999;align=center;verticalAlign=middle;" value="⬆" vertex="1">
+          <mxGeometry height="30" width="30" x="404" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd17" parent="rodd0" style="text;fontSize=10;fontColor=#bbbbbb;align=left;spacingLeft=6;verticalAlign=middle;" value="No file selected" vertex="1">
+          <mxGeometry height="30" width="142" x="438" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd18" parent="rodd0" style="text;fontSize=22;fontColor=#cccccc;align=right;spacingRight=14;verticalAlign=bottom;" value="→" vertex="1">
+          <mxGeometry height="188" width="200" x="392" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd_rS" parent="rodd0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=16;" value="RECENT" vertex="1">
+          <mxGeometry height="14" width="440" x="160" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd_r0" parent="rodd0" style="rounded=1;fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="44" width="416" x="176" y="302" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd_r0t" parent="rodd0" style="text;fontSize=12;fontStyle=1;align=left;spacingLeft=12;verticalAlign=middle;" value="Dynasty League" vertex="1">
+          <mxGeometry height="20" width="376" x="176" y="306" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd_r0s" parent="rodd0" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=12;verticalAlign=middle;" value="dynasty.json · Local file · Opened today" vertex="1">
+          <mxGeometry height="16" width="376" x="176" y="324" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd_r0c" parent="rodd0" style="text;fontSize=14;fontColor=#888888;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="36" x="556" y="302" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd_r1" parent="rodd0" style="rounded=1;fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="44" width="416" x="176" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd_r1t" parent="rodd0" style="text;fontSize=12;fontStyle=1;align=left;spacingLeft=12;verticalAlign=middle;" value="Office League" vertex="1">
+          <mxGeometry height="20" width="376" x="176" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd_r1s" parent="rodd0" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=12;verticalAlign=middle;" value="office-league.json · Local file · Opened Dec 12" vertex="1">
+          <mxGeometry height="16" width="376" x="176" y="374" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd_r1c" parent="rodd0" style="text;fontSize=14;fontColor=#888888;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="36" x="556" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd_r2" parent="rodd0" style="rounded=1;fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="44" width="416" x="176" y="402" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd_r2t" parent="rodd0" style="text;fontSize=12;fontStyle=1;align=left;spacingLeft=12;verticalAlign=middle;" value="Test League" vertex="1">
+          <mxGeometry height="20" width="376" x="176" y="406" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd_r2s" parent="rodd0" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=12;verticalAlign=middle;" value="league.json · Local file · Opened Nov 30" vertex="1">
+          <mxGeometry height="16" width="376" x="176" y="424" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd_r2c" parent="rodd0" style="text;fontSize=14;fontColor=#888888;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="36" x="556" y="402" as="geometry" />
+        </mxCell>
+        <mxCell id="rom0_n110" parent="rom0" style="fillColor=#000000;strokeColor=none;opacity=35;" value="" vertex="1">
+          <mxGeometry height="604" width="320" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="rom0_n111" parent="rom0" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;shadow=1;" value="" vertex="1">
+          <mxGeometry height="158" width="288" x="16" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="rom0_n112" parent="rom0" style="text;fontSize=14;fontStyle=1;align=left;spacingLeft=16;verticalAlign=middle;" value="Reopen Dynasty League?" vertex="1">
+          <mxGeometry height="24" width="288" x="16" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="rom0_n113" parent="rom0" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=top;whiteSpace=wrap;" value="This browser can't reopen files by itself. Choose dynasty.json in the file picker to continue." vertex="1">
+          <mxGeometry height="32" width="256" x="32" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="rom0_n114" parent="rom0" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;" value="Save will download a copy instead of updating the file." vertex="1">
+          <mxGeometry height="14" width="256" x="32" y="298" as="geometry" />
+        </mxCell>
+        <mxCell id="rom0_n115" parent="rom0" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=11;fontColor=#333333;" value="Cancel" vertex="1">
+          <mxGeometry height="34" width="110" x="38" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="rom0_n116" parent="rom0" style="rounded=1;fillColor=#333333;strokeColor=#333333;fontColor=#ffffff;fontStyle=1;fontSize=11;" value="Choose File" vertex="1">
+          <mxGeometry height="34" width="130" x="158" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd0_n117" parent="rodd0" style="fillColor=#000000;strokeColor=none;opacity=35;" value="" vertex="1">
+          <mxGeometry height="512" width="620" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd0_n118" parent="rodd0" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;shadow=1;" value="" vertex="1">
+          <mxGeometry height="158" width="400" x="160" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd0_n119" parent="rodd0" style="text;fontSize=14;fontStyle=1;align=left;spacingLeft=16;verticalAlign=middle;" value="Reopen Dynasty League?" vertex="1">
+          <mxGeometry height="24" width="400" x="160" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd0_n120" parent="rodd0" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=top;whiteSpace=wrap;" value="This browser can't reopen files by itself. Choose dynasty.json in the file picker to continue." vertex="1">
+          <mxGeometry height="32" width="368" x="176" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd0_n121" parent="rodd0" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;" value="Save will download a copy instead of updating the file." vertex="1">
+          <mxGeometry height="14" width="368" x="176" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd0_n122" parent="rodd0" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=11;fontColor=#333333;" value="Cancel" vertex="1">
+          <mxGeometry height="34" width="110" x="294" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="rodd0_n123" parent="rodd0" style="rounded=1;fillColor=#333333;strokeColor=#333333;fontColor=#ffffff;fontStyle=1;fontSize=11;" value="Choose File" vertex="1">
+          <mxGeometry height="34" width="130" x="414" y="278" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

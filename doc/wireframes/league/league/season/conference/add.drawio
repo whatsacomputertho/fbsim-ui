@@ -37,7 +37,7 @@
         <mxCell id="w11" parent="w1" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=0;verticalAlign=middle;" value="DIVISIONS" vertex="1">
           <mxGeometry height="16" width="360" x="10" y="234" as="geometry" />
         </mxCell>
-        <mxCell id="w12" parent="w1" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;" value="Optional. Split this conference into divisions — you can add more later." vertex="1">
+        <mxCell id="w12" parent="w1" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;" value="Optional. With none, the conference is one group of teams. Add two or more to split it." vertex="1">
           <mxGeometry height="14" width="360" x="10" y="250" as="geometry" />
         </mxCell>
         <mxCell id="w13" parent="w1" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Division 1" vertex="1">
@@ -106,7 +106,7 @@
         <mxCell id="w34" parent="w22" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=0;verticalAlign=middle;" value="DIVISIONS" vertex="1">
           <mxGeometry height="16" width="440" x="170" y="196" as="geometry" />
         </mxCell>
-        <mxCell id="w35" parent="w22" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;" value="Optional. Split this conference into divisions — you can add more later." vertex="1">
+        <mxCell id="w35" parent="w22" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;" value="Optional. With none, the conference is one group of teams. Add two or more to split it." vertex="1">
           <mxGeometry height="14" width="440" x="170" y="212" as="geometry" />
         </mxCell>
         <mxCell id="w36" parent="w22" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Division 1" vertex="1">

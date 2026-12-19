@@ -1,0 +1,1078 @@
+<mxfile host="Electron" agent="Claude Code" version="24.0.0">
+  <diagram id="workflow-04-run-the-playoffs" name="Run the playoffs">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="4450" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="w4_title" parent="1" style="text;fontSize=22;fontStyle=1;align=left;verticalAlign=top;" value="04 · Run the playoffs" vertex="1">
+          <mxGeometry height="32" width="1200" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="w4_desc" parent="1" style="text;fontSize=13;fontColor=#555555;align=left;verticalAlign=top;" value="Start the playoffs in three steps (format, seeding, first round), then follow the bracket and simulate to a champion." vertex="1">
+          <mxGeometry height="20" width="1600" x="40" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="w4_legend" parent="1" style="text;fontSize=11;fontColor=#d32f2f;align=left;verticalAlign=top;" value="Red outlines mark what the user taps on each screen. Screens are copies of the mobile wireframe frames named under each step." vertex="1">
+          <mxGeometry height="18" width="1600" x="40" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_cap" parent="1" style="text;fontSize=14;fontStyle=1;align=left;verticalAlign=top;" value="1. Season menu" vertex="1">
+          <mxGeometry height="20" width="550" x="40" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_src" parent="1" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=top;" value="league/season/menu  ›  Season Menu — Regular Season Complete (Mobile)" vertex="1">
+          <mxGeometry height="16" width="500" x="40" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w161" parent="1" style="swimlane;startSize=24;" value="Season Menu — Regular Season Complete (Mobile)" vertex="1">
+          <mxGeometry x="40" y="150" height="362" width="380" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w162" parent="w4s1_w161" style="fillColor=#e0e0e0;strokeColor=#aaaaaa;" value="" vertex="1">
+          <mxGeometry height="46" width="380" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w163" parent="w4s1_w161" style="text;fontSize=18;fontColor=#444444;align=left;spacingLeft=14;verticalAlign=middle;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w164" parent="w4s1_w161" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="280" x="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w165" parent="w4s1_w161" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="← Seasons / 2025 / Schedule / Week 9" vertex="1">
+          <mxGeometry height="14" width="380" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w166" parent="w4s1_w161" style="text;fontSize=18;fontStyle=1;align=left;spacingLeft=10;" value="Week 9" vertex="1">
+          <mxGeometry height="26" width="320" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w167" parent="w4s1_w161" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=14;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;" value="⋯" vertex="1">
+          <mxGeometry height="28" width="36" x="334" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w168" parent="w4s1_w161" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="2025 Season · Regular Season Complete" vertex="1">
+          <mxGeometry height="14" width="380" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w169" parent="w4s1_w161" style="text;fontSize=11;fontColor=#555555;align=left;verticalAlign=middle;" value="‹  Week 8" vertex="1">
+          <mxGeometry height="18" width="100" x="10" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w170" parent="w4s1_w161" style="text;fontSize=10;fontColor=#999999;align=center;verticalAlign=middle;" value="Week 9 of 9" vertex="1">
+          <mxGeometry height="18" width="160" x="110" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w171" parent="w4s1_w161" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=0;verticalAlign=middle;" value="MATCHUPS" vertex="1">
+          <mxGeometry height="16" width="250" x="10" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w172" parent="w4s1_w161" style="text;fontSize=10;fontColor=#555555;align=right;verticalAlign=middle;" value="2 of 2 final" vertex="1">
+          <mxGeometry height="16" width="140" x="230" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w173" parent="w4s1_w161" style="rounded=1;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="64" width="360" x="10" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w174" parent="w4s1_w161" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w175" parent="w4s1_w161" style="text;fontSize=11;fontColor=#999999;align=left;verticalAlign=middle;" value="Vikings" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w176" parent="w4s1_w161" style="text;fontSize=13;fontStyle=1;fontColor=#999999;align=right;verticalAlign=middle;" value="14" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w177" parent="w4s1_w161" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="234" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w178" parent="w4s1_w161" style="text;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" value="@ Bears" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w179" parent="w4s1_w161" style="text;fontSize=13;fontStyle=1;align=right;verticalAlign=middle;" value="27" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w180" parent="w4s1_w161" style="fillColor=#dddddd;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="1" x="268" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w181" parent="w4s1_w161" style="text;fontSize=10;fontColor=#777777;align=center;verticalAlign=middle;" value="Final" vertex="1">
+          <mxGeometry height="44" width="68" x="274" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w182" parent="w4s1_w161" style="text;fontSize=16;fontColor=#999999;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="20" x="342" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w183" parent="w4s1_w161" style="rounded=1;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="64" width="360" x="10" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w184" parent="w4s1_w161" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w185" parent="w4s1_w161" style="text;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" value="Lions" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w186" parent="w4s1_w161" style="text;fontSize=13;fontStyle=1;align=right;verticalAlign=middle;" value="23" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w187" parent="w4s1_w161" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="306" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w188" parent="w4s1_w161" style="text;fontSize=11;fontColor=#999999;align=left;verticalAlign=middle;" value="@ Packers" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="304" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w189" parent="w4s1_w161" style="text;fontSize=13;fontStyle=1;fontColor=#999999;align=right;verticalAlign=middle;" value="20" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="304" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w190" parent="w4s1_w161" style="fillColor=#dddddd;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="1" x="268" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w191" parent="w4s1_w161" style="text;fontSize=10;fontColor=#777777;align=center;verticalAlign=middle;" value="Final" vertex="1">
+          <mxGeometry height="44" width="68" x="274" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w192" parent="w4s1_w161" style="text;fontSize=16;fontColor=#999999;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="20" x="342" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w193" parent="w4s1_w161" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;shadow=1;" value="" vertex="1">
+          <mxGeometry height="119" width="220" x="150" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w194" parent="w4s1_w161" style="text;fontSize=11;fontColor=#333333;align=left;spacingLeft=14;verticalAlign=middle;" value="Start Playoffs…" vertex="1">
+          <mxGeometry height="34" width="220" x="150" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w195" parent="w4s1_w161" style="fillColor=#dddddd;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="204" x="158" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w196" parent="w4s1_w161" style="text;fontSize=11;fontColor=#333333;align=left;spacingLeft=14;verticalAlign=middle;" value="Season Settings" vertex="1">
+          <mxGeometry height="34" width="220" x="150" y="203" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_w161_n19" parent="w4s1_w161" style="text;fontSize=11;fontColor=#333333;align=left;spacingLeft=14;verticalAlign=middle;" value="Team Stats" vertex="1">
+          <mxGeometry height="34" width="220" x="150" y="169" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_hl0" parent="w4s1_w161" style="rounded=1;fillColor=none;strokeColor=#d32f2f;strokeWidth=3;" value="" vertex="1">
+          <mxGeometry height="40" width="226" x="147" y="123" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_bd0" parent="w4s1_w161" style="ellipse;fillColor=#d32f2f;strokeColor=#d32f2f;fontColor=#ffffff;fontStyle=1;fontSize=10;" value="1" vertex="1">
+          <mxGeometry height="22" width="22" x="136" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_cap" parent="1" style="text;fontSize=14;fontStyle=1;align=left;verticalAlign=top;" value="2. Step 1: format" vertex="1">
+          <mxGeometry height="20" width="550" x="610" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_src" parent="1" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=top;" value="league/season/playoffs/start  ›  Start Playoffs — Format (Mobile)" vertex="1">
+          <mxGeometry height="16" width="500" x="610" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp1" parent="1" style="swimlane;startSize=24;" value="Start Playoffs — Format (Mobile)" vertex="1">
+          <mxGeometry x="610" y="150" height="514" width="380" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp2" parent="w4s2_sp1" style="fillColor=#e0e0e0;strokeColor=#aaaaaa;" value="" vertex="1">
+          <mxGeometry height="46" width="380" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp3" parent="w4s2_sp1" style="text;fontSize=18;fontColor=#444444;align=left;spacingLeft=14;verticalAlign=middle;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp4" parent="w4s2_sp1" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="280" x="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp5" parent="w4s2_sp1" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="← Seasons / 2025 / Playoffs" vertex="1">
+          <mxGeometry height="14" width="380" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp6" parent="w4s2_sp1" style="text;fontSize=18;fontStyle=1;align=left;spacingLeft=10;" value="Start Playoffs" vertex="1">
+          <mxGeometry height="26" width="320" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp7" parent="w4s2_sp1" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="2025 Season · Regular Season Complete · Step 1 of 3" vertex="1">
+          <mxGeometry height="14" width="380" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp8" parent="w4s2_sp1" style="rounded=1;fillColor=#333333;strokeColor=#333333;fontColor=#ffffff;fontStyle=1;fontSize=10;align=center;verticalAlign=middle;" value="1  Format" vertex="1">
+          <mxGeometry height="24" width="114.66666666666667" x="10" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp9" parent="w4s2_sp1" style="rounded=1;fillColor=#f0f0f0;strokeColor=#dddddd;fontColor=#999999;fontSize=10;align=center;verticalAlign=middle;" value="2  Seeding" vertex="1">
+          <mxGeometry height="24" width="114.66666666666667" x="132.66666666666669" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp10" parent="w4s2_sp1" style="rounded=1;fillColor=#f0f0f0;strokeColor=#dddddd;fontColor=#999999;fontSize=10;align=center;verticalAlign=middle;" value="3  First Round" vertex="1">
+          <mxGeometry height="24" width="114.66666666666667" x="255.33333333333334" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp11" parent="w4s2_sp1" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=0;verticalAlign=middle;" value="PLAYOFF FORMAT" vertex="1">
+          <mxGeometry height="16" width="360" x="10" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp12" parent="w4s2_sp1" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Playoff Teams" vertex="1">
+          <mxGeometry height="14" width="360" x="10" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp13" parent="w4s2_sp1" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="4" vertex="1">
+          <mxGeometry height="32" width="360" x="10" y="226" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp14" parent="w4s2_sp1" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Teams are seeded by regular-season record." vertex="1">
+          <mxGeometry height="14" width="360" x="10" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp15" parent="w4s2_sp1" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=0;verticalAlign=middle;" value="WHAT THIS MEANS" vertex="1">
+          <mxGeometry height="16" width="360" x="10" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp16" parent="w4s2_sp1" style="fillColor=#f0f0f0;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="22" width="360" x="10" y="312" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp17" parent="w4s2_sp1" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=8;verticalAlign=middle;" value="DETAIL" vertex="1">
+          <mxGeometry height="22" width="162" x="10" y="312" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp18" parent="w4s2_sp1" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=right;spacingRight=8;verticalAlign=middle;" value="VALUE" vertex="1">
+          <mxGeometry height="22" width="198.00000000000003" x="172" y="312" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp19" parent="w4s2_sp1" style="fillColor=#ffffff;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="26" width="360" x="10" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp20" parent="w4s2_sp1" style="text;fontSize=11;align=left;spacingLeft=8;verticalAlign=middle;" value="Rounds" vertex="1">
+          <mxGeometry height="26" width="162" x="10" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp21" parent="w4s2_sp1" style="text;fontSize=11;align=right;spacingRight=8;verticalAlign=middle;" value="2" vertex="1">
+          <mxGeometry height="26" width="198.00000000000003" x="172" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp25" parent="w4s2_sp1" style="fillColor=#ffffff;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="26" width="360" x="10" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp26" parent="w4s2_sp1" style="text;fontSize=11;align=left;spacingLeft=8;verticalAlign=middle;" value="First-round byes" vertex="1">
+          <mxGeometry height="26" width="162" x="10" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp27" parent="w4s2_sp1" style="text;fontSize=11;align=right;spacingRight=8;verticalAlign=middle;" value="None" vertex="1">
+          <mxGeometry height="26" width="198.00000000000003" x="172" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp28" parent="w4s2_sp1" style="fillColor=#f8f8f8;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="26" width="360" x="10" y="386" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp29" parent="w4s2_sp1" style="text;fontSize=11;align=left;spacingLeft=8;verticalAlign=middle;" value="Games" vertex="1">
+          <mxGeometry height="26" width="162" x="10" y="386" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp30" parent="w4s2_sp1" style="text;fontSize=11;align=right;spacingRight=8;verticalAlign=middle;" value="3" vertex="1">
+          <mxGeometry height="26" width="198.00000000000003" x="172" y="386" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp31" parent="w4s2_sp1" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Chosen when the schedule was generated. It can still be changed here, and locks once the playoffs start." vertex="1">
+          <mxGeometry height="26" width="360" x="10" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp32" parent="w4s2_sp1" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=11;fontColor=#333333;" value="Cancel" vertex="1">
+          <mxGeometry height="36" width="170" x="10" y="458" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_sp33" parent="w4s2_sp1" style="rounded=1;fillColor=#333333;strokeColor=#333333;fontColor=#ffffff;fontStyle=1;fontSize=11;" value="Next: Seeding" vertex="1">
+          <mxGeometry height="36" width="170" x="200" y="458" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_hl0" parent="w4s2_sp1" style="rounded=1;fillColor=none;strokeColor=#d32f2f;strokeWidth=3;" value="" vertex="1">
+          <mxGeometry height="38" width="366" x="7" y="223" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_bd0" parent="w4s2_sp1" style="ellipse;fillColor=#d32f2f;strokeColor=#d32f2f;fontColor=#ffffff;fontStyle=1;fontSize=10;" value="2a" vertex="1">
+          <mxGeometry height="22" width="22" x="-4" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_hl1" parent="w4s2_sp1" style="rounded=1;fillColor=none;strokeColor=#d32f2f;strokeWidth=3;" value="" vertex="1">
+          <mxGeometry height="42" width="176" x="197" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_bd1" parent="w4s2_sp1" style="ellipse;fillColor=#d32f2f;strokeColor=#d32f2f;fontColor=#ffffff;fontStyle=1;fontSize=10;" value="2b" vertex="1">
+          <mxGeometry height="22" width="22" x="186" y="446" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_cap" parent="1" style="text;fontSize=14;fontStyle=1;align=left;verticalAlign=top;" value="3. Step 2: seeding" vertex="1">
+          <mxGeometry height="20" width="550" x="1180" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_src" parent="1" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=top;" value="league/season/playoffs/start  ›  Start Playoffs — Seeding (Mobile)" vertex="1">
+          <mxGeometry height="16" width="500" x="1180" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp69" parent="1" style="swimlane;startSize=24;" value="Start Playoffs — Seeding (Mobile)" vertex="1">
+          <mxGeometry x="1180" y="150" height="516" width="380" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp70" parent="w4s3_sp69" style="fillColor=#e0e0e0;strokeColor=#aaaaaa;" value="" vertex="1">
+          <mxGeometry height="46" width="380" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp71" parent="w4s3_sp69" style="text;fontSize=18;fontColor=#444444;align=left;spacingLeft=14;verticalAlign=middle;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp72" parent="w4s3_sp69" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="280" x="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp73" parent="w4s3_sp69" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="← Seasons / 2025 / Playoffs" vertex="1">
+          <mxGeometry height="14" width="380" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp74" parent="w4s3_sp69" style="text;fontSize=18;fontStyle=1;align=left;spacingLeft=10;" value="Start Playoffs" vertex="1">
+          <mxGeometry height="26" width="320" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp75" parent="w4s3_sp69" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="2025 Season · Regular Season Complete · Step 2 of 3" vertex="1">
+          <mxGeometry height="14" width="380" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp76" parent="w4s3_sp69" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontColor=#333333;fontSize=10;align=center;verticalAlign=middle;" value="✓  Format" vertex="1">
+          <mxGeometry height="24" width="114.66666666666667" x="10" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp77" parent="w4s3_sp69" style="rounded=1;fillColor=#333333;strokeColor=#333333;fontColor=#ffffff;fontStyle=1;fontSize=10;align=center;verticalAlign=middle;" value="2  Seeding" vertex="1">
+          <mxGeometry height="24" width="114.66666666666667" x="132.66666666666669" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp78" parent="w4s3_sp69" style="rounded=1;fillColor=#f0f0f0;strokeColor=#dddddd;fontColor=#999999;fontSize=10;align=center;verticalAlign=middle;" value="3  First Round" vertex="1">
+          <mxGeometry height="24" width="114.66666666666667" x="255.33333333333334" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp79" parent="w4s3_sp69" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=0;verticalAlign=middle;" value="PLAYOFF SEEDS" vertex="1">
+          <mxGeometry height="16" width="216" x="10" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp80" parent="w4s3_sp69" style="text;fontSize=10;fontColor=#888888;align=right;spacingRight=0;verticalAlign=middle;" value="4 of 4 teams qualify" vertex="1">
+          <mxGeometry height="16" width="144" x="226" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp81" parent="w4s3_sp69" style="fillColor=#f0f0f0;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="22" width="360" x="10" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp82" parent="w4s3_sp69" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=8;verticalAlign=middle;" value="SEED" vertex="1">
+          <mxGeometry height="22" width="56" x="10" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp83" parent="w4s3_sp69" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=8;verticalAlign=middle;" value="TEAM" vertex="1">
+          <mxGeometry height="22" width="214" x="66" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp84" parent="w4s3_sp69" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=right;spacingRight=8;verticalAlign=middle;" value="RECORD" vertex="1">
+          <mxGeometry height="22" width="90" x="280" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp85" parent="w4s3_sp69" style="fillColor=#ffffff;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="10" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp86" parent="w4s3_sp69" style="text;fontSize=11;fontStyle=1;align=left;spacingLeft=8;verticalAlign=middle;" value="1" vertex="1">
+          <mxGeometry height="32" width="56" x="10" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp87" parent="w4s3_sp69" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="70" y="236" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp88" parent="w4s3_sp69" style="text;fontSize=11;align=left;spacingLeft=8;verticalAlign=middle;" value="Bears" vertex="1">
+          <mxGeometry height="32" width="188" x="92" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp89" parent="w4s3_sp69" style="text;fontSize=11;align=right;spacingRight=8;verticalAlign=middle;" value="7-2-0" vertex="1">
+          <mxGeometry height="32" width="90" x="280" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp90" parent="w4s3_sp69" style="fillColor=#f8f8f8;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="10" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp91" parent="w4s3_sp69" style="text;fontSize=11;fontStyle=1;align=left;spacingLeft=8;verticalAlign=middle;" value="2" vertex="1">
+          <mxGeometry height="32" width="56" x="10" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp92" parent="w4s3_sp69" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="70" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp93" parent="w4s3_sp69" style="text;fontSize=11;align=left;spacingLeft=8;verticalAlign=middle;" value="Lions" vertex="1">
+          <mxGeometry height="32" width="188" x="92" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp94" parent="w4s3_sp69" style="text;fontSize=11;align=right;spacingRight=8;verticalAlign=middle;" value="6-3-0" vertex="1">
+          <mxGeometry height="32" width="90" x="280" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp95" parent="w4s3_sp69" style="fillColor=#ffffff;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="10" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp96" parent="w4s3_sp69" style="text;fontSize=11;fontStyle=1;align=left;spacingLeft=8;verticalAlign=middle;" value="3" vertex="1">
+          <mxGeometry height="32" width="56" x="10" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp97" parent="w4s3_sp69" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="70" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp98" parent="w4s3_sp69" style="text;fontSize=11;align=left;spacingLeft=8;verticalAlign=middle;" value="Packers" vertex="1">
+          <mxGeometry height="32" width="188" x="92" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp99" parent="w4s3_sp69" style="text;fontSize=11;align=right;spacingRight=8;verticalAlign=middle;" value="4-5-0" vertex="1">
+          <mxGeometry height="32" width="90" x="280" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp100" parent="w4s3_sp69" style="fillColor=#f8f8f8;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="10" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp101" parent="w4s3_sp69" style="text;fontSize=11;fontStyle=1;align=left;spacingLeft=8;verticalAlign=middle;" value="4" vertex="1">
+          <mxGeometry height="32" width="56" x="10" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp102" parent="w4s3_sp69" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="70" y="332" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp103" parent="w4s3_sp69" style="text;fontSize=11;align=left;spacingLeft=8;verticalAlign=middle;" value="Vikings" vertex="1">
+          <mxGeometry height="32" width="188" x="92" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp104" parent="w4s3_sp69" style="text;fontSize=11;align=right;spacingRight=8;verticalAlign=middle;" value="1-8-0" vertex="1">
+          <mxGeometry height="32" width="90" x="280" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp105" parent="w4s3_sp69" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Seeded by regular-season record. Higher seeds host every playoff game." vertex="1">
+          <mxGeometry height="14" width="360" x="10" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp106" parent="w4s3_sp69" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=0;verticalAlign=middle;" value="MISSED THE PLAYOFFS" vertex="1">
+          <mxGeometry height="16" width="360" x="10" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp107" parent="w4s3_sp69" style="rounded=1;fillColor=#f5f5f5;strokeColor=#dddddd;dashed=1;fontSize=10;fontColor=#888888;align=center;verticalAlign=middle;" value="Every team qualified" vertex="1">
+          <mxGeometry height="32" width="360" x="10" y="412" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp108" parent="w4s3_sp69" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=11;fontColor=#333333;" value="Back" vertex="1">
+          <mxGeometry height="36" width="170" x="10" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_sp109" parent="w4s3_sp69" style="rounded=1;fillColor=#333333;strokeColor=#333333;fontColor=#ffffff;fontStyle=1;fontSize=11;" value="Next: First Round" vertex="1">
+          <mxGeometry height="36" width="170" x="200" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_hl0" parent="w4s3_sp69" style="rounded=1;fillColor=none;strokeColor=#d32f2f;strokeWidth=3;" value="" vertex="1">
+          <mxGeometry height="42" width="176" x="197" y="457" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_bd0" parent="w4s3_sp69" style="ellipse;fillColor=#d32f2f;strokeColor=#d32f2f;fontColor=#ffffff;fontStyle=1;fontSize=10;" value="3" vertex="1">
+          <mxGeometry height="22" width="22" x="186" y="448" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_cap" parent="1" style="text;fontSize=14;fontStyle=1;align=left;verticalAlign=top;" value="4. Step 3: first round" vertex="1">
+          <mxGeometry height="20" width="550" x="1750" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_src" parent="1" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=top;" value="league/season/playoffs/start  ›  Start Playoffs — First Round (Mobile)" vertex="1">
+          <mxGeometry height="16" width="500" x="1750" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp153" parent="1" style="swimlane;startSize=24;" value="Start Playoffs — First Round (Mobile)" vertex="1">
+          <mxGeometry x="1750" y="150" height="492" width="380" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp154" parent="w4s4_sp153" style="fillColor=#e0e0e0;strokeColor=#aaaaaa;" value="" vertex="1">
+          <mxGeometry height="46" width="380" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp155" parent="w4s4_sp153" style="text;fontSize=18;fontColor=#444444;align=left;spacingLeft=14;verticalAlign=middle;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp156" parent="w4s4_sp153" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="280" x="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp157" parent="w4s4_sp153" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="← Seasons / 2025 / Playoffs" vertex="1">
+          <mxGeometry height="14" width="380" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp158" parent="w4s4_sp153" style="text;fontSize=18;fontStyle=1;align=left;spacingLeft=10;" value="Start Playoffs" vertex="1">
+          <mxGeometry height="26" width="320" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp159" parent="w4s4_sp153" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="2025 Season · Regular Season Complete · Step 3 of 3" vertex="1">
+          <mxGeometry height="14" width="380" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp160" parent="w4s4_sp153" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontColor=#333333;fontSize=10;align=center;verticalAlign=middle;" value="✓  Format" vertex="1">
+          <mxGeometry height="24" width="114.66666666666667" x="10" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp161" parent="w4s4_sp153" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontColor=#333333;fontSize=10;align=center;verticalAlign=middle;" value="✓  Seeding" vertex="1">
+          <mxGeometry height="24" width="114.66666666666667" x="132.66666666666669" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp162" parent="w4s4_sp153" style="rounded=1;fillColor=#333333;strokeColor=#333333;fontColor=#ffffff;fontStyle=1;fontSize=10;align=center;verticalAlign=middle;" value="3  First Round" vertex="1">
+          <mxGeometry height="24" width="114.66666666666667" x="255.33333333333334" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp163" parent="w4s4_sp153" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=0;verticalAlign=middle;" value="SEMIFINALS" vertex="1">
+          <mxGeometry height="16" width="216" x="10" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp164" parent="w4s4_sp153" style="text;fontSize=10;fontColor=#888888;align=right;spacingRight=0;verticalAlign=middle;" value="2 games" vertex="1">
+          <mxGeometry height="16" width="144" x="226" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp165" parent="w4s4_sp153" style="rounded=1;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="64" width="360" x="10" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp166" parent="w4s4_sp153" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp167" parent="w4s4_sp153" style="text;fontSize=11;align=left;verticalAlign=middle;" value="4  Vikings" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp168" parent="w4s4_sp153" style="text;fontSize=13;fontStyle=1;fontColor=#cccccc;align=right;verticalAlign=middle;" value="—" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp169" parent="w4s4_sp153" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp170" parent="w4s4_sp153" style="text;fontSize=11;align=left;verticalAlign=middle;" value="@ 1  Bears" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp171" parent="w4s4_sp153" style="text;fontSize=13;fontStyle=1;fontColor=#cccccc;align=right;verticalAlign=middle;" value="—" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp172" parent="w4s4_sp153" style="fillColor=#dddddd;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="1" x="268" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp173" parent="w4s4_sp153" style="text;fontSize=10;fontColor=#777777;align=center;verticalAlign=middle;" value="Pending" vertex="1">
+          <mxGeometry height="44" width="68" x="274" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp174" parent="w4s4_sp153" style="rounded=1;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="64" width="360" x="10" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp175" parent="w4s4_sp153" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp176" parent="w4s4_sp153" style="text;fontSize=11;align=left;verticalAlign=middle;" value="3  Packers" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="288" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp177" parent="w4s4_sp153" style="text;fontSize=13;fontStyle=1;fontColor=#cccccc;align=right;verticalAlign=middle;" value="—" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="288" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp178" parent="w4s4_sp153" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="316" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp179" parent="w4s4_sp153" style="text;fontSize=11;align=left;verticalAlign=middle;" value="@ 2  Lions" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="314" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp180" parent="w4s4_sp153" style="text;fontSize=13;fontStyle=1;fontColor=#cccccc;align=right;verticalAlign=middle;" value="—" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="314" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp181" parent="w4s4_sp153" style="fillColor=#dddddd;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="1" x="268" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp182" parent="w4s4_sp153" style="text;fontSize=10;fontColor=#777777;align=center;verticalAlign=middle;" value="Pending" vertex="1">
+          <mxGeometry height="44" width="68" x="274" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp183" parent="w4s4_sp153" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Winners meet in the Championship." vertex="1">
+          <mxGeometry height="14" width="360" x="10" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp184" parent="w4s4_sp153" style="rounded=1;fillColor=#f5f5f5;strokeColor=#bbbbbb;fontSize=10;fontColor=#444444;align=left;spacingLeft=10;spacingRight=10;verticalAlign=middle;whiteSpace=wrap;html=1;" value="&lt;b&gt;This can't be undone.&lt;/b&gt; Starting the playoffs generates the bracket and locks the playoff settings." vertex="1">
+          <mxGeometry height="44" width="360" x="10" y="376" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp185" parent="w4s4_sp153" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=11;fontColor=#333333;" value="Back" vertex="1">
+          <mxGeometry height="36" width="170" x="10" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_sp186" parent="w4s4_sp153" style="rounded=1;fillColor=#333333;strokeColor=#333333;fontColor=#ffffff;fontStyle=1;fontSize=11;" value="Start Playoffs" vertex="1">
+          <mxGeometry height="36" width="170" x="200" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_hl0" parent="w4s4_sp153" style="rounded=1;fillColor=none;strokeColor=#d32f2f;strokeWidth=3;" value="" vertex="1">
+          <mxGeometry height="42" width="176" x="197" y="433" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_bd0" parent="w4s4_sp153" style="ellipse;fillColor=#d32f2f;strokeColor=#d32f2f;fontColor=#ffffff;fontStyle=1;fontSize=10;" value="4" vertex="1">
+          <mxGeometry height="22" width="22" x="186" y="424" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_cap" parent="1" style="text;fontSize=14;fontStyle=1;align=left;verticalAlign=top;" value="5. Bracket generated" vertex="1">
+          <mxGeometry height="20" width="550" x="2320" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_src" parent="1" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=top;" value="league/season/playoffs/bracket  ›  Playoff Bracket — Not Started (Mobile)" vertex="1">
+          <mxGeometry height="16" width="500" x="2320" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw1" parent="1" style="swimlane;startSize=24;" value="Playoff Bracket — Not Started (Mobile)" vertex="1">
+          <mxGeometry x="2320" y="150" height="350" width="380" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw2" parent="w4s5_bnw1" style="fillColor=#e0e0e0;strokeColor=#aaaaaa;" value="" vertex="1">
+          <mxGeometry height="46" width="380" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw3" parent="w4s5_bnw1" style="text;fontSize=18;fontColor=#444444;align=left;spacingLeft=14;verticalAlign=middle;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw4" parent="w4s5_bnw1" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="280" x="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw5" parent="w4s5_bnw1" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="← Seasons / 2025 / Playoffs" vertex="1">
+          <mxGeometry height="14" width="380" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw6" parent="w4s5_bnw1" style="text;fontSize=18;fontStyle=1;align=left;spacingLeft=10;" value="Playoff Bracket" vertex="1">
+          <mxGeometry height="26" width="320" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw7" parent="w4s5_bnw1" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=14;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;" value="⋯" vertex="1">
+          <mxGeometry height="28" width="36" x="334" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw8" parent="w4s5_bnw1" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="2025 Season · Semifinals — Not Started" vertex="1">
+          <mxGeometry height="14" width="380" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw9" parent="w4s5_bnw1" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="28" width="360" x="10" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw10" parent="w4s5_bnw1" style="rounded=1;fillColor=#333333;strokeColor=#333333;fontColor=#ffffff;fontStyle=1;fontSize=10;" value="Semifinals" vertex="1">
+          <mxGeometry height="24" width="176" x="12" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw11" parent="w4s5_bnw1" style="text;fontSize=10;fontColor=#555555;align=center;verticalAlign=middle;" value="Championship" vertex="1">
+          <mxGeometry height="28" width="180" x="190" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw12" parent="w4s5_bnw1" style="rounded=1;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="64" width="360" x="10" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw13" parent="w4s5_bnw1" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw14" parent="w4s5_bnw1" style="text;fontSize=11;align=left;verticalAlign=middle;" value="4  Vikings" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw15" parent="w4s5_bnw1" style="text;fontSize=13;fontStyle=1;fontColor=#cccccc;align=right;verticalAlign=middle;" value="—" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw16" parent="w4s5_bnw1" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw17" parent="w4s5_bnw1" style="text;fontSize=11;align=left;verticalAlign=middle;" value="@ 1  Bears" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw18" parent="w4s5_bnw1" style="text;fontSize=13;fontStyle=1;fontColor=#cccccc;align=right;verticalAlign=middle;" value="—" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw19" parent="w4s5_bnw1" style="fillColor=#dddddd;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="1" x="268" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw20" parent="w4s5_bnw1" style="text;fontSize=10;fontColor=#777777;align=center;verticalAlign=middle;" value="Pending" vertex="1">
+          <mxGeometry height="44" width="68" x="274" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw21" parent="w4s5_bnw1" style="text;fontSize=16;fontColor=#999999;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="20" x="342" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw22" parent="w4s5_bnw1" style="rounded=1;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="64" width="360" x="10" y="258" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw23" parent="w4s5_bnw1" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw24" parent="w4s5_bnw1" style="text;fontSize=11;align=left;verticalAlign=middle;" value="3  Packers" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="266" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw25" parent="w4s5_bnw1" style="text;fontSize=13;fontStyle=1;fontColor=#cccccc;align=right;verticalAlign=middle;" value="—" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="266" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw26" parent="w4s5_bnw1" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw27" parent="w4s5_bnw1" style="text;fontSize=11;align=left;verticalAlign=middle;" value="@ 2  Lions" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="292" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw28" parent="w4s5_bnw1" style="text;fontSize=13;fontStyle=1;fontColor=#cccccc;align=right;verticalAlign=middle;" value="—" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="292" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw29" parent="w4s5_bnw1" style="fillColor=#dddddd;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="1" x="268" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw30" parent="w4s5_bnw1" style="text;fontSize=10;fontColor=#777777;align=center;verticalAlign=middle;" value="Pending" vertex="1">
+          <mxGeometry height="44" width="68" x="274" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bnw31" parent="w4s5_bnw1" style="text;fontSize=16;fontColor=#999999;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="20" x="342" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_hl0" parent="w4s5_bnw1" style="rounded=1;fillColor=none;strokeColor=#d32f2f;strokeWidth=3;" value="" vertex="1">
+          <mxGeometry height="34" width="42" x="331" y="87" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_bd0" parent="w4s5_bnw1" style="ellipse;fillColor=#d32f2f;strokeColor=#d32f2f;fontColor=#ffffff;fontStyle=1;fontSize=10;" value="5" vertex="1">
+          <mxGeometry height="22" width="22" x="320" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_cap" parent="1" style="text;fontSize=14;fontStyle=1;align=left;verticalAlign=top;" value="6. Playoffs menu" vertex="1">
+          <mxGeometry height="20" width="550" x="2890" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_src" parent="1" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=top;" value="league/season/menu  ›  Season Menu — Playoffs (Mobile)" vertex="1">
+          <mxGeometry height="16" width="500" x="2890" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w355" parent="1" style="swimlane;startSize=24;" value="Season Menu — Playoffs (Mobile)" vertex="1">
+          <mxGeometry x="2890" y="150" height="350" width="380" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w356" parent="w4s6_w355" style="fillColor=#e0e0e0;strokeColor=#aaaaaa;" value="" vertex="1">
+          <mxGeometry height="46" width="380" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w357" parent="w4s6_w355" style="text;fontSize=18;fontColor=#444444;align=left;spacingLeft=14;verticalAlign=middle;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w358" parent="w4s6_w355" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="280" x="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w359" parent="w4s6_w355" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="← Seasons / 2025 / Playoffs" vertex="1">
+          <mxGeometry height="14" width="380" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w360" parent="w4s6_w355" style="text;fontSize=18;fontStyle=1;align=left;spacingLeft=10;" value="Playoff Bracket" vertex="1">
+          <mxGeometry height="26" width="320" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w361" parent="w4s6_w355" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=14;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;" value="⋯" vertex="1">
+          <mxGeometry height="28" width="36" x="334" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w362" parent="w4s6_w355" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="2025 Season · Semifinals — In Progress" vertex="1">
+          <mxGeometry height="14" width="380" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w363" parent="w4s6_w355" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="28" width="360" x="10" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w364" parent="w4s6_w355" style="rounded=1;fillColor=#333333;strokeColor=#333333;fontColor=#ffffff;fontStyle=1;fontSize=10;" value="Semifinals" vertex="1">
+          <mxGeometry height="24" width="176" x="12" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w365" parent="w4s6_w355" style="text;fontSize=10;fontColor=#555555;align=center;verticalAlign=middle;" value="Championship" vertex="1">
+          <mxGeometry height="28" width="180" x="190" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w366" parent="w4s6_w355" style="rounded=1;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="64" width="360" x="10" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w367" parent="w4s6_w355" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w368" parent="w4s6_w355" style="text;fontSize=11;fontColor=#999999;align=left;verticalAlign=middle;" value="4  Vikings" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w369" parent="w4s6_w355" style="text;fontSize=13;fontStyle=1;fontColor=#999999;align=right;verticalAlign=middle;" value="20" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w370" parent="w4s6_w355" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w371" parent="w4s6_w355" style="text;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" value="@ 1  Bears" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w372" parent="w4s6_w355" style="text;fontSize=13;fontStyle=1;align=right;verticalAlign=middle;" value="27" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w373" parent="w4s6_w355" style="fillColor=#dddddd;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="1" x="268" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w374" parent="w4s6_w355" style="text;fontSize=10;fontColor=#777777;align=center;verticalAlign=middle;" value="Final" vertex="1">
+          <mxGeometry height="44" width="68" x="274" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w375" parent="w4s6_w355" style="text;fontSize=16;fontColor=#999999;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="20" x="342" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w376" parent="w4s6_w355" style="rounded=1;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="64" width="360" x="10" y="258" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w377" parent="w4s6_w355" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w378" parent="w4s6_w355" style="text;fontSize=11;align=left;verticalAlign=middle;" value="3  Packers" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="266" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w379" parent="w4s6_w355" style="text;fontSize=13;fontStyle=1;fontColor=#cccccc;align=right;verticalAlign=middle;" value="—" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="266" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w380" parent="w4s6_w355" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w381" parent="w4s6_w355" style="text;fontSize=11;align=left;verticalAlign=middle;" value="@ 2  Lions" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="292" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w382" parent="w4s6_w355" style="text;fontSize=13;fontStyle=1;fontColor=#cccccc;align=right;verticalAlign=middle;" value="—" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="292" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w383" parent="w4s6_w355" style="fillColor=#dddddd;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="1" x="268" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w384" parent="w4s6_w355" style="text;fontSize=10;fontColor=#777777;align=center;verticalAlign=middle;" value="Pending" vertex="1">
+          <mxGeometry height="44" width="68" x="274" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w385" parent="w4s6_w355" style="text;fontSize=16;fontColor=#999999;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="20" x="342" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w386" parent="w4s6_w355" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;shadow=1;" value="" vertex="1">
+          <mxGeometry height="153" width="220" x="150" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w387" parent="w4s6_w355" style="text;fontSize=11;fontColor=#333333;align=left;spacingLeft=14;verticalAlign=middle;" value="Simulate Round…" vertex="1">
+          <mxGeometry height="34" width="220" x="150" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w388" parent="w4s6_w355" style="text;fontSize=11;fontColor=#333333;align=left;spacingLeft=14;verticalAlign=middle;" value="Simulate Rest of Playoffs…" vertex="1">
+          <mxGeometry height="34" width="220" x="150" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w389" parent="w4s6_w355" style="fillColor=#dddddd;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="204" x="158" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w390" parent="w4s6_w355" style="text;fontSize=11;fontColor=#333333;align=left;spacingLeft=14;verticalAlign=middle;" value="Season Settings" vertex="1">
+          <mxGeometry height="34" width="220" x="150" y="237" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_w355_n21" parent="w4s6_w355" style="text;fontSize=11;fontColor=#333333;align=left;spacingLeft=14;verticalAlign=middle;" value="Team Stats" vertex="1">
+          <mxGeometry height="34" width="220" x="150" y="203" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_hl0" parent="w4s6_w355" style="rounded=1;fillColor=none;strokeColor=#d32f2f;strokeWidth=3;" value="" vertex="1">
+          <mxGeometry height="40" width="226" x="147" y="157" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_bd0" parent="w4s6_w355" style="ellipse;fillColor=#d32f2f;strokeColor=#d32f2f;fontColor=#ffffff;fontStyle=1;fontSize=10;" value="6" vertex="1">
+          <mxGeometry height="22" width="22" x="136" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cap" parent="1" style="text;fontSize=14;fontStyle=1;align=left;verticalAlign=top;" value="7. Confirm" vertex="1">
+          <mxGeometry height="20" width="550" x="3460" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_src" parent="1" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=top;" value="league/season/menu  ›  Confirm — Simulate Rest of Playoffs (Mobile)" vertex="1">
+          <mxGeometry height="16" width="500" x="3460" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw355" parent="1" style="swimlane;startSize=24;" value="Confirm — Simulate Rest of Playoffs (Mobile)" vertex="1">
+          <mxGeometry x="3460" y="150" height="350" width="380" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw356" parent="w4s7_cpw355" style="fillColor=#e0e0e0;strokeColor=#aaaaaa;" value="" vertex="1">
+          <mxGeometry height="46" width="380" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw357" parent="w4s7_cpw355" style="text;fontSize=18;fontColor=#444444;align=left;spacingLeft=14;verticalAlign=middle;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw358" parent="w4s7_cpw355" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="280" x="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw359" parent="w4s7_cpw355" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="← Seasons / 2025 / Playoffs" vertex="1">
+          <mxGeometry height="14" width="380" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw360" parent="w4s7_cpw355" style="text;fontSize=18;fontStyle=1;align=left;spacingLeft=10;" value="Playoff Bracket" vertex="1">
+          <mxGeometry height="26" width="320" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw361" parent="w4s7_cpw355" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=14;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;" value="⋯" vertex="1">
+          <mxGeometry height="28" width="36" x="334" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw362" parent="w4s7_cpw355" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="2025 Season · Semifinals — In Progress" vertex="1">
+          <mxGeometry height="14" width="380" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw363" parent="w4s7_cpw355" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="28" width="360" x="10" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw364" parent="w4s7_cpw355" style="rounded=1;fillColor=#333333;strokeColor=#333333;fontColor=#ffffff;fontStyle=1;fontSize=10;" value="Semifinals" vertex="1">
+          <mxGeometry height="24" width="176" x="12" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw365" parent="w4s7_cpw355" style="text;fontSize=10;fontColor=#555555;align=center;verticalAlign=middle;" value="Championship" vertex="1">
+          <mxGeometry height="28" width="180" x="190" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw366" parent="w4s7_cpw355" style="rounded=1;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="64" width="360" x="10" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw367" parent="w4s7_cpw355" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw368" parent="w4s7_cpw355" style="text;fontSize=11;fontColor=#999999;align=left;verticalAlign=middle;" value="4  Vikings" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw369" parent="w4s7_cpw355" style="text;fontSize=13;fontStyle=1;fontColor=#999999;align=right;verticalAlign=middle;" value="20" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw370" parent="w4s7_cpw355" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw371" parent="w4s7_cpw355" style="text;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" value="@ 1  Bears" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw372" parent="w4s7_cpw355" style="text;fontSize=13;fontStyle=1;align=right;verticalAlign=middle;" value="27" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw373" parent="w4s7_cpw355" style="fillColor=#dddddd;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="1" x="268" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw374" parent="w4s7_cpw355" style="text;fontSize=10;fontColor=#777777;align=center;verticalAlign=middle;" value="Final" vertex="1">
+          <mxGeometry height="44" width="68" x="274" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw375" parent="w4s7_cpw355" style="text;fontSize=16;fontColor=#999999;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="20" x="342" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw376" parent="w4s7_cpw355" style="rounded=1;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="64" width="360" x="10" y="258" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw377" parent="w4s7_cpw355" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw378" parent="w4s7_cpw355" style="text;fontSize=11;align=left;verticalAlign=middle;" value="3  Packers" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="266" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw379" parent="w4s7_cpw355" style="text;fontSize=13;fontStyle=1;fontColor=#cccccc;align=right;verticalAlign=middle;" value="—" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="266" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw380" parent="w4s7_cpw355" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="20" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw381" parent="w4s7_cpw355" style="text;fontSize=11;align=left;verticalAlign=middle;" value="@ 2  Lions" vertex="1">
+          <mxGeometry height="24" width="182" x="48" y="292" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw382" parent="w4s7_cpw355" style="text;fontSize=13;fontStyle=1;fontColor=#cccccc;align=right;verticalAlign=middle;" value="—" vertex="1">
+          <mxGeometry height="24" width="40" x="230" y="292" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw383" parent="w4s7_cpw355" style="fillColor=#dddddd;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="1" x="268" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw384" parent="w4s7_cpw355" style="text;fontSize=10;fontColor=#777777;align=center;verticalAlign=middle;" value="Pending" vertex="1">
+          <mxGeometry height="44" width="68" x="274" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw385" parent="w4s7_cpw355" style="text;fontSize=16;fontColor=#999999;align=center;verticalAlign=middle;" value="›" vertex="1">
+          <mxGeometry height="44" width="20" x="342" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw355_n14" parent="w4s7_cpw355" style="fillColor=#000000;strokeColor=none;opacity=35;" value="" vertex="1">
+          <mxGeometry height="326" width="380" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw355_n15" parent="w4s7_cpw355" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;shadow=1;" value="" vertex="1">
+          <mxGeometry height="158" width="340" x="20" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw355_n16" parent="w4s7_cpw355" style="text;fontSize=14;fontStyle=1;align=left;spacingLeft=16;verticalAlign=middle;" value="Simulate rest of playoffs?" vertex="1">
+          <mxGeometry height="24" width="340" x="20" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw355_n17" parent="w4s7_cpw355" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=top;whiteSpace=wrap;" value="The remaining Semifinals game and the Championship will be simulated instantly, ending the season." vertex="1">
+          <mxGeometry height="32" width="308" x="36" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw355_n18" parent="w4s7_cpw355" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;" value="Results are saved to the league and cannot be undone." vertex="1">
+          <mxGeometry height="14" width="308" x="36" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw355_n19" parent="w4s7_cpw355" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=11;fontColor=#333333;" value="Cancel" vertex="1">
+          <mxGeometry height="34" width="110" x="94" y="228" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_cpw355_n20" parent="w4s7_cpw355" style="rounded=1;fillColor=#333333;strokeColor=#333333;fontColor=#ffffff;fontStyle=1;fontSize=11;" value="Simulate" vertex="1">
+          <mxGeometry height="34" width="130" x="214" y="228" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_hl0" parent="w4s7_cpw355" style="rounded=1;fillColor=none;strokeColor=#d32f2f;strokeWidth=3;" value="" vertex="1">
+          <mxGeometry height="40" width="136" x="211" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_bd0" parent="w4s7_cpw355" style="ellipse;fillColor=#d32f2f;strokeColor=#d32f2f;fontColor=#ffffff;fontStyle=1;fontSize=10;" value="7" vertex="1">
+          <mxGeometry height="22" width="22" x="200" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_cap" parent="1" style="text;fontSize=14;fontStyle=1;align=left;verticalAlign=top;" value="8. Champion crowned" vertex="1">
+          <mxGeometry height="20" width="550" x="4030" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_src" parent="1" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=top;" value="league/season/dashboard/season-complete  ›  Mobile — Season Complete (2025)" vertex="1">
+          <mxGeometry height="16" width="500" x="4030" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m0" parent="1" style="swimlane;startSize=24;fillColor=#ffffff;strokeColor=#444444;fontStyle=1;fontSize=11;rounded=1;" value="Mobile — Season Complete (2025)" vertex="1">
+          <mxGeometry x="4030" y="150" height="610" width="380" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m1" parent="w4s8_y5m0" style="fillColor=#e0e0e0;strokeColor=#aaaaaa;" value="" vertex="1">
+          <mxGeometry height="46" width="380" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m1a" parent="w4s8_y5m0" style="text;fontSize=18;fontColor=#444444;align=left;spacingLeft=14;verticalAlign=middle;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m1b" parent="w4s8_y5m0" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="280" x="50" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m2" parent="w4s8_y5m0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=10;verticalAlign=middle;" value="← Seasons   /   2025" vertex="1">
+          <mxGeometry height="36" width="380" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m3a" parent="w4s8_y5m0" style="text;fontSize=18;fontStyle=1;align=left;spacingLeft=14;verticalAlign=middle;" value="2025 Season" vertex="1">
+          <mxGeometry height="70" width="200" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m3b" parent="w4s8_y5m0" style="text;fontSize=11;fontStyle=1;align=left;spacingLeft=8;verticalAlign=middle;" value="Season Complete" vertex="1">
+          <mxGeometry height="20" width="182" x="190" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m4h" parent="w4s8_y5m0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=10;verticalAlign=middle;" value="CHAMPION" vertex="1">
+          <mxGeometry height="20" width="380" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m4c" parent="w4s8_y5m0" style="fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="80" width="380" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m4ca" parent="w4s8_y5m0" style="rounded=1;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="44" width="44" x="14" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m4cb" parent="w4s8_y5m0" style="text;fontSize=20;fontStyle=1;align=left;spacingLeft=8;verticalAlign=middle;" value="Bears" vertex="1">
+          <mxGeometry height="30" width="290" x="70" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m4cc" parent="w4s8_y5m0" style="text;fontSize=12;fontColor=#555555;align=left;spacingLeft=8;verticalAlign=middle;" value="2025 Champion" vertex="1">
+          <mxGeometry height="20" width="290" x="70" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m5h" parent="w4s8_y5m0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=10;verticalAlign=middle;" value="PLAYOFFS" vertex="1">
+          <mxGeometry height="20" width="380" y="292" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m5sh" parent="w4s8_y5m0" style="text;fontSize=10;fontColor=#aaaaaa;align=left;spacingLeft=10;verticalAlign=middle;" value="SEMIFINALS" vertex="1">
+          <mxGeometry height="18" width="380" y="312" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m5r1" parent="w4s8_y5m0" style="fillColor=#f0f0f0;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="28" width="380" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m5r1a" parent="w4s8_y5m0" style="text;fontSize=11;align=left;spacingLeft=10;verticalAlign=middle;" value="Bears def. Vikings" vertex="1">
+          <mxGeometry height="28" width="380" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m5r2" parent="w4s8_y5m0" style="fillColor=#f8f8f8;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="28" width="380" y="358" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m5r2a" parent="w4s8_y5m0" style="text;fontSize=11;align=left;spacingLeft=10;verticalAlign=middle;" value="Lions def. Packers" vertex="1">
+          <mxGeometry height="28" width="380" y="358" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m5ch" parent="w4s8_y5m0" style="text;fontSize=10;fontColor=#aaaaaa;align=left;spacingLeft=10;verticalAlign=middle;" value="CHAMPIONSHIP" vertex="1">
+          <mxGeometry height="18" width="380" y="394" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m5cr" parent="w4s8_y5m0" style="fillColor=#f0f0f0;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="28" width="380" y="412" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m5cra" parent="w4s8_y5m0" style="text;fontSize=11;fontStyle=1;align=left;spacingLeft=10;verticalAlign=middle;" value="Bears def. Lions" vertex="1">
+          <mxGeometry height="28" width="380" y="412" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m6h" parent="w4s8_y5m0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=10;verticalAlign=middle;" value="FINAL STANDINGS" vertex="1">
+          <mxGeometry height="20" width="380" y="448" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m6r0" parent="w4s8_y5m0" style="fillColor=#f0f0f0;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="22" width="380" y="468" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m6r0a" parent="w4s8_y5m0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=10;verticalAlign=middle;" value="TEAM" vertex="1">
+          <mxGeometry height="22" width="280" y="468" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m6r0b" parent="w4s8_y5m0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=right;spacingRight=10;verticalAlign=middle;" value="RECORD" vertex="1">
+          <mxGeometry height="22" width="100" x="280" y="468" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m0_n12" parent="w4s8_y5m0" style="fillColor=#ffffff;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="26" width="380" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m0_n13" parent="w4s8_y5m0" style="text;fontSize=11;align=left;spacingLeft=10;verticalAlign=middle;" value="1.  Bears" vertex="1">
+          <mxGeometry height="26" width="280" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m0_n14" parent="w4s8_y5m0" style="text;fontSize=11;align=right;spacingRight=10;verticalAlign=middle;" value="7-2-0" vertex="1">
+          <mxGeometry height="26" width="100" x="280" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m0_n15" parent="w4s8_y5m0" style="fillColor=#f8f8f8;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="26" width="380" y="516" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m0_n16" parent="w4s8_y5m0" style="text;fontSize=11;align=left;spacingLeft=10;verticalAlign=middle;" value="2.  Lions" vertex="1">
+          <mxGeometry height="26" width="280" y="516" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m0_n17" parent="w4s8_y5m0" style="text;fontSize=11;align=right;spacingRight=10;verticalAlign=middle;" value="6-3-0" vertex="1">
+          <mxGeometry height="26" width="100" x="280" y="516" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m0_n18" parent="w4s8_y5m0" style="fillColor=#ffffff;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="26" width="380" y="542" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m0_n19" parent="w4s8_y5m0" style="text;fontSize=11;align=left;spacingLeft=10;verticalAlign=middle;" value="3.  Packers" vertex="1">
+          <mxGeometry height="26" width="280" y="542" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m0_n20" parent="w4s8_y5m0" style="text;fontSize=11;align=right;spacingRight=10;verticalAlign=middle;" value="4-5-0" vertex="1">
+          <mxGeometry height="26" width="100" x="280" y="542" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m0_n21" parent="w4s8_y5m0" style="fillColor=#f8f8f8;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="26" width="380" y="568" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m0_n22" parent="w4s8_y5m0" style="text;fontSize=11;align=left;spacingLeft=10;verticalAlign=middle;" value="4.  Vikings" vertex="1">
+          <mxGeometry height="26" width="280" y="568" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m0_n23" parent="w4s8_y5m0" style="text;fontSize=11;align=right;spacingRight=10;verticalAlign=middle;" value="1-8-0" vertex="1">
+          <mxGeometry height="26" width="100" x="280" y="568" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s8_y5m0_n25" parent="w4s8_y5m0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=14;fontStyle=1;fontColor=#333333;" value="⋯" vertex="1">
+          <mxGeometry height="28" width="36" x="334" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_a0" parent="1" style="point;fillColor=none;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="428" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_a1" parent="1" style="point;fillColor=none;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="601" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_arr" parent="1" source="w4s1_a0" target="w4s1_a1" style="endArrow=block;endFill=1;html=1;strokeColor=#d32f2f;strokeWidth=2;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s1_act0" parent="1" style="text;fontSize=11;fontColor=#d32f2f;align=center;verticalAlign=top;fontStyle=0;" value="Tap Start Playoffs…" vertex="1">
+          <mxGeometry height="15" width="166" x="432" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_a0" parent="1" style="point;fillColor=none;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="998" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_a1" parent="1" style="point;fillColor=none;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1171" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_arr" parent="1" source="w4s2_a0" target="w4s2_a1" style="endArrow=block;endFill=1;html=1;strokeColor=#d32f2f;strokeWidth=2;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_act0" parent="1" style="text;fontSize=11;fontColor=#d32f2f;align=center;verticalAlign=top;fontStyle=0;" value="Check the playoff format" vertex="1">
+          <mxGeometry height="15" width="166" x="1002" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_act1" parent="1" style="text;fontSize=11;fontColor=#d32f2f;align=center;verticalAlign=top;fontStyle=0;" value="(it can still change)," vertex="1">
+          <mxGeometry height="15" width="166" x="1002" y="247" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s2_act2" parent="1" style="text;fontSize=11;fontColor=#d32f2f;align=center;verticalAlign=top;fontStyle=0;" value="then tap Next: Seeding" vertex="1">
+          <mxGeometry height="15" width="166" x="1002" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_a0" parent="1" style="point;fillColor=none;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1568" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_a1" parent="1" style="point;fillColor=none;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1741" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_arr" parent="1" source="w4s3_a0" target="w4s3_a1" style="endArrow=block;endFill=1;html=1;strokeColor=#d32f2f;strokeWidth=2;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_act0" parent="1" style="text;fontSize=11;fontColor=#d32f2f;align=center;verticalAlign=top;fontStyle=0;" value="Review the seeds, then" vertex="1">
+          <mxGeometry height="15" width="166" x="1572" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s3_act1" parent="1" style="text;fontSize=11;fontColor=#d32f2f;align=center;verticalAlign=top;fontStyle=0;" value="tap Next: First Round" vertex="1">
+          <mxGeometry height="15" width="166" x="1572" y="247" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_a0" parent="1" style="point;fillColor=none;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="2138" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_a1" parent="1" style="point;fillColor=none;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="2311" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_arr" parent="1" source="w4s4_a0" target="w4s4_a1" style="endArrow=block;endFill=1;html=1;strokeColor=#d32f2f;strokeWidth=2;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_act0" parent="1" style="text;fontSize=11;fontColor=#d32f2f;align=center;verticalAlign=top;fontStyle=0;" value="Tap Start Playoffs. The" vertex="1">
+          <mxGeometry height="15" width="166" x="2142" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_act1" parent="1" style="text;fontSize=11;fontColor=#d32f2f;align=center;verticalAlign=top;fontStyle=0;" value="bracket is generated and" vertex="1">
+          <mxGeometry height="15" width="166" x="2142" y="247" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s4_act2" parent="1" style="text;fontSize=11;fontColor=#d32f2f;align=center;verticalAlign=top;fontStyle=0;" value="settings lock" vertex="1">
+          <mxGeometry height="15" width="166" x="2142" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_a0" parent="1" style="point;fillColor=none;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="2708" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_a1" parent="1" style="point;fillColor=none;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="2881" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_arr" parent="1" source="w4s5_a0" target="w4s5_a1" style="endArrow=block;endFill=1;html=1;strokeColor=#d32f2f;strokeWidth=2;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_act0" parent="1" style="text;fontSize=11;fontColor=#d32f2f;align=center;verticalAlign=top;fontStyle=0;" value="Tap ⋯ (or tap a game to" vertex="1">
+          <mxGeometry height="15" width="166" x="2712" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s5_act1" parent="1" style="text;fontSize=11;fontColor=#d32f2f;align=center;verticalAlign=top;fontStyle=0;" value="play it)" vertex="1">
+          <mxGeometry height="15" width="166" x="2712" y="247" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_a0" parent="1" style="point;fillColor=none;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="3278" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_a1" parent="1" style="point;fillColor=none;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="3451" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_arr" parent="1" source="w4s6_a0" target="w4s6_a1" style="endArrow=block;endFill=1;html=1;strokeColor=#d32f2f;strokeWidth=2;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_act0" parent="1" style="text;fontSize=11;fontColor=#d32f2f;align=center;verticalAlign=top;fontStyle=0;" value="Tap Simulate Rest of" vertex="1">
+          <mxGeometry height="15" width="166" x="3282" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s6_act1" parent="1" style="text;fontSize=11;fontColor=#d32f2f;align=center;verticalAlign=top;fontStyle=0;" value="Playoffs…" vertex="1">
+          <mxGeometry height="15" width="166" x="3282" y="247" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_a0" parent="1" style="point;fillColor=none;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="3848" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_a1" parent="1" style="point;fillColor=none;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="4021" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_arr" parent="1" source="w4s7_a0" target="w4s7_a1" style="endArrow=block;endFill=1;html=1;strokeColor=#d32f2f;strokeWidth=2;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w4s7_act0" parent="1" style="text;fontSize=11;fontColor=#d32f2f;align=center;verticalAlign=top;fontStyle=0;" value="Tap Simulate" vertex="1">
+          <mxGeometry height="15" width="166" x="3852" y="232" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
