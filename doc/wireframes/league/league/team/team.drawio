@@ -1,6 +1,6 @@
-<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:148.0) Gecko/20100101 Firefox/148.0" version="29.6.1">
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:148.0) Gecko/20100101 Firefox/148.0">
   <diagram id="u0-gbHUy6Ys7JLm5Pgwx" name="Page-1">
-    <mxGraphModel dx="1226" dy="662" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1400" math="0" shadow="0">
+    <mxGraphModel dx="1212" dy="662" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1400" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -28,7 +28,7 @@
         <mxCell id="m2b" parent="m0" style="text;fontSize=18;fontStyle=1;align=left;spacingLeft=4;verticalAlign=middle;" value="Bears" vertex="1">
           <mxGeometry height="24" width="304" x="68" y="100" as="geometry" />
         </mxCell>
-        <mxCell id="m2c" parent="m0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=4;verticalAlign=middle;" value="6W · 2L · 0T" vertex="1">
+        <mxCell id="m2c" parent="m0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=4;verticalAlign=middle;" value="14-7-0" vertex="1">
           <mxGeometry height="16" width="200" x="68" y="126" as="geometry" />
         </mxCell>
         <mxCell id="m2d" parent="m0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=4;verticalAlign=middle;" value="1 Championship" vertex="1">
@@ -43,7 +43,7 @@
         <mxCell id="m4a" parent="m0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=10;verticalAlign=middle;" value="Championship Record" vertex="1">
           <mxGeometry height="28" width="200" y="198" as="geometry" />
         </mxCell>
-        <mxCell id="m4b" parent="m0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=10;verticalAlign=middle;" value="1W · 1 app." vertex="1">
+        <mxCell id="m4b" parent="m0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=10;verticalAlign=middle;" value="1-0" vertex="1">
           <mxGeometry height="28" width="200" x="180" y="198" as="geometry" />
         </mxCell>
         <mxCell id="m5" parent="m0" style="fillColor=#f8f8f8;strokeColor=#eeeeee;" value="" vertex="1">
@@ -52,7 +52,7 @@
         <mxCell id="m5a" parent="m0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=10;verticalAlign=middle;" value="Playoff Record" vertex="1">
           <mxGeometry height="28" width="200" y="226" as="geometry" />
         </mxCell>
-        <mxCell id="m5b" parent="m0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=10;verticalAlign=middle;" value="2W · 1L" vertex="1">
+        <mxCell id="m5b" parent="m0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=10;verticalAlign=middle;" value="3-2" vertex="1">
           <mxGeometry height="28" width="200" x="180" y="226" as="geometry" />
         </mxCell>
         <mxCell id="m6" parent="m0" style="fillColor=#ffffff;strokeColor=#eeeeee;" value="" vertex="1">
@@ -61,7 +61,7 @@
         <mxCell id="m6a" parent="m0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=10;verticalAlign=middle;" value="Playoff Appearances" vertex="1">
           <mxGeometry height="28" width="200" y="254" as="geometry" />
         </mxCell>
-        <mxCell id="m6b" parent="m0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=10;verticalAlign=middle;" value="2" vertex="1">
+        <mxCell id="m6b" parent="m0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=10;verticalAlign=middle;" value="3" vertex="1">
           <mxGeometry height="28" width="200" x="180" y="254" as="geometry" />
         </mxCell>
         <mxCell id="m7" parent="m0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=10;" value="SEASON LOG" vertex="1">
@@ -178,7 +178,7 @@
         <mxCell id="d10b" parent="d0" style="text;fontSize=18;fontStyle=1;align=left;spacingLeft=4;verticalAlign=middle;" value="Bears" vertex="1">
           <mxGeometry height="24" width="380" x="228" y="64" as="geometry" />
         </mxCell>
-        <mxCell id="d10c" parent="d0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=4;verticalAlign=middle;" value="6W · 2L · 0T" vertex="1">
+        <mxCell id="d10c" parent="d0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=4;verticalAlign=middle;" value="14-7-0" vertex="1">
           <mxGeometry height="16" width="200" x="228" y="90" as="geometry" />
         </mxCell>
         <mxCell id="d10d" parent="d0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=4;verticalAlign=middle;" value="1 Championship" vertex="1">
@@ -193,7 +193,7 @@
         <mxCell id="d12a" parent="d0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=12;verticalAlign=middle;" value="Championship Record" vertex="1">
           <mxGeometry height="28" width="260" x="160" y="162" as="geometry" />
         </mxCell>
-        <mxCell id="d12b" parent="d0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=12;verticalAlign=middle;" value="1W · 1 app." vertex="1">
+        <mxCell id="d12b" parent="d0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=12;verticalAlign=middle;" value="1-0" vertex="1">
           <mxGeometry height="28" width="200" x="420" y="162" as="geometry" />
         </mxCell>
         <mxCell id="d13" parent="d0" style="fillColor=#f8f8f8;strokeColor=#eeeeee;" value="" vertex="1">
@@ -202,7 +202,7 @@
         <mxCell id="d13a" parent="d0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=12;verticalAlign=middle;" value="Playoff Record" vertex="1">
           <mxGeometry height="28" width="260" x="160" y="190" as="geometry" />
         </mxCell>
-        <mxCell id="d13b" parent="d0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=12;verticalAlign=middle;" value="2W · 1L" vertex="1">
+        <mxCell id="d13b" parent="d0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=12;verticalAlign=middle;" value="3-2" vertex="1">
           <mxGeometry height="28" width="200" x="420" y="190" as="geometry" />
         </mxCell>
         <mxCell id="d14" parent="d0" style="fillColor=#ffffff;strokeColor=#eeeeee;" value="" vertex="1">
@@ -211,7 +211,7 @@
         <mxCell id="d14a" parent="d0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=12;verticalAlign=middle;" value="Playoff Appearances" vertex="1">
           <mxGeometry height="28" width="260" x="160" y="218" as="geometry" />
         </mxCell>
-        <mxCell id="d14b" parent="d0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=12;verticalAlign=middle;" value="2" vertex="1">
+        <mxCell id="d14b" parent="d0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=12;verticalAlign=middle;" value="3" vertex="1">
           <mxGeometry height="28" width="200" x="420" y="218" as="geometry" />
         </mxCell>
         <mxCell id="d15" parent="d0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;" value="SEASON LOG" vertex="1">
@@ -358,7 +358,7 @@
         <mxCell id="oe2b" parent="oe0" style="text;fontSize=18;fontStyle=1;align=left;spacingLeft=4;verticalAlign=middle;" value="Bears" vertex="1">
           <mxGeometry height="24" width="304" x="68" y="100" as="geometry" />
         </mxCell>
-        <mxCell id="oe2c" parent="oe0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=4;verticalAlign=middle;" value="6W · 2L · 0T" vertex="1">
+        <mxCell id="oe2c" parent="oe0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=4;verticalAlign=middle;" value="14-7-0" vertex="1">
           <mxGeometry height="16" width="200" x="68" y="126" as="geometry" />
         </mxCell>
         <mxCell id="oe2d" parent="oe0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=4;verticalAlign=middle;" value="1 Championship" vertex="1">
@@ -373,7 +373,7 @@
         <mxCell id="oe4a" parent="oe0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=10;verticalAlign=middle;" value="Championship Record" vertex="1">
           <mxGeometry height="28" width="200" y="198" as="geometry" />
         </mxCell>
-        <mxCell id="oe4b" parent="oe0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=10;verticalAlign=middle;" value="1W · 1 app." vertex="1">
+        <mxCell id="oe4b" parent="oe0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=10;verticalAlign=middle;" value="1-0" vertex="1">
           <mxGeometry height="28" width="200" x="180" y="198" as="geometry" />
         </mxCell>
         <mxCell id="oe5" parent="oe0" style="fillColor=#f8f8f8;strokeColor=#eeeeee;" value="" vertex="1">
@@ -382,7 +382,7 @@
         <mxCell id="oe5a" parent="oe0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=10;verticalAlign=middle;" value="Playoff Record" vertex="1">
           <mxGeometry height="28" width="200" y="226" as="geometry" />
         </mxCell>
-        <mxCell id="oe5b" parent="oe0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=10;verticalAlign=middle;" value="2W · 1L" vertex="1">
+        <mxCell id="oe5b" parent="oe0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=10;verticalAlign=middle;" value="3-2" vertex="1">
           <mxGeometry height="28" width="200" x="180" y="226" as="geometry" />
         </mxCell>
         <mxCell id="oe6" parent="oe0" style="fillColor=#ffffff;strokeColor=#eeeeee;" value="" vertex="1">
@@ -391,7 +391,7 @@
         <mxCell id="oe6a" parent="oe0" style="text;fontSize=11;fontColor=#555555;align=left;spacingLeft=10;verticalAlign=middle;" value="Playoff Appearances" vertex="1">
           <mxGeometry height="28" width="200" y="254" as="geometry" />
         </mxCell>
-        <mxCell id="oe6b" parent="oe0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=10;verticalAlign=middle;" value="2" vertex="1">
+        <mxCell id="oe6b" parent="oe0" style="text;fontSize=11;fontStyle=1;align=right;spacingRight=10;verticalAlign=middle;" value="3" vertex="1">
           <mxGeometry height="28" width="200" x="180" y="254" as="geometry" />
         </mxCell>
         <mxCell id="oe7" parent="oe0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=10;" value="SEASON LOG" vertex="1">

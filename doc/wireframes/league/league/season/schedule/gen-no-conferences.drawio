@@ -5,7 +5,7 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="m0" parent="1" style="swimlane;startSize=24;" value="Generate Schedule — No Conferences (Mobile)" vertex="1">
-          <mxGeometry height="464" width="380" x="20" y="20" as="geometry" />
+          <mxGeometry height="568" width="380" x="20" y="20" as="geometry" />
         </mxCell>
         <mxCell id="m_nav" parent="m0" style="fillColor=#e0e0e0;strokeColor=#aaaaaa;" value="" vertex="1">
           <mxGeometry height="46" width="380" y="24" as="geometry" />
@@ -34,47 +34,59 @@
         <mxCell id="m_wi" parent="m0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="17" vertex="1">
           <mxGeometry height="32" width="340" x="20" y="182" as="geometry" />
         </mxCell>
+        <mxCell id="m_poS" parent="m0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=10;" value="PLAYOFF OPTIONS" vertex="1">
+          <mxGeometry height="14" width="380" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="m_ptl" parent="m0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;" value="Playoff Teams" vertex="1">
+          <mxGeometry height="14" width="340" x="20" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="m_pti" parent="m0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="4" vertex="1">
+          <mxGeometry height="32" width="340" x="20" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="m_pnote" parent="m0" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;" value="Teams are seeded by record. Can be changed in Season Settings until the playoffs start." vertex="1">
+          <mxGeometry height="14" width="340" x="20" y="304" as="geometry" />
+        </mxCell>
         <mxCell id="m_advH" parent="m0" style="fillColor=#e8e8e8;strokeColor=#cccccc;" value="" vertex="1">
-          <mxGeometry height="36" width="380" y="232" as="geometry" />
+          <mxGeometry height="36" width="380" y="336" as="geometry" />
         </mxCell>
         <mxCell id="m_advL" parent="m0" style="text;fontSize=11;fontStyle=1;fontColor=#333333;align=left;spacingLeft=14;verticalAlign=middle;" value="ADVANCED OPTIONS" vertex="1">
-          <mxGeometry height="36" width="300" y="232" as="geometry" />
+          <mxGeometry height="36" width="300" y="336" as="geometry" />
         </mxCell>
         <mxCell id="m_advI" parent="m0" style="text;fontSize=11;fontColor=#555555;align=right;spacingRight=14;verticalAlign=middle;" value="▼" vertex="1">
-          <mxGeometry height="36" width="80" x="300" y="232" as="geometry" />
+          <mxGeometry height="36" width="80" x="300" y="336" as="geometry" />
         </mxCell>
         <mxCell id="m_advC" parent="m0" style="fillColor=#fafafa;strokeColor=#cccccc;" value="" vertex="1">
-          <mxGeometry height="110" width="380" y="268" as="geometry" />
+          <mxGeometry height="110" width="380" y="372" as="geometry" />
         </mxCell>
         <mxCell id="m_shl" parent="m0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;" value="Shift" vertex="1">
-          <mxGeometry height="14" width="165" x="20" y="280" as="geometry" />
+          <mxGeometry height="14" width="165" x="20" y="384" as="geometry" />
         </mxCell>
         <mxCell id="m_sl" parent="m0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;" value="Seed (optional)" vertex="1">
-          <mxGeometry height="14" width="165" x="195" y="280" as="geometry" />
+          <mxGeometry height="14" width="165" x="195" y="384" as="geometry" />
         </mxCell>
         <mxCell id="m_shi" parent="m0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="0" vertex="1">
-          <mxGeometry height="32" width="165" x="20" y="298" as="geometry" />
+          <mxGeometry height="32" width="165" x="20" y="402" as="geometry" />
         </mxCell>
         <mxCell id="m_si" parent="m0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=11;fontColor=#aaaaaa;align=left;spacingLeft=10;verticalAlign=middle;" value="Random" vertex="1">
-          <mxGeometry height="32" width="165" x="195" y="298" as="geometry" />
+          <mxGeometry height="32" width="165" x="195" y="402" as="geometry" />
         </mxCell>
         <mxCell id="m_pcb" parent="m0" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=12;fontColor=#333333;align=center;verticalAlign=middle;" value="✓" vertex="1">
-          <mxGeometry height="18" width="18" x="20" y="346" as="geometry" />
+          <mxGeometry height="18" width="18" x="20" y="450" as="geometry" />
         </mxCell>
         <mxCell id="m_pcl" parent="m0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Permute schedule after generation" vertex="1">
-          <mxGeometry height="18" width="300" x="46" y="346" as="geometry" />
+          <mxGeometry height="18" width="300" x="46" y="450" as="geometry" />
         </mxCell>
         <mxCell id="m_btnC" parent="m0" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=11;fontColor=#333333;" value="Cancel" vertex="1">
-          <mxGeometry height="36" width="170" x="10" y="408" as="geometry" />
+          <mxGeometry height="36" width="170" x="10" y="512" as="geometry" />
         </mxCell>
         <mxCell id="m_btnA" parent="m0" style="rounded=1;fillColor=#333333;strokeColor=#333333;fontColor=#ffffff;fontStyle=1;fontSize=11;" value="Generate Schedule" vertex="1">
-          <mxGeometry height="36" width="170" x="200" y="408" as="geometry" />
+          <mxGeometry height="36" width="170" x="200" y="512" as="geometry" />
         </mxCell>
         <mxCell id="d0" parent="1" style="swimlane;startSize=24;" value="Generate Schedule — No Conferences (Desktop)" vertex="1">
-          <mxGeometry height="428" width="620" x="420" y="20" as="geometry" />
+          <mxGeometry height="532" width="620" x="420" y="20" as="geometry" />
         </mxCell>
         <mxCell id="d_sb" parent="d0" style="fillColor=#3a3a3a;strokeColor=#3a3a3a;" value="" vertex="1">
-          <mxGeometry height="404" width="160" y="24" as="geometry" />
+          <mxGeometry height="508" width="160" y="24" as="geometry" />
         </mxCell>
         <mxCell id="d_lb" parent="d0" style="fillColor=#2a2a2a;strokeColor=#2a2a2a;fontColor=#ffffff;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" value="FootballSim" vertex="1">
           <mxGeometry height="48" width="160" y="24" as="geometry" />
@@ -86,7 +98,7 @@
           <mxGeometry height="36" width="160" y="116" as="geometry" />
         </mxCell>
         <mxCell id="d_bg" parent="d0" style="fillColor=#ffffff;strokeColor=none;" value="" vertex="1">
-          <mxGeometry height="404" width="460" x="160" y="24" as="geometry" />
+          <mxGeometry height="508" width="460" x="160" y="24" as="geometry" />
         </mxCell>
         <mxCell id="d_bc" parent="d0" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="← Seasons / 2025 / Schedule" vertex="1">
           <mxGeometry height="14" width="450" x="160" y="34" as="geometry" />
@@ -106,41 +118,53 @@
         <mxCell id="d_wi" parent="d0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="17" vertex="1">
           <mxGeometry height="32" width="440" x="170" y="146" as="geometry" />
         </mxCell>
+        <mxCell id="d_poS" parent="d0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=10;" value="PLAYOFF OPTIONS" vertex="1">
+          <mxGeometry height="14" width="440" x="160" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="d_ptl" parent="d0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;" value="Playoff Teams" vertex="1">
+          <mxGeometry height="14" width="440" x="170" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="d_pti" parent="d0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="4" vertex="1">
+          <mxGeometry height="32" width="440" x="170" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="d_pnote" parent="d0" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;" value="Teams are seeded by record. Can be changed in Season Settings until the playoffs start." vertex="1">
+          <mxGeometry height="14" width="440" x="170" y="268" as="geometry" />
+        </mxCell>
         <mxCell id="d_advH" parent="d0" style="fillColor=#e8e8e8;strokeColor=#cccccc;" value="" vertex="1">
-          <mxGeometry height="36" width="460" x="160" y="196" as="geometry" />
+          <mxGeometry height="36" width="460" x="160" y="300" as="geometry" />
         </mxCell>
         <mxCell id="d_advL" parent="d0" style="text;fontSize=11;fontStyle=1;fontColor=#333333;align=left;spacingLeft=14;verticalAlign=middle;" value="ADVANCED OPTIONS" vertex="1">
-          <mxGeometry height="36" width="380" x="160" y="196" as="geometry" />
+          <mxGeometry height="36" width="380" x="160" y="300" as="geometry" />
         </mxCell>
         <mxCell id="d_advI" parent="d0" style="text;fontSize=11;fontColor=#555555;align=right;spacingRight=14;verticalAlign=middle;" value="▼" vertex="1">
-          <mxGeometry height="36" width="80" x="540" y="196" as="geometry" />
+          <mxGeometry height="36" width="80" x="540" y="300" as="geometry" />
         </mxCell>
         <mxCell id="d_advC" parent="d0" style="fillColor=#fafafa;strokeColor=#cccccc;" value="" vertex="1">
-          <mxGeometry height="110" width="460" x="160" y="232" as="geometry" />
+          <mxGeometry height="110" width="460" x="160" y="336" as="geometry" />
         </mxCell>
         <mxCell id="d_shl" parent="d0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;" value="Shift" vertex="1">
-          <mxGeometry height="14" width="215" x="170" y="244" as="geometry" />
+          <mxGeometry height="14" width="215" x="170" y="348" as="geometry" />
         </mxCell>
         <mxCell id="d_sl" parent="d0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;" value="Seed (optional)" vertex="1">
-          <mxGeometry height="14" width="215" x="395" y="244" as="geometry" />
+          <mxGeometry height="14" width="215" x="395" y="348" as="geometry" />
         </mxCell>
         <mxCell id="d_shi" parent="d0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="0" vertex="1">
-          <mxGeometry height="32" width="215" x="170" y="262" as="geometry" />
+          <mxGeometry height="32" width="215" x="170" y="366" as="geometry" />
         </mxCell>
         <mxCell id="d_si" parent="d0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=11;fontColor=#aaaaaa;align=left;spacingLeft=10;verticalAlign=middle;" value="Random" vertex="1">
-          <mxGeometry height="32" width="215" x="395" y="262" as="geometry" />
+          <mxGeometry height="32" width="215" x="395" y="366" as="geometry" />
         </mxCell>
         <mxCell id="d_pcb" parent="d0" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=12;fontColor=#333333;align=center;verticalAlign=middle;" value="✓" vertex="1">
-          <mxGeometry height="18" width="18" x="170" y="310" as="geometry" />
+          <mxGeometry height="18" width="18" x="170" y="414" as="geometry" />
         </mxCell>
         <mxCell id="d_pcl" parent="d0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Permute schedule after generation" vertex="1">
-          <mxGeometry height="18" width="300" x="196" y="310" as="geometry" />
+          <mxGeometry height="18" width="300" x="196" y="414" as="geometry" />
         </mxCell>
         <mxCell id="d_btnC" parent="d0" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=11;fontColor=#333333;" value="Cancel" vertex="1">
-          <mxGeometry height="36" width="130" x="290" y="372" as="geometry" />
+          <mxGeometry height="36" width="130" x="290" y="476" as="geometry" />
         </mxCell>
         <mxCell id="d_btnA" parent="d0" style="rounded=1;fillColor=#333333;strokeColor=#333333;fontColor=#ffffff;fontStyle=1;fontSize=11;" value="Generate Schedule" vertex="1">
-          <mxGeometry height="36" width="180" x="430" y="372" as="geometry" />
+          <mxGeometry height="36" width="180" x="430" y="476" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
