@@ -1,0 +1,181 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="cmpwactlistgroup" name="wact-list-group">
+    <mxGraphModel dx="1373" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" parent="1" style="text;fontSize=20;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;" value="wact-list-group   ·   Layer 1 — Primitive" vertex="1">
+          <mxGeometry height="30" width="1200" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" parent="1" style="text;fontSize=11;fontColor=#555555;align=left;verticalAlign=top;" value="Purpose: Group header bar with optional trailing action, followed by its items.&#xa;API sketch: attr: label; slots: action, default; attr variant (bar by default, subtle for the playoff round labels)&#xa;Used by: wact-team-list (conference/division bars), season-complete playoff results (round labels)" vertex="1">
+          <mxGeometry height="51" width="1200" x="20" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" parent="1" style="text;fontSize=10;fontStyle=2;fontColor=#888888;align=left;verticalAlign=top;" value="Frames show the component on its own, at real size, in each state. Blue outline = keyboard focus. Red = error. The grey box under each specimen is its markup; the text under that notes behavior and accessibility." vertex="1">
+          <mxGeometry height="16" width="1200" x="20" y="109" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="swimlane;startSize=24;" value="wact-list-group — Label only" vertex="1">
+          <mxGeometry height="203" width="392" x="20" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="c1" style="fillColor=#e8e8e8;strokeColor=#cccccc;" value="" vertex="1">
+          <mxGeometry height="28" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="c1" style="text;fontSize=10;fontStyle=1;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Default Conference" vertex="1">
+          <mxGeometry height="28" width="220" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="c1" style="rounded=1;arcSize=4;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="40" width="360" x="16" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="c1" style="rounded=1;arcSize=12;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="26" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="c1" style="text;fontSize=12;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Bears" vertex="1">
+          <mxGeometry height="40" width="204" x="62" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="c1" style="text;fontSize=10;fontColor=#777777;align=right;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="0-0-0" vertex="1">
+          <mxGeometry height="40" width="100" x="246" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="c1" style="text;fontSize=16;fontColor=#999999;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="›" vertex="1">
+          <mxGeometry height="40" width="20" x="350" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-list-group label=&quot;Default&#xa;Conference&quot;&gt;…&lt;/wact-list-group&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" parent="c1" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The bar is the group label (aria-labelledby)." vertex="1">
+          <mxGeometry height="17" width="360" x="16" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="1" style="swimlane;startSize=24;" value="wact-list-group — With action" vertex="1">
+          <mxGeometry height="242" width="392" x="452" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="c9" style="fillColor=#e8e8e8;strokeColor=#cccccc;" value="" vertex="1">
+          <mxGeometry height="28" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="c9" style="text;fontSize=10;fontStyle=1;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=0;spacingTop=0;spacingBottom=0;" value="North Division" vertex="1">
+          <mxGeometry height="28" width="220" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="c9" style="text;fontSize=10;fontStyle=1;fontColor=#555555;align=right;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="+ Assign Team" vertex="1">
+          <mxGeometry height="28" width="80.8" x="285.2" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="c9" style="rounded=1;arcSize=4;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="40" width="360" x="16" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="c9" style="rounded=1;arcSize=12;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="26" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="c9" style="text;fontSize=12;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Bears" vertex="1">
+          <mxGeometry height="40" width="204" x="62" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="c9" style="text;fontSize=10;fontColor=#777777;align=right;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="0-0-0" vertex="1">
+          <mxGeometry height="40" width="100" x="246" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="c9" style="text;fontSize=16;fontColor=#999999;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="›" vertex="1">
+          <mxGeometry height="40" width="20" x="350" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" parent="c9" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-list-group label=&quot;North Division&quot;&gt;&#xa;&lt;wact-button slot=&quot;action&quot; variant=&quot;text&quot;&gt;+ Assign&#xa;Team&lt;/wact-button&gt;&#xa;&lt;/wact-list-group&gt;" vertex="1">
+          <mxGeometry height="64" width="360" x="16" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" parent="c9" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The action is a real button in the bar, after the label in tab&#xa;order." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="1" style="swimlane;startSize=24;" value="wact-list-group — With edit and action (focus on ✎)" vertex="1">
+          <mxGeometry height="255" width="392" x="884" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="c18" style="fillColor=#e8e8e8;strokeColor=#cccccc;" value="" vertex="1">
+          <mxGeometry height="28" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="c18" style="text;fontSize=10;fontStyle=1;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=0;spacingTop=0;spacingBottom=0;" value="East Conference" vertex="1">
+          <mxGeometry height="28" width="220" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="c18" style="text;fontSize=10;fontStyle=1;fontColor=#555555;align=right;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="+ Add Team" vertex="1">
+          <mxGeometry height="28" width="64" x="302" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="c18" style="text;fontSize=12;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="✎" vertex="1">
+          <mxGeometry height="28" width="18" x="274" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="c18" style="rounded=1;arcSize=6;fillColor=none;strokeColor=#4a90d9;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="271" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="c18" style="rounded=1;arcSize=4;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="40" width="360" x="16" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="c18" style="rounded=1;arcSize=12;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="26" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="c18" style="text;fontSize=12;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Bears" vertex="1">
+          <mxGeometry height="40" width="204" x="62" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" parent="c18" style="text;fontSize=10;fontColor=#777777;align=right;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="0-0-0" vertex="1">
+          <mxGeometry height="40" width="100" x="246" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" parent="c18" style="text;fontSize=16;fontColor=#999999;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="›" vertex="1">
+          <mxGeometry height="40" width="20" x="350" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" parent="c18" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-list-group label=&quot;East Conference&quot;&gt;&#xa;&lt;wact-button slot=&quot;action&quot; variant=&quot;icon&quot; label=&quot;Edit East&#xa;Conference&quot;&gt;✎&lt;/wact-button&gt;&#xa;&lt;wact-button slot=&quot;action&quot; variant=&quot;text&quot;&gt;+ Add&#xa;Team&lt;/wact-button&gt;&#xa;&lt;/wact-list-group&gt;" vertex="1">
+          <mxGeometry height="90" width="360" x="16" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="c50" parent="c18" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Icon buttons carry an aria-label naming the group." vertex="1">
+          <mxGeometry height="17" width="360" x="16" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="1" style="swimlane;startSize=24;" value="wact-list-group — Empty group" vertex="1">
+          <mxGeometry height="233" width="392" x="20" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="c29" style="fillColor=#e8e8e8;strokeColor=#cccccc;" value="" vertex="1">
+          <mxGeometry height="28" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="c29" style="text;fontSize=10;fontStyle=1;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=0;spacingTop=0;spacingBottom=0;" value="East Conference" vertex="1">
+          <mxGeometry height="28" width="220" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="c29" style="text;fontSize=10;fontStyle=1;fontColor=#555555;align=right;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="+ Add Team" vertex="1">
+          <mxGeometry height="28" width="64" x="302" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="c29" style="text;fontSize=12;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="✎" vertex="1">
+          <mxGeometry height="28" width="18" x="274" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" parent="c29" style="rounded=1;arcSize=6;fillColor=#fafafa;strokeColor=#cccccc;dashed=1;" value="" vertex="1">
+          <mxGeometry height="40" width="360" x="16" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" parent="c29" style="text;fontSize=11;fontColor=#999999;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="No teams yet. Open a team above to move it here, or add one." vertex="1">
+          <mxGeometry height="40" width="360" x="16" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c51" parent="c29" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-list-group label=&quot;East Conference&quot;&gt;&#xa;&lt;wact-empty-state message=&quot;No teams yet. Open a team above&#xa;to move it here, or add one.&quot;&gt;&lt;/wact-empty-state&gt;&#xa;&lt;/wact-list-group&gt;" vertex="1">
+          <mxGeometry height="64" width="360" x="16" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="c52" parent="c29" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="A new group is visible before it has items." vertex="1">
+          <mxGeometry height="17" width="360" x="16" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" parent="1" style="swimlane;startSize=24;" value="wact-list-group — variant=&quot;subtle&quot; (round labels)" vertex="1">
+          <mxGeometry height="276" width="392" x="452" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="c36" style="text;fontSize=10;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=0;spacingTop=0;spacingBottom=0;" value="SEMIFINALS" vertex="1">
+          <mxGeometry height="18" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" parent="c36" style="fillColor=#f0f0f0;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="28" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="c36" style="text;fontSize=11;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Bears def. Vikings" vertex="1">
+          <mxGeometry height="28" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" parent="c36" style="fillColor=#f8f8f8;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="28" width="360" x="16" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" parent="c36" style="text;fontSize=11;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Lions def. Packers" vertex="1">
+          <mxGeometry height="28" width="360" x="16" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" parent="c36" style="text;fontSize=10;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=0;spacingTop=0;spacingBottom=0;" value="CHAMPIONSHIP" vertex="1">
+          <mxGeometry height="18" width="360" x="16" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" parent="c36" style="fillColor=#f0f0f0;strokeColor=#eeeeee;" value="" vertex="1">
+          <mxGeometry height="28" width="360" x="16" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" parent="c36" style="text;fontSize=11;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Bears def. Lions" vertex="1">
+          <mxGeometry height="28" width="360" x="16" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c53" parent="c36" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-list-group variant=&quot;subtle&quot;&#xa;label=&quot;Semifinals&quot;&gt;…&lt;/wact-list-group&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="c54" parent="c36" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Small muted label with no bar, for the playoff results on the&#xa;season-complete dashboard." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="230" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

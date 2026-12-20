@@ -1,0 +1,115 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="cmpwactcheckbox" name="wact-checkbox">
+    <mxGraphModel dx="1373" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" parent="1" style="text;fontSize=20;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;" value="wact-checkbox   ·   Layer 1 — Primitive" vertex="1">
+          <mxGeometry height="30" width="1200" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" parent="1" style="text;fontSize=11;fontColor=#555555;align=left;verticalAlign=top;" value="Purpose: Checkbox with label and help text&#xa;Used by: wact-playoff-options, schedule form view (Permute)" vertex="1">
+          <mxGeometry height="36" width="1200" x="20" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" parent="1" style="text;fontSize=10;fontStyle=2;fontColor=#888888;align=left;verticalAlign=top;" value="Frames show the component on its own, at real size, in each state. Blue outline = keyboard focus. Red = error. The grey box under each specimen is its markup; the text under that notes behavior and accessibility." vertex="1">
+          <mxGeometry height="16" width="1200" x="20" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="swimlane;startSize=24;" value="wact-checkbox — Unchecked" vertex="1">
+          <mxGeometry height="179" width="392" x="20" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="c1" style="rounded=1;arcSize=15;fillColor=#ffffff;strokeColor=#888888;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="41" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="c1" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Guarantee a spot for division winners" vertex="1">
+          <mxGeometry height="18" width="336" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-checkbox name=&quot;guarantee&quot; label=&quot;Guarantee a spot&#xa;for division winners&quot;&gt;&lt;/wact-checkbox&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" parent="c1" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="A native &lt;input type=&quot;checkbox&quot;&gt; styled; the whole label is the&#xa;click target. Space toggles; fires field-change { name, value:&#xa;boolean }." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="swimlane;startSize=24;" value="wact-checkbox — Checked" vertex="1">
+          <mxGeometry height="132" width="392" x="452" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="c4" style="rounded=1;arcSize=15;fillColor=#333333;strokeColor=#888888;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="41" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="c4" style="text;fontSize=11;fontStyle=1;fontColor=#ffffff;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="✓" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="41" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="c4" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Guarantee a spot for division winners" vertex="1">
+          <mxGeometry height="18" width="336" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" parent="c4" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-checkbox name=&quot;guarantee&quot; label=&quot;Guarantee a spot&#xa;for division winners&quot; checked&gt;&lt;/wact-checkbox&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="swimlane;startSize=24;" value="wact-checkbox — Focus" vertex="1">
+          <mxGeometry height="134" width="392" x="884" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="c8" style="rounded=1;arcSize=15;fillColor=#333333;strokeColor=#888888;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="41" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="c8" style="text;fontSize=11;fontStyle=1;fontColor=#ffffff;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="✓" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="41" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="c8" style="rounded=1;arcSize=15;fillColor=none;strokeColor=#4a90d9;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="22" width="22" x="13" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="c8" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Guarantee a spot for division winners" vertex="1">
+          <mxGeometry height="18" width="336" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="c8" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-checkbox name=&quot;guarantee&quot; label=&quot;Guarantee a spot&#xa;for division winners&quot;&gt;&lt;/wact-checkbox&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="swimlane;startSize=24;" value="wact-checkbox — With help text" vertex="1">
+          <mxGeometry height="156" width="392" x="20" y="349" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="c13" style="rounded=1;arcSize=15;fillColor=#333333;strokeColor=#888888;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="41" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="c13" style="text;fontSize=11;fontStyle=1;fontColor=#ffffff;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="✓" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="41" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="c13" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Guarantee a spot for division winners" vertex="1">
+          <mxGeometry height="18" width="336" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="c13" style="text;fontSize=9;fontColor=#999999;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Division winners are seeded first, then remaining spots go to the&#xa;best records" vertex="1">
+          <mxGeometry height="24" width="336" x="40" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="c13" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-checkbox name=&quot;guarantee&quot; label=&quot;Guarantee a spot&#xa;for division winners&quot; help=&quot;…&quot;&gt;&lt;/wact-checkbox&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="1" style="swimlane;startSize=24;" value="wact-checkbox — Disabled, unchecked" vertex="1">
+          <mxGeometry height="132" width="392" x="452" y="349" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="c18" style="rounded=1;arcSize=15;fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="41" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="c18" style="text;fontSize=11;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Guarantee a spot for division winners" vertex="1">
+          <mxGeometry height="18" width="336" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="c18" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-checkbox name=&quot;guarantee&quot; label=&quot;Guarantee a spot&#xa;for division winners&quot; disabled&gt;&lt;/wact-checkbox&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="1" style="swimlane;startSize=24;" value="wact-checkbox — Disabled, checked" vertex="1">
+          <mxGeometry height="144" width="392" x="884" y="349" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="c21" style="rounded=1;arcSize=15;fillColor=#cccccc;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="41" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="c21" style="text;fontSize=11;fontStyle=1;fontColor=#ffffff;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="✓" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="41" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="c21" style="text;fontSize=11;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Guarantee a spot for division winners" vertex="1">
+          <mxGeometry height="18" width="336" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="c21" style="text;fontSize=9;fontColor=#999999;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Can be changed until the playoffs start." vertex="1">
+          <mxGeometry height="12" width="336" x="40" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="c21" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-checkbox name=&quot;guarantee&quot; label=&quot;Guarantee a spot&#xa;for division winners&quot; checked disabled&gt;&lt;/wact-checkbox&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="86" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
