@@ -1,0 +1,193 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="cmpwactappshell" name="wact-app-shell">
+    <mxGraphModel dx="1373" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" parent="1" style="text;fontSize=20;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;" value="wact-app-shell   ·   Layer 2 — Scaffolding" vertex="1">
+          <mxGeometry height="30" width="1200" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" parent="1" style="text;fontSize=11;fontColor=#555555;align=left;verticalAlign=top;" value="Purpose: The responsive frame around every page. Compact: wact-nav top bar with a ☰ button that opens the navigation as a drawer (the &quot;Menu Open&quot; frames). Expanded: the same navigation shown&#xa;as a persistent sidebar. The navigation is one element that is levitated or shown, never relocated (spec §4.2).&#xa;API sketch: prop: items: { id, label, icon, route }[]; attrs: active, drawer-open; slot: default; emits wact-navigate&#xa;Used by: wact-fbsim (around both the game sim and the league sim)" vertex="1">
+          <mxGeometry height="66" width="1200" x="20" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" parent="1" style="text;fontSize=10;fontStyle=2;fontColor=#888888;align=left;verticalAlign=top;" value="Frames show the component on its own, at real size, in each state. Blue outline = keyboard focus. Red = error. The grey box under each specimen is its markup; the text under that notes behavior and accessibility." vertex="1">
+          <mxGeometry height="16" width="1200" x="20" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="swimlane;startSize=24;" value="wact-app-shell — Compact, drawer closed" vertex="1">
+          <mxGeometry height="461" width="392" x="20" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="c1" style="fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="300" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="c1" style="fillColor=#e0e0e0;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="46" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="c1" style="text;fontSize=18;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=0;spacingTop=0;spacingBottom=0;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="c1" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="260" x="66" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="c1" style="fillColor=#fafafa;strokeColor=#cccccc;dashed=1;" value="" vertex="1">
+          <mxGeometry height="234" width="340" x="26" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="c1" style="text;fontSize=10;fontColor=#aaaaaa;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="default slot: the active view" vertex="1">
+          <mxGeometry height="234" width="340" x="26" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-app-shell active=&quot;league&quot;&#xa;.items=${[{id:&quot;game&quot;,label:&quot;Game&quot;,route:&quot;#/game&quot;},{id:&quot;league&quot;,label:&quot;League&quot;,route:&quot;#/league&quot;}]}&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="c50" parent="c1" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Below 768 px: wact-nav top bar with the ☰ button&#xa;(aria-expanded=&quot;false&quot;, aria-controls the nav). One &lt;nav&#xa;aria-label=&quot;Main&quot;&gt; element, hidden off-canvas." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="402" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="swimlane;startSize=24;" value="wact-app-shell — Compact, drawer open" vertex="1">
+          <mxGeometry height="448" width="392" x="452" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="c8" style="fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="300" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="c8" style="fillColor=#e0e0e0;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="46" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="c8" style="text;fontSize=18;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=0;spacingTop=0;spacingBottom=0;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="c8" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="260" x="66" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="c8" style="fillColor=#fafafa;strokeColor=#cccccc;dashed=1;" value="" vertex="1">
+          <mxGeometry height="234" width="340" x="26" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="c8" style="text;fontSize=10;fontColor=#aaaaaa;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="default slot: the active view" vertex="1">
+          <mxGeometry height="234" width="340" x="26" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="c8" style="fillColor=#000000;strokeColor=none;opacity=35;" value="" vertex="1">
+          <mxGeometry height="300" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="c8" style="fillColor=#333333;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="300" width="250" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="c8" style="text;fontSize=16;fontColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=0;spacingTop=0;spacingBottom=0;" value="✕" vertex="1">
+          <mxGeometry height="46" width="50" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="c8" style="text;fontSize=13;fontStyle=1;fontColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="180" x="66" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="c8" style="text;fontSize=12;fontColor=#bbbbbb;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Game" vertex="1">
+          <mxGeometry height="40" width="250" x="16" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="c8" style="fillColor=#555555;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="40" width="250" x="16" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="c8" style="text;fontSize=12;fontStyle=1;fontColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=0;spacingTop=0;spacingBottom=0;" value="League" vertex="1">
+          <mxGeometry height="40" width="250" x="16" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="c8" style="rounded=1;arcSize=4;fillColor=none;strokeColor=#4a90d9;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="38" width="244" x="19" y="141" as="geometry" />
+        </mxCell>
+        <mxCell id="c51" parent="c8" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-app-shell drawer-open&gt;" vertex="1">
+          <mxGeometry height="25" width="360" x="16" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="c52" parent="c8" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The same &lt;nav&gt; slides in over a scrim. Focus moves to the first&#xa;item and is trapped; Escape, ✕ or the scrim closes it and&#xa;returns focus to ☰. The current item has aria-current=&quot;page&quot;." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="389" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="1" style="swimlane;startSize=24;" value="wact-app-shell — Expanded, sidebar" vertex="1">
+          <mxGeometry height="435" width="652" x="884" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="c23" style="fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="300" width="620" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="c23" style="fillColor=#333333;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="300" width="160" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="c23" style="text;fontSize=12;fontStyle=1;fontColor=#ffffff;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="FootballSim" vertex="1">
+          <mxGeometry height="50" width="160" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" parent="c23" style="text;fontSize=11;fontColor=#bbbbbb;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Game" vertex="1">
+          <mxGeometry height="36" width="160" x="16" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" parent="c23" style="fillColor=#555555;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="36" width="160" x="16" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="c23" style="text;fontSize=11;fontStyle=1;fontColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=0;spacingTop=0;spacingBottom=0;" value="League" vertex="1">
+          <mxGeometry height="36" width="160" x="16" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="c23" style="fillColor=#fafafa;strokeColor=#cccccc;dashed=1;" value="" vertex="1">
+          <mxGeometry height="280" width="440" x="186" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="c23" style="text;fontSize=10;fontColor=#aaaaaa;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="default slot: the active view" vertex="1">
+          <mxGeometry height="280" width="440" x="186" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c53" parent="c23" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-app-shell active=&quot;league&quot;&gt;" vertex="1">
+          <mxGeometry height="25" width="620" x="16" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="c54" parent="c23" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="From 768 px the nav is a persistent 160 px sidebar; ☰ is hidden. The element is not moved in the DOM, only&#xa;restyled (spec §4.2)." vertex="1">
+          <mxGeometry height="30" width="620" x="16" y="389" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="1" style="swimlane;startSize=24;" value="wact-app-shell — Expanded, keyboard focus on Game" vertex="1">
+          <mxGeometry height="435" width="652" x="20" y="661" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="c32" style="fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="300" width="620" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" parent="c32" style="fillColor=#333333;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="300" width="160" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" parent="c32" style="text;fontSize=12;fontStyle=1;fontColor=#ffffff;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="FootballSim" vertex="1">
+          <mxGeometry height="50" width="160" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" parent="c32" style="text;fontSize=11;fontColor=#bbbbbb;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Game" vertex="1">
+          <mxGeometry height="36" width="160" x="16" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="c32" style="fillColor=#555555;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="36" width="160" x="16" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" parent="c32" style="text;fontSize=11;fontStyle=1;fontColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=0;spacingTop=0;spacingBottom=0;" value="League" vertex="1">
+          <mxGeometry height="36" width="160" x="16" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="c32" style="rounded=1;arcSize=4;fillColor=none;strokeColor=#4a90d9;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="36" width="154" x="19" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" parent="c32" style="fillColor=#fafafa;strokeColor=#cccccc;dashed=1;" value="" vertex="1">
+          <mxGeometry height="280" width="440" x="186" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" parent="c32" style="text;fontSize=10;fontColor=#aaaaaa;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="default slot: the active view" vertex="1">
+          <mxGeometry height="280" width="440" x="186" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c55" parent="c32" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-app-shell active=&quot;league&quot;&gt;" vertex="1">
+          <mxGeometry height="25" width="620" x="16" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="c56" parent="c32" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Nav items are links in the tab order before the content; Enter follows. A skip link (&quot;Skip to content&quot;) is the&#xa;first focusable element." vertex="1">
+          <mxGeometry height="30" width="620" x="16" y="389" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" parent="1" style="swimlane;startSize=24;" value="wact-app-shell — Game sim active" vertex="1">
+          <mxGeometry height="335" width="392" x="712" y="661" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" parent="c42" style="fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="200" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" parent="c42" style="fillColor=#e0e0e0;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="46" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" parent="c42" style="text;fontSize=18;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=0;spacingTop=0;spacingBottom=0;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" parent="c42" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="260" x="66" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" parent="c42" style="fillColor=#fafafa;strokeColor=#cccccc;dashed=1;" value="" vertex="1">
+          <mxGeometry height="134" width="340" x="26" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" parent="c42" style="text;fontSize=10;fontColor=#aaaaaa;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="wact-game-sim (standalone)" vertex="1">
+          <mxGeometry height="134" width="340" x="26" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="c57" parent="c42" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="active=&quot;game&quot;" vertex="1">
+          <mxGeometry height="25" width="360" x="16" y="256" as="geometry" />
+        </mxCell>
+        <mxCell id="c58" parent="c42" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Selecting Game shows wact-game-sim in the slot; League keeps its&#xa;state while hidden." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="289" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

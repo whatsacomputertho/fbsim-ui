@@ -49,9 +49,9 @@ describe('WACTBoxScore', () => {
     const awayScoreWrapper = el.root.getElementById(
       'box-score__away-score-wrapper',
     ) as HTMLDivElement;
-    expect(homeWrapper.style.backgroundColor).toBe('rgba(0,  63,  0,  0.70)');
+    expect(homeWrapper.style.backgroundColor).toBe('rgba(0, 63, 0, 0.70)');
     expect(homeScoreWrapper.style.borderColor).toBe('#00ff00');
-    expect(awayWrapper.style.backgroundColor).toBe('rgba(63,  0,  0,  0.70)');
+    expect(awayWrapper.style.backgroundColor).toBe('rgba(63, 0, 0, 0.70)');
     expect(awayScoreWrapper.style.borderColor).toBe('#ff0000');
   });
 
@@ -66,9 +66,9 @@ describe('WACTBoxScore', () => {
     const awayScoreWrapper = el.root.getElementById(
       'box-score__away-score-wrapper',
     ) as HTMLDivElement;
-    expect(homeWrapper.style.backgroundColor).toBe('rgba(63,  0,  0,  0.70)');
+    expect(homeWrapper.style.backgroundColor).toBe('rgba(63, 0, 0, 0.70)');
     expect(homeScoreWrapper.style.borderColor).toBe('#ff0000');
-    expect(awayWrapper.style.backgroundColor).toBe('rgba(0,  63,  0,  0.70)');
+    expect(awayWrapper.style.backgroundColor).toBe('rgba(0, 63, 0, 0.70)');
     expect(awayScoreWrapper.style.borderColor).toBe('#00ff00');
   });
 

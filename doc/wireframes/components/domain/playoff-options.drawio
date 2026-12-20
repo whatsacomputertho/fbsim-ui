@@ -1,0 +1,268 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="cmpwactplayoffopt" name="wact-playoff-options">
+    <mxGraphModel dx="1373" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" parent="1" style="text;fontSize=20;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;" value="wact-playoff-options   ·   Layer 3 — Domain" vertex="1">
+          <mxGeometry height="30" width="1200" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" parent="1" style="text;fontSize=11;fontColor=#555555;align=left;verticalAlign=top;" value="Purpose: Playoff Teams (with &quot;per conference&quot; hint), and when conferences is set, the bracket format (&quot;Conference brackets&quot;: each conference runs its own bracket and the champions meet in a&#xa;winners bracket; off: one combined bracket seeded across conferences) and &quot;Guarantee a spot for division winners&quot;, plus a note line. These map to fbsim-core's LeagueSeasonPlayoffOptions&#xa;(num_playoff_teams, use_conference_brackets, playoff_teams_per_conference, division_winners_guaranteed); conference brackets need two or more conferences of equal size. The start playoffs&#xa;view shows the format as two option cards instead of the checkbox (kept inline in the view; a radio-card primitive is a candidate if another view needs one). disabled locks every field and&#xa;shows the lock note as a wact-feedback-ribbon tone=&quot;locked&quot;. Exposes value: PlayoffOptions.&#xa;Built from: wact-section, wact-number-field, wact-checkbox&#xa;Used by: Schedule form view (both variants), season settings view (editable and locked), start playoffs view (format step)" vertex="1">
+          <mxGeometry height="111" width="1200" x="20" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" parent="1" style="text;fontSize=10;fontStyle=2;fontColor=#888888;align=left;verticalAlign=top;" value="Frames show the component on its own, at real size, in each state. Blue outline = keyboard focus. Red = error. The grey box under each specimen is its markup; the text under that notes behavior and accessibility." vertex="1">
+          <mxGeometry height="16" width="1200" x="20" y="169" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="swimlane;startSize=24;" value="wact-playoff-options — No conferences" vertex="1">
+          <mxGeometry height="237" width="392" x="20" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="c1" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="PLAYOFF OPTIONS" vertex="1">
+          <mxGeometry height="16" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="c1" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Playoff Teams" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="c1" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeColor=#999999;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="c1" style="text;fontSize=12;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="4" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="c1" style="text;fontSize=9.5;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams are seeded by record. Can be changed in Season Settings until the playoffs start." vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c74" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-playoff-options&#xa;.value=${{num_playoff_teams:4}}&gt;&lt;/wact-playoff-options&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="c75" parent="c1" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Exposes value: PlayoffOptions; fires field-change from its&#xa;fields." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="191" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="1" style="swimlane;startSize=24;" value="wact-playoff-options — With conferences, conference brackets on" vertex="1">
+          <mxGeometry height="360" width="444" x="452" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="c7" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="PLAYOFF OPTIONS" vertex="1">
+          <mxGeometry height="16" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="c7" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Playoff Teams" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="c7" style="text;fontSize=9.5;fontColor=#888888;align=right;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="per conference" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="c7" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeColor=#999999;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="c7" style="text;fontSize=12;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="c7" style="rounded=1;arcSize=15;fillColor=#333333;strokeColor=#888888;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="123" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="c7" style="text;fontSize=11;fontStyle=1;fontColor=#ffffff;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="✓" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="123" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="c7" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Conference brackets" vertex="1">
+          <mxGeometry height="18" width="336" x="40" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="c7" style="text;fontSize=9;fontColor=#999999;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Each conference runs its own bracket; champions meet in a winners&#xa;bracket. Needs conferences of equal size. Off: one combined&#xa;bracket." vertex="1">
+          <mxGeometry height="36" width="336" x="40" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="c7" style="rounded=1;arcSize=15;fillColor=#333333;strokeColor=#888888;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="187" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="c7" style="text;fontSize=11;fontStyle=1;fontColor=#ffffff;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="✓" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="187" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="c7" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Guarantee a spot for division winners" vertex="1">
+          <mxGeometry height="18" width="336" x="40" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="c7" style="text;fontSize=9;fontColor=#999999;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Division winners are seeded first, then remaining spots go to the&#xa;best records" vertex="1">
+          <mxGeometry height="24" width="336" x="40" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="c7" style="text;fontSize=9.5;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Can be changed in Season Settings until the playoffs start." vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="c76" parent="c7" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-playoff-options conferences=&quot;2&quot;&#xa;.value=${{use_conference_brackets:true,&#xa;playoff_teams_per_conference:2, division_winners_guaranteed:true}}&gt;" vertex="1">
+          <mxGeometry height="51" width="412" x="16" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="c77" parent="c7" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Maps to LeagueSeasonPlayoffOptions." vertex="1">
+          <mxGeometry height="17" width="412" x="16" y="327" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="1" style="swimlane;startSize=24;" value="wact-playoff-options — With conferences, one combined bracket" vertex="1">
+          <mxGeometry height="310" width="431" x="936" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="c22" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="PLAYOFF OPTIONS" vertex="1">
+          <mxGeometry height="16" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="c22" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Playoff Teams" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="c22" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeColor=#999999;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="c22" style="text;fontSize=12;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="4" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" parent="c22" style="rounded=1;arcSize=15;fillColor=#ffffff;strokeColor=#888888;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="123" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" parent="c22" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Conference brackets" vertex="1">
+          <mxGeometry height="18" width="336" x="40" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="c22" style="text;fontSize=9;fontColor=#999999;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Each conference runs its own bracket; champions meet in a winners&#xa;bracket. Needs conferences of equal size. Off: one combined&#xa;bracket." vertex="1">
+          <mxGeometry height="36" width="336" x="40" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="c22" style="rounded=1;arcSize=15;fillColor=#333333;strokeColor=#888888;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="187" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="c22" style="text;fontSize=11;fontStyle=1;fontColor=#ffffff;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="✓" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="187" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="c22" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Guarantee a spot for division winners" vertex="1">
+          <mxGeometry height="18" width="336" x="40" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="c22" style="text;fontSize=9;fontColor=#999999;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Division winners are seeded first, then remaining spots go to the&#xa;best records" vertex="1">
+          <mxGeometry height="24" width="336" x="40" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="c78" parent="c22" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="use_conference_brackets=false" vertex="1">
+          <mxGeometry height="25" width="399" x="16" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="c79" parent="c22" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The count becomes league-wide; the &quot;per conference&quot; hint goes away." vertex="1">
+          <mxGeometry height="17" width="399" x="16" y="277" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" parent="1" style="swimlane;startSize=24;" value="wact-playoff-options — Invalid: more teams than a conference has" vertex="1">
+          <mxGeometry height="308" width="451" x="20" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" parent="c34" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="PLAYOFF OPTIONS" vertex="1">
+          <mxGeometry height="16" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" parent="c34" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Playoff Teams" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="c34" style="text;fontSize=9.5;fontColor=#888888;align=right;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="per conference" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" parent="c34" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeColor=#c0392b;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="c34" style="text;fontSize=12;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="5" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" parent="c34" style="text;fontSize=9.5;fontColor=#c0392b;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="East Conference has only 4 teams" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" parent="c34" style="rounded=1;arcSize=15;fillColor=#333333;strokeColor=#888888;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="141" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" parent="c34" style="text;fontSize=11;fontStyle=1;fontColor=#ffffff;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="✓" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="141" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" parent="c34" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Conference brackets" vertex="1">
+          <mxGeometry height="18" width="336" x="40" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" parent="c34" style="text;fontSize=9;fontColor=#999999;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Each conference runs its own bracket; champions meet in a winners&#xa;bracket. Needs conferences of equal size. Off: one combined&#xa;bracket." vertex="1">
+          <mxGeometry height="36" width="336" x="40" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" parent="c34" style="rounded=1;arcSize=15;fillColor=#333333;strokeColor=#888888;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" parent="c34" style="text;fontSize=11;fontStyle=1;fontColor=#ffffff;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="✓" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" parent="c34" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Guarantee a spot for division winners" vertex="1">
+          <mxGeometry height="18" width="336" x="40" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" parent="c34" style="text;fontSize=9;fontColor=#999999;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Division winners are seeded first, then remaining spots go to the&#xa;best records" vertex="1">
+          <mxGeometry height="24" width="336" x="40" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="c80" parent="c34" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="playoff_teams_per_conference must not exceed the conference size&#xa;(fbsim-core rule)." vertex="1">
+          <mxGeometry height="30" width="419" x="16" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" parent="1" style="swimlane;startSize=24;" value="wact-playoff-options — Invalid: conferences of different sizes" vertex="1">
+          <mxGeometry height="226" width="438" x="511" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="c50" parent="c49" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="PLAYOFF OPTIONS" vertex="1">
+          <mxGeometry height="16" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c51" parent="c49" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Playoff Teams" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c52" parent="c49" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeColor=#999999;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c53" parent="c49" style="text;fontSize=12;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="4" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c54" parent="c49" style="rounded=1;arcSize=15;fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="123" as="geometry" />
+        </mxCell>
+        <mxCell id="c55" parent="c49" style="text;fontSize=11;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Conference brackets" vertex="1">
+          <mxGeometry height="18" width="336" x="40" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="c56" parent="c49" style="text;fontSize=9;fontColor=#999999;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Unavailable: East has 4 teams and West has 2. Conference brackets&#xa;need conferences of equal size." vertex="1">
+          <mxGeometry height="24" width="336" x="40" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c81" parent="c49" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Conference brackets need equal sizes; the option is disabled with the&#xa;reason." vertex="1">
+          <mxGeometry height="30" width="406" x="16" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="c57" parent="1" style="swimlane;startSize=24;" value="wact-playoff-options — disabled (locked)" vertex="1">
+          <mxGeometry height="294" width="392" x="989" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="c58" parent="c57" style="fillColor=#e4e4e4;strokeColor=none;shadow=1;" value="" vertex="1">
+          <mxGeometry height="44" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c59" parent="c57" style="fillColor=#888888;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="6" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c60" parent="c57" style="rounded=1;arcSize=50;fillColor=none;strokeColor=#777777;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="10" width="8" x="36" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="c61" parent="c57" style="rounded=1;arcSize=20;fillColor=#e4e4e4;strokeColor=#777777;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="8" width="12" x="34" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c62" parent="c57" style="text;fontSize=10;fontColor=#333333;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Playoff settings are locked once the bracket is&#xa;generated." vertex="1">
+          <mxGeometry height="26" width="310" x="56" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="c63" parent="c57" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="PLAYOFF OPTIONS" vertex="1">
+          <mxGeometry height="16" width="360" x="16" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c64" parent="c57" style="text;fontSize=10.5;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Playoff Teams" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="c65" parent="c57" style="text;fontSize=9.5;fontColor=#888888;align=right;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="per conference" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="c66" parent="c57" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeColor=#d4d4d4;strokeWidth=2;dashed=1;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="c67" parent="c57" style="text;fontSize=12;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="c68" parent="c57" style="rounded=1;arcSize=15;fillColor=#cccccc;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="169" as="geometry" />
+        </mxCell>
+        <mxCell id="c69" parent="c57" style="text;fontSize=11;fontStyle=1;fontColor=#ffffff;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="✓" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="169" as="geometry" />
+        </mxCell>
+        <mxCell id="c70" parent="c57" style="text;fontSize=11;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Conference brackets" vertex="1">
+          <mxGeometry height="18" width="336" x="40" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="c71" parent="c57" style="rounded=1;arcSize=15;fillColor=#cccccc;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="c72" parent="c57" style="text;fontSize=11;fontStyle=1;fontColor=#ffffff;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="✓" vertex="1">
+          <mxGeometry height="16" width="16" x="16" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="c73" parent="c57" style="text;fontSize=11;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Guarantee a spot for division winners" vertex="1">
+          <mxGeometry height="18" width="336" x="40" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="c82" parent="c57" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-playoff-options disabled&gt;" vertex="1">
+          <mxGeometry height="25" width="360" x="16" y="228" as="geometry" />
+        </mxCell>
+        <mxCell id="c83" parent="c57" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Every field disabled, with the lock notice first." vertex="1">
+          <mxGeometry height="17" width="360" x="16" y="261" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
