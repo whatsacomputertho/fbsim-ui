@@ -55,7 +55,7 @@
         <mxCell id="w5s1_mcsp12" parent="w5s1_mcsp1" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Playoff Teams per conference" vertex="1">
           <mxGeometry height="14" width="360" x="10" y="340" as="geometry" />
         </mxCell>
-        <mxCell id="w5s1_mcsp13" parent="w5s1_mcsp1" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="2" vertex="1">
+        <mxCell id="w5s1_mcsp13" parent="w5s1_mcsp1" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=2;verticalAlign=middle;" value="2" vertex="1">
           <mxGeometry height="32" width="360" x="10" y="358" as="geometry" />
         </mxCell>
         <mxCell id="w5s1_mcsp14" parent="w5s1_mcsp1" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Division winners are seeded first, then the best records." vertex="1">
@@ -400,9 +400,12 @@
         <mxCell id="w5s3_mcsp183" parent="w5s3_mcsp153" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Conference champions meet in the winners bracket." vertex="1">
           <mxGeometry height="14" width="360" x="10" y="382" as="geometry" />
         </mxCell>
-        <mxCell id="w5s3_mcsp184" parent="w5s3_mcsp153" style="rounded=1;fillColor=#f5f5f5;strokeColor=#bbbbbb;fontSize=10;fontColor=#444444;align=left;spacingLeft=10;spacingRight=10;verticalAlign=middle;whiteSpace=wrap;html=1;" value="&lt;b&gt;This can't be undone.&lt;/b&gt; Starting the playoffs generates the bracket and locks the playoff settings." vertex="1">
+        <mxCell id="w5s3_mcsp184" parent="w5s3_mcsp153" style="fillColor=#e4e4e4;strokeColor=none;shadow=1;fontSize=10;fontColor=#444444;align=left;spacingRight=10;verticalAlign=middle;whiteSpace=wrap;html=1;spacingLeft=34;" value="&lt;b&gt;This can't be undone.&lt;/b&gt; Starting the playoffs generates the bracket and locks the playoff settings." vertex="1">
           <mxGeometry height="44" width="360" x="10" y="406" as="geometry" />
         </mxCell>
+<mxCell id="w5s3_mcsp184_rb" parent="w5s3_mcsp153" style="fillColor=#e0a000;strokeColor=none;" value="" vertex="1"><mxGeometry x="10" y="406" width="6" height="44" as="geometry"/></mxCell>
+<mxCell id="w5s3_mcsp184_wi1" parent="w5s3_mcsp153" style="triangle;direction=north;fillColor=none;strokeColor=#777777;strokeWidth=1.5;" value="" vertex="1"><mxGeometry x="24" y="421" width="16" height="14" as="geometry"/></mxCell>
+<mxCell id="w5s3_mcsp184_wi2" parent="w5s3_mcsp153" style="text;fontSize=8;fontStyle=1;fontColor=#777777;align=center;verticalAlign=middle;" value="!" vertex="1"><mxGeometry x="24" y="424" width="16" height="11" as="geometry"/></mxCell>
         <mxCell id="w5s3_mcsp185" parent="w5s3_mcsp153" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=11;fontColor=#333333;" value="Back" vertex="1">
           <mxGeometry height="36" width="170" x="10" y="466" as="geometry" />
         </mxCell>
@@ -451,7 +454,7 @@
         <mxCell id="w5s4_w80" parent="w5s4_w73" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="2 Conferences · 2025 Season · Conference Finals — In Progress" vertex="1">
           <mxGeometry height="14" width="380" y="118" as="geometry" />
         </mxCell>
-        <mxCell id="w5s4_w81" parent="w5s4_w73" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="East Conference" vertex="1">
+        <mxCell id="w5s4_w81" parent="w5s4_w73" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=2;verticalAlign=middle;" value="East Conference" vertex="1">
           <mxGeometry height="30" width="360" x="10" y="146" as="geometry" />
         </mxCell>
         <mxCell id="w5s4_w73_n8" parent="w5s4_w73" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;" value="▾" vertex="1">
@@ -529,7 +532,7 @@
         <mxCell id="w5s5_bmw80" parent="w5s5_bmw73" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="2 Conferences · 2025 Season · Conference Finals — In Progress" vertex="1">
           <mxGeometry height="14" width="380" y="118" as="geometry" />
         </mxCell>
-        <mxCell id="w5s5_bmw81" parent="w5s5_bmw73" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="East Conference" vertex="1">
+        <mxCell id="w5s5_bmw81" parent="w5s5_bmw73" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=2;verticalAlign=middle;" value="East Conference" vertex="1">
           <mxGeometry height="30" width="360" x="10" y="146" as="geometry" />
         </mxCell>
         <mxCell id="w5s5_bmw73_n8" parent="w5s5_bmw73" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;" value="▾" vertex="1">
@@ -622,7 +625,7 @@
         <mxCell id="w5s6_wbw80" parent="w5s6_wbw73" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="2 Conferences · 2025 Season · Conference Finals — In Progress" vertex="1">
           <mxGeometry height="14" width="380" y="118" as="geometry" />
         </mxCell>
-        <mxCell id="w5s6_wbw81" parent="w5s6_wbw73" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="Winners Bracket" vertex="1">
+        <mxCell id="w5s6_wbw81" parent="w5s6_wbw73" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=2;verticalAlign=middle;" value="Winners Bracket" vertex="1">
           <mxGeometry height="30" width="360" x="10" y="146" as="geometry" />
         </mxCell>
         <mxCell id="w5s6_wbw73_n9" parent="w5s6_wbw73" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;" value="▾" vertex="1">

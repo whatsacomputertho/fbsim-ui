@@ -1,0 +1,151 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="cmpwacttabs" name="wact-tabs">
+    <mxGraphModel dx="1373" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" parent="1" style="text;fontSize=20;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;" value="wact-tabs   ·   Layer 1 — Primitive" vertex="1">
+          <mxGeometry height="30" width="1200" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" parent="1" style="text;fontSize=11;fontColor=#555555;align=left;verticalAlign=top;" value="Purpose: Tab bar / segmented control (role=&quot;tablist&quot;, arrow keys).&#xa;API sketch: prop: tabs: { id, label }[]; attr: selected; event: tab-change&#xa;Used by: Team stats view, standings view (grouping), playoff bracket view (rounds of a single bracket)" vertex="1">
+          <mxGeometry height="51" width="1200" x="20" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" parent="1" style="text;fontSize=10;fontStyle=2;fontColor=#888888;align=left;verticalAlign=top;" value="Frames show the component on its own, at real size, in each state. Blue outline = keyboard focus. Red = error. The grey box under each specimen is its markup; the text under that notes behavior and accessibility." vertex="1">
+          <mxGeometry height="16" width="1200" x="20" y="109" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="swimlane;startSize=24;" value="wact-tabs — Three tabs, Passing selected" vertex="1">
+          <mxGeometry height="178" width="392" x="20" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="c1" style="rounded=1;arcSize=20;fillColor=#ffffff;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="c1" style="rounded=1;arcSize=30;fillColor=#333333;strokeColor=none;fontColor=#ffffff;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" value="Passing" vertex="1">
+          <mxGeometry height="26" width="118.66666666666667" x="18" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="c1" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Rushing" vertex="1">
+          <mxGeometry height="26" width="118.66666666666667" x="136.66666666666669" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="c1" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Receiving" vertex="1">
+          <mxGeometry height="26" width="118.66666666666667" x="255.33333333333334" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-tabs selected=&quot;passing&quot;&#xa;.tabs=${[{id:'passing',label:'Passing'},…]}&gt;&lt;/wact-tabs&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="c1" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="role=&quot;tablist&quot;; each tab is role=&quot;tab&quot; with aria-selected and&#xa;aria-controls. Selecting fires tab-change { id }." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="swimlane;startSize=24;" value="wact-tabs — Three tabs, Rushing selected" vertex="1">
+          <mxGeometry height="144" width="392" x="452" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="c6" style="rounded=1;arcSize=20;fillColor=#ffffff;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="c6" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Passing" vertex="1">
+          <mxGeometry height="26" width="118.66666666666667" x="18" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="c6" style="rounded=1;arcSize=30;fillColor=#333333;strokeColor=none;fontColor=#ffffff;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" value="Rushing" vertex="1">
+          <mxGeometry height="26" width="118.66666666666667" x="136.66666666666669" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="c6" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Receiving" vertex="1">
+          <mxGeometry height="26" width="118.66666666666667" x="255.33333333333334" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" parent="c6" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-tabs selected=&quot;rushing&quot;&#xa;.tabs=${[{id:'passing',label:'Passing'},…]}&gt;&lt;/wact-tabs&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="swimlane;startSize=24;" value="wact-tabs — Three tabs, Receiving selected" vertex="1">
+          <mxGeometry height="144" width="392" x="884" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="c11" style="rounded=1;arcSize=20;fillColor=#ffffff;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="c11" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Passing" vertex="1">
+          <mxGeometry height="26" width="118.66666666666667" x="18" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="c11" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Rushing" vertex="1">
+          <mxGeometry height="26" width="118.66666666666667" x="136.66666666666669" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="c11" style="rounded=1;arcSize=30;fillColor=#333333;strokeColor=none;fontColor=#ffffff;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" value="Receiving" vertex="1">
+          <mxGeometry height="26" width="118.66666666666667" x="255.33333333333334" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="c11" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-tabs selected=&quot;receiving&quot;&#xa;.tabs=${[{id:'passing',label:'Passing'},…]}&gt;&lt;/wact-tabs&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="1" style="swimlane;startSize=24;" value="wact-tabs — Keyboard focus (automatic activation off)" vertex="1">
+          <mxGeometry height="166" width="392" x="20" y="363" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="c16" style="rounded=1;arcSize=20;fillColor=#ffffff;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="c16" style="rounded=1;arcSize=30;fillColor=#333333;strokeColor=none;fontColor=#ffffff;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" value="Passing" vertex="1">
+          <mxGeometry height="26" width="118.66666666666667" x="18" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="c16" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Rushing" vertex="1">
+          <mxGeometry height="26" width="118.66666666666667" x="136.66666666666669" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="c16" style="rounded=1;arcSize=30;fillColor=none;strokeColor=#4a90d9;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="32" width="124.66666666666667" x="133.66666666666669" y="39" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="c16" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Receiving" vertex="1">
+          <mxGeometry height="26" width="118.66666666666667" x="255.33333333333334" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" parent="c16" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="selected=&quot;passing&quot;, focus on Rushing" vertex="1">
+          <mxGeometry height="25" width="360" x="16" y="87" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" parent="c16" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="← / → move focus, Home / End jump; Enter or Space selects. Only&#xa;the selected tab is in the tab order." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="1" style="swimlane;startSize=24;" value="wact-tabs — Hover" vertex="1">
+          <mxGeometry height="119" width="392" x="452" y="363" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="c22" style="rounded=1;arcSize=20;fillColor=#ffffff;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="c22" style="text;fontSize=11;fontStyle=4;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="League" vertex="1">
+          <mxGeometry height="26" width="118.66666666666667" x="18" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="c22" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Conference" vertex="1">
+          <mxGeometry height="26" width="118.66666666666667" x="136.66666666666669" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="c22" style="rounded=1;arcSize=30;fillColor=#333333;strokeColor=none;fontColor=#ffffff;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" value="Division" vertex="1">
+          <mxGeometry height="26" width="118.66666666666667" x="255.33333333333334" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" parent="c22" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Unselected tabs underline on hover." vertex="1">
+          <mxGeometry height="17" width="360" x="16" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" parent="1" style="swimlane;startSize=24;" value="wact-tabs — Two tabs (bracket rounds, compact)" vertex="1">
+          <mxGeometry height="144" width="392" x="884" y="363" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" parent="c27" style="rounded=1;arcSize=20;fillColor=#ffffff;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="c27" style="rounded=1;arcSize=30;fillColor=#333333;strokeColor=none;fontColor=#ffffff;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" value="Semifinals" vertex="1">
+          <mxGeometry height="26" width="178" x="18" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="c27" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Championship" vertex="1">
+          <mxGeometry height="26" width="178" x="196" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" parent="c27" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-tabs&#xa;.tabs=${[{id:&quot;sf&quot;,label:&quot;Semifinals&quot;},{id:&quot;final&quot;,label:&quot;Championship&quot;}]}&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="1" style="swimlane;startSize=24;" value="wact-tabs — Expanded: tabs size to content" vertex="1">
+          <mxGeometry height="119" width="652" x="20" y="569" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="c31" style="rounded=1;arcSize=20;fillColor=#ffffff;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="30" width="330" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="c31" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="League" vertex="1">
+          <mxGeometry height="26" width="108.66666666666667" x="18" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" parent="c31" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Conference" vertex="1">
+          <mxGeometry height="26" width="108.66666666666667" x="126.66666666666667" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" parent="c31" style="rounded=1;arcSize=30;fillColor=#333333;strokeColor=none;fontColor=#ffffff;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" value="Division" vertex="1">
+          <mxGeometry height="26" width="108.66666666666667" x="235.33333333333334" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" parent="c31" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="On wide screens the bar does not stretch; it sits at the start of the content column." vertex="1">
+          <mxGeometry height="17" width="620" x="16" y="86" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

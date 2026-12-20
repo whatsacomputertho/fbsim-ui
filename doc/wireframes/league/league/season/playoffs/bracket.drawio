@@ -244,7 +244,7 @@
         <mxCell id="w80" parent="w73" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="2 Conferences · 2025 Season · Conference Finals — In Progress" vertex="1">
           <mxGeometry height="14" width="380" y="118" as="geometry" />
         </mxCell>
-        <mxCell id="w81" parent="w73" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="East Conference" vertex="1">
+        <mxCell id="w81" parent="w73" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=2;verticalAlign=middle;" value="East Conference" vertex="1">
           <mxGeometry height="30" width="360" x="10" y="146" as="geometry" />
         </mxCell>
         <mxCell id="w73_n8" parent="w73" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;" value="▾" vertex="1">
@@ -862,7 +862,7 @@
         <mxCell id="wbw80" parent="wbw73" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="2 Conferences · 2025 Season · Conference Finals — In Progress" vertex="1">
           <mxGeometry height="14" width="380" y="118" as="geometry" />
         </mxCell>
-        <mxCell id="wbw81" parent="wbw73" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="Winners Bracket" vertex="1">
+        <mxCell id="wbw81" parent="wbw73" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=2;verticalAlign=middle;" value="Winners Bracket" vertex="1">
           <mxGeometry height="30" width="360" x="10" y="146" as="geometry" />
         </mxCell>
         <mxCell id="wbw73_n9" parent="wbw73" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;" value="▾" vertex="1">
@@ -1144,7 +1144,7 @@
         <mxCell id="bmw80" parent="bmw73" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="2 Conferences · 2025 Season · Conference Finals — In Progress" vertex="1">
           <mxGeometry height="14" width="380" y="118" as="geometry" />
         </mxCell>
-        <mxCell id="bmw81" parent="bmw73" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="East Conference" vertex="1">
+        <mxCell id="bmw81" parent="bmw73" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=2;verticalAlign=middle;" value="East Conference" vertex="1">
           <mxGeometry height="30" width="360" x="10" y="146" as="geometry" />
         </mxCell>
         <mxCell id="bmw73_n8" parent="bmw73" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;" value="▾" vertex="1">

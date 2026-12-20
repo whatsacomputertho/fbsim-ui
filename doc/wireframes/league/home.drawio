@@ -58,9 +58,7 @@
         <mxCell id="d17" parent="d0" style="text;fontSize=10;fontColor=#bbbbbb;align=left;spacingLeft=6;verticalAlign=middle;" value="No file selected" vertex="1">
           <mxGeometry height="30" width="142" x="438" y="222" as="geometry" />
         </mxCell>
-        <mxCell id="d18" parent="d0" style="text;fontSize=22;fontColor=#cccccc;align=right;spacingRight=14;verticalAlign=bottom;" value="→" vertex="1">
-          <mxGeometry height="188" width="200" x="392" y="76" as="geometry" />
-        </mxCell>
+        <mxCell id="d18" parent="d0" style="text;fontSize=22;fontColor=#c4c4c4;align=center;verticalAlign=middle;" value="→" vertex="1"><mxGeometry x="538" y="210" width="40" height="40" as="geometry"/></mxCell>
         <mxCell id="d_rS" parent="d0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=16;" value="RECENT" vertex="1">
           <mxGeometry height="14" width="440" x="160" y="282" as="geometry" />
         </mxCell>
@@ -139,9 +137,7 @@
         <mxCell id="m12" parent="m0" style="text;fontSize=10;fontColor=#bbbbbb;align=left;spacingLeft=6;verticalAlign=middle;" value="No file selected" vertex="1">
           <mxGeometry height="30" width="140" x="62" y="364" as="geometry" />
         </mxCell>
-        <mxCell id="m13" parent="m0" style="text;fontSize=22;fontColor=#cccccc;align=right;spacingRight=14;verticalAlign=bottom;" value="→" vertex="1">
-          <mxGeometry height="152" width="288" x="16" y="252" as="geometry" />
-        </mxCell>
+        <mxCell id="m13" parent="m0" style="text;fontSize=22;fontColor=#c4c4c4;align=center;verticalAlign=middle;" value="→" vertex="1"><mxGeometry x="250" y="350" width="40" height="40" as="geometry"/></mxCell>
         <mxCell id="m_rS" parent="m0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=16;" value="RECENT" vertex="1">
           <mxGeometry height="14" width="320" y="420" as="geometry" />
         </mxCell>
@@ -259,9 +255,7 @@
         <mxCell id="rom12" parent="rom0" style="text;fontSize=10;fontColor=#bbbbbb;align=left;spacingLeft=6;verticalAlign=middle;" value="No file selected" vertex="1">
           <mxGeometry height="30" width="140" x="62" y="364" as="geometry" />
         </mxCell>
-        <mxCell id="rom13" parent="rom0" style="text;fontSize=22;fontColor=#cccccc;align=right;spacingRight=14;verticalAlign=bottom;" value="→" vertex="1">
-          <mxGeometry height="152" width="288" x="16" y="252" as="geometry" />
-        </mxCell>
+        <mxCell id="rom13" parent="rom0" style="text;fontSize=22;fontColor=#c4c4c4;align=center;verticalAlign=middle;" value="→" vertex="1"><mxGeometry x="250" y="350" width="40" height="40" as="geometry"/></mxCell>
         <mxCell id="rom_rS" parent="rom0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=16;" value="RECENT" vertex="1">
           <mxGeometry height="14" width="320" y="420" as="geometry" />
         </mxCell>
@@ -355,9 +349,7 @@
         <mxCell id="rodd17" parent="rodd0" style="text;fontSize=10;fontColor=#bbbbbb;align=left;spacingLeft=6;verticalAlign=middle;" value="No file selected" vertex="1">
           <mxGeometry height="30" width="142" x="438" y="222" as="geometry" />
         </mxCell>
-        <mxCell id="rodd18" parent="rodd0" style="text;fontSize=22;fontColor=#cccccc;align=right;spacingRight=14;verticalAlign=bottom;" value="→" vertex="1">
-          <mxGeometry height="188" width="200" x="392" y="76" as="geometry" />
-        </mxCell>
+        <mxCell id="rodd18" parent="rodd0" style="text;fontSize=22;fontColor=#c4c4c4;align=center;verticalAlign=middle;" value="→" vertex="1"><mxGeometry x="538" y="210" width="40" height="40" as="geometry"/></mxCell>
         <mxCell id="rodd_rS" parent="rodd0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=16;" value="RECENT" vertex="1">
           <mxGeometry height="14" width="440" x="160" y="282" as="geometry" />
         </mxCell>

@@ -823,7 +823,7 @@
         <mxCell id="w8s7_cpm_wl" parent="w8s7_cpm0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;" value="Weeks (3–9 for 4 teams)" vertex="1">
           <mxGeometry height="14" width="340" x="20" y="164" as="geometry" />
         </mxCell>
-        <mxCell id="w8s7_cpm_wi" parent="w8s7_cpm0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="9" vertex="1">
+        <mxCell id="w8s7_cpm_wi" parent="w8s7_cpm0" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=2;verticalAlign=middle;" value="9" vertex="1">
           <mxGeometry height="32" width="340" x="20" y="182" as="geometry" />
         </mxCell>
         <mxCell id="w8s7_cpm_poS" parent="w8s7_cpm0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=10;" value="PLAYOFF OPTIONS" vertex="1">
@@ -832,22 +832,22 @@
         <mxCell id="w8s7_cpm_ptl" parent="w8s7_cpm0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;" value="Playoff Teams" vertex="1">
           <mxGeometry height="14" width="340" x="20" y="250" as="geometry" />
         </mxCell>
-        <mxCell id="w8s7_cpm_pti" parent="w8s7_cpm0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="4" vertex="1">
+        <mxCell id="w8s7_cpm_pti" parent="w8s7_cpm0" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=2;verticalAlign=middle;" value="4" vertex="1">
           <mxGeometry height="32" width="340" x="20" y="268" as="geometry" />
         </mxCell>
         <mxCell id="w8s7_cpm_pnote" parent="w8s7_cpm0" style="text;fontSize=9;fontColor=#999999;align=left;spacingLeft=0;verticalAlign=middle;" value="Teams are seeded by record. Can be changed in Season Settings until the playoffs start." vertex="1">
           <mxGeometry height="14" width="340" x="20" y="304" as="geometry" />
         </mxCell>
-        <mxCell id="w8s7_cpm_advH" parent="w8s7_cpm0" style="fillColor=#e8e8e8;strokeColor=#cccccc;" value="" vertex="1">
+        <mxCell id="w8s7_cpm_advH" parent="w8s7_cpm0" style="fillColor=none;strokeColor=none;" value="" vertex="1">
           <mxGeometry height="36" width="380" y="336" as="geometry" />
         </mxCell>
-        <mxCell id="w8s7_cpm_advL" parent="w8s7_cpm0" style="text;fontSize=11;fontStyle=1;fontColor=#333333;align=left;spacingLeft=14;verticalAlign=middle;" value="ADVANCED OPTIONS" vertex="1">
+        <mxCell id="w8s7_cpm_advL" parent="w8s7_cpm0" style="text;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="Advanced options" vertex="1">
           <mxGeometry height="36" width="300" y="336" as="geometry" />
         </mxCell>
-        <mxCell id="w8s7_cpm_advI" parent="w8s7_cpm0" style="text;fontSize=11;fontColor=#555555;align=right;spacingRight=14;verticalAlign=middle;" value="▼" vertex="1">
+        <mxCell id="w8s7_cpm_advI" parent="w8s7_cpm0" style="text;fontSize=8;fontColor=#333333;align=right;spacingRight=14;verticalAlign=middle;" value="▼" vertex="1">
           <mxGeometry height="36" width="80" x="300" y="336" as="geometry" />
         </mxCell>
-        <mxCell id="w8s7_cpm_advC" parent="w8s7_cpm0" style="fillColor=#fafafa;strokeColor=#cccccc;" value="" vertex="1">
+        <mxCell id="w8s7_cpm_advC" parent="w8s7_cpm0" style="fillColor=none;strokeColor=none;" value="" vertex="1">
           <mxGeometry height="110" width="380" y="372" as="geometry" />
         </mxCell>
         <mxCell id="w8s7_cpm_shl" parent="w8s7_cpm0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;" value="Shift" vertex="1">
@@ -856,10 +856,10 @@
         <mxCell id="w8s7_cpm_sl" parent="w8s7_cpm0" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;" value="Seed (optional)" vertex="1">
           <mxGeometry height="14" width="165" x="195" y="384" as="geometry" />
         </mxCell>
-        <mxCell id="w8s7_cpm_shi" parent="w8s7_cpm0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="0" vertex="1">
+        <mxCell id="w8s7_cpm_shi" parent="w8s7_cpm0" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=2;verticalAlign=middle;" value="0" vertex="1">
           <mxGeometry height="32" width="165" x="20" y="402" as="geometry" />
         </mxCell>
-        <mxCell id="w8s7_cpm_si" parent="w8s7_cpm0" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=11;fontColor=#aaaaaa;align=left;spacingLeft=10;verticalAlign=middle;" value="Random" vertex="1">
+        <mxCell id="w8s7_cpm_si" parent="w8s7_cpm0" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=11;fontColor=#aaaaaa;align=left;spacingLeft=2;verticalAlign=middle;" value="Random" vertex="1">
           <mxGeometry height="32" width="165" x="195" y="402" as="geometry" />
         </mxCell>
         <mxCell id="w8s7_cpm_pcb" parent="w8s7_cpm0" style="rounded=1;fillColor=#ffffff;strokeColor=#888888;fontSize=12;fontColor=#333333;align=center;verticalAlign=middle;" value="✓" vertex="1">

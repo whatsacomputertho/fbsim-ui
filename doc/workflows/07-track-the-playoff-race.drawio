@@ -523,7 +523,7 @@
         <mxCell id="w7s3_w143" parent="w7s3_w136" style="text;fontSize=10;fontColor=#888888;align=left;spacingLeft=10;" value="Top 2 teams per conference make the playoffs · 8 weeks remaining" vertex="1">
           <mxGeometry height="14" width="380" y="118" as="geometry" />
         </mxCell>
-        <mxCell id="w7s3_w144" parent="w7s3_w136" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="East Conference" vertex="1">
+        <mxCell id="w7s3_w144" parent="w7s3_w136" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=2;verticalAlign=middle;" value="East Conference" vertex="1">
           <mxGeometry height="30" width="360" x="10" y="146" as="geometry" />
         </mxCell>
         <mxCell id="w7s3_w136_n15" parent="w7s3_w136" style="text;fontSize=11;fontColor=#555555;align=center;verticalAlign=middle;" value="▾" vertex="1">

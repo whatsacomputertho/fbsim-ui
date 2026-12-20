@@ -58,9 +58,7 @@
         <mxCell id="w17s1_m12" parent="w17s1_m0" style="text;fontSize=10;fontColor=#bbbbbb;align=left;spacingLeft=6;verticalAlign=middle;" value="No file selected" vertex="1">
           <mxGeometry height="30" width="140" x="62" y="364" as="geometry" />
         </mxCell>
-        <mxCell id="w17s1_m13" parent="w17s1_m0" style="text;fontSize=22;fontColor=#cccccc;align=right;spacingRight=14;verticalAlign=bottom;" value="→" vertex="1">
-          <mxGeometry height="152" width="288" x="16" y="252" as="geometry" />
-        </mxCell>
+        <mxCell id="w17s1_m13" parent="w17s1_m0" style="text;fontSize=22;fontColor=#c4c4c4;align=center;verticalAlign=middle;" value="→" vertex="1"><mxGeometry x="250" y="350" width="40" height="40" as="geometry"/></mxCell>
         <mxCell id="w17s1_m_rS" parent="w17s1_m0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=16;" value="RECENT" vertex="1">
           <mxGeometry height="14" width="320" y="420" as="geometry" />
         </mxCell>
@@ -151,9 +149,7 @@
         <mxCell id="w17s2_rom12" parent="w17s2_rom0" style="text;fontSize=10;fontColor=#bbbbbb;align=left;spacingLeft=6;verticalAlign=middle;" value="No file selected" vertex="1">
           <mxGeometry height="30" width="140" x="62" y="364" as="geometry" />
         </mxCell>
-        <mxCell id="w17s2_rom13" parent="w17s2_rom0" style="text;fontSize=22;fontColor=#cccccc;align=right;spacingRight=14;verticalAlign=bottom;" value="→" vertex="1">
-          <mxGeometry height="152" width="288" x="16" y="252" as="geometry" />
-        </mxCell>
+        <mxCell id="w17s2_rom13" parent="w17s2_rom0" style="text;fontSize=22;fontColor=#c4c4c4;align=center;verticalAlign=middle;" value="→" vertex="1"><mxGeometry x="250" y="350" width="40" height="40" as="geometry"/></mxCell>
         <mxCell id="w17s2_rom_rS" parent="w17s2_rom0" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=16;" value="RECENT" vertex="1">
           <mxGeometry height="14" width="320" y="420" as="geometry" />
         </mxCell>

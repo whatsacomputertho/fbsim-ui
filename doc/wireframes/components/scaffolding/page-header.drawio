@@ -1,0 +1,166 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="cmpwactpageheader" name="wact-page-header">
+    <mxGraphModel dx="1373" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" parent="1" style="text;fontSize=20;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;" value="wact-page-header   ·   Layer 2 — Scaffolding" vertex="1">
+          <mxGeometry height="30" width="1200" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" parent="1" style="text;fontSize=11;fontColor=#555555;align=left;verticalAlign=top;" value="Purpose: Breadcrumb trail, the page h1, a subtitle line, and an actions slot at the top right for the ⋯ menu or a Save button. Breadcrumbs are wact-breadcrumb children written like links&#xa;(&lt;wact-breadcrumb href=&quot;/league/seasons&quot;&gt;Seasons&lt;/wact-breadcrumb&gt;); the last one has no href and is the current page. The header wraps them in &lt;nav aria-label=&quot;Breadcrumb&quot;&gt; with list&#xa;semantics (each wact-breadcrumb is a list item that renders an &lt;a&gt; and its separator), collapses the middle ones to &quot;…&quot; when the trail is too long, and turns a crumb activation into&#xa;wact-navigate { route: href } instead of following the link.&#xa;API sketch: attrs: heading, subheading; slots: default (wact-breadcrumb children), actions; emits wact-navigate&#xa;Used by: Every view" vertex="1">
+          <mxGeometry height="96" width="1200" x="20" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" parent="1" style="text;fontSize=10;fontStyle=2;fontColor=#888888;align=left;verticalAlign=top;" value="Frames show the component on its own, at real size, in each state. Blue outline = keyboard focus. Red = error. The grey box under each specimen is its markup; the text under that notes behavior and accessibility." vertex="1">
+          <mxGeometry height="16" width="1200" x="20" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="swimlane;startSize=24;" value="wact-page-header — Breadcrumb, title, subtitle" vertex="1">
+          <mxGeometry height="351" width="392" x="20" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="c1" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="← Seasons / 2025 / Teams" vertex="1">
+          <mxGeometry height="14" width="310" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="c1" style="text;fontSize=18;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025 Season" vertex="1">
+          <mxGeometry height="26" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="c1" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Regular Season · Week 8 of 9" vertex="1">
+          <mxGeometry height="14" width="310" x="16" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-page-header heading=&quot;2025 Season&quot;&#xa;subheading=&quot;Regular Season · Week 8 of 9&quot;&gt;&#xa;&lt;wact-breadcrumb&#xa;href=&quot;/league/seasons&quot;&gt;Seasons&lt;/wact-breadcrumb&gt;&#xa;&lt;wact-breadcrumb&#xa;href=&quot;/league/seasons/2025&quot;&gt;2025&lt;/wact-breadcrumb&gt;&#xa;&lt;wact-breadcrumb&gt;Teams&lt;/wact-breadcrumb&gt;&#xa;&lt;/wact-page-header&gt;" vertex="1">
+          <mxGeometry height="116" width="360" x="16" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" parent="c1" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Breadcrumbs are wact-breadcrumb children in the default slot,&#xa;written like links. The header wraps them in &lt;nav&#xa;aria-label=&quot;Breadcrumb&quot;&gt; with list semantics: each&#xa;wact-breadcrumb is a list item (role=&quot;listitem&quot;) that renders an&#xa;&lt;a&gt; for its href and draws the / separator. The last one has no&#xa;href, so it is plain text with aria-current=&quot;page&quot;. The ← goes&#xa;to the parent crumb. The heading is the page's only h1." vertex="1">
+          <mxGeometry height="95" width="360" x="16" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="swimlane;startSize=24;" value="wact-page-header — With season menu action" vertex="1">
+          <mxGeometry height="286" width="392" x="452" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="c5" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="← Seasons / 2025 / Schedule / Week 8" vertex="1">
+          <mxGeometry height="14" width="310" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="c5" style="text;fontSize=18;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Week 8" vertex="1">
+          <mxGeometry height="26" width="310" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="c5" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025 Season · Regular Season · In Progress" vertex="1">
+          <mxGeometry height="14" width="310" x="16" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="c5" style="rounded=1;arcSize=14;fillColor=#ffffff;strokeColor=#bbbbbb;fontColor=#333333;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" value="⋯" vertex="1">
+          <mxGeometry height="28" width="36" x="340" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" parent="c5" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-page-header heading=&quot;Week 8&quot; subheading=&quot;…&quot;&gt;&#xa;&lt;wact-breadcrumb&#xa;href=&quot;/league/seasons&quot;&gt;Seasons&lt;/wact-breadcrumb&gt; …&#xa;&lt;wact-breadcrumb&gt;Week 8&lt;/wact-breadcrumb&gt;&#xa;&lt;wact-season-menu slot=&quot;actions&quot;&#xa;phase=&quot;regular-season&quot;&gt;&lt;/wact-season-menu&gt;&#xa;&lt;/wact-page-header&gt;" vertex="1">
+          <mxGeometry height="103" width="360" x="16" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" parent="c5" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The actions slot sits top-right, aligned with the title.&#xa;Breadcrumbs go in the default slot, so only the actions need a&#xa;slot attribute." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="227" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="swimlane;startSize=24;" value="wact-page-header — With Save action" vertex="1">
+          <mxGeometry height="195" width="392" x="884" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="c10" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="" vertex="1">
+          <mxGeometry height="14" width="310" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="c10" style="text;fontSize=18;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Dynasty League" vertex="1">
+          <mxGeometry height="26" width="310" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="c10" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="4 teams · 4 seasons" vertex="1">
+          <mxGeometry height="14" width="310" x="16" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="c10" style="rounded=1;arcSize=12;fillColor=#333333;strokeColor=none;fontColor=#ffffff;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="Save" vertex="1">
+          <mxGeometry height="30" width="64" x="312" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" parent="c10" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-button slot=&quot;actions&quot;&gt;Save&lt;/wact-button&gt;" vertex="1">
+          <mxGeometry height="25" width="360" x="16" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" parent="c10" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="League dashboard when file export is available. With no&#xa;wact-breadcrumb children the trail is not rendered." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="149" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="1" style="swimlane;startSize=24;" value="wact-page-header — With edit action" vertex="1">
+          <mxGeometry height="174" width="392" x="20" y="581" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="c15" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="← Seasons / 2025 / Conferences / East" vertex="1">
+          <mxGeometry height="14" width="310" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="c15" style="text;fontSize=18;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="East Conference" vertex="1">
+          <mxGeometry height="26" width="310" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="c15" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2 Divisions · 4 Teams · 2025 Season · Pre-Season" vertex="1">
+          <mxGeometry height="14" width="310" x="16" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="c15" style="rounded=1;arcSize=14;fillColor=#ffffff;strokeColor=#bbbbbb;fontColor=#333333;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" value="✎" vertex="1">
+          <mxGeometry height="28" width="36" x="340" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" parent="c15" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-button slot=&quot;actions&quot; variant=&quot;icon&quot; label=&quot;Edit&#xa;East Conference&quot;&gt;✎&lt;/wact-button&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="1" style="swimlane;startSize=24;" value="wact-page-header — Long title wraps (compact)" vertex="1">
+          <mxGeometry height="197" width="392" x="452" y="581" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="c20" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="← Seasons / 2025 / Teams / The Extraordinarily Long…" vertex="1">
+          <mxGeometry height="14" width="310" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="c20" style="text;fontSize=18;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="The Extraordinarily Long&#xa;Team Name Club" vertex="1">
+          <mxGeometry height="48" width="310" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="c20" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="CHI · 6-2-0 · 1st in North Division" vertex="1">
+          <mxGeometry height="14" width="310" x="16" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="c20" style="rounded=1;arcSize=14;fillColor=#ffffff;strokeColor=#bbbbbb;fontColor=#333333;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" value="⋯" vertex="1">
+          <mxGeometry height="28" width="36" x="340" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" parent="c20" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The title wraps; when the trail is too long the header hides the&#xa;middle wact-breadcrumb items behind &quot;…&quot; (the full trail stays in&#xa;its title attribute)." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="1" style="swimlane;startSize=24;" value="wact-page-header — No subtitle" vertex="1">
+          <mxGeometry height="197" width="392" x="884" y="581" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="c25" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="← Dashboard / Teams" vertex="1">
+          <mxGeometry height="14" width="310" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" parent="c25" style="text;fontSize=18;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams" vertex="1">
+          <mxGeometry height="26" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" parent="c25" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-page-header heading=&quot;Teams&quot;&gt;&#xa;&lt;wact-breadcrumb&#xa;href=&quot;/league&quot;&gt;Dashboard&lt;/wact-breadcrumb&gt;&#xa;&lt;wact-breadcrumb&gt;Teams&lt;/wact-breadcrumb&gt;&#xa;&lt;/wact-page-header&gt;" vertex="1">
+          <mxGeometry height="77" width="360" x="16" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" parent="1" style="swimlane;startSize=24;" value="wact-page-header — Expanded" vertex="1">
+          <mxGeometry height="149" width="652" x="20" y="818" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="c28" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="← Seasons / 2025 / Playoffs" vertex="1">
+          <mxGeometry height="14" width="570" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="c28" style="text;fontSize=18;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Playoff Bracket" vertex="1">
+          <mxGeometry height="26" width="570" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="c28" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2 Conferences · 2025 Season · Conference Finals — In Progress" vertex="1">
+          <mxGeometry height="14" width="570" x="16" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="c28" style="rounded=1;arcSize=14;fillColor=#ffffff;strokeColor=#bbbbbb;fontColor=#333333;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" value="⋯" vertex="1">
+          <mxGeometry height="28" width="36" x="600" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" parent="c28" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Same layout in the content column; type scale grows at 1024 px." vertex="1">
+          <mxGeometry height="17" width="620" x="16" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="1" style="swimlane;startSize=24;" value="wact-page-header — Action focused" vertex="1">
+          <mxGeometry height="188" width="392" x="712" y="818" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" parent="c33" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="← Seasons / 2025" vertex="1">
+          <mxGeometry height="14" width="310" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" parent="c33" style="text;fontSize=18;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025 Season" vertex="1">
+          <mxGeometry height="26" width="310" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" parent="c33" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Playoffs" vertex="1">
+          <mxGeometry height="14" width="310" x="16" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="c33" style="rounded=1;arcSize=14;fillColor=#ffffff;strokeColor=#bbbbbb;fontColor=#333333;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" value="⋯" vertex="1">
+          <mxGeometry height="28" width="36" x="340" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" parent="c33" style="rounded=1;arcSize=12;fillColor=none;strokeColor=#4a90d9;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="34" width="42" x="337" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" parent="c33" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Tab order: breadcrumb links, then the actions. Activating a&#xa;crumb link (click or Enter) is cancelled and becomes&#xa;wact-navigate { route: href }, so the league sim never touches&#xa;the URL." vertex="1">
+          <mxGeometry height="56" width="360" x="16" y="116" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

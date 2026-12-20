@@ -31,7 +31,7 @@
         <mxCell id="w9" parent="w1" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Conference Name" vertex="1">
           <mxGeometry height="14" width="360" x="10" y="168" as="geometry" />
         </mxCell>
-        <mxCell id="w10" parent="w1" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="East Conference" vertex="1">
+        <mxCell id="w10" parent="w1" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=2;verticalAlign=middle;" value="East Conference" vertex="1">
           <mxGeometry height="32" width="360" x="10" y="186" as="geometry" />
         </mxCell>
         <mxCell id="w11" parent="w1" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=0;verticalAlign=middle;" value="DIVISIONS" vertex="1">
@@ -43,7 +43,7 @@
         <mxCell id="w13" parent="w1" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Division 1" vertex="1">
           <mxGeometry height="14" width="324" x="10" y="270" as="geometry" />
         </mxCell>
-        <mxCell id="w14" parent="w1" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="North Division" vertex="1">
+        <mxCell id="w14" parent="w1" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=2;verticalAlign=middle;" value="North Division" vertex="1">
           <mxGeometry height="32" width="324" x="10" y="288" as="geometry" />
         </mxCell>
         <mxCell id="w15" parent="w1" style="text;fontSize=12;fontColor=#888888;align=center;verticalAlign=middle;opacity=40;" value="✕" vertex="1">
@@ -52,7 +52,7 @@
         <mxCell id="w16" parent="w1" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Division 2" vertex="1">
           <mxGeometry height="14" width="324" x="10" y="336" as="geometry" />
         </mxCell>
-        <mxCell id="w17" parent="w1" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="South Division" vertex="1">
+        <mxCell id="w17" parent="w1" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=2;verticalAlign=middle;" value="South Division" vertex="1">
           <mxGeometry height="32" width="324" x="10" y="354" as="geometry" />
         </mxCell>
         <mxCell id="w18" parent="w1" style="text;fontSize=12;fontColor=#888888;align=center;verticalAlign=middle;opacity=40;" value="✕" vertex="1">
@@ -100,7 +100,7 @@
         <mxCell id="w32" parent="w22" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Conference Name" vertex="1">
           <mxGeometry height="14" width="440" x="170" y="130" as="geometry" />
         </mxCell>
-        <mxCell id="w33" parent="w22" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="East Conference" vertex="1">
+        <mxCell id="w33" parent="w22" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=2;verticalAlign=middle;" value="East Conference" vertex="1">
           <mxGeometry height="32" width="440" x="170" y="148" as="geometry" />
         </mxCell>
         <mxCell id="w34" parent="w22" style="text;fontSize=10;fontStyle=1;fontColor=#888888;align=left;spacingLeft=0;verticalAlign=middle;" value="DIVISIONS" vertex="1">
@@ -112,7 +112,7 @@
         <mxCell id="w36" parent="w22" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Division 1" vertex="1">
           <mxGeometry height="14" width="404" x="170" y="232" as="geometry" />
         </mxCell>
-        <mxCell id="w37" parent="w22" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="North Division" vertex="1">
+        <mxCell id="w37" parent="w22" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=2;verticalAlign=middle;" value="North Division" vertex="1">
           <mxGeometry height="32" width="404" x="170" y="250" as="geometry" />
         </mxCell>
         <mxCell id="w38" parent="w22" style="text;fontSize=12;fontColor=#888888;align=center;verticalAlign=middle;opacity=40;" value="✕" vertex="1">
@@ -121,7 +121,7 @@
         <mxCell id="w39" parent="w22" style="text;fontSize=11;fontColor=#444444;align=left;spacingLeft=0;verticalAlign=middle;" value="Division 2" vertex="1">
           <mxGeometry height="14" width="404" x="170" y="298" as="geometry" />
         </mxCell>
-        <mxCell id="w40" parent="w22" style="rounded=1;fillColor=#ffffff;strokeColor=#bbbbbb;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=10;verticalAlign=middle;" value="South Division" vertex="1">
+        <mxCell id="w40" parent="w22" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeWidth=2;strokeColor=#999999;fontSize=12;fontStyle=1;fontColor=#333333;align=left;spacingLeft=2;verticalAlign=middle;" value="South Division" vertex="1">
           <mxGeometry height="32" width="404" x="170" y="316" as="geometry" />
         </mxCell>
         <mxCell id="w41" parent="w22" style="text;fontSize=12;fontColor=#888888;align=center;verticalAlign=middle;opacity=40;" value="✕" vertex="1">
