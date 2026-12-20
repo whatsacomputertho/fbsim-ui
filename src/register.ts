@@ -1,5 +1,6 @@
 import { WACTIcon } from './components/wact-icon.js';
 import { WACTButton } from './components/wact-button.js';
+import { WACTAccordion } from './components/wact-accordion.js';
 import { WACTNav } from './components/wact-nav.js';
 import { WACTTeamSelect } from './components/wact-team-select.js';
 import { WACTMatchupSelect } from './components/wact-matchup-select.js';
@@ -18,6 +19,7 @@ import { WACTGameSim } from './components/wact-game-sim.js';
 const components = [
   WACTIcon,
   WACTButton,
+  WACTAccordion,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
