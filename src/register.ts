@@ -6,6 +6,7 @@ import { WACTCheckbox } from './components/wact-checkbox.js';
 import { WACTDialog } from './components/wact-dialog.js';
 import { WACTEmptyState } from './components/wact-empty-state.js';
 import { WACTNumberField } from './components/wact-number-field.js';
+import { WACTRatingField } from './components/wact-rating-field.js';
 import { WACTNav } from './components/wact-nav.js';
 import { WACTTeamSelect } from './components/wact-team-select.js';
 import { WACTMatchupSelect } from './components/wact-matchup-select.js';
@@ -30,6 +31,7 @@ const components = [
   WACTDialog,
   WACTEmptyState,
   WACTNumberField,
+  WACTRatingField,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,

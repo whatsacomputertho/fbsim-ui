@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-rating-field</title>
+    <style>
+      body {
+        margin: auto;
+        background-color: #e0e0e0;
+        font-family: sans-serif;
+        color: #333;
+      }
+      a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        a { color: #7b9ef5; }
+      }
+      .demo-wrapper {
+        padding: 2em;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+        margin-bottom: 1.5em;
+      }
+      .column {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .column h3 {
+        margin: 0 0 4px;
+        font-size: 0.9em;
+      }
+      code {
+        font-size: 0.85em;
+        background-color: rgba(0, 0, 0, 0.08);
+        padding: 0.1em 0.4em;
+        border-radius: 3px;
+      }
+      @media (prefers-color-scheme: dark) {
+        code { background-color: rgba(255, 255, 255, 0.12); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-rating-field</h1>
+      <p>
+        A <code>wact-number-field</code> for team skills (0&ndash;100 by default) on one row,
+        with an optional <code>indicator</code>: <code>bar</code>, <code>grade</code> or
+        <code>both</code>. The indicator follows the input as you type and is empty while the
+        value is invalid.
+      </p>
+      <p id="event-log" role="status">Change a rating to see its <code>field-change</code> event.</p>
+
+      <h2>Indicators</h2>
+      <div class="grid">
+        <div class="column">
+          <h3><code>indicator="bar"</code></h3>
+          <wact-rating-field name="passing" label="Passing" value="78" indicator="bar"></wact-rating-field>
+        </div>
+        <div class="column">
+          <h3><code>indicator="grade"</code></h3>
+          <wact-rating-field name="passing" label="Passing" value="78" indicator="grade"></wact-rating-field>
+        </div>
+        <div class="column">
+          <h3><code>indicator="both"</code></h3>
+          <wact-rating-field name="passing" label="Passing" value="78" indicator="both"></wact-rating-field>
+        </div>
+      </div>
+
+      <h2>Every band</h2>
+      <div class="grid" id="bands"></div>
+
+      <h2>Focus, value changing</h2>
+      <p>Type in the field or use the arrow keys: the bar and letter follow each keystroke.</p>
+      <div class="grid">
+        <div class="column">
+          <wact-rating-field name="riskTaking" label="Risk Taking" value="45" indicator="both"></wact-rating-field>
+        </div>
+      </div>
+
+      <h2>Out of range</h2>
+      <div class="grid">
+        <div class="column">
+          <wact-rating-field class="out-of-range" name="riskTaking" label="Risk Taking" value="140" indicator="both"></wact-rating-field>
+          <wact-rating-field class="out-of-range" name="runPass" label="Run/Pass" value="140" indicator="both"></wact-rating-field>
+        </div>
+      </div>
+
+      <h2>Readonly and disabled</h2>
+      <div class="grid">
+        <div class="column">
+          <h3>Readonly</h3>
+          <wact-rating-field label="Passing" value="78" indicator="bar" readonly></wact-rating-field>
+          <wact-rating-field label="Passing" value="78" indicator="grade" readonly></wact-rating-field>
+          <wact-rating-field label="Passing" value="78" indicator="both" readonly></wact-rating-field>
+        </div>
+        <div class="column">
+          <h3>Disabled</h3>
+          <wact-rating-field label="Passing" value="78" indicator="bar" disabled></wact-rating-field>
+          <wact-rating-field label="Passing" value="78" indicator="both" disabled></wact-rating-field>
+        </div>
+      </div>
+
+      <h2>Custom bands</h2>
+      <p>A 90/80/70/60 scale set through the <code>bands</code> property: 78 becomes a C.</p>
+      <div class="grid">
+        <div class="column">
+          <wact-rating-field id="custom-bands" name="passing" label="Passing" value="78" indicator="both"></wact-rating-field>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/demo/wact-rating-field.ts"></script>
+  </body>
+</html>

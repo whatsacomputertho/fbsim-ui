@@ -89,8 +89,17 @@ template.innerHTML = `
       color: var(--wact-comp-number-field-hint-color);
     }
 
+    /* The input, and anything a subclass places after it on the same row. */
+    #input-row {
+      display: flex;
+      align-items: center;
+      gap: var(--wact-comp-number-field-label-gap);
+    }
+
     #input {
       display: block;
+      flex: 1;
+      min-width: 0;
       box-sizing: border-box;
       width: 100%;
       height: var(--wact-comp-number-field-input-height);
@@ -164,13 +173,15 @@ template.innerHTML = `
       display: none !important;
     }
   </style>
-  <div id="field">
-    <div id="label-row">
+  <div id="field" part="field">
+    <div id="label-row" part="label-row">
       <label id="label" for="input" part="label"></label>
       <span id="hint" part="hint" hidden></span>
     </div>
-    <input id="input" part="input" type="text" inputmode="numeric" role="spinbutton"
-      autocomplete="off" spellcheck="false" aria-describedby="hint help error">
+    <div id="input-row" part="input-row">
+      <input id="input" part="input" type="text" inputmode="numeric" role="spinbutton"
+        autocomplete="off" spellcheck="false" aria-describedby="hint help error">
+    </div>
     <div id="help" part="help" hidden></div>
     <div id="error" part="error" hidden></div>
   </div>
@@ -205,7 +216,8 @@ export type NumberFieldValidator = (value: number | null) => string | null | und
  * names it; the hint, help and error describe it. `readonly` keeps it focusable but stops edits.
  */
 export class WACTNumberField extends HTMLElement {
-  static readonly tagName = 'wact-number-field' as const;
+  // Typed as string so wact-rating-field can extend this class with its own tag.
+  static readonly tagName: string = 'wact-number-field';
   static readonly formAssociated = true;
 
   readonly root: ShadowRoot;
@@ -394,11 +406,17 @@ export class WACTNumberField extends HTMLElement {
     return Number.isFinite(value) ? value : null;
   }
 
-  private get input(): HTMLInputElement {
+  /**
+   * Called after the value, range or state changes, for subclasses that show something derived
+   * from them (e.g. wact-rating-field's indicator).
+   */
+  protected refresh(): void {}
+
+  protected get input(): HTMLInputElement {
     return this.root.getElementById('input') as HTMLInputElement;
   }
 
-  private get isDisabled(): boolean {
+  protected get isDisabled(): boolean {
     return this.disabled || this._formDisabled;
   }
 
@@ -584,6 +602,7 @@ export class WACTNumberField extends HTMLElement {
   }
 
   private syncForm(): void {
+    if (this._initialized) this.refresh();
     if (!this._internals) return;
     const text = this.input.value.trim();
     this._internals.setFormValue(text === '' ? null : text);
@@ -637,6 +656,7 @@ export class WACTNumberField extends HTMLElement {
     this.syncValue();
     this.syncRange();
     this.syncState();
+    this.refresh();
 
     if (!this._readyPromise) {
       this._readyPromise = new Promise((r) => (this._resolveReady = r));

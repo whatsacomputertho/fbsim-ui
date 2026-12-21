@@ -5,6 +5,8 @@ export {
   WACTDialog,
   WACTEmptyState,
   WACTNumberField,
+  WACTRatingField,
+  DEFAULT_RATING_BANDS,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
@@ -27,6 +29,7 @@ export type {
   NumberFieldChangeDetail,
   NumberFieldValidator,
 } from './components/wact-number-field.js';
+export type { RatingBand, RatingIndicator } from './components/wact-rating-field.js';
 
 export type {
   SimService,

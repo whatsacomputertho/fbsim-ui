@@ -30,6 +30,7 @@ const REF_COLOR_CSS = `
   --wact-ref-palette-primary99: #ffffff;
 
   /* Neutral family (pure grays) */
+  --wact-ref-palette-neutral12:  #1f1f1f;
   --wact-ref-palette-neutral16:  #282828;
   --wact-ref-palette-neutral20:  #333333;
   --wact-ref-palette-neutral22:  #383838;
@@ -58,6 +59,18 @@ const REF_COLOR_CSS = `
   --wact-ref-palette-tertiary36: #b8860b;
   --wact-ref-palette-tertiary40: #c5a200;
   --wact-ref-palette-tertiary82: #ffd700;
+
+  /* Grade family (rating bands, F to A: red, orange, amber, lime, green) */
+  --wact-ref-palette-green40:  #2e7d32;
+  --wact-ref-palette-green70:  #66bb6a;
+  --wact-ref-palette-lime65:   #7cb342;
+  --wact-ref-palette-lime78:   #9ccc65;
+  --wact-ref-palette-amber70:  #f9a825;
+  --wact-ref-palette-amber80:  #ffca28;
+  --wact-ref-palette-orange55: #ef6c00;
+  --wact-ref-palette-orange72: #ffa726;
+  --wact-ref-palette-red45:    #c62828;
+  --wact-ref-palette-red62:    #ef5350;
 
   /* Field family (green turf & on-field elements) */
   --wact-ref-palette-field40:      #2d7a2d;
@@ -177,6 +190,18 @@ const SYS_COLOR_CSS = `
 
   /* Transparent */
   --wact-sys-color-transparent:                    var(--wact-ref-palette-transparent0);
+
+  /* Grade bands (rating fields). Text on each meets 4.5:1. */
+  --wact-sys-color-grade-a:                        var(--wact-ref-palette-green40);
+  --wact-sys-color-grade-b:                        var(--wact-ref-palette-lime65);
+  --wact-sys-color-grade-c:                        var(--wact-ref-palette-amber70);
+  --wact-sys-color-grade-d:                        var(--wact-ref-palette-orange55);
+  --wact-sys-color-grade-f:                        var(--wact-ref-palette-red45);
+  --wact-sys-color-on-grade-a:                     var(--wact-ref-palette-neutral100);
+  --wact-sys-color-on-grade-b:                     var(--wact-ref-palette-neutral12);
+  --wact-sys-color-on-grade-c:                     var(--wact-ref-palette-neutral12);
+  --wact-sys-color-on-grade-d:                     var(--wact-ref-palette-neutral12);
+  --wact-sys-color-on-grade-f:                     var(--wact-ref-palette-neutral100);
 }
 
 /* ── Dark mode ─────────────────────────────────────────────────────────────── */
@@ -218,6 +243,14 @@ const SYS_COLOR_CSS = `
     --wact-sys-color-feedback:                       var(--wact-ref-palette-neutral16);
     --wact-sys-color-feedback-progress:              var(--wact-ref-palette-neutral22);
     --wact-sys-color-tooltip-container:              var(--wact-ref-palette-neutral20);
+    /* Lighter bands on dark surfaces, all with dark text. */
+    --wact-sys-color-grade-a:                        var(--wact-ref-palette-green70);
+    --wact-sys-color-grade-b:                        var(--wact-ref-palette-lime78);
+    --wact-sys-color-grade-c:                        var(--wact-ref-palette-amber80);
+    --wact-sys-color-grade-d:                        var(--wact-ref-palette-orange72);
+    --wact-sys-color-grade-f:                        var(--wact-ref-palette-red62);
+    --wact-sys-color-on-grade-a:                     var(--wact-ref-palette-neutral12);
+    --wact-sys-color-on-grade-f:                     var(--wact-ref-palette-neutral12);
   }
 }
 

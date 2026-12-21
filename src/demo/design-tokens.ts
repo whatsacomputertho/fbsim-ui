@@ -406,6 +406,7 @@ template.innerHTML = `
 
       <p class="dt-family-title">Neutral (pure grays)</p>
       <div class="dt-swatch-strip">
+        <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-neutral12)"></div><div class="dt-swatch-name">neutral12</div></div>
         <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-neutral16)"></div><div class="dt-swatch-name">neutral16</div></div>
         <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-neutral20)"></div><div class="dt-swatch-name">neutral20</div></div>
         <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-neutral22)"></div><div class="dt-swatch-name">neutral22</div></div>
@@ -437,6 +438,20 @@ template.innerHTML = `
         <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-tertiary36)"></div><div class="dt-swatch-name">tertiary36</div></div>
         <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-tertiary40)"></div><div class="dt-swatch-name">tertiary40</div></div>
         <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-tertiary82)"></div><div class="dt-swatch-name">tertiary82</div></div>
+      </div>
+
+      <p class="dt-family-title">Grade (rating bands)</p>
+      <div class="dt-swatch-strip">
+        <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-green40)"></div><div class="dt-swatch-name">green40</div></div>
+        <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-green70)"></div><div class="dt-swatch-name">green70</div></div>
+        <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-lime65)"></div><div class="dt-swatch-name">lime65</div></div>
+        <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-lime78)"></div><div class="dt-swatch-name">lime78</div></div>
+        <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-amber70)"></div><div class="dt-swatch-name">amber70</div></div>
+        <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-amber80)"></div><div class="dt-swatch-name">amber80</div></div>
+        <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-orange55)"></div><div class="dt-swatch-name">orange55</div></div>
+        <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-orange72)"></div><div class="dt-swatch-name">orange72</div></div>
+        <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-red45)"></div><div class="dt-swatch-name">red45</div></div>
+        <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-red62)"></div><div class="dt-swatch-name">red62</div></div>
       </div>
 
       <p class="dt-family-title">Field</p>
@@ -519,6 +534,23 @@ template.innerHTML = `
             <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-tertiary)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-tertiary</div></div></div>
             <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-tertiary-status)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-tertiary-status</div></div></div>
             <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-on-tertiary)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-on-tertiary</div></div></div>
+          </div>
+        </div>
+
+        <!-- Grade -->
+        <div>
+          <p class="dt-color-group-title">Grade</p>
+          <div class="dt-color-role-list">
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-grade-a)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-grade-a</div></div></div>
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-on-grade-a)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-on-grade-a</div></div></div>
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-grade-b)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-grade-b</div></div></div>
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-on-grade-b)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-on-grade-b</div></div></div>
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-grade-c)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-grade-c</div></div></div>
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-on-grade-c)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-on-grade-c</div></div></div>
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-grade-d)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-grade-d</div></div></div>
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-on-grade-d)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-on-grade-d</div></div></div>
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-grade-f)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-grade-f</div></div></div>
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-on-grade-f)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-on-grade-f</div></div></div>
           </div>
         </div>
 
