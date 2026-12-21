@@ -4,6 +4,7 @@ export {
   WACTCheckbox,
   WACTDialog,
   WACTEmptyState,
+  WACTNumberField,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
@@ -22,6 +23,10 @@ export {
 export type { AccordionToggleDetail } from './components/wact-accordion.js';
 export type { CardFileSelectDetail } from './components/wact-card.js';
 export type { CheckboxFieldChangeDetail, CheckboxValidator } from './components/wact-checkbox.js';
+export type {
+  NumberFieldChangeDetail,
+  NumberFieldValidator,
+} from './components/wact-number-field.js';
 
 export type {
   SimService,
