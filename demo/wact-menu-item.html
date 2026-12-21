@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-menu-item</title>
+    <style>
+      body {
+        margin: auto;
+        background-color: #e0e0e0;
+        font-family: sans-serif;
+        color: #333;
+      }
+      a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        a { color: #7b9ef5; }
+      }
+      .demo-wrapper {
+        padding: 2em;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel h3 {
+        margin: 0 0 16px;
+        font-size: 1em;
+      }
+      .panel p {
+        margin: 12px 0 0;
+        font-size: 0.85em;
+      }
+      /* Stand-in for the wact-menu popup, which will own the surface, role="menu" and focus. */
+      .menu {
+        box-sizing: border-box;
+        max-width: 260px;
+        padding: 4px;
+        border-radius: 8px;
+        background-color: #f0f0f5;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+      @media (prefers-color-scheme: dark) {
+        .menu { background-color: #1a1a2e; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }
+      }
+      .menu hr {
+        margin: 4px 0;
+        border: none;
+        border-top: 1px solid #cccccc;
+      }
+      @media (prefers-color-scheme: dark) {
+        .menu hr { border-top-color: #333333; }
+      }
+      code {
+        font-size: 0.85em;
+        background-color: rgba(0, 0, 0, 0.08);
+        padding: 0.1em 0.4em;
+        border-radius: 3px;
+      }
+      @media (prefers-color-scheme: dark) {
+        code { background-color: rgba(255, 255, 255, 0.12); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-menu-item</h1>
+      <p>
+        One menu entry (<code>role="menuitem"</code>). The grey boxes stand in for the
+        <code>wact-menu</code> popup, which will own the surface, opening and closing, and focus;
+        here a small demo script lets Tab enter each box and &uarr; / &darr; move between items.
+        The boxes keep a menu's width rather than spanning the panel.
+      </p>
+      <p id="event-log" role="status">Choose an item to see its event.</p>
+
+      <div class="stack">
+        <section class="panel">
+          <h3>Default, hover and focus</h3>
+          <div class="menu" role="menu" aria-label="Season actions">
+            <wact-menu-item value="sim-week">Simulate Week 8…</wact-menu-item>
+            <wact-menu-item value="sim-season">Simulate Rest of Season…</wact-menu-item>
+            <hr role="separator">
+            <wact-menu-item value="team-stats">Team Stats</wact-menu-item>
+            <wact-menu-item value="settings">Season Settings</wact-menu-item>
+          </div>
+          <p>Hover highlights without moving focus. Focus shows the highlight and the ring; Enter or Space chooses.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Disabled</h3>
+          <div class="menu" role="menu" aria-label="Season actions">
+            <wact-menu-item value="start" disabled>Start Playoffs…</wact-menu-item>
+            <hr role="separator">
+            <wact-menu-item value="team-stats">Team Stats</wact-menu-item>
+            <wact-menu-item value="settings">Season Settings</wact-menu-item>
+          </div>
+          <p><code>aria-disabled</code>: still focusable, so it is announced as dimmed, but it never fires. The menu will skip it with the arrow keys.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Long label wraps</h3>
+          <div class="menu" role="menu" aria-label="Move team">
+            <wact-menu-item value="east">Move to The Extraordinarily Long Conference Name</wact-menu-item>
+            <wact-menu-item value="west">Move to West Conference</wact-menu-item>
+          </div>
+          <p>Labels wrap and the row grows, so no text is cut off.</p>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/src/demo/wact-menu-item.ts"></script>
+  </body>
+</html>
