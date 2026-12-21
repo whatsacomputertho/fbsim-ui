@@ -1,4 +1,4 @@
-import { WACTNumberField } from './wact-number-field.js';
+import { WACTFormField, type FormFieldType } from './wact-form-field.js';
 
 /** A grade band: values at or above `min` (and below the next band up) get `grade`. */
 export interface RatingBand {
@@ -21,7 +21,7 @@ export const DEFAULT_RATING_BANDS: readonly RatingBand[] = Object.freeze([
   { grade: 'F', min: 0 },
 ]);
 
-/** Styles added after wact-number-field's own, so they win at equal specificity. */
+/** Styles added after wact-form-field's own, so they win at equal specificity. */
 const styles = document.createElement('template');
 styles.innerHTML = `
   <style>
@@ -64,7 +64,7 @@ styles.innerHTML = `
     }
 
     #input-row,
-    #help,
+    #footer,
     #error {
       grid-column: 2;
     }
@@ -114,8 +114,8 @@ styles.innerHTML = `
       background-color: var(--wact-comp-rating-field-band-color);
       border-radius: inherit;
       transition:
-        width var(--wact-comp-number-field-duration) var(--wact-comp-number-field-easing),
-        background-color var(--wact-comp-number-field-duration) var(--wact-comp-number-field-easing);
+        width var(--wact-comp-form-field-duration) var(--wact-comp-form-field-easing),
+        background-color var(--wact-comp-form-field-duration) var(--wact-comp-form-field-easing);
     }
 
     #grade {
@@ -134,8 +134,8 @@ styles.innerHTML = `
       border-radius: var(--wact-comp-rating-field-grade-shape);
       pointer-events: none;
       transition:
-        background-color var(--wact-comp-number-field-duration) var(--wact-comp-number-field-easing),
-        color var(--wact-comp-number-field-duration) var(--wact-comp-number-field-easing);
+        background-color var(--wact-comp-form-field-duration) var(--wact-comp-form-field-easing),
+        color var(--wact-comp-form-field-duration) var(--wact-comp-form-field-easing);
     }
 
     /* While the value is invalid: an empty track and a dashed placeholder for the letter. */
@@ -161,14 +161,14 @@ indicator.innerHTML = `
 `;
 
 /**
- * A wact-number-field for team skills (0-100 by default) on one row with its label, with an
+ * A number wact-form-field for team skills (0-100 by default) on one row with its label, with an
  * optional indicator after the input.
  *
- * Everything from wact-number-field (attributes, `value`, validation, `field-change`, form
- * association) plus:
+ * Everything from a `type="number"` wact-form-field (attributes, `value` and `valueAsNumber`,
+ * validation, `field-change`, form association; `type` is always `number`) plus:
  * - `indicator`: `bar` (a bar whose length is the value's share of the range), `grade` (a
  *   letter from F to A), `both` (the bar, then the letter at the end of the row) or absent
- *   (neither; prefer a plain wact-number-field then).
+ *   (neither; prefer a plain number wact-form-field then).
  * - `bands` property: the grade bands, highest first; defaults to equal fifths (A 80, B 60,
  *   C 40, D 20, F 0).
  *
@@ -177,7 +177,7 @@ indicator.innerHTML = `
  * the number is always shown, and the letter joins the input's description ("grade B").
  * The bar is aria-hidden and not interactive; the input is the only control.
  */
-export class WACTRatingField extends WACTNumberField {
+export class WACTRatingField extends WACTFormField {
   static readonly tagName: string = 'wact-rating-field';
 
   private _bands: RatingBand[] = [...DEFAULT_RATING_BANDS];
@@ -191,6 +191,15 @@ export class WACTRatingField extends WACTNumberField {
 
   static get observedAttributes(): string[] {
     return [...super.observedAttributes, 'indicator'];
+  }
+
+  /** Always a number field. */
+  override get type(): FormFieldType {
+    return 'number';
+  }
+
+  override set type(_value: FormFieldType) {
+    // The type is fixed; the attribute is ignored.
   }
 
   /** The lowest value; 0 unless `min` is set. */
@@ -235,7 +244,7 @@ export class WACTRatingField extends WACTNumberField {
 
   /** The grade for the current value, or null while the value is empty or invalid. */
   get grade(): string | null {
-    const value = this.value;
+    const value = this.valueAsNumber;
     if (value === null || this.validationMessage) return null;
     return this._bands.find((band) => value >= band.min)?.grade ?? null;
   }
@@ -265,7 +274,7 @@ export class WACTRatingField extends WACTNumberField {
     letter.hidden = !showGrade;
 
     const grade = this.grade;
-    const value = this.value;
+    const value = this.valueAsNumber;
     const valid = grade !== null && value !== null;
     const span = this.max - this.min;
     const share = valid && span > 0 ? Math.min(1, Math.max(0, (value - this.min) / span)) : 0;

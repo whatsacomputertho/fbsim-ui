@@ -5,7 +5,7 @@ export { WACTCard } from './wact-card.js';
 export { WACTCheckbox } from './wact-checkbox.js';
 export { WACTDialog } from './wact-dialog.js';
 export { WACTEmptyState } from './wact-empty-state.js';
-export { WACTNumberField } from './wact-number-field.js';
+export { WACTFormField } from './wact-form-field.js';
 export { WACTRatingField, DEFAULT_RATING_BANDS } from './wact-rating-field.js';
 export { WACTNav } from './wact-nav.js';
 export { WACTTeamSelect } from './wact-team-select.js';

@@ -1,13 +1,14 @@
 import '../register.js';
-import type { NumberFieldChangeDetail } from '../components/wact-number-field.js';
+import type { FormFieldChangeDetail } from '../components/wact-form-field.js';
 import type { WACTRatingField } from '../components/wact-rating-field.js';
 
 await customElements.whenDefined('wact-rating-field');
 
 const log = document.getElementById('event-log');
 document.addEventListener('field-change', (e) => {
-  const { name, value } = (e as CustomEvent<NumberFieldChangeDetail>).detail;
-  if (log) log.textContent = `field-change: ${name} = ${value === null ? 'null' : value}`;
+  const { name, valueAsNumber } = (e as CustomEvent<FormFieldChangeDetail>).detail;
+  if (log)
+    log.textContent = `field-change: ${name} = ${valueAsNumber === null ? 'null' : valueAsNumber}`;
 });
 
 // Every band, once per indicator.
@@ -31,7 +32,7 @@ for (const indicator of ['bar', 'grade', 'both'] as const) {
     const field = document.createElement('wact-rating-field') as WACTRatingField;
     field.label = label;
     field.name = label.toLowerCase();
-    field.value = value;
+    field.valueAsNumber = value;
     field.indicator = indicator;
     column.append(field);
   }

@@ -4,10 +4,7 @@ import {
   DEFAULT_RATING_BANDS,
   type RatingBand,
 } from '../../components/wact-rating-field.js';
-import {
-  WACTNumberField,
-  type NumberFieldChangeDetail,
-} from '../../components/wact-number-field.js';
+import { WACTFormField, type FormFieldChangeDetail } from '../../components/wact-form-field.js';
 
 describe('WACTRatingField', () => {
   let el: WACTRatingField;
@@ -36,8 +33,8 @@ describe('WACTRatingField', () => {
   };
 
   beforeAll(() => {
-    if (!customElements.get('wact-number-field')) {
-      customElements.define('wact-number-field', WACTNumberField);
+    if (!customElements.get('wact-form-field')) {
+      customElements.define('wact-form-field', WACTFormField);
     }
     if (!customElements.get('wact-rating-field')) {
       customElements.define('wact-rating-field', WACTRatingField);
@@ -54,10 +51,11 @@ describe('WACTRatingField', () => {
       el = await create({ value: '78', indicator: 'bar' });
     });
 
-    it('should have its own tag name and extend wact-number-field', () => {
+    it('should have its own tag name and extend wact-form-field', () => {
       expect(WACTRatingField.tagName).toBe('wact-rating-field');
-      expect(WACTNumberField.tagName).toBe('wact-number-field');
-      expect(el).toBeInstanceOf(WACTNumberField);
+      expect(WACTFormField.tagName).toBe('wact-form-field');
+      expect(el).toBeInstanceOf(WACTFormField);
+      expect(el.type).toBe('number');
       expect(WACTRatingField.formAssociated).toBe(true);
     });
 
@@ -78,15 +76,21 @@ describe('WACTRatingField', () => {
       expect(el.max).toBe(100);
     });
 
+    it('should stay a number field whatever the type attribute says', () => {
+      el.setAttribute('type', 'text');
+      expect(el.type).toBe('number');
+      expect(input().getAttribute('role')).toBe('spinbutton');
+    });
+
     it('should keep the spinbutton input, label and field-change', () => {
       expect(input().getAttribute('role')).toBe('spinbutton');
       expect(part('label').textContent).toBe('Passing');
-      const events: NumberFieldChangeDetail[] = [];
+      const events: FormFieldChangeDetail[] = [];
       el.addEventListener('field-change', (e) =>
-        events.push((e as CustomEvent<NumberFieldChangeDetail>).detail),
+        events.push((e as CustomEvent<FormFieldChangeDetail>).detail),
       );
       key('ArrowUp');
-      expect(events).toEqual([{ name: 'passing', value: 79 }]);
+      expect(events).toEqual([{ name: 'passing', value: '79', valueAsNumber: 79 }]);
     });
 
     it('should check the 0-100 range on blur', () => {
@@ -193,7 +197,7 @@ describe('WACTRatingField', () => {
       [12, 'F'],
       [0, 'F'],
     ])('should grade %i as %s with the default bands', (value, grade) => {
-      el.value = value;
+      el.valueAsNumber = value;
       expect(el.grade).toBe(grade);
       expect(part('grade').textContent).toBe(grade);
       expect(part('input-row').dataset.band).toBe(grade.toLowerCase());
