@@ -8,6 +8,7 @@ export { WACTEmptyState } from './wact-empty-state.js';
 export { WACTForm } from './wact-form.js';
 export { WACTFormField } from './wact-form-field.js';
 export { WACTRatingField, DEFAULT_RATING_BANDS } from './wact-rating-field.js';
+export { WACTListItem } from './wact-list-item.js';
 export { WACTNav } from './wact-nav.js';
 export { WACTTeamSelect } from './wact-team-select.js';
 export { WACTMatchupSelect } from './wact-matchup-select.js';
