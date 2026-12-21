@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-checkbox</title>
+    <style>
+      body {
+        margin: auto;
+        background-color: #e0e0e0;
+        font-family: sans-serif;
+        color: #333;
+      }
+      a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        a { color: #7b9ef5; }
+      }
+      .demo-wrapper {
+        padding: 2em;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .specimen {
+        margin-bottom: 1.5em;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      code {
+        font-size: 0.85em;
+        background-color: rgba(0, 0, 0, 0.08);
+        padding: 0.1em 0.4em;
+        border-radius: 3px;
+      }
+      @media (prefers-color-scheme: dark) {
+        code { background-color: rgba(255, 255, 255, 0.12); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-checkbox</h1>
+      <p>
+        Checkbox with a label and optional help text, on a native
+        <code>&lt;input type="checkbox"&gt;</code>. The whole label is the click target; Space
+        toggles. Fires <code>field-change</code> with <code>{ name, value }</code>.
+      </p>
+      <p id="event-log" role="status">Toggle a checkbox to see its event.</p>
+
+      <h2>Unchecked and checked</h2>
+      <div class="specimen">
+        <wact-checkbox name="guarantee" label="Guarantee a spot for division winners"></wact-checkbox>
+        <wact-checkbox name="brackets" label="Conference brackets" checked></wact-checkbox>
+      </div>
+
+      <h2>With help text</h2>
+      <div class="specimen">
+        <wact-checkbox
+          name="guarantee-help"
+          label="Guarantee a spot for division winners"
+          help="Division winners are seeded first, then remaining spots go to the best records"
+        ></wact-checkbox>
+      </div>
+
+      <h2>Disabled</h2>
+      <div class="specimen">
+        <wact-checkbox name="disabled-off" label="Guarantee a spot for division winners" disabled></wact-checkbox>
+        <wact-checkbox
+          name="disabled-on"
+          label="Guarantee a spot for division winners"
+          help="Can be changed until the playoffs start."
+          checked
+          disabled
+        ></wact-checkbox>
+      </div>
+
+      <h2>Read-only</h2>
+      <p>Focusable and announced, but it cannot be changed.</p>
+      <div class="specimen">
+        <wact-checkbox name="readonly" label="Conference brackets" checked readonly></wact-checkbox>
+      </div>
+
+      <h2>In a plain <code>&lt;form&gt;</code></h2>
+      <p>
+        Submit with the required box unchecked to see its error; Reset returns every box to its
+        starting state.
+      </p>
+      <form id="demo-form" class="specimen">
+        <wact-checkbox name="permute" label="Permute" help="Shuffle the order of the weeks"></wact-checkbox>
+        <wact-checkbox name="confirm" label="I understand the schedule will be replaced" required></wact-checkbox>
+        <div class="actions">
+          <button type="submit">Submit</button>
+          <button type="reset">Reset</button>
+        </div>
+        <p id="form-output" role="status"></p>
+      </form>
+    </div>
+    <script type="module" src="/src/demo/wact-checkbox.ts"></script>
+  </body>
+</html>

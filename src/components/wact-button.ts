@@ -113,6 +113,7 @@ template.innerHTML = `
       background: var(--wact-comp-button-tooltip-container-color);
       color: var(--wact-comp-button-tooltip-label-color);
       font-size: var(--wact-comp-button-tooltip-label-size);
+      line-height: var(--wact-sys-typeface-line-height-body);
       border-radius: var(--wact-comp-button-tooltip-container-shape);
       white-space: nowrap;
       opacity: 0;

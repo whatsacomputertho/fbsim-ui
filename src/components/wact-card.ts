@@ -49,8 +49,8 @@ template.innerHTML = `
       --wact-comp-card-chevron-color:            var(--wact-sys-color-on-surface-muted);
       --wact-comp-card-arrow-color:              var(--wact-sys-color-on-surface);
       --wact-comp-card-current-container-color:        var(--wact-sys-color-primary);
-      --wact-comp-card-current-container-color-hover:  var(--wact-sys-color-primary-hover);
-      --wact-comp-card-current-container-color-active: var(--wact-sys-color-primary-active);
+      --wact-comp-card-current-container-color-hover:  var(--wact-sys-color-primary-surface-hover);
+      --wact-comp-card-current-container-color-active: var(--wact-sys-color-primary-surface-pressed);
       --wact-comp-card-on-current-color:               var(--wact-sys-color-on-primary);
       --wact-comp-card-subdued-label-color:            var(--wact-sys-color-on-surface-variant);
       --wact-comp-card-recessed-container-color:       var(--wact-sys-color-surface-recessed);

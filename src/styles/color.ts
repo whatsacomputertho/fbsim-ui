@@ -20,6 +20,7 @@ const REF_COLOR_CSS = `
   --wact-ref-palette-primary50: #4a68c0;
   --wact-ref-palette-primary60: #5a78d0;
   --wact-ref-palette-primary79: #b8bce0;
+  --wact-ref-palette-primary81: #c5c8de;
   --wact-ref-palette-primary82: #d0d0d8;
   --wact-ref-palette-primary84: #cfd2e8;
   --wact-ref-palette-primary88: #dde0ed;
@@ -95,10 +96,10 @@ const SYS_COLOR_CSS = `
   --wact-sys-color-surface:                        var(--wact-ref-palette-primary95);
   --wact-sys-color-surface-raised:                 var(--wact-ref-palette-primary91);
   --wact-sys-color-surface-recessed:               var(--wact-ref-palette-primary84);
-  --wact-sys-color-surface-recessed-hover:         var(--wact-ref-palette-primary88);
+  --wact-sys-color-surface-recessed-hover:         var(--wact-ref-palette-primary81);
   --wact-sys-color-surface-recessed-pressed:       var(--wact-ref-palette-primary79);
   --wact-sys-color-surface-container-hover:        var(--wact-ref-palette-primary93);
-  --wact-sys-color-surface-container-pressed:      var(--wact-ref-palette-primary79);
+  --wact-sys-color-surface-container-pressed:      var(--wact-ref-palette-primary88);
   --wact-sys-color-on-surface:                     var(--wact-ref-palette-primary20);
   --wact-sys-color-on-surface-variant:             var(--wact-ref-palette-neutral34);
   --wact-sys-color-on-surface-muted:               var(--wact-ref-palette-neutral60);
@@ -118,6 +119,8 @@ const SYS_COLOR_CSS = `
   --wact-sys-color-primary:                        var(--wact-ref-palette-primary40);
   --wact-sys-color-primary-hover:                  var(--wact-ref-palette-primary50);
   --wact-sys-color-primary-active:                 var(--wact-ref-palette-primary60);
+  --wact-sys-color-primary-surface-hover:          var(--wact-ref-palette-primary35);
+  --wact-sys-color-primary-surface-pressed:        var(--wact-ref-palette-primary30);
   --wact-sys-color-on-primary:                     var(--wact-ref-palette-primary99);
 
   /* Tertiary (gold/highlight/possession) */
@@ -198,6 +201,8 @@ const SYS_COLOR_CSS = `
     --wact-sys-color-primary:                        var(--wact-ref-palette-primary30);
     --wact-sys-color-primary-hover:                  var(--wact-ref-palette-primary35);
     --wact-sys-color-primary-active:                 var(--wact-ref-palette-primary45);
+    --wact-sys-color-primary-surface-hover:          var(--wact-ref-palette-primary35);
+    --wact-sys-color-primary-surface-pressed:        var(--wact-ref-palette-primary45);
     --wact-sys-color-tertiary:                       var(--wact-ref-palette-tertiary82);
     --wact-sys-color-tertiary-status:                var(--wact-ref-palette-tertiary82);
     --wact-sys-color-destructive:                    var(--wact-ref-palette-error25);
@@ -229,6 +234,8 @@ const SYS_COLOR_CSS = `
     --wact-sys-color-outline-card:                   var(--wact-ref-palette-primary47);
     --wact-sys-color-primary:                        var(--wact-ref-palette-primary28);
     --wact-sys-color-primary-hover:                  var(--wact-ref-palette-primary35);
+    --wact-sys-color-primary-surface-hover:          var(--wact-ref-palette-primary17);
+    --wact-sys-color-primary-surface-pressed:        var(--wact-ref-palette-primary10);
   }
 }
 
@@ -243,6 +250,8 @@ const SYS_COLOR_CSS = `
     --wact-sys-color-outline-variant:                var(--wact-ref-palette-neutral74);
     --wact-sys-color-outline-field:                  var(--wact-ref-palette-neutral60);
     --wact-sys-color-outline-card:                   var(--wact-ref-palette-primary82);
+    --wact-sys-color-primary-surface-hover:          var(--wact-ref-palette-primary30);
+    --wact-sys-color-primary-surface-pressed:        var(--wact-ref-palette-primary35);
   }
 }
 `;
