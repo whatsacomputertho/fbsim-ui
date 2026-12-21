@@ -21,9 +21,9 @@
         max-width: 900px;
         margin: 0 auto;
       }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      .stack {
+        display: flex;
+        flex-direction: column;
         gap: 32px;
         margin-bottom: 1.5em;
       }
@@ -42,19 +42,6 @@
       .panel p {
         margin: 12px 0 0;
         font-size: 0.85em;
-      }
-      /* Stand-in for wact-list, which owns the surface, the dividers and role="list". */
-      .list {
-        overflow: hidden;
-        border-radius: 8px;
-        background-color: #f0f0f5;
-      }
-      .list wact-list-item + wact-list-item, .list > wact-list-group + wact-list-group {
-        border-top: 1px solid #cccccc;
-      }
-      @media (prefers-color-scheme: dark) {
-        .list { background-color: #1a1a2e; }
-        .list wact-list-item + wact-list-item, .list > wact-list-group + wact-list-group { border-top-color: #333333; }
       }
       .visually-hidden {
         position: absolute;
@@ -87,54 +74,54 @@
       </p>
       <p id="event-log" role="status">Press a bar action or open a team to see its event.</p>
 
-      <div class="grid">
+      <div class="stack">
         <section class="panel">
           <h3>Label only</h3>
-          <div class="list" role="list">
+          <wact-list>
             <wact-list-group label="Default Conference">
               <wact-list-item interactive chevron data-name="Bears">Bears<span slot="trailing">0-0-0</span></wact-list-item>
               <wact-list-item interactive chevron data-name="Lions">Lions<span slot="trailing">0-0-0</span></wact-list-item>
             </wact-list-group>
-          </div>
+          </wact-list>
         </section>
 
         <section class="panel">
           <h3>With action</h3>
-          <div class="list" role="list">
+          <wact-list>
             <wact-list-group label="North Division">
               <wact-button slot="action" data-name="+ Assign Team (North Division)">+ Assign Team</wact-button>
               <wact-list-item interactive chevron data-name="Bears">Bears<span slot="trailing">0-0-0</span></wact-list-item>
             </wact-list-group>
-          </div>
+          </wact-list>
         </section>
 
         <section class="panel">
           <h3>With edit and action</h3>
-          <div class="list" role="list">
+          <wact-list>
             <wact-list-group label="East Conference">
               <wact-button slot="action" tooltip="Edit East Conference" data-name="Edit East Conference"><span aria-hidden="true">&#x270E;</span><span class="visually-hidden">Edit East Conference</span></wact-button>
               <wact-button slot="action" data-name="+ Add Team (East Conference)">+ Add Team</wact-button>
               <wact-list-item interactive chevron data-name="Bears">Bears<span slot="trailing">0-0-0</span></wact-list-item>
             </wact-list-group>
-          </div>
+          </wact-list>
           <p>The icon button's accessible name names the group.</p>
         </section>
 
         <section class="panel">
           <h3>Empty group</h3>
-          <div class="list" role="list">
+          <wact-list>
             <wact-list-group label="East Conference">
               <wact-button slot="action" tooltip="Edit East Conference" data-name="Edit East Conference"><span aria-hidden="true">&#x270E;</span><span class="visually-hidden">Edit East Conference</span></wact-button>
               <wact-button slot="action" data-name="+ Add Team (East Conference)">+ Add Team</wact-button>
               <wact-empty-state message="No teams yet. Open a team above to move it here, or add one."></wact-empty-state>
             </wact-list-group>
-          </div>
+          </wact-list>
           <p>A new group is visible before it has items.</p>
         </section>
 
         <section class="panel">
           <h3>Grouped list</h3>
-          <div class="list" role="list">
+          <wact-list>
             <wact-list-group label="East Conference">
               <wact-list-item interactive chevron data-name="Bears">Bears<span slot="trailing">6-2-0</span></wact-list-item>
               <wact-list-item interactive chevron data-name="Lions">Lions<span slot="trailing">5-3-0</span></wact-list-item>
@@ -142,12 +129,12 @@
             <wact-list-group label="West Conference">
               <wact-list-item interactive chevron data-name="Steelers">Steelers<span slot="trailing">7-1-0</span></wact-list-item>
             </wact-list-group>
-          </div>
+          </wact-list>
         </section>
 
         <section class="panel">
           <h3>variant="subtle" (round labels)</h3>
-          <div class="list" role="list">
+          <wact-list>
             <wact-list-group variant="subtle" label="Semifinals">
               <wact-list-item>Bears def. Vikings</wact-list-item>
               <wact-list-item>Lions def. Packers</wact-list-item>
@@ -155,7 +142,7 @@
             <wact-list-group variant="subtle" label="Championship">
               <wact-list-item>Bears def. Lions</wact-list-item>
             </wact-list-group>
-          </div>
+          </wact-list>
           <p>Small upper-case label with no bar.</p>
         </section>
       </div>

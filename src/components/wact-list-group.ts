@@ -44,6 +44,29 @@ template.innerHTML = `
       gap: var(--wact-comp-list-group-bar-gap);
       padding: var(--wact-comp-list-group-bar-padding-block) var(--wact-comp-list-group-bar-padding-inline);
       background-color: var(--wact-comp-list-group-bar-container-color);
+      /* The host's top corners, which a list sets when the group is its first row */
+      border-start-start-radius: inherit;
+      border-start-end-radius: inherit;
+    }
+
+    /*
+     * Dividers between the items come from the list the group sits in (the inherited
+     * --wact-comp-list-divider); on its own, a group draws none.
+     */
+    #items ::slotted(wact-list-item:not(:first-of-type)) {
+      border-top: var(--wact-comp-list-divider, none);
+    }
+
+    /* The host's bottom corners pass down to the last item, for its hover and focus states. */
+    #items,
+    #items slot {
+      border-end-start-radius: inherit;
+      border-end-end-radius: inherit;
+    }
+
+    #items ::slotted(wact-list-item:last-of-type) {
+      border-end-start-radius: inherit;
+      border-end-end-radius: inherit;
     }
 
     #label {

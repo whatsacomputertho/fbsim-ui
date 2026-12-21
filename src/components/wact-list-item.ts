@@ -76,6 +76,9 @@ template.innerHTML = `
       background-color: var(--wact-comp-list-item-container-color);
       color: var(--wact-comp-list-item-title-color);
 
+      /* Shape: the host's corners, which a list sets on its first and last rows */
+      border-radius: inherit;
+
       /* Motion */
       transition: background-color var(--wact-comp-list-item-duration) var(--wact-comp-list-item-easing);
     }

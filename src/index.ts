@@ -8,6 +8,7 @@ export {
   WACTFormField,
   WACTRatingField,
   DEFAULT_RATING_BANDS,
+  WACTList,
   WACTListGroup,
   WACTListItem,
   WACTNav,
@@ -40,6 +41,7 @@ export type {
   FormFieldType,
   FormFieldValidator,
 } from './components/wact-form-field.js';
+export type { ListFocusItem } from './components/wact-list.js';
 export type { ListGroupVariant } from './components/wact-list-group.js';
 export type { RatingBand, RatingIndicator } from './components/wact-rating-field.js';
 
