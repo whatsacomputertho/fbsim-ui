@@ -29,6 +29,31 @@ describe('WACTButton', () => {
     expect(btn().disabled).toBe(false);
   });
 
+  describe('popup state', () => {
+    it('should mirror aria-haspopup and aria-expanded onto the native button', () => {
+      el.setAttribute('aria-haspopup', 'menu');
+      el.setAttribute('aria-expanded', 'true');
+      expect(btn().getAttribute('aria-haspopup')).toBe('menu');
+      expect(btn().getAttribute('aria-expanded')).toBe('true');
+      el.removeAttribute('aria-expanded');
+      expect(btn().hasAttribute('aria-expanded')).toBe(false);
+    });
+
+    it('should mirror attributes set before it connected', async () => {
+      el.remove();
+      el = document.createElement('wact-button') as WACTButton;
+      el.setAttribute('aria-expanded', 'false');
+      document.body.appendChild(el);
+      await el.whenReady();
+      expect(btn().getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('should focus the native button from focus()', () => {
+      el.focus();
+      expect(document.activeElement === btn() || document.activeElement === el).toBe(true);
+    });
+  });
+
   describe('description', () => {
     it('should have no description by default', () => {
       expect(el.description).toBe('');

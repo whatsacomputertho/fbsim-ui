@@ -11,6 +11,7 @@ export {
   WACTList,
   WACTListGroup,
   WACTListItem,
+  WACTMenu,
   WACTMenuItem,
   WACTNav,
   WACTTeamSelect,
@@ -44,6 +45,7 @@ export type {
 } from './components/wact-form-field.js';
 export type { ListFocusItem } from './components/wact-list.js';
 export type { ListGroupVariant } from './components/wact-list-group.js';
+export type { MenuSelectDetail } from './components/wact-menu.js';
 export type { MenuItemActivateDetail } from './components/wact-menu-item.js';
 export type { RatingBand, RatingIndicator } from './components/wact-rating-field.js';
 

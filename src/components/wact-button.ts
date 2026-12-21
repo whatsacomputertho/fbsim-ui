@@ -147,6 +147,12 @@ template.innerHTML = `
   <span id="btn-description" class="visually-hidden"></span>
 `;
 
+/**
+ * Popup state that a host such as wact-menu sets on the button element; it is mirrored onto the
+ * inner <button>, which is what assistive technology sees.
+ */
+const FORWARDED_ARIA = ['aria-expanded', 'aria-haspopup'] as const;
+
 export class WACTButton extends HTMLElement {
   static readonly tagName = 'wact-button' as const;
 
@@ -164,7 +170,7 @@ export class WACTButton extends HTMLElement {
   }
 
   static get observedAttributes(): string[] {
-    return ['variant', 'tooltip', 'disabled', 'description'];
+    return ['variant', 'tooltip', 'disabled', 'description', ...FORWARDED_ARIA];
   }
 
   get disabled(): boolean {
@@ -208,6 +214,21 @@ export class WACTButton extends HTMLElement {
     btn.disabled = this.disabled;
   }
 
+  private syncAria(attribute: string): void {
+    const btn = this.root.getElementById('btn') as HTMLButtonElement;
+    const value = this.getAttribute(attribute);
+    if (value === null) {
+      btn.removeAttribute(attribute);
+    } else {
+      btn.setAttribute(attribute, value);
+    }
+  }
+
+  /** Focuses the inner button, so a host can return focus here (e.g. when a menu closes). */
+  override focus(options?: FocusOptions): void {
+    (this.root.getElementById('btn') as HTMLButtonElement).focus(options);
+  }
+
   private syncTooltip(): void {
     const btn = this.root.getElementById('btn') as HTMLButtonElement;
     const tooltip = this.getAttribute('tooltip');
@@ -234,6 +255,10 @@ export class WACTButton extends HTMLElement {
       case 'description':
         this.syncDescription();
         break;
+      case 'aria-expanded':
+      case 'aria-haspopup':
+        this.syncAria(attribute);
+        break;
     }
   }
 
@@ -244,6 +269,7 @@ export class WACTButton extends HTMLElement {
     this.syncDisabled();
     this.syncTooltip();
     this.syncDescription();
+    for (const attribute of FORWARDED_ARIA) this.syncAria(attribute);
 
     this._readyPromise = new Promise((r) => (this._resolveReady = r));
     this._resolveReady?.();

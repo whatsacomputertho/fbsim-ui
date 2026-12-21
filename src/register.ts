@@ -11,6 +11,7 @@ import { WACTRatingField } from './components/wact-rating-field.js';
 import { WACTList } from './components/wact-list.js';
 import { WACTListGroup } from './components/wact-list-group.js';
 import { WACTListItem } from './components/wact-list-item.js';
+import { WACTMenu } from './components/wact-menu.js';
 import { WACTMenuItem } from './components/wact-menu-item.js';
 import { WACTNav } from './components/wact-nav.js';
 import { WACTTeamSelect } from './components/wact-team-select.js';
@@ -41,6 +42,7 @@ const components = [
   WACTList,
   WACTListGroup,
   WACTListItem,
+  WACTMenu,
   WACTMenuItem,
   WACTNav,
   WACTTeamSelect,
