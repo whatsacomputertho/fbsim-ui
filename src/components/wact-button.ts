@@ -99,6 +99,19 @@ template.innerHTML = `
       display: none !important;
     }
 
+    /* Read by assistive technology through aria-describedby, never shown. */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
     #btn-spinner {
       --wact-comp-icon-size: var(--wact-comp-button-icon-size);
     }
@@ -131,6 +144,7 @@ template.innerHTML = `
     <wact-icon id="btn-spinner" icon="spinner" class="hidden"></wact-icon>
     <span id="btn-confirm" class="hidden"></span>
   </button>
+  <span id="btn-description" class="visually-hidden"></span>
 `;
 
 export class WACTButton extends HTMLElement {
@@ -150,7 +164,7 @@ export class WACTButton extends HTMLElement {
   }
 
   static get observedAttributes(): string[] {
-    return ['variant', 'tooltip', 'disabled'];
+    return ['variant', 'tooltip', 'disabled', 'description'];
   }
 
   get disabled(): boolean {
@@ -162,6 +176,30 @@ export class WACTButton extends HTMLElement {
       this.setAttribute('disabled', '');
     } else {
       this.removeAttribute('disabled');
+    }
+  }
+
+  /** Extra context read after the label (e.g. why the button is disabled); never shown. */
+  get description(): string {
+    return this.getAttribute('description') ?? '';
+  }
+
+  set description(value: string) {
+    if (value) {
+      this.setAttribute('description', value);
+    } else {
+      this.removeAttribute('description');
+    }
+  }
+
+  private syncDescription(): void {
+    const btn = this.root.getElementById('btn') as HTMLButtonElement;
+    const description = this.root.getElementById('btn-description') as HTMLSpanElement;
+    description.textContent = this.description;
+    if (this.description) {
+      btn.setAttribute('aria-describedby', 'btn-description');
+    } else {
+      btn.removeAttribute('aria-describedby');
     }
   }
 
@@ -193,6 +231,9 @@ export class WACTButton extends HTMLElement {
       case 'tooltip':
         this.syncTooltip();
         break;
+      case 'description':
+        this.syncDescription();
+        break;
     }
   }
 
@@ -202,6 +243,7 @@ export class WACTButton extends HTMLElement {
 
     this.syncDisabled();
     this.syncTooltip();
+    this.syncDescription();
 
     this._readyPromise = new Promise((r) => (this._resolveReady = r));
     this._resolveReady?.();

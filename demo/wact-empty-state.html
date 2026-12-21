@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-empty-state</title>
+    <style>
+      body {
+        margin: auto;
+        background-color: #e0e0e0;
+        font-family: sans-serif;
+        color: #333;
+      }
+      a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        a { color: #7b9ef5; }
+      }
+      .demo-wrapper {
+        padding: 2em;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 1.5em;
+      }
+      .panel--compact { max-width: 280px; }
+      .controls {
+        display: flex;
+        gap: 1em;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 1em;
+      }
+      code {
+        font-size: 0.85em;
+        background-color: rgba(0, 0, 0, 0.08);
+        padding: 0.1em 0.4em;
+        border-radius: 3px;
+      }
+      @media (prefers-color-scheme: dark) {
+        code { background-color: rgba(255, 255, 255, 0.12); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-empty-state</h1>
+      <p>
+        A muted <code>message</code> with an optional call to action in the <code>action</code>
+        slot. When the action is disabled, the message is read as its reason.
+      </p>
+      <p id="event-log" role="status">Click an action to see it here.</p>
+
+      <h2>Message only</h2>
+      <div class="stack">
+        <div class="panel">
+          <wact-empty-state message="No teams eliminated yet"></wact-empty-state>
+        </div>
+      </div>
+
+      <h2>With an action</h2>
+      <div class="stack">
+        <div class="panel">
+          <wact-empty-state message="No schedule yet">
+            <wact-button slot="action" variant="primary">Generate Schedule</wact-button>
+          </wact-empty-state>
+        </div>
+        <div class="panel">
+          <wact-empty-state message="No teams yet">
+            <wact-button slot="action">+ Add Team</wact-button>
+          </wact-empty-state>
+        </div>
+      </div>
+
+      <h2>Action disabled with a reason</h2>
+      <p>
+        Add teams until there are four: the message changes and Generate Schedule is enabled.
+        A screen reader reads the message as the disabled button's description.
+      </p>
+      <div class="controls">
+        <wact-button id="add-team">+ Add Team</wact-button>
+        <wact-button id="reset-teams">Reset</wact-button>
+        <span id="team-count">0 teams</span>
+      </div>
+      <div class="stack">
+        <div class="panel">
+          <wact-empty-state id="schedule-state" message="Add at least 4 teams to generate a schedule">
+            <wact-button id="generate" slot="action" variant="primary" disabled>Generate Schedule</wact-button>
+          </wact-empty-state>
+        </div>
+      </div>
+
+      <h2>Long message wraps (compact)</h2>
+      <div class="panel panel--compact">
+        <wact-empty-state message="No teams yet. Add teams from your league to fill this season."></wact-empty-state>
+      </div>
+    </div>
+
+    <script type="module" src="/src/demo/wact-empty-state.ts"></script>
+  </body>
+</html>

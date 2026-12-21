@@ -4,6 +4,7 @@ import { WACTAccordion } from './components/wact-accordion.js';
 import { WACTCard } from './components/wact-card.js';
 import { WACTCheckbox } from './components/wact-checkbox.js';
 import { WACTDialog } from './components/wact-dialog.js';
+import { WACTEmptyState } from './components/wact-empty-state.js';
 import { WACTNav } from './components/wact-nav.js';
 import { WACTTeamSelect } from './components/wact-team-select.js';
 import { WACTMatchupSelect } from './components/wact-matchup-select.js';
@@ -26,6 +27,7 @@ const components = [
   WACTCard,
   WACTCheckbox,
   WACTDialog,
+  WACTEmptyState,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
