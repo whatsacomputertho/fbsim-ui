@@ -1,5 +1,6 @@
 export {
   WACTAccordion,
+  WACTCard,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
@@ -16,6 +17,7 @@ export {
   WACTGameSim,
 } from './components/index.js';
 export type { AccordionToggleDetail } from './components/wact-accordion.js';
+export type { CardFileSelectDetail } from './components/wact-card.js';
 
 export type {
   SimService,

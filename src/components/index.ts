@@ -1,6 +1,7 @@
 export { WACTIcon } from './wact-icon.js';
 export { WACTButton } from './wact-button.js';
 export { WACTAccordion } from './wact-accordion.js';
+export { WACTCard } from './wact-card.js';
 export { WACTNav } from './wact-nav.js';
 export { WACTTeamSelect } from './wact-team-select.js';
 export { WACTMatchupSelect } from './wact-matchup-select.js';

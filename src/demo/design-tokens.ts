@@ -379,7 +379,9 @@ template.innerHTML = `
         <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-primary10)"></div><div class="dt-swatch-name">primary10</div></div>
         <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-primary17)"></div><div class="dt-swatch-name">primary17</div></div>
         <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-primary20)"></div><div class="dt-swatch-name">primary20</div></div>
+        <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-primary21)"></div><div class="dt-swatch-name">primary21</div></div>
         <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-primary23)"></div><div class="dt-swatch-name">primary23</div></div>
+        <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-primary25)"></div><div class="dt-swatch-name">primary25</div></div>
         <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-primary28)"></div><div class="dt-swatch-name">primary28</div></div>
         <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-primary30)"></div><div class="dt-swatch-name">primary30</div></div>
         <div class="dt-swatch"><div class="dt-swatch-color" style="background:var(--wact-ref-palette-primary32)"></div><div class="dt-swatch-name">primary32</div></div>
@@ -476,7 +478,10 @@ template.innerHTML = `
             <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-surface)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-surface</div></div></div>
             <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-surface-raised)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-surface-raised</div></div></div>
             <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-surface-recessed)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-surface-recessed</div></div></div>
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-surface-recessed-hover)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-surface-recessed-hover</div></div></div>
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-surface-recessed-pressed)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-surface-recessed-pressed</div></div></div>
             <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-surface-container-hover)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-surface-container-hover</div></div></div>
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-surface-container-pressed)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-surface-container-pressed</div></div></div>
             <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-on-surface)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-on-surface</div></div></div>
             <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-on-surface-variant)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-on-surface-variant</div></div></div>
             <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-on-surface-muted)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-on-surface-muted</div></div></div>

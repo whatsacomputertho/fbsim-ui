@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-card</title>
+    <style>
+      body {
+        margin: auto;
+        background-color: #e0e0e0;
+        font-family: sans-serif;
+        color: #333;
+      }
+      a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        a { color: #7b9ef5; }
+      }
+      .demo-wrapper {
+        padding: 2em;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 8px;
+        margin-bottom: 1.5em;
+      }
+      .grid--wide {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 16px;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 1.5em;
+      }
+      .team {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      code {
+        font-size: 0.85em;
+        background-color: rgba(0, 0, 0, 0.08);
+        padding: 0.1em 0.4em;
+        border-radius: 3px;
+      }
+      @media (prefers-color-scheme: dark) {
+        code { background-color: rgba(255, 255, 255, 0.12); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-card</h1>
+      <p>
+        Rounded surface: text-only with <code>heading</code> and <code>subheading</code>, slotted
+        content, or one whole-card click target with <code>interactive</code>. Fires
+        <code>card-activate</code>; file cards also fire <code>file-select</code>.
+      </p>
+      <p id="event-log" role="status">Activate a card to see its event.</p>
+
+      <h2>Text only</h2>
+      <div class="grid">
+        <wact-card heading="7-2-0" subheading="Record"></wact-card>
+        <wact-card heading="Seed 1" subheading="Playoff Status"></wact-card>
+        <wact-card heading="&mdash;" subheading="Magic #"></wact-card>
+        <wact-card heading="0" subheading="Games Left"></wact-card>
+      </div>
+      <div class="grid">
+        <wact-card heading="1-0" subheading="Championship Record"></wact-card>
+        <wact-card heading="2-1" subheading="Playoff Record"></wact-card>
+        <wact-card heading="2" subheading="Playoff Appearances"></wact-card>
+      </div>
+
+      <h2>Slotted content</h2>
+      <div class="grid grid--wide">
+        <wact-card interactive="link" chevron>
+          <div class="team"><strong>Bears</strong><span>6-2-0</span></div>
+        </wact-card>
+        <wact-card interactive="link" chevron>
+          <div class="team"><strong>Lions</strong><span>5-3-0</span></div>
+        </wact-card>
+      </div>
+
+      <h2>Interactive: current, finished, pending, disabled</h2>
+      <div class="stack">
+        <wact-card interactive="link" active chevron heading="2025" subheading="Current season &middot; Week 8 of 9"></wact-card>
+        <wact-card interactive="link" chevron recessed heading="2024" subheading="Completed &middot; Champion: Bears"></wact-card>
+        <wact-card interactive="link" chevron subdued heading="2026" subheading="Pre-season &middot; Schedule not generated"></wact-card>
+        <wact-card interactive="link" chevron disabled heading="2027" subheading="Not available yet"></wact-card>
+      </div>
+
+      <h2>Week tiles</h2>
+      <p>
+        Weeks 6 and 7 are final (<code>recessed</code>), Week 8 is in progress (<code>active</code>)
+        and Week 9 is pending (<code>subdued</code>).
+        Activating a week only fires <code>card-activate</code>; it does not change which week is current.
+      </p>
+      <div id="weeks" class="grid">
+        <wact-card interactive recessed heading="Week 6" subheading="Final"></wact-card>
+        <wact-card interactive recessed heading="Week 7" subheading="Final"></wact-card>
+        <wact-card interactive active heading="Week 8" subheading="In progress"></wact-card>
+        <wact-card interactive subdued heading="Week 9" subheading="Pending"></wact-card>
+      </div>
+
+      <h2>Entry cards (<code>size="lg"</code>)</h2>
+      <p>
+        The file card stays disabled until a file is chosen and checked. Choose a
+        <code>.json</code> file to see it become ready; switch the picker to all files and choose
+        anything else to see the error.
+      </p>
+      <div class="grid grid--wide">
+        <wact-card interactive size="lg" heading="New League" subheading="Start a new league from scratch"></wact-card>
+        <wact-card
+          id="file-card"
+          interactive
+          size="lg"
+          heading="Open from File"
+          subheading="Load a saved league from your computer"
+          accept=".json"
+          status="No file selected"
+          upload-label="Upload league file"
+        ></wact-card>
+      </div>
+
+      <h2>File card states</h2>
+      <div class="grid grid--wide">
+        <wact-card interactive size="lg" heading="Checking" subheading="busy" accept=".json" status="dynasty.json" busy></wact-card>
+        <wact-card interactive size="lg" heading="Ready" subheading="ready" accept=".json" status="dynasty.json" ready></wact-card>
+        <wact-card interactive size="lg" heading="Invalid" subheading="error" accept=".json" status="notes.json" error="This file is not a FootballSim league file."></wact-card>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-card.ts"></script>
+  </body>
+</html>
