@@ -43,6 +43,7 @@ const REF_LAYOUT_CSS = `
     --wact-ref-layout-px-256:   256px;
     --wact-ref-layout-px-320:   320px;
     --wact-ref-layout-px-384:   386px;
+    --wact-ref-layout-px-420:   420px;
     --wact-ref-layout-px-512:   512px;
     --wact-ref-layout-px-600:   600px;
     --wact-ref-layout-px-640:   640px;

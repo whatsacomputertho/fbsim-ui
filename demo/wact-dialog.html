@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-dialog</title>
+    <style>
+      body {
+        margin: auto;
+        background-color: #e0e0e0;
+        font-family: sans-serif;
+        color: #333;
+      }
+      a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        a { color: #7b9ef5; }
+      }
+      .demo-wrapper {
+        padding: 2em;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .button-row {
+        display: flex;
+        gap: 1em;
+        flex-wrap: wrap;
+        margin-bottom: 1.5em;
+      }
+      code {
+        font-size: 0.85em;
+        background-color: rgba(0, 0, 0, 0.08);
+        padding: 0.1em 0.4em;
+        border-radius: 3px;
+      }
+      @media (prefers-color-scheme: dark) {
+        code { background-color: rgba(255, 255, 255, 0.12); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-dialog</h1>
+      <p>
+        Modal confirm on the native <code>&lt;dialog&gt;</code>. Confirm fires
+        <code>dialog-confirm</code> and leaves the dialog open for the host to act on; Cancel and
+        Escape close it and fire <code>dialog-cancel</code>. While <code>busy</code>, Confirm shows
+        a spinner and nothing can close it.
+      </p>
+      <p id="event-log" role="status">Open a dialog to see its events.</p>
+
+      <h2>Confirm a long operation</h2>
+      <p>Confirm sets <code>busy</code> for two seconds, then the host closes the dialog.</p>
+      <div class="button-row">
+        <wact-button id="open-week">Simulate Week 8&hellip;</wact-button>
+        <wact-button id="open-season">Simulate Rest of Season&hellip;</wact-button>
+      </div>
+
+      <h2>With form content</h2>
+      <div class="button-row">
+        <wact-button id="open-start">Start Season&hellip;</wact-button>
+      </div>
+
+      <h2>Single action</h2>
+      <div class="button-row">
+        <wact-button id="open-reopen">Reopen Dynasty League</wact-button>
+      </div>
+      <input id="reopen-file" type="file" accept=".json" hidden>
+    </div>
+
+    <wact-dialog id="dialog-week" heading="Simulate Week 8?" confirm-label="Simulate">
+      The 1 remaining game in Week 8 (Vikings @ Packers) will be simulated instantly.
+      <span slot="detail">Results are saved to the league and cannot be undone.</span>
+    </wact-dialog>
+
+    <wact-dialog id="dialog-season" heading="Simulate rest of season?" confirm-label="Simulate">
+      All 3 remaining games in Weeks 8&ndash;9 will be simulated instantly.
+      <span slot="detail">Results are saved to the league and cannot be undone.</span>
+    </wact-dialog>
+
+    <wact-dialog id="dialog-start" heading="Start the 2026 season?" confirm-label="Start Season">
+      <p>A new pre-season is created after 2025.</p>
+      <wact-checkbox
+        id="copy-season"
+        name="copy"
+        label="Copy from the 2025 season"
+        help="Teams (with their latest ratings), conferences, divisions, and schedule and playoff settings."
+        checked
+      ></wact-checkbox>
+    </wact-dialog>
+
+    <wact-dialog id="dialog-reopen" heading="Reopen Dynasty League?" confirm-label="Choose File">
+      This browser can't reopen files by itself. Choose dynasty.json in the file picker to continue.
+      <span slot="detail">Save will download a copy instead of updating the file.</span>
+    </wact-dialog>
+
+    <script type="module" src="/src/demo/wact-dialog.ts"></script>
+  </body>
+</html>

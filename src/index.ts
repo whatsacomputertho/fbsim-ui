@@ -2,6 +2,7 @@ export {
   WACTAccordion,
   WACTCard,
   WACTCheckbox,
+  WACTDialog,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
