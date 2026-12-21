@@ -4,6 +4,7 @@ export {
   WACTCheckbox,
   WACTDialog,
   WACTEmptyState,
+  WACTForm,
   WACTFormField,
   WACTRatingField,
   DEFAULT_RATING_BANDS,
@@ -25,6 +26,13 @@ export {
 export type { AccordionToggleDetail } from './components/wact-accordion.js';
 export type { CardFileSelectDetail } from './components/wact-card.js';
 export type { CheckboxFieldChangeDetail, CheckboxValidator } from './components/wact-checkbox.js';
+export type {
+  FormControl,
+  FormSubmitDetail,
+  FormValidator,
+  FormValidityChangeDetail,
+  FormValues,
+} from './components/wact-form.js';
 export type {
   FormFieldChangeDetail,
   FormFieldType,
