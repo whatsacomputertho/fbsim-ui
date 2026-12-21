@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-list-group</title>
+    <style>
+      body {
+        margin: auto;
+        background-color: #e0e0e0;
+        font-family: sans-serif;
+        color: #333;
+      }
+      a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        a { color: #7b9ef5; }
+      }
+      .demo-wrapper {
+        padding: 2em;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel h3 {
+        margin: 0 0 16px;
+        font-size: 1em;
+      }
+      .panel p {
+        margin: 12px 0 0;
+        font-size: 0.85em;
+      }
+      /* Stand-in for wact-list, which owns the surface, the dividers and role="list". */
+      .list {
+        overflow: hidden;
+        border-radius: 8px;
+        background-color: #f0f0f5;
+      }
+      .list wact-list-item + wact-list-item, .list > wact-list-group + wact-list-group {
+        border-top: 1px solid #cccccc;
+      }
+      @media (prefers-color-scheme: dark) {
+        .list { background-color: #1a1a2e; }
+        .list wact-list-item + wact-list-item, .list > wact-list-group + wact-list-group { border-top-color: #333333; }
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      code {
+        font-size: 0.85em;
+        background-color: rgba(0, 0, 0, 0.08);
+        padding: 0.1em 0.4em;
+        border-radius: 3px;
+      }
+      @media (prefers-color-scheme: dark) {
+        code { background-color: rgba(255, 255, 255, 0.12); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-list-group</h1>
+      <p>
+        A labelled group of list items: a header bar with the label and optional actions, then
+        the items. The grey boxes stand in for <code>wact-list</code>, which will own the
+        surface, the dividers and arrow-key focus. The bar buttons use the default
+        <code>wact-button</code> until its <code>text</code> and <code>icon</code> variants exist.
+      </p>
+      <p id="event-log" role="status">Press a bar action or open a team to see its event.</p>
+
+      <div class="grid">
+        <section class="panel">
+          <h3>Label only</h3>
+          <div class="list" role="list">
+            <wact-list-group label="Default Conference">
+              <wact-list-item interactive chevron data-name="Bears">Bears<span slot="trailing">0-0-0</span></wact-list-item>
+              <wact-list-item interactive chevron data-name="Lions">Lions<span slot="trailing">0-0-0</span></wact-list-item>
+            </wact-list-group>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3>With action</h3>
+          <div class="list" role="list">
+            <wact-list-group label="North Division">
+              <wact-button slot="action" data-name="+ Assign Team (North Division)">+ Assign Team</wact-button>
+              <wact-list-item interactive chevron data-name="Bears">Bears<span slot="trailing">0-0-0</span></wact-list-item>
+            </wact-list-group>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3>With edit and action</h3>
+          <div class="list" role="list">
+            <wact-list-group label="East Conference">
+              <wact-button slot="action" tooltip="Edit East Conference" data-name="Edit East Conference"><span aria-hidden="true">&#x270E;</span><span class="visually-hidden">Edit East Conference</span></wact-button>
+              <wact-button slot="action" data-name="+ Add Team (East Conference)">+ Add Team</wact-button>
+              <wact-list-item interactive chevron data-name="Bears">Bears<span slot="trailing">0-0-0</span></wact-list-item>
+            </wact-list-group>
+          </div>
+          <p>The icon button's accessible name names the group.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Empty group</h3>
+          <div class="list" role="list">
+            <wact-list-group label="East Conference">
+              <wact-button slot="action" tooltip="Edit East Conference" data-name="Edit East Conference"><span aria-hidden="true">&#x270E;</span><span class="visually-hidden">Edit East Conference</span></wact-button>
+              <wact-button slot="action" data-name="+ Add Team (East Conference)">+ Add Team</wact-button>
+              <wact-empty-state message="No teams yet. Open a team above to move it here, or add one."></wact-empty-state>
+            </wact-list-group>
+          </div>
+          <p>A new group is visible before it has items.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Grouped list</h3>
+          <div class="list" role="list">
+            <wact-list-group label="East Conference">
+              <wact-list-item interactive chevron data-name="Bears">Bears<span slot="trailing">6-2-0</span></wact-list-item>
+              <wact-list-item interactive chevron data-name="Lions">Lions<span slot="trailing">5-3-0</span></wact-list-item>
+            </wact-list-group>
+            <wact-list-group label="West Conference">
+              <wact-list-item interactive chevron data-name="Steelers">Steelers<span slot="trailing">7-1-0</span></wact-list-item>
+            </wact-list-group>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3>variant="subtle" (round labels)</h3>
+          <div class="list" role="list">
+            <wact-list-group variant="subtle" label="Semifinals">
+              <wact-list-item>Bears def. Vikings</wact-list-item>
+              <wact-list-item>Lions def. Packers</wact-list-item>
+            </wact-list-group>
+            <wact-list-group variant="subtle" label="Championship">
+              <wact-list-item>Bears def. Lions</wact-list-item>
+            </wact-list-group>
+          </div>
+          <p>Small upper-case label with no bar.</p>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/src/demo/wact-list-group.ts"></script>
+  </body>
+</html>
