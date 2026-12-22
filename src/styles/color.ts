@@ -19,6 +19,8 @@ const REF_COLOR_CSS = `
   --wact-ref-palette-primary47: #4f4f5f;
   --wact-ref-palette-primary50: #4a68c0;
   --wact-ref-palette-primary60: #5a78d0;
+  --wact-ref-palette-primary70: #7b9ef5;
+  --wact-ref-palette-primary78: #b8c8ff;
   --wact-ref-palette-primary79: #b8bce0;
   --wact-ref-palette-primary81: #c5c8de;
   --wact-ref-palette-primary82: #d0d0d8;
@@ -136,6 +138,9 @@ const SYS_COLOR_CSS = `
   --wact-sys-color-primary-surface-pressed:        var(--wact-ref-palette-primary30);
   --wact-sys-color-on-primary:                     var(--wact-ref-palette-primary99);
 
+  /* Link text (primary is a fill colour and too dark for text in dark mode) */
+  --wact-sys-color-link:                           var(--wact-ref-palette-primary40);
+
   /* Tertiary (gold/highlight/possession) */
   --wact-sys-color-tertiary:                       var(--wact-ref-palette-tertiary40);
   --wact-sys-color-tertiary-status:                var(--wact-ref-palette-tertiary36);
@@ -228,6 +233,7 @@ const SYS_COLOR_CSS = `
     --wact-sys-color-primary-active:                 var(--wact-ref-palette-primary45);
     --wact-sys-color-primary-surface-hover:          var(--wact-ref-palette-primary35);
     --wact-sys-color-primary-surface-pressed:        var(--wact-ref-palette-primary45);
+    --wact-sys-color-link:                           var(--wact-ref-palette-primary70);
     --wact-sys-color-tertiary:                       var(--wact-ref-palette-tertiary82);
     --wact-sys-color-tertiary-status:                var(--wact-ref-palette-tertiary82);
     --wact-sys-color-destructive:                    var(--wact-ref-palette-error25);
@@ -269,6 +275,7 @@ const SYS_COLOR_CSS = `
     --wact-sys-color-primary-hover:                  var(--wact-ref-palette-primary35);
     --wact-sys-color-primary-surface-hover:          var(--wact-ref-palette-primary17);
     --wact-sys-color-primary-surface-pressed:        var(--wact-ref-palette-primary10);
+    --wact-sys-color-link:                           var(--wact-ref-palette-primary28);
   }
 }
 
@@ -285,6 +292,7 @@ const SYS_COLOR_CSS = `
     --wact-sys-color-outline-card:                   var(--wact-ref-palette-primary82);
     --wact-sys-color-primary-surface-hover:          var(--wact-ref-palette-primary30);
     --wact-sys-color-primary-surface-pressed:        var(--wact-ref-palette-primary35);
+    --wact-sys-color-link:                           var(--wact-ref-palette-primary78);
   }
 }
 `;

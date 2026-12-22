@@ -39,15 +39,6 @@
         margin: 0 0 16px;
         font-size: 1em;
       }
-      .list-heading {
-        margin: 0 0 8px;
-        font-size: 0.8em;
-        font-weight: bold;
-        color: #555555;
-      }
-      @media (prefers-color-scheme: dark) {
-        .list-heading { color: #cccccc; }
-      }
       .visually-hidden {
         position: absolute;
         width: 1px;
@@ -105,20 +96,22 @@
 
         <section class="panel">
           <h3>Grouped (with wact-list-group)</h3>
-          <h4 class="list-heading" id="conferences-heading">Conferences</h4>
-          <wact-list aria-labelledby="conferences-heading">
-            <wact-list-group label="East Conference">
-              <wact-button slot="action" data-name="+ Add Team (East Conference)">+ Add Team<span class="visually-hidden"> to East Conference</span></wact-button>
-              <wact-list-item interactive chevron data-name="Bears">Bears<span slot="trailing">6-2-0</span></wact-list-item>
-              <wact-list-item interactive chevron data-name="Lions">Lions<span slot="trailing">5-3-0</span></wact-list-item>
-            </wact-list-group>
-            <wact-list-group label="West Conference">
-              <wact-button slot="action" data-name="+ Add Team (West Conference)">+ Add Team<span class="visually-hidden"> to West Conference</span></wact-button>
-              <wact-list-item interactive chevron data-name="Steelers">Steelers<span slot="trailing">7-1-0</span></wact-list-item>
-              <wact-list-item interactive chevron data-name="Vikings">Vikings<span slot="trailing">3-5-0</span></wact-list-item>
-            </wact-list-group>
-          </wact-list>
-          <p>The list is named by its heading and each group by its bar. Every group has the same
+          <wact-section label="Conferences">
+            <span slot="meta">2 conferences</span>
+            <wact-list>
+              <wact-list-group label="East Conference">
+                <wact-button slot="action" data-name="+ Add Team (East Conference)">+ Add Team<span class="visually-hidden"> to East Conference</span></wact-button>
+                <wact-list-item interactive chevron data-name="Bears">Bears<span slot="trailing">6-2-0</span></wact-list-item>
+                <wact-list-item interactive chevron data-name="Lions">Lions<span slot="trailing">5-3-0</span></wact-list-item>
+              </wact-list-group>
+              <wact-list-group label="West Conference">
+                <wact-button slot="action" data-name="+ Add Team (West Conference)">+ Add Team<span class="visually-hidden"> to West Conference</span></wact-button>
+                <wact-list-item interactive chevron data-name="Steelers">Steelers<span slot="trailing">7-1-0</span></wact-list-item>
+                <wact-list-item interactive chevron data-name="Vikings">Vikings<span slot="trailing">3-5-0</span></wact-list-item>
+              </wact-list-group>
+            </wact-list>
+          </wact-section>
+          <p>The list sits in a <code>wact-section</code>, which names the region; each group is named by its bar. Every group has the same
             actions, so no group stands out. The arrow keys move across groups without stopping on
             the bars; each bar button is its own Tab stop.</p>
         </section>

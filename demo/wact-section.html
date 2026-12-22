@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-section</title>
+    <style>
+      body {
+        margin: auto;
+        background-color: #e0e0e0;
+        font-family: sans-serif;
+        color: #333;
+      }
+      .demo-wrapper > p a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        .demo-wrapper > p a { color: #7b9ef5; }
+      }
+      .demo-wrapper {
+        padding: 2em;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel h3 {
+        margin: 0 0 16px;
+        font-size: 1em;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      .panel p {
+        margin: 12px 0 0;
+        font-size: 0.85em;
+      }
+      code {
+        font-size: 0.85em;
+        background-color: rgba(0, 0, 0, 0.08);
+        padding: 0.1em 0.4em;
+        border-radius: 3px;
+      }
+      @media (prefers-color-scheme: dark) {
+        code { background-color: rgba(255, 255, 255, 0.12); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-section</h1>
+      <p>
+        A titled block: a small, bold, muted heading with optional <code>meta</code> and
+        <code>action</code>, then the content. Each section is a region named by its heading,
+        and the heading is a real <code>h2</code>&ndash;<code>h6</code> set by
+        <code>heading-level</code>, so it never changes size.
+      </p>
+      <p id="event-log" role="status">Press an action to see it here.</p>
+
+      <div class="stack">
+        <section class="panel">
+          <h3>Label only</h3>
+          <wact-section label="Teams">
+            <wact-list>
+              <wact-list-item>Bears<span slot="trailing">6-2-0</span></wact-list-item>
+              <wact-list-item>Lions<span slot="trailing">5-3-0</span></wact-list-item>
+              <wact-list-item>Packers<span slot="trailing">4-4-0</span></wact-list-item>
+            </wact-list>
+          </wact-section>
+        </section>
+
+        <section class="panel">
+          <h3>Label and meta</h3>
+          <wact-section label="Weeks">
+            <span slot="meta">7 of 9 complete</span>
+            <wact-list>
+              <wact-list-item>Week 7<span slot="trailing">Final</span></wact-list-item>
+              <wact-list-item>Week 8<span slot="trailing">In progress</span></wact-list-item>
+            </wact-list>
+          </wact-section>
+        </section>
+
+        <section class="panel">
+          <h3>Label and action</h3>
+          <wact-section label="Week 8 — In Progress">
+            <a slot="action" href="#week-8" data-name="View week">View week &rarr;</a>
+            <wact-list>
+              <wact-list-item>Bears at Lions<span slot="trailing">Final · 24-17</span></wact-list-item>
+              <wact-list-item>Packers at Steelers<span slot="trailing">Not played</span></wact-list-item>
+            </wact-list>
+          </wact-section>
+        </section>
+
+        <section class="panel">
+          <h3>Label, meta and action</h3>
+          <wact-section label="Week 8 — In Progress">
+            <span slot="meta">1 of 2 final</span>
+            <a slot="action" href="#week-8" data-name="View week">View week &rarr;</a>
+            <wact-list>
+              <wact-list-item>Bears at Lions<span slot="trailing">Final · 24-17</span></wact-list-item>
+              <wact-list-item>Packers at Steelers<span slot="trailing">Not played</span></wact-list-item>
+            </wact-list>
+          </wact-section>
+          <p>The meta sits left of the action when both are set.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Headings nest by heading-level</h3>
+          <wact-section label="Playoffs" heading-level="2">
+            <wact-section label="Semifinals" heading-level="3">
+              <wact-list>
+                <wact-list-item>Bears def. Vikings</wact-list-item>
+                <wact-list-item>Lions def. Packers</wact-list-item>
+              </wact-list>
+            </wact-section>
+          </wact-section>
+          <p>An <code>h2</code> holding an <code>h3</code>, at the same size. The page <code>h1</code> belongs to the page header, and levels are never skipped (spec §3.4).</p>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/src/demo/wact-section.ts"></script>
+  </body>
+</html>

@@ -13,6 +13,7 @@ import { WACTListGroup } from './components/wact-list-group.js';
 import { WACTListItem } from './components/wact-list-item.js';
 import { WACTMenu } from './components/wact-menu.js';
 import { WACTMenuItem } from './components/wact-menu-item.js';
+import { WACTSection } from './components/wact-section.js';
 import { WACTNav } from './components/wact-nav.js';
 import { WACTTeamSelect } from './components/wact-team-select.js';
 import { WACTMatchupSelect } from './components/wact-matchup-select.js';
@@ -44,6 +45,7 @@ const components = [
   WACTListItem,
   WACTMenu,
   WACTMenuItem,
+  WACTSection,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,

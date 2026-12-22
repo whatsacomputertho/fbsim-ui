@@ -13,6 +13,7 @@ export { WACTListGroup } from './wact-list-group.js';
 export { WACTListItem } from './wact-list-item.js';
 export { WACTMenu } from './wact-menu.js';
 export { WACTMenuItem } from './wact-menu-item.js';
+export { WACTSection } from './wact-section.js';
 export { WACTNav } from './wact-nav.js';
 export { WACTTeamSelect } from './wact-team-select.js';
 export { WACTMatchupSelect } from './wact-matchup-select.js';

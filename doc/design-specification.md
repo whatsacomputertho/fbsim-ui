@@ -78,6 +78,7 @@ Colors are organized below by semantic role. Each token lists its light mode val
 | Primary (action blue) | `#3a58b0` | `#2c4494` |
 | Primary hover | `#4a68c0` | `#3c54a4` |
 | Primary active | `#5a78d0` | `#4c64b4` |
+| Link text | `#3a58b0` | `#7b9ef5` |
 | Highlight / possession | `#c5a200` | `#ffd700` |
 | Status / active indicator | `#b8860b` | `#ffd700` |
 | Destructive | `#cc0000` | `#8b0000` |
