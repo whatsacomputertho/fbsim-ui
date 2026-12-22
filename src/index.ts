@@ -17,6 +17,7 @@ export {
   WACTSelect,
   WACTOption,
   WACTOptgroup,
+  WACTSkeleton,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
@@ -58,6 +59,7 @@ export type {
   SelectChangeDetail,
   SelectValidator,
 } from './components/wact-select.js';
+export type { SkeletonShape } from './components/wact-skeleton.js';
 
 export type {
   SimService,

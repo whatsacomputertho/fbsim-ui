@@ -17,6 +17,7 @@ export { WACTSection } from './wact-section.js';
 export { WACTSelect } from './wact-select.js';
 export { WACTOption } from './wact-option.js';
 export { WACTOptgroup } from './wact-optgroup.js';
+export { WACTSkeleton } from './wact-skeleton.js';
 export { WACTNav } from './wact-nav.js';
 export { WACTTeamSelect } from './wact-team-select.js';
 export { WACTMatchupSelect } from './wact-matchup-select.js';
