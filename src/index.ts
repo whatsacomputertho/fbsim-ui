@@ -30,6 +30,8 @@ export {
   WACTBreadcrumb,
   WACTPageHeader,
   WACTBracketMatchup,
+  WACTBracketRound,
+  WACTBracket,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,

@@ -303,6 +303,41 @@ describe('WACTBracketMatchup', () => {
     });
   });
 
+  describe('winner and status', () => {
+    it('reports the winning team once the game is final', async () => {
+      const matchup = finalWonBy('home');
+      const game = regular(matchup);
+      await create(game);
+      expect(el.winner?.name).toBe(game.home.name);
+    });
+
+    it('has no winner before the game is over', async () => {
+      await create(regular(season.live));
+      expect(el.winner).toBeNull();
+    });
+
+    it('returns a copy of the winner', async () => {
+      const game = regular(finalWonBy('away'));
+      await create(game);
+      el.winner!.name = 'Changed';
+      expect(el.winner?.name).toBe(game.away.name);
+    });
+
+    it('reflects its status as an attribute', async () => {
+      await create(regular(season.pending));
+      expect(el.getAttribute('status')).toBe('pending');
+      el.matchup = season.live;
+      expect(el.getAttribute('status')).toBe('in-progress');
+      el.matchup = finalWonBy('home');
+      expect(el.getAttribute('status')).toBe('final');
+    });
+
+    it('reflects waiting with a side unknown', async () => {
+      await create({ away: bracketGame().away });
+      expect(el.getAttribute('status')).toBe('waiting');
+    });
+  });
+
   describe('logo and color', () => {
     const logo = (side: 'away' | 'home'): HTMLImageElement =>
       row(side).querySelector('.logo') as HTMLImageElement;

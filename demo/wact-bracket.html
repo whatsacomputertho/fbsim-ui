@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-bracket</title>
+    <style>
+      body {
+        margin: auto;
+        background-color: #e0e0e0;
+        font-family: sans-serif;
+        color: #333;
+      }
+      .demo-wrapper > p a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        .demo-wrapper > p a { color: #7b9ef5; }
+      }
+      .demo-wrapper {
+        padding: 2em;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel h2 {
+        margin: 0 0 12px;
+        font-size: 1em;
+      }
+      .panel p {
+        margin: 8px 0 0;
+        font-size: 0.85em;
+      }
+      .narrow {
+        max-width: 320px;
+        outline: 1px dashed #999;
+      }
+      code {
+        font-size: 0.85em;
+        background-color: rgba(0, 0, 0, 0.08);
+        padding: 0.1em 0.4em;
+        border-radius: 3px;
+      }
+      @media (prefers-color-scheme: dark) {
+        code { background-color: rgba(255, 255, 255, 0.12); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-bracket</h1>
+      <p>
+        A playoff bracket drawn left to right. <code>wact-bracket-round</code> children hold
+        <code>wact-bracket-matchup</code>s in bracket order; the bracket places each game between
+        the two that feed it, draws the connectors and, with <code>champion-label</code>, adds a
+        champion slot filled from the final's winner. Every game on this page is scheduled and
+        simulated by <code>fbsim-core</code>. Tab runs round by round; Enter or a click logs the
+        game's <code>matchup-open</code> event.
+      </p>
+      <p id="event-log" role="status">Open a game to see its event here.</p>
+
+      <div class="stack">
+        <section class="panel">
+          <h2>Four teams, not started</h2>
+          <div id="four-pending"></div>
+          <p>Every semifinal pending; the final is dashed until a semifinal ends.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Semifinals in progress</h2>
+          <div id="four-one-semi"></div>
+          <p>One semifinal final: its winner moves into the championship; the other side stays TBD.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Semifinals complete</h2>
+          <div id="four-semis"></div>
+          <p>Both sides of the final are known.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Complete</h2>
+          <div id="four-complete"></div>
+          <p>The champion slot shows the final's winner.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Eight teams, three rounds</h2>
+          <div id="eight-pending"></div>
+          <p>Each round has half the games of the one before, so every game sits between its two feeders.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Six teams: byes</h2>
+          <div id="six-byes"></div>
+          <p>
+            A bye is an empty first-round slot (<code>&lt;wact-bracket-matchup bye&gt;</code>). The
+            seeded team starts in the next round with no connector on its side.
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>Conference brackets feeding the Winners Bracket</h2>
+          <div id="conferences"></div>
+          <p>
+            Nested <code>wact-bracket</code>s stack in one column under their labels; each one's
+            final feeds the next round in order: East the top of the Winners Bracket game, West the
+            bottom.
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>Combined bracket, conference tags</h2>
+          <div id="combined"></div>
+          <p>One bracket seeded across conferences; each game tags its teams.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Keyboard focus</h2>
+          <div id="focus"></div>
+          <p>Tab moves round by round, top to bottom, skipping dashed (TBD) games. Enter opens the focused game.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Narrow container</h2>
+          <div class="narrow" id="narrow"></div>
+          <p>Wider than its container, the bracket scrolls sideways; the round labels scroll with it.</p>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/src/demo/wact-bracket.ts"></script>
+  </body>
+</html>

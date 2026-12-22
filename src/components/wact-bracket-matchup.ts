@@ -426,6 +426,12 @@ export class WACTBracketMatchup extends HTMLElement {
     return started(matchup.context) ? 'in-progress' : 'pending';
   }
 
+  /** The team that won, once the game is final; `null` before that, or for a tie. A copy. */
+  get winner(): FootballTeam | null {
+    const side = this._matchup ? winnerOf(this._matchup) : null;
+    return side ? this.team(side) : null;
+  }
+
   /** True when the box opens its game: a team is known, and it is not a preview or a bye. */
   get interactive(): boolean {
     if (this.preview || this.bye) return false;
@@ -550,6 +556,8 @@ export class WACTBracketMatchup extends HTMLElement {
     }
 
     this.el('summary').textContent = this.label;
+    // Reflected for styling and for a containing bracket to follow; set by the box, not by users.
+    this.setAttribute('status', this.status);
     this.syncRole();
     this.syncTooltips();
   }

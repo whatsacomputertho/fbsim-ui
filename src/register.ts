@@ -30,6 +30,8 @@ import { WACTAppShell } from './components/wact-app-shell.js';
 import { WACTBreadcrumb } from './components/wact-breadcrumb.js';
 import { WACTPageHeader } from './components/wact-page-header.js';
 import { WACTBracketMatchup } from './components/wact-bracket-matchup.js';
+import { WACTBracketRound } from './components/wact-bracket-round.js';
+import { WACTBracket } from './components/wact-bracket.js';
 import { WACTNav } from './components/wact-nav.js';
 import { WACTTeamSelect } from './components/wact-team-select.js';
 import { WACTMatchupSelect } from './components/wact-matchup-select.js';
@@ -78,6 +80,8 @@ const components = [
   WACTBreadcrumb,
   WACTPageHeader,
   WACTBracketMatchup,
+  WACTBracketRound,
+  WACTBracket,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
