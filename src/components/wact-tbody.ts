@@ -18,8 +18,8 @@ template.innerHTML = `
 /**
  * A body of a `wact-table`, written like `<tbody>`: `role="rowgroup"`, holding `wact-tr` rows.
  * Row fills alternate from the first row of each body, and sorting stays inside each body.
- * Grouped data (teams by conference, say) goes in separate tables under their own headings,
- * not in labelled bodies. Styling comes from the table's `--wact-comp-table-*` tokens.
+ * Grouped data goes in separate tables under their own headings, not in labelled bodies.
+ * Styling comes from the table's `--wact-comp-table-*` tokens.
  *
  * Slot: default (`wact-tr`).
  */

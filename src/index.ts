@@ -29,6 +29,7 @@ export {
   WACTAppShell,
   WACTBreadcrumb,
   WACTPageHeader,
+  WACTBracketMatchup,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
@@ -95,6 +96,7 @@ export type {
 } from './services/index.js';
 export {
   WasmSimService,
+  initFbsimCore,
   ApiSimService,
   downloadGameFile,
   PlaybackSimService,

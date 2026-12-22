@@ -78,7 +78,7 @@ styles.innerHTML = `
       width: var(--wact-comp-rating-field-input-width);
     }
 
-    /* Readonly (wact-team-skills readonly): the value is bold text with no underline. */
+    /* Readonly: the value is bold text with no underline. */
     :host([readonly]) #input {
       font-weight: var(--wact-sys-typeface-weight-bold);
     }

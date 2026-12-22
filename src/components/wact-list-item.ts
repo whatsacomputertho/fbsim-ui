@@ -219,7 +219,7 @@ template.innerHTML = `
  *   (it navigates; Enter activates); any other value gives `role="button"` (Enter or Space).
  * - `chevron`: trailing arrow on an interactive row.
  * - `muted`: lower emphasis for an item that is still available. Secondary title text; it
- *   still hovers and activates. Pair it with text that says why (e.g. "Eliminated").
+ *   still hovers and activates. Pair it with text that says why (e.g. "Disabled").
  * - `disabled`: `aria-disabled`, not focusable, no hover, and no `item-activate`.
  *
  * Slots: `leading`, default (the title), `supporting`, `trailing`. The title and supporting
@@ -281,7 +281,7 @@ export class WACTListItem extends HTMLElement {
     this.toggleAttribute('chevron', value);
   }
 
-  /** Lower emphasis for an item that is still available, such as an eliminated team. */
+  /** Lower emphasis for an item that is still available, such as a read-only item. */
   get muted(): boolean {
     return this.hasAttribute('muted');
   }

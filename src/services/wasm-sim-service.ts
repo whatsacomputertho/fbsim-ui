@@ -9,6 +9,7 @@ import type {
   Drive,
   OffensiveStats,
 } from './types.js';
+import { initFbsimCore } from './fbsim-core.js';
 
 export class WasmSimService implements SimService, PlayByPlaySimService {
   private initialized = false;
@@ -31,13 +32,7 @@ export class WasmSimService implements SimService, PlayByPlaySimService {
   async initialize(): Promise<void> {
     if (this.initialized) return;
 
-    const core = await import('@whatsacomputertho/fbsim-core/web');
-
-    if (typeof core.default === 'function') {
-      await core.default();
-    }
-
-    this.coreModule = core;
+    this.coreModule = await initFbsimCore();
     this.initialized = true;
   }
 

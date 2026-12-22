@@ -39,8 +39,7 @@ template.innerHTML = `
 `;
 
 /**
- * A data cell of a `wact-table`, written like `<td>`: `role="cell"`. Holds any markup, such as a
- * `wact-team-identity`.
+ * A data cell of a `wact-table`, written like `<td>`: `role="cell"`.
  *
  * Attributes:
  * - `numeric`: right-aligned tabular figures; put it on every cell of the column and its header.
