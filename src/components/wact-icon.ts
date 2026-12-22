@@ -1,6 +1,8 @@
 import { MOTION_CSS, SHAPE_CSS } from '../styles/index.js';
 import { arrowRight } from './icons/arrow-right.js';
 import { chart } from './icons/chart.js';
+import { check } from './icons/check.js';
+import { chevronDown } from './icons/chevron-down.js';
 import { pause } from './icons/pause.js';
 import { play } from './icons/play.js';
 import { skip } from './icons/skip.js';
@@ -10,6 +12,8 @@ import { upload } from './icons/upload.js';
 const ICONS: Record<string, string> = {
   'arrow-right': arrowRight,
   chart,
+  check,
+  'chevron-down': chevronDown,
   pause,
   play,
   skip,

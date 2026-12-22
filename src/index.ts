@@ -14,6 +14,9 @@ export {
   WACTMenu,
   WACTMenuItem,
   WACTSection,
+  WACTSelect,
+  WACTOption,
+  WACTOptgroup,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
@@ -50,6 +53,11 @@ export type { MenuSelectDetail } from './components/wact-menu.js';
 export type { MenuItemActivateDetail } from './components/wact-menu-item.js';
 export type { RatingBand, RatingIndicator } from './components/wact-rating-field.js';
 export type { SectionHeadingLevel } from './components/wact-section.js';
+export type {
+  SelectActionDetail,
+  SelectChangeDetail,
+  SelectValidator,
+} from './components/wact-select.js';
 
 export type {
   SimService,
