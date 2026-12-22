@@ -24,6 +24,8 @@ export { WACTTbody } from './wact-tbody.js';
 export { WACTTr } from './wact-tr.js';
 export { WACTTh } from './wact-th.js';
 export { WACTTd } from './wact-td.js';
+export { WACTTabs } from './wact-tabs.js';
+export { WACTTab } from './wact-tab.js';
 export { WACTNav } from './wact-nav.js';
 export { WACTTeamSelect } from './wact-team-select.js';
 export { WACTMatchupSelect } from './wact-matchup-select.js';

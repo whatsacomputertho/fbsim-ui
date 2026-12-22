@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-tabs</title>
+    <style>
+      body {
+        margin: auto;
+        background-color: #e0e0e0;
+        font-family: sans-serif;
+        color: #333;
+      }
+      .demo-wrapper > p a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        .demo-wrapper > p a { color: #7b9ef5; }
+      }
+      .demo-wrapper {
+        padding: 2em;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel h3 {
+        margin: 0 0 16px;
+        font-size: 1em;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      .panel p {
+        margin: 12px 0 0;
+        font-size: 0.85em;
+      }
+      .panel [role="tabpanel"] {
+        margin-top: 12px;
+      }
+      code {
+        font-size: 0.85em;
+        background-color: rgba(0, 0, 0, 0.08);
+        padding: 0.1em 0.4em;
+        border-radius: 3px;
+      }
+      @media (prefers-color-scheme: dark) {
+        code { background-color: rgba(255, 255, 255, 0.12); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-tabs</h1>
+      <p>
+        A tab bar (segmented control) written like a <code>select</code>: a
+        <code>wact-tabs</code> holding <code>wact-tab</code> children. The bar is a
+        <code>tablist</code> and only the selected tab is in the tab order: &larr; / &rarr; move
+        focus, Home / End jump to the ends, and Enter or Space selects. The bar fills its
+        container, with equal-width tabs.
+      </p>
+      <p id="event-log" role="status">Choose a tab to see its event here.</p>
+
+      <div class="stack">
+        <section class="panel">
+          <h3>Three tabs with panels</h3>
+          <wact-tabs aria-label="Stat category" selected="passing">
+            <wact-tab value="passing" controls="stats-passing">Passing</wact-tab>
+            <wact-tab value="rushing" controls="stats-rushing">Rushing</wact-tab>
+            <wact-tab value="receiving" controls="stats-receiving">Receiving</wact-tab>
+          </wact-tabs>
+          <div id="stats-passing"><p>152 of 238 for 1,842 yards, 14 touchdowns, 5 interceptions.</p></div>
+          <div id="stats-rushing"><p>212 rushes for 912 yards, 7 touchdowns, 3 fumbles.</p></div>
+          <div id="stats-receiving"><p>148 receptions for 1,790 yards, 12 touchdowns.</p></div>
+          <p>Each tab's <code>controls</code> names its panel; the bar shows only the selected tab's panel and names it by that tab.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Selected from markup</h3>
+          <wact-tabs aria-label="Stat category" selected="receiving">
+            <wact-tab value="passing">Passing</wact-tab>
+            <wact-tab value="rushing">Rushing</wact-tab>
+            <wact-tab value="receiving">Receiving</wact-tab>
+          </wact-tabs>
+          <p><code>selected="receiving"</code>. Without it the first tab is selected. Setting <code>selected</code> from code fires no event.</p>
+        </section>
+
+        <section class="panel">
+          <h3>One panel redrawn for each tab</h3>
+          <wact-tabs id="grouping" aria-label="Group standings by" selected="division">
+            <wact-tab value="league" controls="grouping-panel">League</wact-tab>
+            <wact-tab value="conference" controls="grouping-panel">Conference</wact-tab>
+            <wact-tab value="division" controls="grouping-panel">Division</wact-tab>
+          </wact-tabs>
+          <div id="grouping-panel"><p>Standings grouped by division.</p></div>
+          <p>Every tab controls the same panel, which the page redraws on <code>tab-change</code>. Hover an unselected tab to see its underline.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Automatic activation</h3>
+          <wact-tabs aria-label="Round" activation="automatic">
+            <wact-tab value="sf">Semifinals</wact-tab>
+            <wact-tab value="final">Championship</wact-tab>
+          </wact-tabs>
+          <p><code>activation="automatic"</code>: moving focus with the arrow keys selects too. Use it only when showing a tab is instant.</p>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/src/demo/wact-tabs.ts"></script>
+  </body>
+</html>

@@ -24,6 +24,8 @@ import { WACTTbody } from './components/wact-tbody.js';
 import { WACTTr } from './components/wact-tr.js';
 import { WACTTh } from './components/wact-th.js';
 import { WACTTd } from './components/wact-td.js';
+import { WACTTabs } from './components/wact-tabs.js';
+import { WACTTab } from './components/wact-tab.js';
 import { WACTNav } from './components/wact-nav.js';
 import { WACTTeamSelect } from './components/wact-team-select.js';
 import { WACTMatchupSelect } from './components/wact-matchup-select.js';
@@ -66,6 +68,8 @@ const components = [
   WACTTr,
   WACTTh,
   WACTTd,
+  WACTTabs,
+  WACTTab,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,

@@ -24,6 +24,8 @@ export {
   WACTTr,
   WACTTh,
   WACTTd,
+  WACTTabs,
+  WACTTab,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
@@ -68,6 +70,7 @@ export type {
 export type { SkeletonShape } from './components/wact-skeleton.js';
 export type { TableRowActivateDetail, TableSortChangeDetail } from './components/wact-table.js';
 export type { TableSortDirection } from './components/wact-th.js';
+export type { TabChangeDetail, TabsActivation } from './components/wact-tabs.js';
 
 export type {
   SimService,
