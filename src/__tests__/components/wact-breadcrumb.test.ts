@@ -239,6 +239,20 @@ describe('WACTBreadcrumb', () => {
     });
   });
 
+  describe('focus', () => {
+    it('focuses its link', async () => {
+      const [seasons] = await create();
+      seasons.focus();
+      expect(seasons.root.activeElement).toBe(part(seasons, 'crumb'));
+    });
+
+    it('does nothing without a link', async () => {
+      const [, , teams] = await create();
+      teams.focus();
+      expect(teams.root.activeElement).toBeNull();
+    });
+  });
+
   describe('lifecycle', () => {
     it('resolves whenReady after connecting', async () => {
       const crumb = document.createElement('wact-breadcrumb') as WACTBreadcrumb;

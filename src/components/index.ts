@@ -28,6 +28,7 @@ export { WACTTabs } from './wact-tabs.js';
 export { WACTTab } from './wact-tab.js';
 export { WACTAppShell } from './wact-app-shell.js';
 export { WACTBreadcrumb } from './wact-breadcrumb.js';
+export { WACTPageHeader } from './wact-page-header.js';
 export { WACTNav } from './wact-nav.js';
 export { WACTTeamSelect } from './wact-team-select.js';
 export { WACTMatchupSelect } from './wact-matchup-select.js';

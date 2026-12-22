@@ -195,6 +195,12 @@ export class WACTBreadcrumb extends HTMLElement {
     return (this.textContent ?? '').trim();
   }
 
+  /** Focuses the link; a crumb without `href` has nothing to focus. */
+  override focus(options?: FocusOptions): void {
+    const crumb = this.root.getElementById('crumb');
+    if (crumb instanceof HTMLAnchorElement) crumb.focus(options);
+  }
+
   private sibling(direction: 'previousElementSibling' | 'nextElementSibling'): Element | null {
     let node = this[direction];
     while (node && node.localName !== WACTBreadcrumb.tagName) node = node[direction];

@@ -1,4 +1,5 @@
 import { MOTION_CSS, SHAPE_CSS } from '../styles/index.js';
+import { arrowLeft } from './icons/arrow-left.js';
 import { arrowRight } from './icons/arrow-right.js';
 import { chart } from './icons/chart.js';
 import { check } from './icons/check.js';
@@ -12,6 +13,7 @@ import { upload } from './icons/upload.js';
 import { x } from './icons/x.js';
 
 const ICONS: Record<string, string> = {
+  'arrow-left': arrowLeft,
   'arrow-right': arrowRight,
   chart,
   check,

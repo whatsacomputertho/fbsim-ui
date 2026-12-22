@@ -28,6 +28,7 @@ export {
   WACTTab,
   WACTAppShell,
   WACTBreadcrumb,
+  WACTPageHeader,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
@@ -74,6 +75,7 @@ export type { TableRowActivateDetail, TableSortChangeDetail } from './components
 export type { TableSortDirection } from './components/wact-th.js';
 export type { TabChangeDetail, TabsActivation } from './components/wact-tabs.js';
 export type { NavSelectDetail } from './components/wact-app-shell.js';
+export type { BreadcrumbNavigateDetail } from './components/wact-page-header.js';
 
 export type {
   SimService,
