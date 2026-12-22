@@ -475,6 +475,10 @@ template.innerHTML = `
           <p class="dt-color-group-title">Navigation</p>
           <div class="dt-color-role-list">
             <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-nav)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-nav</div></div></div>
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-nav-hover)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-nav-hover</div></div></div>
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-nav-current)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-nav-current</div></div></div>
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-on-nav)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-on-nav</div></div></div>
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-on-nav-variant)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-on-nav-variant</div></div></div>
           </div>
         </div>
 

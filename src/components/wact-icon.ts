@@ -3,22 +3,26 @@ import { arrowRight } from './icons/arrow-right.js';
 import { chart } from './icons/chart.js';
 import { check } from './icons/check.js';
 import { chevronDown } from './icons/chevron-down.js';
+import { menu } from './icons/menu.js';
 import { pause } from './icons/pause.js';
 import { play } from './icons/play.js';
 import { skip } from './icons/skip.js';
 import { spinner } from './icons/spinner.js';
 import { upload } from './icons/upload.js';
+import { x } from './icons/x.js';
 
 const ICONS: Record<string, string> = {
   'arrow-right': arrowRight,
   chart,
   check,
   'chevron-down': chevronDown,
+  menu,
   pause,
   play,
   skip,
   spinner,
   upload,
+  x,
 };
 
 const template = document.createElement('template');

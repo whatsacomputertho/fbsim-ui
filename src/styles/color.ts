@@ -100,8 +100,12 @@ const REF_COLOR_CSS = `
 
 const SYS_COLOR_CSS = `
 :host {
-  /* Navigation */
+  /* Navigation: the bar and sidebar, their items, and the current item. Text meets 4.5:1. */
   --wact-sys-color-nav:                            var(--wact-ref-palette-primary28);
+  --wact-sys-color-nav-hover:                      var(--wact-ref-palette-primary25);
+  --wact-sys-color-nav-current:                    var(--wact-ref-palette-primary30);
+  --wact-sys-color-on-nav:                         var(--wact-ref-palette-primary99);
+  --wact-sys-color-on-nav-variant:                 var(--wact-ref-palette-neutral80);
 
   /* Page / Background */
   --wact-sys-color-background:                     var(--wact-ref-palette-primary99);
@@ -215,6 +219,8 @@ const SYS_COLOR_CSS = `
 @media (prefers-color-scheme: dark) {
   :host {
     --wact-sys-color-nav:                            var(--wact-ref-palette-primary5);
+    --wact-sys-color-nav-hover:                      var(--wact-ref-palette-primary17);
+    --wact-sys-color-nav-current:                    var(--wact-ref-palette-primary25);
     --wact-sys-color-background:                     var(--wact-ref-palette-primary10);
     --wact-sys-color-on-background:                  var(--wact-ref-palette-primary99);
     --wact-sys-color-surface:                        var(--wact-ref-palette-primary20);
