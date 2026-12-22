@@ -124,6 +124,8 @@ const SYS_COLOR_CSS = `
   --wact-sys-color-on-surface:                     var(--wact-ref-palette-primary20);
   --wact-sys-color-on-surface-variant:             var(--wact-ref-palette-neutral34);
   --wact-sys-color-on-surface-muted:               var(--wact-ref-palette-neutral60);
+  /* Lighter than variant but still 4.5:1 on surfaces: secondary text that is not disabled. */
+  --wact-sys-color-on-surface-subtle:              var(--wact-ref-palette-neutral40);
 
   /* Image / logo overlays */
   --wact-sys-color-surface-image-overlay-heavy:    var(--wact-ref-palette-transparent70);
@@ -234,6 +236,7 @@ const SYS_COLOR_CSS = `
     --wact-sys-color-on-surface:                     var(--wact-ref-palette-primary99);
     --wact-sys-color-on-surface-variant:             var(--wact-ref-palette-neutral80);
     --wact-sys-color-on-surface-muted:               var(--wact-ref-palette-neutral40);
+    --wact-sys-color-on-surface-subtle:              var(--wact-ref-palette-neutral60);
     --wact-sys-color-interactive:                    var(--wact-ref-palette-primary32);
     --wact-sys-color-interactive-hover:              var(--wact-ref-palette-primary43);
     --wact-sys-color-interactive-active:             var(--wact-ref-palette-primary47);
@@ -276,6 +279,7 @@ const SYS_COLOR_CSS = `
     --wact-sys-color-on-surface:                     var(--wact-ref-palette-primary5);
     --wact-sys-color-on-surface-variant:             var(--wact-ref-palette-neutral16);
     --wact-sys-color-on-surface-muted:               var(--wact-ref-palette-neutral27);
+    --wact-sys-color-on-surface-subtle:              var(--wact-ref-palette-neutral27);
     --wact-sys-color-outline:                        var(--wact-ref-palette-neutral27);
     --wact-sys-color-outline-variant:                var(--wact-ref-palette-neutral34);
     --wact-sys-color-outline-field:                  var(--wact-ref-palette-neutral40);
@@ -295,6 +299,7 @@ const SYS_COLOR_CSS = `
     --wact-sys-color-on-surface:                     var(--wact-ref-palette-primary99);
     --wact-sys-color-on-surface-variant:             var(--wact-ref-palette-neutral83);
     --wact-sys-color-on-surface-muted:               var(--wact-ref-palette-neutral75);
+    --wact-sys-color-on-surface-subtle:              var(--wact-ref-palette-neutral75);
     --wact-sys-color-outline:                        var(--wact-ref-palette-neutral80);
     --wact-sys-color-outline-variant:                var(--wact-ref-palette-neutral74);
     --wact-sys-color-outline-field:                  var(--wact-ref-palette-neutral60);

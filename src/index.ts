@@ -27,6 +27,7 @@ export {
   WACTTabs,
   WACTTab,
   WACTAppShell,
+  WACTBreadcrumb,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,

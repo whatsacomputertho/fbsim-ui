@@ -27,6 +27,7 @@ import { WACTTd } from './components/wact-td.js';
 import { WACTTabs } from './components/wact-tabs.js';
 import { WACTTab } from './components/wact-tab.js';
 import { WACTAppShell } from './components/wact-app-shell.js';
+import { WACTBreadcrumb } from './components/wact-breadcrumb.js';
 import { WACTNav } from './components/wact-nav.js';
 import { WACTTeamSelect } from './components/wact-team-select.js';
 import { WACTMatchupSelect } from './components/wact-matchup-select.js';
@@ -72,6 +73,7 @@ const components = [
   WACTTabs,
   WACTTab,
   WACTAppShell,
+  WACTBreadcrumb,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,

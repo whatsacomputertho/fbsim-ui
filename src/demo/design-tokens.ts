@@ -505,6 +505,7 @@ template.innerHTML = `
             <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-on-surface)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-on-surface</div></div></div>
             <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-on-surface-variant)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-on-surface-variant</div></div></div>
             <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-on-surface-muted)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-on-surface-muted</div></div></div>
+            <div class="dt-color-role"><div class="dt-color-role-swatch" style="background:var(--wact-sys-color-on-surface-subtle)"></div><div class="dt-color-role-info"><div class="dt-color-role-name">--wact-sys-color-on-surface-subtle</div></div></div>
           </div>
         </div>
 
