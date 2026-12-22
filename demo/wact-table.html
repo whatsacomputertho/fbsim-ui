@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-table</title>
+    <style>
+      body {
+        margin: auto;
+        background-color: #e0e0e0;
+        font-family: sans-serif;
+        color: #333;
+      }
+      .demo-wrapper > p a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        .demo-wrapper > p a { color: #7b9ef5; }
+      }
+      .demo-wrapper {
+        padding: 2em;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel h3 {
+        margin: 0 0 16px;
+        font-size: 1em;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      .panel p {
+        margin: 12px 0 0;
+        font-size: 0.85em;
+      }
+      code {
+        font-size: 0.85em;
+        background-color: rgba(0, 0, 0, 0.08);
+        padding: 0.1em 0.4em;
+        border-radius: 3px;
+      }
+      @media (prefers-color-scheme: dark) {
+        code { background-color: rgba(255, 255, 255, 0.12); }
+      }
+      .narrow {
+        max-width: 360px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-table</h1>
+      <p>
+        A table written like HTML: <code>wact-table</code> holds <code>wact-thead</code> and
+        <code>wact-tbody</code>, which hold <code>wact-tr</code> rows of <code>wact-th</code> and
+        <code>wact-td</code> cells. Each part sets its own display and ARIA role, so the result
+        reads as a table, with alternating rows and numeric alignment built in.
+      </p>
+      <p id="event-log" role="status">Sort a column or open a row to see its event here.</p>
+
+      <div class="stack">
+        <section class="panel">
+          <h3>Anatomy</h3>
+          <wact-table caption="Passing">
+            <wact-thead>
+              <wact-tr>
+                <wact-th>Team</wact-th>
+                <wact-th numeric>Comp</wact-th>
+                <wact-th numeric>Yds</wact-th>
+                <wact-th numeric>TD</wact-th>
+              </wact-tr>
+            </wact-thead>
+            <wact-tbody>
+              <wact-tr><wact-td>Bears</wact-td><wact-td numeric>152/238</wact-td><wact-td numeric>1,842</wact-td><wact-td numeric>14</wact-td></wact-tr>
+              <wact-tr><wact-td>Lions</wact-td><wact-td numeric>160/251</wact-td><wact-td numeric>1,790</wact-td><wact-td numeric>12</wact-td></wact-tr>
+            </wact-tbody>
+          </wact-table>
+          <p>The caption names the table for screen readers; it is not shown.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Basic: numeric cells right-aligned</h3>
+          <wact-table caption="Schedule options">
+            <wact-thead>
+              <wact-tr><wact-th>Option</wact-th><wact-th numeric>Value</wact-th></wact-tr>
+            </wact-thead>
+            <wact-tbody>
+              <wact-tr><wact-td>Division Games</wact-td><wact-td numeric>2</wact-td></wact-tr>
+              <wact-tr><wact-td>Conference Games</wact-td><wact-td numeric>5</wact-td></wact-tr>
+              <wact-tr><wact-td>Cross-Conference Games</wact-td><wact-td numeric>4</wact-td></wact-tr>
+              <wact-tr><wact-td>Shift</wact-td><wact-td numeric>0</wact-td></wact-tr>
+              <wact-tr><wact-td>Seed</wact-td><wact-td numeric>48213</wact-td></wact-tr>
+            </wact-tbody>
+          </wact-table>
+          <p><code>numeric</code> goes on the header and on each cell of the column. Rows alternate fills on their own.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Sortable, sorted by Yds descending</h3>
+          <wact-table caption="Passing leaders" id="sortable">
+            <wact-thead>
+              <wact-tr>
+                <wact-th numeric>#</wact-th>
+                <wact-th sortable>Team</wact-th>
+                <wact-th numeric sortable>Comp</wact-th>
+                <wact-th numeric sortable>Pct</wact-th>
+                <wact-th numeric sortable sort="descending">Yds</wact-th>
+                <wact-th numeric sortable>TD</wact-th>
+                <wact-th numeric sortable>Int</wact-th>
+              </wact-tr>
+            </wact-thead>
+            <wact-tbody>
+              <wact-tr><wact-td numeric>1</wact-td><wact-td>Bears</wact-td><wact-td numeric sort-value="152">152/238</wact-td><wact-td numeric>63.9%</wact-td><wact-td numeric>1,842</wact-td><wact-td numeric>14</wact-td><wact-td numeric>5</wact-td></wact-tr>
+              <wact-tr><wact-td numeric>2</wact-td><wact-td>Lions</wact-td><wact-td numeric sort-value="160">160/251</wact-td><wact-td numeric>63.7%</wact-td><wact-td numeric>1,790</wact-td><wact-td numeric>12</wact-td><wact-td numeric>7</wact-td></wact-tr>
+              <wact-tr><wact-td numeric>3</wact-td><wact-td>Packers</wact-td><wact-td numeric sort-value="141">141/233</wact-td><wact-td numeric>60.5%</wact-td><wact-td numeric>1,655</wact-td><wact-td numeric>11</wact-td><wact-td numeric>6</wact-td></wact-tr>
+              <wact-tr><wact-td numeric>4</wact-td><wact-td>Vikings</wact-td><wact-td numeric sort-value="128">128/224</wact-td><wact-td numeric>57.1%</wact-td><wact-td numeric>1,402</wact-td><wact-td numeric>8</wact-td><wact-td numeric>11</wact-td></wact-tr>
+            </wact-tbody>
+          </wact-table>
+          <p>Tab reaches each sortable header; Enter or Space sorts. A new column starts ascending, or descending when it is numeric. Pressing the sorted column reverses it.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Grouped data: one table per group</h3>
+          <div class="stack">
+            <wact-section label="East Conference" heading-level="4">
+              <wact-table caption="East Conference standings">
+                <wact-thead>
+                  <wact-tr><wact-th>Team</wact-th><wact-th numeric>Record</wact-th></wact-tr>
+                </wact-thead>
+                <wact-tbody>
+                  <wact-tr><wact-td>1. Bears</wact-td><wact-td numeric>7-2-0</wact-td></wact-tr>
+                  <wact-tr><wact-td>2. Lions</wact-td><wact-td numeric>6-3-0</wact-td></wact-tr>
+                </wact-tbody>
+              </wact-table>
+            </wact-section>
+            <wact-section label="West Conference" heading-level="4">
+              <wact-table caption="West Conference standings">
+                <wact-thead>
+                  <wact-tr><wact-th>Team</wact-th><wact-th numeric>Record</wact-th></wact-tr>
+                </wact-thead>
+                <wact-tbody>
+                  <wact-tr><wact-td>1. Steelers</wact-td><wact-td numeric>7-2-0</wact-td></wact-tr>
+                  <wact-tr><wact-td>2. Ravens</wact-td><wact-td numeric>5-4-0</wact-td></wact-tr>
+                </wact-tbody>
+              </wact-table>
+            </wact-section>
+          </div>
+          <p>Each group is its own table under a real heading (here a <code>wact-section</code>, which renders an <code>h4</code>), so screen-reader users can jump between groups by heading.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Two levels: conference, then division</h3>
+          <wact-section label="East Conference" heading-level="4">
+            <div class="stack">
+              <wact-section label="North Division" heading-level="5">
+                <wact-table caption="North Division standings">
+                  <wact-thead>
+                    <wact-tr>
+                      <wact-th numeric>#</wact-th><wact-th>Team</wact-th>
+                      <wact-th numeric>W</wact-th><wact-th numeric>L</wact-th><wact-th numeric>T</wact-th><wact-th numeric>Pct</wact-th>
+                    </wact-tr>
+                  </wact-thead>
+                  <wact-tbody>
+                    <wact-tr><wact-td numeric>1</wact-td><wact-td>Bears</wact-td><wact-td numeric>7</wact-td><wact-td numeric>2</wact-td><wact-td numeric>0</wact-td><wact-td numeric>.778</wact-td></wact-tr>
+                    <wact-tr><wact-td numeric>2</wact-td><wact-td>Vikings</wact-td><wact-td numeric>1</wact-td><wact-td numeric>8</wact-td><wact-td numeric>0</wact-td><wact-td numeric>.111</wact-td></wact-tr>
+                  </wact-tbody>
+                </wact-table>
+              </wact-section>
+              <wact-section label="South Division" heading-level="5">
+                <wact-table caption="South Division standings">
+                  <wact-thead>
+                    <wact-tr>
+                      <wact-th numeric>#</wact-th><wact-th>Team</wact-th>
+                      <wact-th numeric>W</wact-th><wact-th numeric>L</wact-th><wact-th numeric>T</wact-th><wact-th numeric>Pct</wact-th>
+                    </wact-tr>
+                  </wact-thead>
+                  <wact-tbody>
+                    <wact-tr><wact-td numeric>1</wact-td><wact-td>Lions</wact-td><wact-td numeric>6</wact-td><wact-td numeric>3</wact-td><wact-td numeric>0</wact-td><wact-td numeric>.667</wact-td></wact-tr>
+                    <wact-tr><wact-td numeric>2</wact-td><wact-td>Packers</wact-td><wact-td numeric>4</wact-td><wact-td numeric>5</wact-td><wact-td numeric>0</wact-td><wact-td numeric>.444</wact-td></wact-tr>
+                  </wact-tbody>
+                </wact-table>
+              </wact-section>
+            </div>
+          </wact-section>
+          <p>Nested headings (<code>h4</code> for the conference, <code>h5</code> for each division) replace the two levels of group rows.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Clickable and muted rows</h3>
+          <wact-table caption="Schedule">
+            <wact-thead>
+              <wact-tr><wact-th numeric>Wk</wact-th><wact-th>Opponent</wact-th><wact-th>Result</wact-th></wact-tr>
+            </wact-thead>
+            <wact-tbody>
+              <wact-tr href="#/league/seasons/2025/weeks/7/matchups/1"><wact-td numeric>7</wact-td><wact-td>vs Lions</wact-td><wact-td>L 14-21</wact-td></wact-tr>
+              <wact-tr href="#/league/seasons/2025/weeks/8/matchups/2"><wact-td numeric>8</wact-td><wact-td>@ Packers</wact-td><wact-td>W 23-20</wact-td></wact-tr>
+              <wact-tr interactive muted><wact-td numeric>9</wact-td><wact-td>vs Vikings</wact-td><wact-td>Pending</wact-td></wact-tr>
+              <wact-tr interactive muted><wact-td numeric>10</wact-td><wact-td>@ Lions</wact-td><wact-td>Pending</wact-td></wact-tr>
+            </wact-tbody>
+          </wact-table>
+          <p>A row with <code>href</code> or <code>interactive</code> is one target. The rows share one tab stop: &uarr; / &darr; move and Enter opens. Muted rows (games not played yet) stay clickable. The demo logs <code>row-activate</code> instead of following links.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Dense, with row headers</h3>
+          <wact-table caption="Game summary" dense>
+            <wact-thead>
+              <wact-tr><wact-th>Stat</wact-th><wact-th numeric>Packers</wact-th><wact-th numeric>Vikings</wact-th></wact-tr>
+            </wact-thead>
+            <wact-tbody>
+              <wact-tr><wact-th scope="row">Comp / Att</wact-th><wact-td numeric>19/28</wact-td><wact-td numeric>14/27</wact-td></wact-tr>
+              <wact-tr><wact-th scope="row">Passing Yards</wact-th><wact-td numeric>241</wact-td><wact-td numeric>168</wact-td></wact-tr>
+              <wact-tr><wact-th scope="row">Passing TD</wact-th><wact-td numeric>2</wact-td><wact-td numeric>1</wact-td></wact-tr>
+              <wact-tr><wact-th scope="row">Interceptions</wact-th><wact-td numeric>0</wact-td><wact-td numeric>2</wact-td></wact-tr>
+              <wact-tr><wact-th scope="row">Rushes</wact-th><wact-td numeric>31</wact-td><wact-td numeric>24</wact-td></wact-tr>
+              <wact-tr><wact-th scope="row">Rushing Yards</wact-th><wact-td numeric>128</wact-td><wact-td numeric>96</wact-td></wact-tr>
+            </wact-tbody>
+          </wact-table>
+          <p>A <code>wact-th</code> with <code>scope="row"</code> names its row for screen readers.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Narrow: horizontal scroll, sticky first column</h3>
+          <div class="narrow">
+            <wact-table caption="Passing (narrow)" sticky-first>
+              <wact-thead>
+                <wact-tr>
+                  <wact-th>Team</wact-th><wact-th numeric>Comp</wact-th><wact-th numeric>Pct</wact-th>
+                  <wact-th numeric>Yds</wact-th><wact-th numeric>TD</wact-th><wact-th numeric>Int</wact-th><wact-th numeric>Rating</wact-th>
+                </wact-tr>
+              </wact-thead>
+              <wact-tbody>
+                <wact-tr><wact-td>Bears</wact-td><wact-td numeric>152/238</wact-td><wact-td numeric>63.9%</wact-td><wact-td numeric>1,842</wact-td><wact-td numeric>14</wact-td><wact-td numeric>5</wact-td><wact-td numeric>98.4</wact-td></wact-tr>
+                <wact-tr><wact-td>Lions</wact-td><wact-td numeric>160/251</wact-td><wact-td numeric>63.7%</wact-td><wact-td numeric>1,790</wact-td><wact-td numeric>12</wact-td><wact-td numeric>7</wact-td><wact-td numeric>91.2</wact-td></wact-tr>
+                <wact-tr><wact-td>Packers</wact-td><wact-td numeric>141/233</wact-td><wact-td numeric>60.5%</wact-td><wact-td numeric>1,655</wact-td><wact-td numeric>11</wact-td><wact-td numeric>6</wact-td><wact-td numeric>88.7</wact-td></wact-tr>
+                <wact-tr><wact-td>Vikings</wact-td><wact-td numeric>128/224</wact-td><wact-td numeric>57.1%</wact-td><wact-td numeric>1,402</wact-td><wact-td numeric>8</wact-td><wact-td numeric>11</wact-td><wact-td numeric>70.3</wact-td></wact-tr>
+              </wact-tbody>
+            </wact-table>
+          </div>
+          <p>The table scrolls inside its own region, which keyboard users can focus while it overflows. <code>sticky-first</code> keeps the first column in place, and a fade on the right edge shows there is more.</p>
+        </section>
+
+        <section class="panel">
+          <h3>No rows: empty slot</h3>
+          <wact-table caption="Eliminated">
+            <wact-thead>
+              <wact-tr><wact-th>Team</wact-th><wact-th numeric>Record</wact-th><wact-th numeric>GB</wact-th></wact-tr>
+            </wact-thead>
+            <wact-tbody></wact-tbody>
+            <wact-empty-state slot="empty" message="No teams eliminated yet"></wact-empty-state>
+          </wact-table>
+          <p>When no body has a row, the empty slot fills the width under the header.</p>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/src/demo/wact-table.ts"></script>
+  </body>
+</html>

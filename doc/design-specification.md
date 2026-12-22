@@ -54,6 +54,7 @@ Colors are organized below by semantic role. Each token lists its light mode val
 | Surface (primary) | `#f0f0f5` | `#1a1a2e` |
 | Surface (raised) | `#e8eaf6` | `#1a1a2e` |
 | Surface (recessed) | `#cfd2e8` | `#16213e` |
+| Surface (alternate table row) | `#e8eaf6` | `#22223a` |
 | Interactive (default) | `#dde0ed` | `#2f2f3f` |
 | Interactive (hover) | `#cfd2e8` | `#3f3f4f` |
 | Interactive (active/pressed) | `#b8bce0` | `#4f4f5f` |

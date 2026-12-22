@@ -115,6 +115,8 @@ const SYS_COLOR_CSS = `
   --wact-sys-color-surface-recessed-pressed:       var(--wact-ref-palette-primary79);
   --wact-sys-color-surface-container-hover:        var(--wact-ref-palette-primary93);
   --wact-sys-color-surface-container-pressed:      var(--wact-ref-palette-primary88);
+  /* Alternate table rows */
+  --wact-sys-color-surface-alternate:              var(--wact-ref-palette-primary91);
   --wact-sys-color-on-surface:                     var(--wact-ref-palette-primary20);
   --wact-sys-color-on-surface-variant:             var(--wact-ref-palette-neutral34);
   --wact-sys-color-on-surface-muted:               var(--wact-ref-palette-neutral60);
@@ -222,6 +224,7 @@ const SYS_COLOR_CSS = `
     --wact-sys-color-surface-recessed-pressed:       var(--wact-ref-palette-primary25);
     --wact-sys-color-surface-container-hover:        var(--wact-ref-palette-primary23);
     --wact-sys-color-surface-container-pressed:      var(--wact-ref-palette-primary32);
+    --wact-sys-color-surface-alternate:              var(--wact-ref-palette-primary23);
     --wact-sys-color-on-surface:                     var(--wact-ref-palette-primary99);
     --wact-sys-color-on-surface-variant:             var(--wact-ref-palette-neutral80);
     --wact-sys-color-on-surface-muted:               var(--wact-ref-palette-neutral40);

@@ -18,6 +18,12 @@ export {
   WACTOption,
   WACTOptgroup,
   WACTSkeleton,
+  WACTTable,
+  WACTThead,
+  WACTTbody,
+  WACTTr,
+  WACTTh,
+  WACTTd,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
@@ -60,6 +66,8 @@ export type {
   SelectValidator,
 } from './components/wact-select.js';
 export type { SkeletonShape } from './components/wact-skeleton.js';
+export type { TableRowActivateDetail, TableSortChangeDetail } from './components/wact-table.js';
+export type { TableSortDirection } from './components/wact-th.js';
 
 export type {
   SimService,

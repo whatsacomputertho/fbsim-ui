@@ -18,6 +18,12 @@ import { WACTSelect } from './components/wact-select.js';
 import { WACTOption } from './components/wact-option.js';
 import { WACTOptgroup } from './components/wact-optgroup.js';
 import { WACTSkeleton } from './components/wact-skeleton.js';
+import { WACTTable } from './components/wact-table.js';
+import { WACTThead } from './components/wact-thead.js';
+import { WACTTbody } from './components/wact-tbody.js';
+import { WACTTr } from './components/wact-tr.js';
+import { WACTTh } from './components/wact-th.js';
+import { WACTTd } from './components/wact-td.js';
 import { WACTNav } from './components/wact-nav.js';
 import { WACTTeamSelect } from './components/wact-team-select.js';
 import { WACTMatchupSelect } from './components/wact-matchup-select.js';
@@ -54,6 +60,12 @@ const components = [
   WACTOption,
   WACTOptgroup,
   WACTSkeleton,
+  WACTTable,
+  WACTThead,
+  WACTTbody,
+  WACTTr,
+  WACTTh,
+  WACTTd,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
