@@ -40,6 +40,7 @@ export {
   WACTStandingsTable,
   WACTTeamIdentity,
   WACTTeamList,
+  WACTTeamSkills,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
@@ -95,6 +96,7 @@ export type {
   TeamListTeam,
   TeamListTeamOpenDetail,
 } from './components/wact-team-list.js';
+export type { TeamSkillGroup, TeamSkills } from './components/wact-team-skills.js';
 export type { RatingBand, RatingIndicator } from './components/wact-rating-field.js';
 export type { SectionHeadingLevel } from './components/wact-section.js';
 export type {
