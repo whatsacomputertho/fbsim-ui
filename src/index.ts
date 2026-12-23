@@ -33,6 +33,7 @@ export {
   WACTBracketRound,
   WACTBracket,
   WACTMatchupCard,
+  WACTMatchupList,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
