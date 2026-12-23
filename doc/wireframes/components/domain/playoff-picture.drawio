@@ -193,7 +193,7 @@
         <mxCell id="c60" parent="c1" style="text;fontSize=9;fontColor=#888888;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="z- Clinched #1 seed · x- Clinched playoff berth · e- Eliminated · GB =&#xa;Games behind cutoff · Magic # = Wins needed to clinch" vertex="1">
           <mxGeometry height="26" width="360" x="16" y="412" as="geometry" />
         </mxCell>
-        <mxCell id="c395" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-playoff-picture&#xa;columns=&quot;race&quot;&gt;&lt;/wact-playoff-picture&gt;&#xa;picture.teams = teams; // seed, team, record, clinch,&#xa;magic, gb" vertex="1">
+        <mxCell id="c395" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-playoff-picture columns=&quot;race&quot;&gt;&lt;/wact-playoff-picture&gt;&#xa;el.picture = season.playoffPicture(4);&#xa;el.conferences = season.conferences;" vertex="1">
           <mxGeometry height="64" width="360" x="16" y="454" as="geometry" />
         </mxCell>
         <mxCell id="c396" parent="c1" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The playoff picture view. Teams fall into In Playoff Position&#xa;(Seed and Magic #), In the Hunt and Eliminated (GB). Clinch&#xa;letters go before the team name; the legend lists only the&#xa;letters and columns in use." vertex="1">
@@ -1246,7 +1246,7 @@
         <mxCell id="c394" parent="c368" style="text;fontSize=11;fontColor=#333333;align=right;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=0;spacingBottom=0;" value="3" vertex="1">
           <mxGeometry height="26" width="70" x="306" y="140" as="geometry" />
         </mxCell>
-        <mxCell id="c412" parent="c368" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Rows open the team (team-open { teamId }); Enter on a focused&#xa;row does the same." vertex="1">
+        <mxCell id="c412" parent="c368" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Rows open the team (team-open { id }); Enter on a focused&#xa;row does the same." vertex="1">
           <mxGeometry height="30" width="360" x="16" y="182" as="geometry" />
         </mxCell>
       </root>
