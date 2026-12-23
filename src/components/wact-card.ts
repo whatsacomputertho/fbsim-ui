@@ -599,6 +599,11 @@ export class WACTCard extends HTMLElement {
     error.hidden = !this.error;
   }
 
+  /** Focuses the element that carries the card's role, so a host can move focus to the card. */
+  override focus(options?: FocusOptions): void {
+    if (this.enabled) this.focusTarget.focus(options);
+  }
+
   private setPressed(pressed: boolean): void {
     this.el('card').classList.toggle('pressed', pressed);
   }

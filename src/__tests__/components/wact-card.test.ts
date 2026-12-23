@@ -251,6 +251,11 @@ describe('WACTCard', () => {
       expect(part('card').getAttribute('aria-current')).toBe('true');
     });
 
+    it('should move focus to the card when focus() is called', () => {
+      el.focus();
+      expect(el.root.activeElement).toBe(part('card'));
+    });
+
     describe('disabled', () => {
       beforeEach(() => {
         el.disabled = true;
@@ -268,6 +273,11 @@ describe('WACTCard', () => {
         part('card').click();
         key(part('card'), 'keydown', 'Enter');
         expect(count()).toBe(0);
+      });
+
+      it('should not take focus', () => {
+        el.focus();
+        expect(el.root.activeElement).toBeNull();
       });
 
       it('should work again once re-enabled', () => {

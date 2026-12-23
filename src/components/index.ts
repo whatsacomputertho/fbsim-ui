@@ -32,6 +32,7 @@ export { WACTPageHeader } from './wact-page-header.js';
 export { WACTBracketMatchup } from './wact-bracket-matchup.js';
 export { WACTBracketRound } from './wact-bracket-round.js';
 export { WACTBracket } from './wact-bracket.js';
+export { WACTMatchupCard } from './wact-matchup-card.js';
 export { WACTNav } from './wact-nav.js';
 export { WACTTeamSelect } from './wact-team-select.js';
 export { WACTMatchupSelect } from './wact-matchup-select.js';
