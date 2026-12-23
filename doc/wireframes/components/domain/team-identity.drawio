@@ -7,7 +7,7 @@
         <mxCell id="h1" parent="1" style="text;fontSize=20;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;" value="wact-team-identity   ·   Layer 3 — Domain" vertex="1">
           <mxGeometry height="30" width="1200" x="20" y="20" as="geometry" />
         </mxCell>
-        <mxCell id="h2" parent="1" style="text;fontSize=11;fontColor=#555555;align=left;verticalAlign=top;" value="Purpose: Logo + name, optional abbreviation and meta line; sizes sm, md, lg. API: name, logo, abbreviation, meta, conference (shown as a tag), size. Without a logo, a placeholder tile.&#xa;Built from: img, text&#xa;Used by: wact-team-list, wact-matchup-card, wact-standings-table, wact-playoff-picture, season team view, season-complete dashboard, team stats view" vertex="1">
+        <mxCell id="h2" parent="1" style="text;fontSize=11;fontColor=#555555;align=left;verticalAlign=top;" value="Purpose: Logo + name, optional abbreviation and meta line; sizes sm, md, lg. API: name, logo, color, abbreviation, meta, conference (shown as a tag), size. Without a logo, the color in a circle (an empty ring without one), as on the matchup card.&#xa;Built from: img, text&#xa;Used by: wact-team-list, wact-matchup-card, wact-standings-table, wact-playoff-picture, season team view, season-complete dashboard, team stats view" vertex="1">
           <mxGeometry height="51" width="1200" x="20" y="54" as="geometry" />
         </mxCell>
         <mxCell id="h3" parent="1" style="text;fontSize=10;fontStyle=2;fontColor=#888888;align=left;verticalAlign=top;" value="Frames show the component on its own, at real size, in each state. Blue outline = keyboard focus. Red = error. The grey box under each specimen is its markup; the text under that notes behavior and accessibility." vertex="1">
@@ -109,7 +109,7 @@
         <mxCell id="c22" parent="1" style="swimlane;startSize=24;" value="wact-team-identity — No logo URL" vertex="1">
           <mxGeometry height="167" width="392" x="20" y="584" as="geometry" />
         </mxCell>
-        <mxCell id="c23" parent="c22" style="rounded=1;arcSize=12;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+        <mxCell id="c23" parent="c22" style="ellipse;fillColor=#ffffff;strokeColor=#bbbbbb;" value="" vertex="1">
           <mxGeometry height="26" width="26" x="16" y="46" as="geometry" />
         </mxCell>
         <mxCell id="c24" parent="c22" style="text;fontSize=12;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Team 0" vertex="1">
@@ -118,7 +118,7 @@
         <mxCell id="c38" parent="c22" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-team-identity name=&quot;Team 0&quot;&gt;" vertex="1">
           <mxGeometry height="25" width="360" x="16" y="88" as="geometry" />
         </mxCell>
-        <mxCell id="c39" parent="c22" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="A neutral placeholder tile; a broken image URL falls back to it&#xa;too." vertex="1">
+        <mxCell id="c39" parent="c22" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="No logo: the color in a circle, as on the matchup card (a broken&#xa;logo URL falls back to it too); with no color, an empty ring." vertex="1">
           <mxGeometry height="30" width="360" x="16" y="121" as="geometry" />
         </mxCell>
         <mxCell id="c25" parent="1" style="swimlane;startSize=24;" value="wact-team-identity — Long name truncates" vertex="1">

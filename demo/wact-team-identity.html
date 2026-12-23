@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-team-identity</title>
+    <style>
+      body {
+        margin: auto;
+        background-color: #e0e0e0;
+        font-family: sans-serif;
+        color: #333;
+      }
+      .demo-wrapper > p a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        .demo-wrapper > p a { color: #7b9ef5; }
+      }
+      .demo-wrapper {
+        padding: 2em;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .stack.tight { gap: 12px; margin-bottom: 0; }
+      .clip { max-width: 220px; }
+      .panel h2 {
+        margin: 0 0 8px;
+        font-size: 1em;
+      }
+      .panel p {
+        margin: 8px 0 0;
+        font-size: 0.85em;
+      }
+      code {
+        font-size: 0.85em;
+        background-color: rgba(0, 0, 0, 0.08);
+        padding: 0.1em 0.4em;
+        border-radius: 3px;
+      }
+      @media (prefers-color-scheme: dark) {
+        code { background-color: rgba(255, 255, 255, 0.12); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-team-identity</h1>
+      <p>
+        A team's mark and name, with an optional line under it. The parent fills
+        <code>name</code> and <code>abbreviation</code> from <code>fbsim-core</code>'s team
+        (<code>name</code>, <code>short_name</code>); <code>logo</code> and <code>color</code> come
+        from the parent until the core's team holds them.
+      </p>
+
+      <div class="stack">
+        <section class="panel">
+          <h2>size="sm"</h2>
+          <wact-team-identity class="team" size="sm"></wact-team-identity>
+          <p>Tables and matchup rows. The logo is decorative (alt="") because the name follows.</p>
+        </section>
+
+        <section class="panel">
+          <h2>size="md" (default)</h2>
+          <wact-team-identity class="team"></wact-team-identity>
+        </section>
+
+        <section class="panel">
+          <h2>md with meta line</h2>
+          <wact-team-identity class="team" meta="East · North"></wact-team-identity>
+          <p>Pre-season dashboard placement line.</p>
+        </section>
+
+        <section class="panel">
+          <h2>md with abbreviation and meta</h2>
+          <wact-team-identity class="team" data-abbreviation meta="6-2-0"></wact-team-identity>
+        </section>
+
+        <section class="panel">
+          <h2>size="lg"</h2>
+          <wact-team-identity class="team" size="lg" meta="2025 Champion"></wact-team-identity>
+          <p>Champion card and season team header.</p>
+        </section>
+
+        <section class="panel">
+          <h2>With conference tag</h2>
+          <wact-team-identity class="team" conference="East"></wact-team-identity>
+          <p>Combined brackets and the combined playoff picture tag each team.</p>
+        </section>
+
+        <section class="panel">
+          <h2>No logo: color, broken logo, neither</h2>
+          <div class="stack tight">
+            <wact-team-identity name="Packers" color="#2e6b30"></wact-team-identity>
+            <wact-team-identity name="Vikings" logo="/does-not-exist.png" color="#b45309"></wact-team-identity>
+            <wact-team-identity name="Team 0"></wact-team-identity>
+          </div>
+          <p>The color in a circle, as on the matchup card; a broken logo URL falls back to it; with neither, an empty ring.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Long name truncates</h2>
+          <div class="clip">
+            <wact-team-identity name="The Extraordinarily Long Team Name Club" color="#4b3b8f"></wact-team-identity>
+          </div>
+          <p>Single line with ellipsis; the full name is in the title attribute.</p>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-team-identity.ts"></script>
+  </body>
+</html>
