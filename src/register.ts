@@ -34,6 +34,7 @@ import { WACTBracketRound } from './components/wact-bracket-round.js';
 import { WACTBracket } from './components/wact-bracket.js';
 import { WACTMatchupCard } from './components/wact-matchup-card.js';
 import { WACTMatchupList } from './components/wact-matchup-list.js';
+import { WACTMatchupGroups } from './components/wact-matchup-groups.js';
 import { WACTNav } from './components/wact-nav.js';
 import { WACTTeamSelect } from './components/wact-team-select.js';
 import { WACTMatchupSelect } from './components/wact-matchup-select.js';
@@ -86,6 +87,7 @@ const components = [
   WACTBracket,
   WACTMatchupCard,
   WACTMatchupList,
+  WACTMatchupGroups,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,

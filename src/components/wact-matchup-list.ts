@@ -93,8 +93,8 @@ template.innerHTML = `
  *
  * Attributes:
  * - `label`: the heading; the section is a region named by it.
- * - `heading-level`: 2 to 6. Defaults to 2, or 3 inside `wact-matchup-groups`, so a group's
- *   lists sit one level below its heading.
+ * - `heading-level`: 2 to 6 (default 2). Inside `wact-matchup-groups` the groups set it one
+ *   level below their own heading (3 until they do).
  * - `meta`: a short summary after the heading.
  * - `action-label`: shows a link after the meta; activating it fires `section-action`.
  * - `preview`: every card is a preview (games that do not exist yet).
