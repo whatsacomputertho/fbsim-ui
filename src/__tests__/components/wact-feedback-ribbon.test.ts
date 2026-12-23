@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { WACTFeedbackRibbon } from '../../components/wact-feedback-ribbon.js';
 
 describe('WACTFeedbackRibbon', () => {
@@ -66,5 +66,163 @@ describe('WACTFeedbackRibbon', () => {
     removeButton.click();
 
     expect(document.body.contains(el)).toBe(false);
+  });
+
+  describe('tone', () => {
+    const icon = (): HTMLElement => el.root.getElementById('icon') as HTMLElement;
+    const glyph = (): HTMLElement => el.root.getElementById('icon-glyph') as HTMLElement;
+
+    it('has no icon and the original accent without a tone', () => {
+      expect(el.tone).toBeNull();
+      expect(icon().hidden).toBe(true);
+    });
+
+    it.each([
+      ['error', 'alert-circle'],
+      ['warning', 'alert-triangle'],
+      ['info', 'info'],
+      ['success', 'check-circle'],
+      ['locked', 'lock'],
+    ] as const)('shows the %s icon, hidden from screen readers', (tone, name) => {
+      el.tone = tone;
+      expect(el.getAttribute('tone')).toBe(tone);
+      expect(icon().hidden).toBe(false);
+      expect(icon().getAttribute('aria-hidden')).toBe('true');
+      expect(glyph().getAttribute('icon')).toBe(name);
+    });
+
+    it('ignores a value that is not a tone', () => {
+      el.setAttribute('tone', 'loud');
+      expect(el.tone).toBeNull();
+      expect(icon().hidden).toBe(true);
+    });
+
+    it('clears the icon when the tone is removed', () => {
+      el.tone = 'info';
+      el.tone = null;
+      expect(el.hasAttribute('tone')).toBe(false);
+      expect(icon().hidden).toBe(true);
+    });
+
+    it('keeps color as the override over the tone accent', () => {
+      el.tone = 'success';
+      el.color = 'purple';
+      const sidebar = el.root.getElementById('color-sidebar') as HTMLDivElement;
+      expect(sidebar.style.backgroundColor).toBe('purple');
+    });
+  });
+
+  describe('lead', () => {
+    it('shows a bold first sentence above the message', () => {
+      el.lead = "This can't be undone.";
+      const lead = el.root.getElementById('lead') as HTMLElement;
+      expect(lead.localName).toBe('strong');
+      expect(lead.hidden).toBe(false);
+      expect(lead.textContent).toBe("This can't be undone.");
+    });
+
+    it('takes no space without a lead', () => {
+      expect((el.root.getElementById('lead') as HTMLElement).hidden).toBe(true);
+    });
+  });
+
+  describe('roles', () => {
+    const wrapper = (): HTMLElement =>
+      el.root.getElementById('ribbon-progress-wrapper') as HTMLElement;
+
+    it('is a plain inline notice when static, with no shadow', () => {
+      el.tone = 'warning';
+      expect(el.hasAttribute('role')).toBe(false);
+      expect(wrapper().classList.contains('static')).toBe(true);
+    });
+
+    it('is a status when it can be dismissed', () => {
+      el.tone = 'success';
+      el.removable = true;
+      expect(el.getAttribute('role')).toBe('status');
+      expect(wrapper().classList.contains('static')).toBe(false);
+    });
+
+    it('is an alert for an error that times out', () => {
+      el.tone = 'error';
+      el.duration = 5;
+      expect(el.getAttribute('role')).toBe('alert');
+    });
+
+    it('is static again once it can neither time out nor be dismissed', () => {
+      el.removable = true;
+      el.removable = false;
+      expect(el.hasAttribute('role')).toBe(false);
+    });
+  });
+
+  describe('dismiss', () => {
+    const removeButton = (): HTMLElement => el.root.getElementById('remove-button') as HTMLElement;
+
+    it('labels the × button "Dismiss"', () => {
+      expect(removeButton().getAttribute('aria-label')).toBe('Dismiss');
+    });
+
+    it('fires a cancelable ribbon-dismiss before removing itself', () => {
+      el.removable = true;
+      const events: Event[] = [];
+      el.addEventListener('ribbon-dismiss', (e) => events.push(e));
+      removeButton().click();
+      expect(events).toHaveLength(1);
+      expect(events[0].cancelable).toBe(true);
+      expect(events[0].bubbles).toBe(true);
+      expect(events[0].composed).toBe(false);
+      expect(document.body.contains(el)).toBe(false);
+    });
+
+    it('stays when ribbon-dismiss is cancelled', () => {
+      el.removable = true;
+      el.addEventListener('ribbon-dismiss', (e) => e.preventDefault());
+      removeButton().click();
+      expect(document.body.contains(el)).toBe(true);
+    });
+  });
+
+  describe('countdown', () => {
+    it('removes itself when the duration ends', () => {
+      vi.useFakeTimers();
+      try {
+        el.duration = 2;
+        vi.advanceTimersByTime(3500);
+        expect(document.body.contains(el)).toBe(false);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it('waits while the pointer is over it', () => {
+      vi.useFakeTimers();
+      try {
+        el.dispatchEvent(new Event('pointerenter'));
+        el.duration = 2;
+        vi.advanceTimersByTime(10000);
+        expect(document.body.contains(el)).toBe(true);
+        el.dispatchEvent(new Event('pointerleave'));
+        vi.advanceTimersByTime(3500);
+        expect(document.body.contains(el)).toBe(false);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it('waits while focus is inside it', () => {
+      vi.useFakeTimers();
+      try {
+        el.dispatchEvent(new FocusEvent('focusin'));
+        expect(el.paused).toBe(true);
+        el.duration = 1;
+        vi.advanceTimersByTime(5000);
+        expect(document.body.contains(el)).toBe(true);
+        el.dispatchEvent(new FocusEvent('focusout'));
+        expect(el.paused).toBe(false);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
   });
 });

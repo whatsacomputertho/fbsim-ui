@@ -35,6 +35,7 @@ export {
   WACTMatchupCard,
   WACTMatchupList,
   WACTMatchupGroups,
+  WACTPlayoffOptions,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
@@ -53,6 +54,7 @@ export {
 export type { AccordionToggleDetail } from './components/wact-accordion.js';
 export type { CardFileSelectDetail } from './components/wact-card.js';
 export type { CheckboxFieldChangeDetail, CheckboxValidator } from './components/wact-checkbox.js';
+export type { FeedbackRibbonTone } from './components/wact-feedback-ribbon.js';
 export type {
   FormControl,
   FormSubmitDetail,
@@ -69,6 +71,7 @@ export type { ListFocusItem } from './components/wact-list.js';
 export type { ListGroupVariant } from './components/wact-list-group.js';
 export type { MenuSelectDetail } from './components/wact-menu.js';
 export type { MenuItemActivateDetail } from './components/wact-menu-item.js';
+export type { PlayoffOptionsChangeDetail } from './components/wact-playoff-options.js';
 export type { RatingBand, RatingIndicator } from './components/wact-rating-field.js';
 export type { SectionHeadingLevel } from './components/wact-section.js';
 export type {

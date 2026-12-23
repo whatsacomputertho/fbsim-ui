@@ -35,6 +35,7 @@ export { WACTBracket } from './wact-bracket.js';
 export { WACTMatchupCard } from './wact-matchup-card.js';
 export { WACTMatchupList } from './wact-matchup-list.js';
 export { WACTMatchupGroups } from './wact-matchup-groups.js';
+export { WACTPlayoffOptions } from './wact-playoff-options.js';
 export { WACTNav } from './wact-nav.js';
 export { WACTTeamSelect } from './wact-team-select.js';
 export { WACTMatchupSelect } from './wact-matchup-select.js';

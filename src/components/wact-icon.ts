@@ -1,4 +1,9 @@
 import { MOTION_CSS, SHAPE_CSS } from '../styles/index.js';
+import { alertCircle } from './icons/alert-circle.js';
+import { alertTriangle } from './icons/alert-triangle.js';
+import { checkCircle } from './icons/check-circle.js';
+import { info } from './icons/info.js';
+import { lock } from './icons/lock.js';
 import { arrowLeft } from './icons/arrow-left.js';
 import { arrowRight } from './icons/arrow-right.js';
 import { chart } from './icons/chart.js';
@@ -13,11 +18,16 @@ import { upload } from './icons/upload.js';
 import { x } from './icons/x.js';
 
 const ICONS: Record<string, string> = {
+  'alert-circle': alertCircle,
+  'alert-triangle': alertTriangle,
   'arrow-left': arrowLeft,
   'arrow-right': arrowRight,
   chart,
   check,
+  'check-circle': checkCircle,
   'chevron-down': chevronDown,
+  info,
+  lock,
   menu,
   pause,
   play,

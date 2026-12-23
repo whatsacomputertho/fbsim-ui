@@ -14,7 +14,9 @@ template.innerHTML = `
 
     .dt-page {
       padding: var(--wact-sys-spacing-2xl);
-      max-width: 1100px;
+      /* The same column as the demo wrapper above it: 960 px with 2em at the sides. */
+      padding-inline: 2em;
+      max-width: 960px;
       margin: 0 auto;
     }
 

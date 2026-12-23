@@ -175,6 +175,13 @@ const SYS_COLOR_CSS = `
   --wact-sys-color-feedback:                       var(--wact-ref-palette-neutral83);
   --wact-sys-color-feedback-progress:              var(--wact-ref-palette-neutral75);
   --wact-sys-color-feedback-accent:                var(--wact-ref-palette-error38);
+  /* Tone accents: the bar beside the words, never the only sign of the tone. */
+  --wact-sys-color-feedback-error:                 var(--wact-ref-palette-error38);
+  --wact-sys-color-feedback-warning:               var(--wact-ref-palette-amber70);
+  --wact-sys-color-feedback-info:                  var(--wact-ref-palette-primary50);
+  --wact-sys-color-feedback-success:               var(--wact-ref-palette-green40);
+  --wact-sys-color-feedback-locked:                var(--wact-ref-palette-neutral50);
+  --wact-sys-color-feedback-icon:                  var(--wact-ref-palette-neutral34);
 
   /* Tooltip */
   --wact-sys-color-tooltip-container:              var(--wact-ref-palette-neutral34);
@@ -260,6 +267,12 @@ const SYS_COLOR_CSS = `
     --wact-sys-color-outline-card:                   var(--wact-ref-palette-primary37);
     --wact-sys-color-feedback:                       var(--wact-ref-palette-neutral16);
     --wact-sys-color-feedback-progress:              var(--wact-ref-palette-neutral22);
+    --wact-sys-color-feedback-error:                 var(--wact-ref-palette-error70);
+    --wact-sys-color-feedback-warning:               var(--wact-ref-palette-amber80);
+    --wact-sys-color-feedback-info:                  var(--wact-ref-palette-primary70);
+    --wact-sys-color-feedback-success:               var(--wact-ref-palette-green70);
+    --wact-sys-color-feedback-locked:                var(--wact-ref-palette-neutral60);
+    --wact-sys-color-feedback-icon:                  var(--wact-ref-palette-neutral75);
     --wact-sys-color-tooltip-container:              var(--wact-ref-palette-neutral20);
     /* Lighter bands on dark surfaces, all with dark text. */
     --wact-sys-color-grade-a:                        var(--wact-ref-palette-green70);

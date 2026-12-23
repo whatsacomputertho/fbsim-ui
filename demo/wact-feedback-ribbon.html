@@ -18,7 +18,7 @@
       }
       .demo-wrapper {
         padding: 2em;
-        max-width: 900px;
+        max-width: 960px;
         margin: 0 auto;
       }
     </style>
@@ -39,6 +39,32 @@
 
       <h3>With duration (auto-dismiss after 10s)</h3>
       <wact-feedback-ribbon duration="10" removable color="orange">This ribbon will disappear in 10 seconds.</wact-feedback-ribbon>
+
+      <p id="event-log" role="status">Dismiss a ribbon to see its event here.</p>
+
+      <h3>Tones (static inline notices)</h3>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <wact-feedback-ribbon tone="error">Could not save the league file.</wact-feedback-ribbon>
+        <wact-feedback-ribbon tone="warning">This can't be undone.</wact-feedback-ribbon>
+        <wact-feedback-ribbon tone="info">Lions need a conference first</wact-feedback-ribbon>
+        <wact-feedback-ribbon tone="success">League saved</wact-feedback-ribbon>
+        <wact-feedback-ribbon tone="locked">Playoff settings are locked once the bracket is generated.</wact-feedback-ribbon>
+      </div>
+
+      <h3>tone="warning" with lead</h3>
+      <wact-feedback-ribbon tone="warning" lead="This can't be undone.">Starting the playoffs generates the bracket and locks the playoff settings.</wact-feedback-ribbon>
+
+      <h3>tone="error", removable (role="alert")</h3>
+      <wact-feedback-ribbon tone="error" removable>Could not save the league file. Try again.</wact-feedback-ribbon>
+
+      <h3>tone="success" with duration (hover or focus pauses it)</h3>
+      <wact-feedback-ribbon tone="success" duration="8" removable>League saved</wact-feedback-ribbon>
+
+      <h3>ribbon-dismiss cancelled</h3>
+      <wact-feedback-ribbon id="keep" tone="info" removable>This ribbon cancels its dismiss, so it stays.</wact-feedback-ribbon>
+
+      <h3>color overrides the tone</h3>
+      <wact-feedback-ribbon tone="info" color="#7a4a2a">A custom accent colour</wact-feedback-ribbon>
 
     </div>
     <script type="module" src="/src/demo/wact-feedback-ribbon.ts"></script>
