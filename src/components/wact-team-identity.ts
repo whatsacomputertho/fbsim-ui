@@ -119,6 +119,8 @@ template.innerHTML = `
 
     #meta {
       font-size: var(--wact-comp-team-identity-meta-size);
+      /* Its own weight: a bold container (a list item's title) must not make it bold. */
+      font-weight: var(--wact-sys-typeface-weight-normal);
       color: var(--wact-comp-team-identity-meta-color);
     }
 
