@@ -137,5 +137,5 @@ picture('playoffs-combined').playoffs = combined;
 const log = document.getElementById('event-log') as HTMLElement;
 document.addEventListener('team-open', (e) => {
   const { id: teamId } = (e as CustomEvent<PlayoffPictureTeamOpenDetail>).detail;
-  log.textContent = `team-open { teamId: ${teamId} } (${NAMES[teamId]}) from #${(e.target as HTMLElement).id}`;
+  log.textContent = `team-open { id: ${teamId} } (${NAMES[teamId]}) from #${(e.target as HTMLElement).id}`;
 });

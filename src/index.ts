@@ -37,6 +37,7 @@ export {
   WACTMatchupGroups,
   WACTPlayoffOptions,
   WACTPlayoffPicture,
+  WACTStandingsTable,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
@@ -78,6 +79,12 @@ export type {
   PlayoffPictureTeamMark,
   PlayoffPictureTeamOpenDetail,
 } from './components/wact-playoff-picture.js';
+export type {
+  StandingsColumns,
+  StandingsGrouping,
+  StandingsTeamMark,
+  StandingsTeamOpenDetail,
+} from './components/wact-standings-table.js';
 export type { RatingBand, RatingIndicator } from './components/wact-rating-field.js';
 export type { SectionHeadingLevel } from './components/wact-section.js';
 export type {
