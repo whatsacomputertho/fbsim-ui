@@ -1,0 +1,541 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="cmpwactbreadcrumb" name="wact-breadcrumb">
+    <mxGraphModel dx="1373" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" parent="1" style="text;fontSize=20;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;" value="wact-breadcrumb   ·   Layer 2 — Scaffolding" vertex="1">
+          <mxGeometry height="30" width="1200" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" parent="1" style="text;fontSize=11;fontColor=#555555;align=left;verticalAlign=top;" value="Purpose: One step of the page header's breadcrumb trail, written like a link: href holds the route and the text is the label. A list item (role=&quot;listitem&quot;) that renders an &lt;a&gt; with href, or&#xa;plain text without it; the last crumb is the current page (aria-current=&quot;page&quot;, not a tab stop). Draws the / separator before itself (aria-hidden). Links are muted grey, darken and underline&#xa;on hover, and show the focus ring; each link has a 48 × 48 px target (spec §3.3). Labels over 160 px truncate with an ellipsis, the full text kept as the accessible name and tooltip.&#xa;Activation is cancelled by wact-page-header, which emits breadcrumb-navigate { route }.&#xa;API sketch: attr: href; slot: default (label)&#xa;Used by: wact-page-header" vertex="1">
+          <mxGeometry height="96" width="1200" x="20" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" parent="1" style="text;fontSize=10;fontStyle=2;fontColor=#888888;align=left;verticalAlign=top;" value="Frames show the component on its own, at real size, in each state. Blue outline = keyboard focus. Red = error. The grey box under each specimen is its markup; the text under that notes behavior and accessibility." vertex="1">
+          <mxGeometry height="16" width="1200" x="20" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — Anatomy: parts and roles" vertex="1">
+          <mxGeometry height="394" width="652" x="20" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="c1" style="text;fontSize=11;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="←" vertex="1">
+          <mxGeometry height="16" width="14" x="26" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="c1" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Seasons" vertex="1">
+          <mxGeometry height="16" width="50" x="74" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="c1" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="124" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="c1" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025" vertex="1">
+          <mxGeometry height="16" width="48" x="136" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="c1" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="184" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="c1" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams" vertex="1">
+          <mxGeometry height="16" width="30" x="196" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="c1" style="rounded=1;arcSize=4;fillColor=none;strokeColor=#d08000;dashed=1;" value="" vertex="1">
+          <mxGeometry height="40" width="210" x="16" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="c1" style="ellipse;fillColor=#d08000;strokeColor=none;fontColor=#ffffff;fontSize=8;fontStyle=1;align=center;verticalAlign=middle;" value="1" vertex="1">
+          <mxGeometry height="13" width="13" x="10" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="c1" style="fillColor=none;strokeColor=#d08000;dashed=1;" value="" vertex="1">
+          <mxGeometry height="24" width="20" x="24" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="c1" style="ellipse;fillColor=#d08000;strokeColor=none;fontColor=#ffffff;fontSize=8;fontStyle=1;align=center;verticalAlign=middle;" value="2" vertex="1">
+          <mxGeometry height="13" width="13" x="27" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="c1" style="fillColor=none;strokeColor=#d08000;dashed=1;" value="" vertex="1">
+          <mxGeometry height="24" width="50" x="74" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="c1" style="ellipse;fillColor=#d08000;strokeColor=none;fontColor=#ffffff;fontSize=8;fontStyle=1;align=center;verticalAlign=middle;" value="3" vertex="1">
+          <mxGeometry height="13" width="13" x="93" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="c1" style="fillColor=none;strokeColor=#d08000;dashed=1;" value="" vertex="1">
+          <mxGeometry height="20" width="10" x="125" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="c1" style="ellipse;fillColor=#d08000;strokeColor=none;fontColor=#ffffff;fontSize=8;fontStyle=1;align=center;verticalAlign=middle;" value="4" vertex="1">
+          <mxGeometry height="13" width="13" x="123" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="c1" style="fillColor=none;strokeColor=#d08000;dashed=1;" value="" vertex="1">
+          <mxGeometry height="24" width="34" x="194" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="c1" style="ellipse;fillColor=#d08000;strokeColor=none;fontColor=#ffffff;fontSize=8;fontStyle=1;align=center;verticalAlign=middle;" value="5" vertex="1">
+          <mxGeometry height="13" width="13" x="205" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="c1" style="ellipse;fillColor=#d08000;strokeColor=none;fontColor=#ffffff;fontSize=8;fontStyle=1;align=center;verticalAlign=middle;" value="1" vertex="1">
+          <mxGeometry height="13" width="13" x="16" y="117" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="c1" style="text;fontSize=9.5;fontColor=#555555;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="wact-page-header: nav aria-label=&quot;Breadcrumb&quot; with role=&quot;list&quot; around the slot" vertex="1">
+          <mxGeometry height="15" width="600" x="34" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="c1" style="ellipse;fillColor=#d08000;strokeColor=none;fontColor=#ffffff;fontSize=8;fontStyle=1;align=center;verticalAlign=middle;" value="2" vertex="1">
+          <mxGeometry height="13" width="13" x="16" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="c1" style="text;fontSize=9.5;fontColor=#555555;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="← (wact-page-header): link to the parent crumb, aria-label &quot;Back to 2025&quot;" vertex="1">
+          <mxGeometry height="15" width="600" x="34" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="c1" style="ellipse;fillColor=#d08000;strokeColor=none;fontColor=#ffffff;fontSize=8;fontStyle=1;align=center;verticalAlign=middle;" value="3" vertex="1">
+          <mxGeometry height="13" width="13" x="16" y="153" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="c1" style="text;fontSize=9.5;fontColor=#555555;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="wact-breadcrumb href: listitem holding &lt;a href&gt;; the label is its text" vertex="1">
+          <mxGeometry height="15" width="600" x="34" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="c1" style="ellipse;fillColor=#d08000;strokeColor=none;fontColor=#ffffff;fontSize=8;fontStyle=1;align=center;verticalAlign=middle;" value="4" vertex="1">
+          <mxGeometry height="13" width="13" x="16" y="171" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="c1" style="text;fontSize=9.5;fontColor=#555555;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="separator: a &quot;/&quot; span, aria-hidden; not on the first item" vertex="1">
+          <mxGeometry height="15" width="600" x="34" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="c1" style="ellipse;fillColor=#d08000;strokeColor=none;fontColor=#ffffff;fontSize=8;fontStyle=1;align=center;verticalAlign=middle;" value="5" vertex="1">
+          <mxGeometry height="13" width="13" x="16" y="189" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" parent="c1" style="text;fontSize=9.5;fontColor=#555555;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="wact-breadcrumb, no href, last: listitem with aria-current=&quot;page&quot;; text, not a link" vertex="1">
+          <mxGeometry height="15" width="600" x="34" y="188" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" parent="c1" style="text;fontSize=9.5;fontColor=#555555;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="wact-breadcrumb, no href, not last: plain text (a level with no page of its own)" vertex="1">
+          <mxGeometry height="15" width="600" x="34" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="c151" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-page-header heading=&quot;…&quot;&gt;&#xa;&lt;wact-breadcrumb href=&quot;/league/seasons&quot;&gt;Seasons&lt;/wact-breadcrumb&gt;&#xa;&lt;wact-breadcrumb href=&quot;/league/seasons/2025&quot;&gt;2025&lt;/wact-breadcrumb&gt;&#xa;&lt;wact-breadcrumb&gt;Teams&lt;/wact-breadcrumb&gt;&#xa;&lt;/wact-page-header&gt;" vertex="1">
+          <mxGeometry height="77" width="620" x="16" y="237" as="geometry" />
+        </mxCell>
+        <mxCell id="c152" parent="c1" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Each wact-breadcrumb is one list item (role=&quot;listitem&quot;). With href it renders an &lt;a href&gt; around its label;&#xa;without href it renders the label as text. A &quot;/&quot; separator comes before every item but the first&#xa;(aria-hidden). wact-page-header supplies the &lt;nav aria-label=&quot;Breadcrumb&quot;&gt;, the list role around the slot and&#xa;the ← link to the parent crumb." vertex="1">
+          <mxGeometry height="56" width="620" x="16" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — Link, rest" vertex="1">
+          <mxGeometry height="177" width="392" x="712" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="c29" style="text;fontSize=11;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="←" vertex="1">
+          <mxGeometry height="16" width="14" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="c29" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Seasons" vertex="1">
+          <mxGeometry height="16" width="50" x="64" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="c29" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="114" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="c29" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025" vertex="1">
+          <mxGeometry height="16" width="48" x="126" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" parent="c29" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="174" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" parent="c29" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams" vertex="1">
+          <mxGeometry height="16" width="30" x="186" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c153" parent="c29" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-breadcrumb&#xa;href=&quot;/league/seasons&quot;&gt;Seasons&lt;/wact-breadcrumb&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c154" parent="c29" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Links are the muted grey of today's wireframes&#xa;(on-surface-variant); the current page is lighter&#xa;(on-surface-subtle, 4.5:1). No underline at rest." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — Link, hover" vertex="1">
+          <mxGeometry height="118" width="392" x="1144" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="c36" style="text;fontSize=11;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="←" vertex="1">
+          <mxGeometry height="16" width="14" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" parent="c36" style="text;fontSize=10;fontStyle=4;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Seasons" vertex="1">
+          <mxGeometry height="16" width="50" x="64" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="c36" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="114" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" parent="c36" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025" vertex="1">
+          <mxGeometry height="16" width="48" x="126" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" parent="c36" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="174" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" parent="c36" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams" vertex="1">
+          <mxGeometry height="16" width="30" x="186" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c155" parent="c36" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Pointer hover darkens the label to on-surface and underlines it;&#xa;cursor: pointer." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — Link, focus" vertex="1">
+          <mxGeometry height="121" width="392" x="20" y="624" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" parent="c43" style="text;fontSize=11;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="←" vertex="1">
+          <mxGeometry height="16" width="14" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" parent="c43" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Seasons" vertex="1">
+          <mxGeometry height="16" width="50" x="64" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" parent="c43" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="114" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" parent="c43" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025" vertex="1">
+          <mxGeometry height="16" width="48" x="126" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" parent="c43" style="rounded=1;arcSize=20;fillColor=none;strokeColor=#4a90d9;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="22" width="31" x="134.5" y="37" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" parent="c43" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="174" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c50" parent="c43" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams" vertex="1">
+          <mxGeometry height="16" width="30" x="186" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c156" parent="c43" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Tab reaches each linked crumb in order, then the header actions.&#xa;The focus ring hugs the label." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="c51" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — Link, pressed" vertex="1">
+          <mxGeometry height="105" width="392" x="452" y="624" as="geometry" />
+        </mxCell>
+        <mxCell id="c52" parent="c51" style="text;fontSize=11;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="←" vertex="1">
+          <mxGeometry height="16" width="14" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c53" parent="c51" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Seasons" vertex="1">
+          <mxGeometry height="16" width="50" x="64" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c54" parent="c51" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="114" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c55" parent="c51" style="rounded=1;arcSize=20;fillColor=#e4e4e4;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="16" width="31" x="134.5" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c56" parent="c51" style="text;fontSize=10;fontStyle=4;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025" vertex="1">
+          <mxGeometry height="16" width="48" x="126" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c57" parent="c51" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="174" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c58" parent="c51" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams" vertex="1">
+          <mxGeometry height="16" width="30" x="186" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c157" parent="c51" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="A light fill while the pointer or Enter is down." vertex="1">
+          <mxGeometry height="17" width="360" x="16" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c59" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — Activating a link" vertex="1">
+          <mxGeometry height="212" width="392" x="884" y="624" as="geometry" />
+        </mxCell>
+        <mxCell id="c60" parent="c59" style="text;fontSize=11;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="←" vertex="1">
+          <mxGeometry height="16" width="14" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c61" parent="c59" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Seasons" vertex="1">
+          <mxGeometry height="16" width="50" x="64" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c62" parent="c59" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="114" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c63" parent="c59" style="rounded=1;arcSize=20;fillColor=#e4e4e4;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="16" width="31" x="134.5" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c64" parent="c59" style="text;fontSize=10;fontStyle=4;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025" vertex="1">
+          <mxGeometry height="16" width="48" x="126" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c65" parent="c59" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="174" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c66" parent="c59" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams" vertex="1">
+          <mxGeometry height="16" width="30" x="186" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c67" parent="c59" style="text;fontSize=10;fontStyle=1;fontColor=#d08000;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→ breadcrumb-navigate { route: &quot;/league/seasons/2025&quot; }" vertex="1">
+          <mxGeometry height="16" width="360" x="16" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c158" parent="c59" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="pageHeader.addEventListener(&quot;breadcrumb-navigate&quot;, e =&gt; …)&#xa;// e.detail = { route: &quot;/league/seasons/2025&quot; }" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="c159" parent="c59" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The click (or Enter) is cancelled and wact-page-header emits&#xa;breadcrumb-navigate { route } (composed), so the league sim&#xa;never changes the URL. Modifier clicks are cancelled too: routes&#xa;are not page URLs." vertex="1">
+          <mxGeometry height="56" width="360" x="16" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c68" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — Current page (last, no href)" vertex="1">
+          <mxGeometry height="164" width="392" x="20" y="876" as="geometry" />
+        </mxCell>
+        <mxCell id="c69" parent="c68" style="text;fontSize=11;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="←" vertex="1">
+          <mxGeometry height="16" width="14" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c70" parent="c68" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Seasons" vertex="1">
+          <mxGeometry height="16" width="50" x="64" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c71" parent="c68" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="114" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c72" parent="c68" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025" vertex="1">
+          <mxGeometry height="16" width="48" x="126" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c73" parent="c68" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="174" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c74" parent="c68" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams" vertex="1">
+          <mxGeometry height="16" width="30" x="186" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c160" parent="c68" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-breadcrumb&gt;Teams&lt;/wact-breadcrumb&gt;" vertex="1">
+          <mxGeometry height="25" width="360" x="16" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c161" parent="c68" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The last crumb names the current page: text, not a tab stop,&#xa;aria-current=&quot;page&quot;. It repeats the h1 only when the trail needs&#xa;it to make sense, as in the league wireframes." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c75" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — Middle crumb without a page" vertex="1">
+          <mxGeometry height="203" width="392" x="452" y="876" as="geometry" />
+        </mxCell>
+        <mxCell id="c76" parent="c75" style="text;fontSize=11;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="←" vertex="1">
+          <mxGeometry height="16" width="14" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c77" parent="c75" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Seasons" vertex="1">
+          <mxGeometry height="16" width="50" x="64" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c78" parent="c75" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="114" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c79" parent="c75" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025" vertex="1">
+          <mxGeometry height="16" width="48" x="126" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c80" parent="c75" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="174" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c81" parent="c75" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Conferences" vertex="1">
+          <mxGeometry height="16" width="64" x="186" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c82" parent="c75" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="250" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c83" parent="c75" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="East" vertex="1">
+          <mxGeometry height="16" width="25" x="262" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c162" parent="c75" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-breadcrumb&#xa;href=&quot;/league/seasons/2025&quot;&gt;2025&lt;/wact-breadcrumb&gt;&#xa;&lt;wact-breadcrumb&gt;Conferences&lt;/wact-breadcrumb&gt;&#xa;&lt;wact-breadcrumb&gt;East&lt;/wact-breadcrumb&gt;" vertex="1">
+          <mxGeometry height="64" width="360" x="16" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c163" parent="c75" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="A crumb with no href that is not last is plain text: it names a&#xa;level that has no page of its own. Only the last crumb is the&#xa;current page." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="144" as="geometry" />
+        </mxCell>
+        <mxCell id="c84" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — Short trail" vertex="1">
+          <mxGeometry height="164" width="392" x="884" y="876" as="geometry" />
+        </mxCell>
+        <mxCell id="c85" parent="c84" style="text;fontSize=11;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="←" vertex="1">
+          <mxGeometry height="16" width="14" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c86" parent="c84" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Dashboard" vertex="1">
+          <mxGeometry height="16" width="61" x="64" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c87" parent="c84" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="125" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c88" parent="c84" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams" vertex="1">
+          <mxGeometry height="16" width="30" x="137" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c164" parent="c84" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-breadcrumb&#xa;href=&quot;/league&quot;&gt;Dashboard&lt;/wact-breadcrumb&gt;&#xa;&lt;wact-breadcrumb&gt;Teams&lt;/wact-breadcrumb&gt;" vertex="1">
+          <mxGeometry height="51" width="360" x="16" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c165" parent="c84" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Two crumbs; the ← goes to Dashboard." vertex="1">
+          <mxGeometry height="17" width="360" x="16" y="131" as="geometry" />
+        </mxCell>
+        <mxCell id="c89" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — Long label truncated" vertex="1">
+          <mxGeometry height="177" width="392" x="20" y="1119" as="geometry" />
+        </mxCell>
+        <mxCell id="c90" parent="c89" style="text;fontSize=11;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="←" vertex="1">
+          <mxGeometry height="16" width="14" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c91" parent="c89" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams" vertex="1">
+          <mxGeometry height="16" width="48" x="64" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c92" parent="c89" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="112" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c93" parent="c89" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="The Extraordinarily Long Te…" vertex="1">
+          <mxGeometry height="16" width="167" x="124" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c94" parent="c89" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="291" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c95" parent="c89" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Stats" vertex="1">
+          <mxGeometry height="16" width="30" x="303" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c166" parent="c89" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-breadcrumb href=&quot;…&quot;&gt;The Extraordinarily Long Team&#xa;Name Club&lt;/wact-breadcrumb&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c167" parent="c89" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="A label longer than 160 px ends in an ellipsis. The full text&#xa;stays the link's accessible name and shows as a tooltip (title),&#xa;as spec §3.5 requires for truncated text." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="c96" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — Collapsed: middle crumbs behind &quot;…&quot;" vertex="1">
+          <mxGeometry height="177" width="392" x="452" y="1119" as="geometry" />
+        </mxCell>
+        <mxCell id="c97" parent="c96" style="text;fontSize=11;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="←" vertex="1">
+          <mxGeometry height="16" width="14" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c98" parent="c96" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Seasons" vertex="1">
+          <mxGeometry height="16" width="50" x="64" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c99" parent="c96" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="114" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c100" parent="c96" style="rounded=1;arcSize=30;fillColor=#eeeeee;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="14" width="22" x="139" y="41" as="geometry" />
+        </mxCell>
+        <mxCell id="c101" parent="c96" style="text;fontSize=10;fontColor=#444444;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="…" vertex="1">
+          <mxGeometry height="16" width="48" x="126" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c102" parent="c96" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="174" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c103" parent="c96" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams" vertex="1">
+          <mxGeometry height="16" width="48" x="186" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c104" parent="c96" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="234" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c105" parent="c96" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="The Extraordinarily Long…" vertex="1">
+          <mxGeometry height="16" width="142" x="246" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c168" parent="c96" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="5 × &lt;wact-breadcrumb&gt; in a narrow header" vertex="1">
+          <mxGeometry height="25" width="360" x="16" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c169" parent="c96" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="When the trail does not fit one line, wact-page-header keeps the&#xa;first and the last two crumbs and puts the rest behind a &quot;…&quot;&#xa;button (aria-label &quot;Show 2 more breadcrumbs&quot;,&#xa;aria-expanded=&quot;false&quot;)." vertex="1">
+          <mxGeometry height="56" width="360" x="16" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c106" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — Collapsed, &quot;…&quot; focused" vertex="1">
+          <mxGeometry height="121" width="392" x="884" y="1119" as="geometry" />
+        </mxCell>
+        <mxCell id="c107" parent="c106" style="text;fontSize=11;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="←" vertex="1">
+          <mxGeometry height="16" width="14" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c108" parent="c106" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Seasons" vertex="1">
+          <mxGeometry height="16" width="50" x="64" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c109" parent="c106" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="114" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c110" parent="c106" style="rounded=1;arcSize=30;fillColor=#eeeeee;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="14" width="22" x="139" y="41" as="geometry" />
+        </mxCell>
+        <mxCell id="c111" parent="c106" style="text;fontSize=10;fontColor=#444444;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="…" vertex="1">
+          <mxGeometry height="16" width="48" x="126" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c112" parent="c106" style="rounded=1;arcSize=20;fillColor=none;strokeColor=#4a90d9;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="22" width="28" x="136" y="37" as="geometry" />
+        </mxCell>
+        <mxCell id="c113" parent="c106" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="174" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c114" parent="c106" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams" vertex="1">
+          <mxGeometry height="16" width="48" x="186" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c115" parent="c106" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="234" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c116" parent="c106" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="The Extraordinarily Long…" vertex="1">
+          <mxGeometry height="16" width="142" x="246" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c170" parent="c106" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The &quot;…&quot; button is a tab stop between the first crumb and the&#xa;rest. Enter or Space expands the trail." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="c117" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — Expanded after &quot;…&quot;" vertex="1">
+          <mxGeometry height="153" width="392" x="20" y="1336" as="geometry" />
+        </mxCell>
+        <mxCell id="c118" parent="c117" style="text;fontSize=11;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="←" vertex="1">
+          <mxGeometry height="16" width="14" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c119" parent="c117" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Seasons" vertex="1">
+          <mxGeometry height="16" width="50" x="64" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c120" parent="c117" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="114" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c121" parent="c117" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025" vertex="1">
+          <mxGeometry height="16" width="48" x="126" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c122" parent="c117" style="rounded=1;arcSize=20;fillColor=none;strokeColor=#4a90d9;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="22" width="31" x="134.5" y="37" as="geometry" />
+        </mxCell>
+        <mxCell id="c123" parent="c117" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="174" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c124" parent="c117" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Conferences" vertex="1">
+          <mxGeometry height="16" width="64" x="186" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c125" parent="c117" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="16" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c126" parent="c117" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="East" vertex="1">
+          <mxGeometry height="16" width="48" x="28" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c127" parent="c117" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="76" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c128" parent="c117" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams" vertex="1">
+          <mxGeometry height="16" width="48" x="88" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c129" parent="c117" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="136" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c130" parent="c117" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="The Extraordinarily Long Te…" vertex="1">
+          <mxGeometry height="16" width="159" x="148" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c171" parent="c117" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Every crumb is shown and the trail wraps onto a second line;&#xa;focus moves to the first crumb that was hidden. It stays&#xa;expanded until the page changes." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="c131" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — Target size (spec §3.3)" vertex="1">
+          <mxGeometry height="207" width="392" x="452" y="1336" as="geometry" />
+        </mxCell>
+        <mxCell id="c132" parent="c131" style="text;fontSize=11;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="←" vertex="1">
+          <mxGeometry height="16" width="14" x="16" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c133" parent="c131" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Seasons" vertex="1">
+          <mxGeometry height="16" width="50" x="64" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c134" parent="c131" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="114" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c135" parent="c131" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025" vertex="1">
+          <mxGeometry height="16" width="48" x="126" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c136" parent="c131" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="174" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c137" parent="c131" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams" vertex="1">
+          <mxGeometry height="16" width="30" x="186" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c138" parent="c131" style="fillColor=none;strokeColor=#d08000;dashed=1;" value="" vertex="1">
+          <mxGeometry height="48" width="48" x="8" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c139" parent="c131" style="fillColor=none;strokeColor=#d08000;dashed=1;" value="" vertex="1">
+          <mxGeometry height="48" width="50" x="64" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c140" parent="c131" style="fillColor=none;strokeColor=#d08000;dashed=1;" value="" vertex="1">
+          <mxGeometry height="48" width="48" x="126" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c141" parent="c131" style="text;fontSize=9.5;fontColor=#d08000;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="dashed: 48 × 48 target" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="c172" parent="c131" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Each link, the ← and the &quot;…&quot; have a target at least 48 × 48 px:&#xa;48 px wide (short labels are centred in it) and 48 px tall, so&#xa;the trail row is 48 px high with the text centred. Targets are&#xa;at least 8 px apart: the ← target ends 8 px before the first&#xa;crumb's, and each separator is 12 px wide." vertex="1">
+          <mxGeometry height="69" width="360" x="16" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="c142" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — In use: wact-page-header" vertex="1">
+          <mxGeometry height="273" width="392" x="884" y="1336" as="geometry" />
+        </mxCell>
+        <mxCell id="c143" parent="c142" style="text;fontSize=11;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="←" vertex="1">
+          <mxGeometry height="16" width="14" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c144" parent="c142" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Seasons" vertex="1">
+          <mxGeometry height="16" width="50" x="64" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c145" parent="c142" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="114" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c146" parent="c142" style="text;fontSize=10;fontColor=#666666;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025" vertex="1">
+          <mxGeometry height="16" width="48" x="126" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c147" parent="c142" style="text;fontSize=10;fontColor=#bbbbbb;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="/" vertex="1">
+          <mxGeometry height="16" width="12" x="174" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c148" parent="c142" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams" vertex="1">
+          <mxGeometry height="16" width="30" x="186" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c149" parent="c142" style="text;fontSize=18;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025 Season" vertex="1">
+          <mxGeometry height="26" width="300" x="16" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c150" parent="c142" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Regular Season · Week 8 of 9" vertex="1">
+          <mxGeometry height="14" width="300" x="16" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c173" parent="c142" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-page-header heading=&quot;2025 Season&quot;&#xa;subheading=&quot;Regular Season · Week 8 of 9&quot;&gt;&#xa;&lt;wact-breadcrumb&#xa;href=&quot;/league/seasons&quot;&gt;Seasons&lt;/wact-breadcrumb&gt;&#xa;&lt;wact-breadcrumb&#xa;href=&quot;/league/seasons/2025&quot;&gt;2025&lt;/wact-breadcrumb&gt;&#xa;&lt;wact-breadcrumb&gt;Teams&lt;/wact-breadcrumb&gt;&#xa;&lt;/wact-page-header&gt;" vertex="1">
+          <mxGeometry height="116" width="360" x="16" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="c174" parent="c142" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The trail sits above the h1; the actions slot is top-right." vertex="1">
+          <mxGeometry height="17" width="360" x="16" y="240" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

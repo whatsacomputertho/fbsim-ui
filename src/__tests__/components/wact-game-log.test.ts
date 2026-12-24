@@ -203,4 +203,14 @@ describe('WACTGameLog', () => {
     header.click();
     expect(playsContainer.classList.contains('game-log__drive-plays--expanded')).toBe(true);
   });
+
+  it('shows play text as text, never as markup', () => {
+    const context = '<b>Q1</b> 15:00';
+    const description = '<img src=x onerror="alert(1)">Rush for 5 yards';
+    el.addPlay(createMockPlay({ context_description: context, description }), 0);
+    const play = el.root.querySelector('.game-log__play') as HTMLElement;
+    expect(play.querySelector('img, b')).toBeNull();
+    expect(play.querySelector('.game-log__play-context')?.textContent).toBe(context);
+    expect(play.querySelector('.game-log__play-description')?.textContent).toBe(description);
+  });
 });

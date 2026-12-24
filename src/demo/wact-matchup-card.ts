@@ -1,0 +1,118 @@
+import '../register.js';
+import { FootballTeam, LeagueSeason, Rng } from '@whatsacomputertho/fbsim-core/web';
+import type { LeagueSeasonMatchup, LeagueSeasonWeek } from '@whatsacomputertho/fbsim-core/web';
+import { WACTMatchupCard } from '../components/wact-matchup-card.js';
+import { initFbsimCore } from '../services/fbsim-core.js';
+import { markOf } from './shared.js';
+
+await Promise.all([initFbsimCore(), customElements.whenDefined(WACTMatchupCard.tagName)]);
+
+// One seeded season, scheduled and simulated by fbsim-core: weeks 1-3 played, week 4 part-way
+// through, week 5 not started, then the rest played and a four-team playoff drawn and played.
+const rng = Rng.fromSeed(7n);
+const league = new LeagueSeason();
+league.addTeam(0, FootballTeam.fromOveralls('Bears', 'CHI', 62, 70));
+league.addTeam(1, FootballTeam.fromOveralls('Vikings', 'MIN', 68, 60));
+league.addTeam(2, FootballTeam.fromOveralls('Packers', 'GB', 70, 58));
+league.addTeam(3, FootballTeam.fromOveralls('Lions', 'DET', 66, 64));
+league.addTeam(4, FootballTeam.fromOveralls('Rams', 'LAR', 58, 66));
+league.addTeam(5, FootballTeam.fromOveralls('Seahawks', 'SEA', 60, 62));
+league.generateSchedule(
+  {
+    weeks: 5,
+    shift: undefined,
+    permute: undefined,
+    division_games: undefined,
+    conference_games: undefined,
+    cross_conference_games: undefined,
+  },
+  rng,
+);
+for (const week of [0, 1, 2]) league.simWeek(week, rng);
+league.simMatchup(3, 1, rng);
+for (let play = 0; play < 40; play++) league.simPlay(3, 0, rng);
+const weeks = league.weeks as LeagueSeasonWeek[];
+const teams = league.teams as Map<number, FootballTeam>;
+const season = {
+  pending: weeks[4].matchups[0],
+  week: weeks[3].matchups,
+  finals: weeks.slice(0, 3).flatMap((week) => week.matchups),
+};
+
+league.simRegularSeason(rng);
+league.generatePlayoffs(
+  {
+    num_playoff_teams: 4,
+    use_conference_brackets: false,
+    playoff_teams_per_conference: 4,
+    division_winners_guaranteed: false,
+  },
+  rng,
+);
+const firstRound = (league.playoffs.conference_brackets.get(0) as LeagueSeasonWeek[])[0];
+const preview = firstRound.matchups[0];
+league.simPlayoffRound(0, rng);
+const semifinals = (league.playoffs.conference_brackets.get(0) as LeagueSeasonWeek[])[0];
+const seeds = new Map<number, number>();
+for (const conference of league.playoffs.teams.teams.values()) {
+  for (const [id, team] of conference) seeds.set(id, team.seed);
+}
+league.free();
+rng.free();
+const topSeed = [...seeds].find(([, seed]) => seed === 1)?.[0] ?? 0;
+
+const card = (id: string): WACTMatchupCard => document.getElementById(id) as WACTMatchupCard;
+
+/** Puts a core matchup and its two teams in a card, with seeds in a playoff game. */
+function show(el: WACTMatchupCard, matchup: LeagueSeasonMatchup, seeded = false): void {
+  el.matchup = matchup;
+  el.awayTeam = teams.get(matchup.away_team) ?? null;
+  el.homeTeam = teams.get(matchup.home_team) ?? null;
+  el.awayMark = markOf(matchup.away_team);
+  el.homeMark = markOf(matchup.home_team);
+  if (!seeded) return;
+  el.setAttribute('away-seed', String(seeds.get(matchup.away_team)));
+  el.setAttribute('home-seed', String(seeds.get(matchup.home_team)));
+}
+
+const wonBy = (side: 'home' | 'away'): LeagueSeasonMatchup =>
+  season.finals.find(({ context }) =>
+    side === 'home'
+      ? context.home_score > context.away_score
+      : context.away_score > context.home_score,
+  ) ?? season.finals[0];
+
+show(card('pending'), season.pending);
+show(card('in-progress'), season.week[0]);
+show(card('final-home'), wonBy('home'));
+show(card('final-away'), wonBy('away'));
+show(card('seeds'), semifinals.matchups[0], true);
+show(card('conferences'), semifinals.matchups[1], true);
+show(card('preview'), preview, true);
+show(card('narrow'), wonBy('home'));
+
+// The Winners Bracket game: no league game yet, and only the East champion is known.
+card('waiting').homeTeam = teams.get(topSeed) ?? null;
+card('waiting').homeMark = markOf(topSeed);
+
+// Week 4 as a list: one game live, one final, one not started.
+const week = document.getElementById('week');
+for (const matchup of season.week) {
+  const el = document.createElement('wact-matchup-card') as WACTMatchupCard;
+  week?.append(el);
+  show(el, matchup);
+}
+
+const long = card('long');
+show(long, wonBy('away'));
+const away = long.awayTeam;
+// Cast: fbsim-core's FootballTeam type also claims its WASM class's methods, which a plain
+// copy lacks (doc/fbsim-core-requests.md, request 1).
+if (away)
+  long.awayTeam = { ...away, name: `The Extraordinarily Long ${away.name}` } as FootballTeam;
+
+const log = document.getElementById('event-log');
+document.addEventListener('matchup-open', (event) => {
+  const target = event.target as WACTMatchupCard;
+  if (log) log.textContent = `matchup-open: ${target.label}`;
+});

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-standings-table</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel.narrow { max-width: 420px; }
+      .panel h2 {
+        margin: 0 0 8px;
+        font-size: 1em;
+      }
+      .panel p {
+        margin: 8px 0 0;
+        font-size: 0.85em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-standings-table</h1>
+      <p>
+        Standings from <code>fbsim-core</code>: <code>standings</code> is
+        <code>LeagueSeason.standings</code>, <code>teams</code> its <code>teams</code> and
+        <code>conferences</code> its conference list, from a season scheduled and simulated by
+        <code>fbsim-core</code> with East and West, each split into North and South.
+        <code>grouping</code> picks the tables, <code>columns</code> the columns. Open a team to log
+        its event.
+      </p>
+      <p id="event-log" role="status">Open a team to see its event here.</p>
+
+      <div class="stack">
+        <section class="panel narrow">
+          <h2>columns="compact" grouping="league"</h2>
+          <wact-standings-table id="compact" columns="compact" grouping="league"></wact-standings-table>
+          <p>Season dashboards. Rows are clickable (team-open).</p>
+        </section>
+
+        <section class="panel narrow">
+          <h2>compact, grouping="conference", limit="2"</h2>
+          <wact-standings-table id="top-two" columns="compact" grouping="conference" limit="2"></wact-standings-table>
+          <p>Top two per conference: one table per conference, each under its heading.</p>
+        </section>
+
+        <section class="panel">
+          <h2>columns="full" grouping="league"</h2>
+          <wact-standings-table id="full" columns="full"></wact-standings-table>
+          <p>PCT counts a tie as half a win, as <code>fbsim-core</code> ranks.</p>
+        </section>
+
+        <section class="panel">
+          <h2>full, grouping="division"</h2>
+          <wact-standings-table id="division" columns="full" grouping="division"></wact-standings-table>
+          <p>A conference heading over division headings, one table per division. Ranks restart in each division.</p>
+        </section>
+
+        <section class="panel narrow">
+          <h2>Before any game (Week 1)</h2>
+          <wact-standings-table id="week-one" columns="compact" grouping="conference"></wact-standings-table>
+          <p>All 0-0-0: the order is <code>fbsim-core</code>'s, by team id, with no ranking yet. Every conference keeps its heading and table.</p>
+        </section>
+
+        <section class="panel narrow">
+          <h2>Scheduled without conferences</h2>
+          <wact-standings-table id="default" columns="compact" grouping="conference"></wact-standings-table>
+          <p><code>fbsim-core</code> puts every team in a conference and division named "Default" when a season is scheduled without any.</p>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-standings-table.ts"></script>
+  </body>
+</html>

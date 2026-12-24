@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-menu</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        a { color: #7b9ef5; }
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel h3 {
+        margin: 0 0 16px;
+        font-size: 1em;
+      }
+      .panel p {
+        margin: 12px 0 0;
+        font-size: 0.85em;
+      }
+      .row {
+        display: flex;
+        justify-content: flex-end;
+      }
+      .row.start { justify-content: flex-start; }
+      .spacer { height: 70vh; }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-menu</h1>
+      <p>
+        A menu anchored to its trigger. Click a trigger, or focus it and press &darr; (or &uarr;
+        for the last item). Inside: &uarr; / &darr; move (wrapping), Home / End jump, a letter
+        jumps to the next item starting with it, and Enter / Space choose. Escape, Tab or a
+        click outside close it.
+      </p>
+      <p id="event-log" role="status">Choose an item to see its event.</p>
+
+      <div class="stack">
+        <section class="panel">
+          <h3>Season actions (opens below, right-aligned to the trigger)</h3>
+          <div class="row">
+            <wact-menu>
+              <wact-button slot="trigger" tooltip="Season actions"><span aria-hidden="true">&#x22EF;</span><span class="visually-hidden">Season actions</span></wact-button>
+              <wact-menu-item value="sim-week">Simulate Week 8…</wact-menu-item>
+              <wact-menu-item value="sim-season">Simulate Rest of Season…</wact-menu-item>
+              <hr>
+              <wact-menu-item value="team-stats">Team Stats</wact-menu-item>
+              <wact-menu-item value="settings">Season Settings</wact-menu-item>
+            </wact-menu>
+          </div>
+          <p>The trigger gets <code>aria-haspopup="menu"</code> and <code>aria-expanded</code>. Focus moves to the first item and returns to the trigger on close.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Disabled item</h3>
+          <div class="row">
+            <wact-menu>
+              <wact-button slot="trigger" tooltip="Season actions"><span aria-hidden="true">&#x22EF;</span><span class="visually-hidden">Season actions</span></wact-button>
+              <wact-menu-item value="start" disabled>Start Playoffs…</wact-menu-item>
+              <hr>
+              <wact-menu-item value="team-stats">Team Stats</wact-menu-item>
+              <wact-menu-item value="settings">Season Settings</wact-menu-item>
+            </wact-menu>
+          </div>
+          <p>Disabled items are skipped by the arrow keys and announced as dimmed.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Near the left edge</h3>
+          <div class="row start">
+            <wact-menu>
+              <wact-button slot="trigger">Team actions</wact-button>
+              <wact-menu-item value="open">Open Team</wact-menu-item>
+              <wact-menu-item value="move">Move to Another Conference</wact-menu-item>
+              <wact-menu-item value="remove">Remove from Season</wact-menu-item>
+            </wact-menu>
+          </div>
+          <p>When right-aligning would push the menu past the window's left edge (narrow the window to see it), it lines up with the trigger's left edge instead.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Near the bottom edge: opens upward</h3>
+          <p>Scroll so this trigger sits near the bottom of the window, then open it.</p>
+          <div class="row">
+            <wact-menu>
+              <wact-button slot="trigger" tooltip="Season actions"><span aria-hidden="true">&#x22EF;</span><span class="visually-hidden">Season actions</span></wact-button>
+              <wact-menu-item value="sim-week">Simulate Week 8…</wact-menu-item>
+              <wact-menu-item value="sim-season">Simulate Rest of Season…</wact-menu-item>
+              <hr>
+              <wact-menu-item value="team-stats">Team Stats</wact-menu-item>
+              <wact-menu-item value="settings">Season Settings</wact-menu-item>
+            </wact-menu>
+          </div>
+        </section>
+      </div>
+      <div class="spacer" aria-hidden="true"></div>
+    </div>
+
+    <script type="module" src="/src/demo/wact-menu.ts"></script>
+  </body>
+</html>

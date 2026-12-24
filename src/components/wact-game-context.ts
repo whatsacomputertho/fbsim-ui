@@ -1,6 +1,7 @@
 import type { WACTScoreboard } from './wact-scoreboard.js';
 import type { WACTGameLog } from './wact-game-log.js';
 import { SPACING_CSS } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -23,42 +24,24 @@ template.innerHTML = `
   </div>
 `;
 
-export class WACTGameContext extends HTMLElement {
+export class WACTGameContext extends WACTElement {
   static readonly tagName = 'wact-game-context' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
   get scoreboard(): WACTScoreboard {
-    return this.root.getElementById('game-context__scoreboard') as WACTScoreboard;
+    return this.el<WACTScoreboard>('game-context__scoreboard');
   }
 
   get gameLog(): WACTGameLog {
-    return this.root.getElementById('game-context__game-log') as WACTGameLog;
+    return this.el<WACTGameLog>('game-context__game-log');
   }
 
   connectedCallback(): void {
     if (this._initialized) return;
     this._initialized = true;
-    this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this.resolveReady();
   }
 }

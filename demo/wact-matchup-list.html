@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-matchup-list</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel h2 {
+        margin: 0 0 8px;
+        font-size: 1em;
+      }
+      .panel p {
+        margin: 8px 0 0;
+        font-size: 0.85em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-matchup-list</h1>
+      <p>
+        A <code>wact-section</code> of <code>wact-matchup-card</code>s: a heading with an optional
+        <code>meta</code> and an action link (<code>action-label</code>), then the cards. They stack
+        while the list is narrow and flow into two columns once two fit side by side, in the same
+        order; <code>stacked</code> keeps one card per row at any width. The cards are children, so a view writes the list like HTML. Every game on this page
+        is scheduled and simulated by <code>fbsim-core</code>. Open a game or press an action to log
+        its event.
+      </p>
+      <p id="event-log" role="status">Open a game or press an action to see its event here.</p>
+
+      <div class="stack">
+        <section class="panel">
+          <h2>Expanded grid</h2>
+          <wact-matchup-list id="grid" label="Matchups"></wact-matchup-list>
+          <p>The default: once the list is wide enough for two cards, two columns, same order.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Compact stack with meta and action</h2>
+          <wact-matchup-list
+            id="week"
+            stacked
+            label="Week 4 &mdash; In Progress"
+            action-label="View week &rarr;"
+          ></wact-matchup-list>
+          <p><code>stacked</code> keeps one card per row at any width, each spanning the list. The cards are a list, so a screen reader announces how many games there are.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Previews (start playoffs)</h2>
+          <wact-matchup-list id="previews" label="Semifinals" meta="2 games" preview>
+            <span slot="note">Winners meet in the Championship.</span>
+          </wact-matchup-list>
+          <p>Every card is a preview; the note under the cards is slotted.</p>
+        </section>
+
+        <section class="panel">
+          <h2>No games</h2>
+          <wact-matchup-list label="Week 9" empty-message="No games this week"></wact-matchup-list>
+          <p>With no cards, the list shows an empty state.</p>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/src/demo/wact-matchup-list.ts"></script>
+  </body>
+</html>

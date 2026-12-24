@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-bracket-matchup</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+      }
+      .panel h2 {
+        margin: 0 0 8px;
+        font-size: 1em;
+      }
+      .panel p {
+        margin: 8px 0 0;
+        font-size: 0.85em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-bracket-matchup</h1>
+      <p>
+        One playoff game as a compact bracket box: away above home, each with its seed, logo, name
+        and score. A team without a logo shows its color in a circle; one logo URL here is broken on
+        purpose and falls back to its color. The <code>matchup</code>, <code>awayTeam</code> and <code>homeTeam</code> properties
+        take <code>fbsim-core</code> values as they are; seeds, logos, colors, conference tags and
+        placeholders are attributes. Every game on this page is scheduled and simulated by <code>fbsim-core</code>.
+        Interactive boxes are one link: click one or press Enter to log its
+        <code>matchup-open</code> event.
+      </p>
+      <p id="event-log" role="status">Open a game to see its event here.</p>
+
+      <div class="stack">
+        <section class="panel">
+          <h2>Pending</h2>
+          <div class="row"><wact-bracket-matchup id="pending"></wact-bracket-matchup></div>
+          <p>Two rows: seed (grey), team name, and no score yet. Named for the whole game: each seed and team, then "pending".</p>
+        </section>
+
+        <section class="panel">
+          <h2>In progress</h2>
+          <div class="row"><wact-bracket-matchup id="in-progress"></wact-bracket-matchup></div>
+          <p>Live scores, nobody bold yet.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Final</h2>
+          <div class="row"><wact-bracket-matchup id="final"></wact-bracket-matchup></div>
+          <p>The winner is bold and the loser grey; the accessible name ends with who won.</p>
+        </section>
+
+        <section class="panel">
+          <h2>One side known</h2>
+          <div class="row">
+            <wact-bracket-matchup id="one-tbd"></wact-bracket-matchup>
+            <wact-bracket-matchup
+              id="one-source"
+              away-conference="East"
+              home-placeholder="West champion"
+            ></wact-bracket-matchup>
+          </div>
+          <p>The unknown side shows TBD, or names its source when it is known ("West champion"). Still opens: the known team is shown.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Both sides unknown</h2>
+          <div class="row"><wact-bracket-matchup id="unknown"></wact-bracket-matchup></div>
+          <p>A later round before any feeder is played: dashed, TBD, not interactive (no role, not focusable).</p>
+        </section>
+
+        <section class="panel">
+          <h2>Conference tags (combined bracket)</h2>
+          <div class="row">
+            <wact-bracket-matchup
+              id="conferences"
+              away-conference="E"
+              home-conference="W"
+            ></wact-bracket-matchup>
+          </div>
+          <p>A combined bracket in a league with conferences tags each team.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Preview</h2>
+          <div class="row"><wact-bracket-matchup id="preview" preview></wact-bracket-matchup></div>
+          <p>A game that does not exist yet (the start playoffs view): solid, but not clickable.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Bye and long names</h2>
+          <div class="row">
+            <wact-bracket-matchup id="bye" bye></wact-bracket-matchup>
+            <wact-bracket-matchup id="long"></wact-bracket-matchup>
+          </div>
+          <p>A bye (left) keeps its slot but draws nothing. Long names end in an ellipsis; hover one for the full name.</p>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/src/demo/wact-bracket-matchup.ts"></script>
+  </body>
+</html>

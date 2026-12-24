@@ -1,0 +1,214 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="cmpwacttextfield" name="wact-form-field (text)">
+    <mxGraphModel dx="1373" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" parent="1" style="text;fontSize=20;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;" value="wact-form-field type=&quot;text&quot;   ·   Layer 1 — Primitive" vertex="1">
+          <mxGeometry height="30" width="1200" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" parent="1" style="text;fontSize=11;fontColor=#555555;align=left;verticalAlign=top;" value="Purpose: Text input; maxlength, placeholder, type (text, url)&#xa;Used by: wact-team-config, conference form view, division form view" vertex="1">
+          <mxGeometry height="36" width="1200" x="20" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" parent="1" style="text;fontSize=10;fontStyle=2;fontColor=#888888;align=left;verticalAlign=top;" value="Frames show the component on its own, at real size, in each state. Blue outline = keyboard focus. Red = error. The grey box under each specimen is its markup; the text under that notes behavior and accessibility." vertex="1">
+          <mxGeometry height="16" width="1200" x="20" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="swimlane;startSize=24;" value="wact-form-field — Empty with placeholder" vertex="1">
+          <mxGeometry height="211" width="392" x="20" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="c1" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Conference Name" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="c1" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeColor=#999999;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="c1" style="text;fontSize=12;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="e.g., East Conference" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-form-field name=&quot;name&quot; label=&quot;Conference Name&quot;&#xa;placeholder=&quot;e.g., East Conference&quot;&gt;&lt;/wact-form-field&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" parent="c1" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Underlined input (bottom border only), the look of today's&#xa;wact-team-config inputs. Fires field-change { name, value } on&#xa;input." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="swimlane;startSize=24;" value="wact-form-field — Filled" vertex="1">
+          <mxGeometry height="211" width="392" x="452" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="c5" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Conference Name" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="c5" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeColor=#999999;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="c5" style="text;fontSize=12;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="East Conference" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" parent="c5" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-form-field name=&quot;name&quot; label=&quot;Conference Name&quot;&#xa;value=&quot;East Conference&quot;&gt;&lt;/wact-form-field&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" parent="c5" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Underlined input (bottom border only), the look of today's&#xa;wact-team-config inputs. Fires field-change { name, value } on&#xa;input." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="1" style="swimlane;startSize=24;" value="wact-form-field — Hover" vertex="1">
+          <mxGeometry height="198" width="392" x="884" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="c9" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Conference Name" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="c9" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeColor=#4a90d9;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="c9" style="text;fontSize=12;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="East Conference" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c50" parent="c9" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-form-field name=&quot;name&quot; label=&quot;Conference Name&quot;&#xa;value=&quot;East Conference&quot;&gt;&lt;/wact-form-field&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="c51" parent="c9" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The bottom border turns primary on hover, as in today's&#xa;wact-team-config." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="swimlane;startSize=24;" value="wact-form-field — Focus" vertex="1">
+          <mxGeometry height="198" width="392" x="20" y="381" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="c13" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Conference Name" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="c13" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeColor=#4a90d9;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="c13" style="text;fontSize=12;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="East" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="c13" style="text;fontSize=13;fontColor=#4a90d9;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="|" vertex="1">
+          <mxGeometry height="18" width="4" x="44.4" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="c52" parent="c13" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-form-field name=&quot;name&quot; label=&quot;Conference Name&quot;&#xa;value=&quot;East&quot;&gt;&lt;/wact-form-field&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="c53" parent="c13" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The bottom border turns primary and the caret shows; the label&#xa;stays above (no floating label)." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="1" style="swimlane;startSize=24;" value="wact-form-field — Error" vertex="1">
+          <mxGeometry height="228" width="392" x="452" y="381" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="c18" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Conference Name *" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="c18" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeColor=#c0392b;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="c18" style="text;fontSize=12;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="e.g., East Conference" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="c18" style="text;fontSize=9.5;fontColor=#c0392b;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Enter a conference name" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="c54" parent="c18" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-form-field name=&quot;name&quot; label=&quot;Conference Name&quot;&#xa;placeholder=&quot;e.g., East Conference&quot; error=&quot;Enter a&#xa;conference name&quot; required&gt;&lt;/wact-form-field&gt;" vertex="1">
+          <mxGeometry height="51" width="360" x="16" y="123" as="geometry" />
+        </mxCell>
+        <mxCell id="c55" parent="c18" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="aria-invalid=&quot;true&quot;; the message is linked with aria-describedby&#xa;and shown after blur or submit." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="1" style="swimlane;startSize=24;" value="wact-form-field — Help text" vertex="1">
+          <mxGeometry height="241" width="392" x="884" y="381" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="c23" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Team Name" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="c23" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeColor=#999999;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="c23" style="text;fontSize=12;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Bears" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" parent="c23" style="text;fontSize=9.5;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Shown in schedules and standings" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="c56" parent="c23" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-form-field name=&quot;name&quot; label=&quot;Team Name&quot; value=&quot;Bears&quot;&#xa;help=&quot;Shown in schedules and standings&quot;&gt;&lt;/wact-form-field&gt;" vertex="1">
+          <mxGeometry height="51" width="360" x="16" y="123" as="geometry" />
+        </mxCell>
+        <mxCell id="c57" parent="c23" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Underlined input (bottom border only), the look of today's&#xa;wact-team-config inputs. Fires field-change { name, value } on&#xa;input." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" parent="1" style="swimlane;startSize=24;" value="wact-form-field — maxlength with counter" vertex="1">
+          <mxGeometry height="215" width="392" x="20" y="662" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="c28" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Short Name" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="c28" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeColor=#999999;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="c28" style="text;fontSize=12;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="CHI" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="c28" style="text;fontSize=9.5;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Up to 4 characters" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="c28" style="text;fontSize=9.5;fontColor=#888888;align=right;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="3 / 4" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c58" parent="c28" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-form-field name=&quot;name&quot; label=&quot;Short Name&quot; value=&quot;CHI&quot;&#xa;help=&quot;Up to 4 characters&quot;&gt;&lt;/wact-form-field&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="123" as="geometry" />
+        </mxCell>
+        <mxCell id="c59" parent="c28" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="maxlength=&quot;4&quot;; the counter is aria-live=&quot;polite&quot; only near the&#xa;limit." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="169" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" parent="1" style="swimlane;startSize=24;" value="wact-form-field — type=&quot;url&quot;" vertex="1">
+          <mxGeometry height="185" width="392" x="452" y="662" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" parent="c34" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Logo URL" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" parent="c34" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeColor=#999999;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="c34" style="text;fontSize=12;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="https://example.com/logo.png" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c60" parent="c34" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-form-field name=&quot;name&quot; label=&quot;Logo URL&quot;&#xa;placeholder=&quot;https://example.com/logo.png&quot;&gt;&lt;/wact-form-field&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="c61" parent="c34" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Native URL keyboard on mobile; validated on blur." vertex="1">
+          <mxGeometry height="17" width="360" x="16" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" parent="1" style="swimlane;startSize=24;" value="wact-form-field — Disabled" vertex="1">
+          <mxGeometry height="185" width="392" x="884" y="662" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="c38" style="text;fontSize=10.5;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Team Name" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" parent="c38" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeColor=#d4d4d4;strokeWidth=2;dashed=1;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" parent="c38" style="text;fontSize=12;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Packers" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c62" parent="c38" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-form-field name=&quot;name&quot; label=&quot;Team Name&quot;&#xa;value=&quot;Packers&quot; disabled&gt;&lt;/wact-form-field&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="c63" parent="c38" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Not focusable; not submitted." vertex="1">
+          <mxGeometry height="17" width="360" x="16" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" parent="1" style="swimlane;startSize=24;" value="wact-form-field — Readonly" vertex="1">
+          <mxGeometry height="198" width="392" x="20" y="917" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" parent="c42" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Team Name" vertex="1">
+          <mxGeometry height="14" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" parent="c42" style="shape=partialRectangle;top=0;left=0;right=0;bottom=1;fillColor=none;strokeColor=none;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" parent="c42" style="text;fontSize=12;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Packers" vertex="1">
+          <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c64" parent="c42" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-form-field name=&quot;name&quot; label=&quot;Team Name&quot;&#xa;value=&quot;Packers&quot; readonly&gt;&lt;/wact-form-field&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="c65" parent="c42" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Focusable and selectable, no underline; used by locked team&#xa;configs." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="152" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

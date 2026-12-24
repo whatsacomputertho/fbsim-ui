@@ -1,5 +1,8 @@
 import type { TeamInput } from '../services/types.js';
 import { COLOR_CSS, LAYOUT_CSS, MOTION_CSS, TYPEFACE_CSS } from '../styles/index.js';
+import { safeImageUrl } from '../safe-url.js';
+import { WACTElement } from './wact-element.js';
+import { bool, reflect } from './shared.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -184,52 +187,32 @@ template.innerHTML = `
   </div>
 `;
 
-export class WACTTeamSelect extends HTMLElement {
+export class WACTTeamSelect extends WACTElement {
   static readonly tagName = 'wact-team-select' as const;
-
-  readonly root: ShadowRoot;
   private imageUrlTimeout: ReturnType<typeof setTimeout> | null = null;
 
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
-  static get observedAttributes(): string[] {
-    return ['away'];
-  }
+  static readonly observedAttributes = ['away'] as const;
 
-  get away(): boolean {
-    return this.hasAttribute('away');
-  }
+  declare away: boolean;
 
-  set away(value: boolean) {
-    if (value) {
-      this.setAttribute('away', '');
-    } else {
-      this.removeAttribute('away');
-    }
+  static {
+    reflect(this, {
+      away: bool('away'),
+    });
   }
 
   get logo(): string {
-    return (
-      (this.root.getElementById('team-select__logo') as HTMLImageElement).getAttribute('src') ?? ''
-    );
+    return this.el<HTMLImageElement>('team-select__logo').getAttribute('src') ?? '';
   }
 
   get team(): TeamInput {
-    const name = (this.root.getElementById('team-select__name-input') as HTMLInputElement).value;
-    const offenseOverall = parseInt(
-      (this.root.getElementById('team-select__offense-input') as HTMLInputElement).value,
-    );
-    const defenseOverall = parseInt(
-      (this.root.getElementById('team-select__defense-input') as HTMLInputElement).value,
-    );
+    const name = this.el<HTMLInputElement>('team-select__name-input').value;
+    const offenseOverall = parseInt(this.el<HTMLInputElement>('team-select__offense-input').value);
+    const defenseOverall = parseInt(this.el<HTMLInputElement>('team-select__defense-input').value);
     return {
       name,
       offense_overall: offenseOverall,
@@ -239,9 +222,9 @@ export class WACTTeamSelect extends HTMLElement {
 
   private toggleAway(): void {
     const homeAwayText = this.away ? 'Away' : 'Home';
-    const header = this.root.getElementById('team-select__name-input-label') as HTMLLabelElement;
-    header.innerHTML = homeAwayText;
-    const nameInput = this.root.getElementById('team-select__name-input') as HTMLInputElement;
+    const header = this.el<HTMLLabelElement>('team-select__name-input-label');
+    header.textContent = homeAwayText;
+    const nameInput = this.el<HTMLInputElement>('team-select__name-input');
     nameInput.value = `${homeAwayText} Team`;
   }
 
@@ -250,11 +233,9 @@ export class WACTTeamSelect extends HTMLElement {
       clearTimeout(this.imageUrlTimeout);
     }
     this.imageUrlTimeout = setTimeout(() => {
-      const imageDisplay = this.root.getElementById('team-select__logo') as HTMLImageElement;
-      const imageInput = this.root.getElementById(
-        'team-select__logo-url-input',
-      ) as HTMLInputElement;
-      imageDisplay.setAttribute('src', imageInput.value);
+      const imageDisplay = this.el<HTMLImageElement>('team-select__logo');
+      const imageInput = this.el<HTMLInputElement>('team-select__logo-url-input');
+      imageDisplay.setAttribute('src', safeImageUrl(imageInput.value));
     }, 1000);
   }
 
@@ -272,20 +253,8 @@ export class WACTTeamSelect extends HTMLElement {
   connectedCallback(): void {
     if (this._initialized || !this.root) return;
     this._initialized = true;
-    const imageUrlInput = this.root.getElementById(
-      'team-select__logo-url-input',
-    ) as HTMLInputElement;
+    const imageUrlInput = this.el<HTMLInputElement>('team-select__logo-url-input');
     imageUrlInput.addEventListener('input', this.refreshImageUrl.bind(this));
-    this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this.resolveReady();
   }
 }

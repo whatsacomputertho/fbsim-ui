@@ -17,6 +17,12 @@ describe('WACTBoxScore', () => {
     el.remove();
   });
 
+  it('does not load a logo that is not an image address', () => {
+    el.setAttribute('home-logo', 'javascript:alert(1)');
+    const img = el.root.getElementById('box-score__home-logo') as HTMLImageElement;
+    expect(img.getAttribute('src')).toBe('');
+  });
+
   it('should have the correct tag name', () => {
     expect(WACTBoxScore.tagName).toBe('wact-box-score');
   });
@@ -38,56 +44,47 @@ describe('WACTBoxScore', () => {
     expect(awayTeam.innerHTML).toBe('Cowboys');
   });
 
-  it('should update scores and calculate winner when home wins', () => {
-    el.setAttribute('home-score', '28');
-    el.setAttribute('away-score', '14');
-    const homeWrapper = el.root.getElementById('box-score__home-wrapper') as HTMLDivElement;
-    const homeScoreWrapper = el.root.getElementById(
-      'box-score__home-score-wrapper',
-    ) as HTMLDivElement;
-    const awayWrapper = el.root.getElementById('box-score__away-wrapper') as HTMLDivElement;
-    const awayScoreWrapper = el.root.getElementById(
-      'box-score__away-score-wrapper',
-    ) as HTMLDivElement;
-    expect(homeWrapper.style.backgroundColor).toBe('rgba(0,  63,  0,  0.70)');
-    expect(homeScoreWrapper.style.borderColor).toBe('#00ff00');
-    expect(awayWrapper.style.backgroundColor).toBe('rgba(63,  0,  0,  0.70)');
-    expect(awayScoreWrapper.style.borderColor).toBe('#ff0000');
+  it('shows 0–0 and no winner without a score', () => {
+    expect(el.score).toBeNull();
+    expect(el.root.getElementById('box-score__home-score')?.textContent).toBe('0');
+    expect(el.hasAttribute('winner')).toBe(false);
   });
 
-  it('should update scores and calculate winner when away wins', () => {
-    el.setAttribute('home-score', '10');
-    el.setAttribute('away-score', '24');
-    const homeWrapper = el.root.getElementById('box-score__home-wrapper') as HTMLDivElement;
-    const homeScoreWrapper = el.root.getElementById(
-      'box-score__home-score-wrapper',
-    ) as HTMLDivElement;
-    const awayWrapper = el.root.getElementById('box-score__away-wrapper') as HTMLDivElement;
-    const awayScoreWrapper = el.root.getElementById(
-      'box-score__away-score-wrapper',
-    ) as HTMLDivElement;
-    expect(homeWrapper.style.backgroundColor).toBe('rgba(63,  0,  0,  0.70)');
-    expect(homeScoreWrapper.style.borderColor).toBe('#ff0000');
-    expect(awayWrapper.style.backgroundColor).toBe('rgba(0,  63,  0,  0.70)');
-    expect(awayScoreWrapper.style.borderColor).toBe('#00ff00');
+  it.each([
+    [28, 14, 'home'],
+    [10, 24, 'away'],
+    [17, 17, 'tie'],
+  ])('shows %i–%i and reflects winner="%s"', (home, away, winner) => {
+    el.score = { home_score: home, away_score: away };
+    expect(el.root.getElementById('box-score__home-score')?.textContent).toBe(String(home));
+    expect(el.root.getElementById('box-score__away-score')?.textContent).toBe(String(away));
+    expect(el.winner).toBe(winner);
+    expect(el.getAttribute('winner')).toBe(winner);
   });
 
-  it('should show gray for tied scores', () => {
-    el.setAttribute('home-score', '17');
-    el.setAttribute('away-score', '17');
-    const homeScoreWrapper = el.root.getElementById(
-      'box-score__home-score-wrapper',
-    ) as HTMLDivElement;
-    const awayScoreWrapper = el.root.getElementById(
-      'box-score__away-score-wrapper',
-    ) as HTMLDivElement;
-    expect(homeScoreWrapper.style.borderColor).toBe('#808080');
-    expect(awayScoreWrapper.style.borderColor).toBe('#808080');
+  it('takes a simulation result as it is, keeping only the scores', () => {
+    const result = { home_team: 'Bears', away_team: 'Lions', home_score: 21, away_score: 3 };
+    el.score = result;
+    result.home_score = 0;
+    expect(el.score).toEqual({ home_score: 21, away_score: 3 });
+    el.score = null;
+    expect(el.hasAttribute('winner')).toBe(false);
   });
 
   it('should update logo src when logo attribute changes', () => {
     el.setAttribute('home-logo', 'https://example.com/home.png');
     const homeLogo = el.root.getElementById('box-score__home-logo') as HTMLImageElement;
     expect(homeLogo.getAttribute('src')).toBe('https://example.com/home.png');
+  });
+
+  it('shows team names as text, never as markup', () => {
+    const name = '<img src=x onerror="alert(1)">Eagles';
+    el.setAttribute('home-team', name);
+    el.setAttribute('away-team', name);
+    for (const id of ['box-score__home-team', 'box-score__away-team']) {
+      const team = el.root.getElementById(id) as HTMLParagraphElement;
+      expect(team.textContent).toBe(name);
+      expect(team.querySelector('img')).toBeNull();
+    }
   });
 });

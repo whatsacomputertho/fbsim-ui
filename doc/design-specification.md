@@ -54,6 +54,7 @@ Colors are organized below by semantic role. Each token lists its light mode val
 | Surface (primary) | `#f0f0f5` | `#1a1a2e` |
 | Surface (raised) | `#e8eaf6` | `#1a1a2e` |
 | Surface (recessed) | `#cfd2e8` | `#16213e` |
+| Surface (alternate table row) | `#e8eaf6` | `#22223a` |
 | Interactive (default) | `#dde0ed` | `#2f2f3f` |
 | Interactive (hover) | `#cfd2e8` | `#3f3f4f` |
 | Interactive (active/pressed) | `#b8bce0` | `#4f4f5f` |
@@ -78,6 +79,7 @@ Colors are organized below by semantic role. Each token lists its light mode val
 | Primary (action blue) | `#3a58b0` | `#2c4494` |
 | Primary hover | `#4a68c0` | `#3c54a4` |
 | Primary active | `#5a78d0` | `#4c64b4` |
+| Link text | `#3a58b0` | `#7b9ef5` |
 | Highlight / possession | `#c5a200` | `#ffd700` |
 | Status / active indicator | `#b8860b` | `#ffd700` |
 | Destructive | `#cc0000` | `#8b0000` |

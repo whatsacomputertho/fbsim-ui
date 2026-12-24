@@ -1,0 +1,349 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="cmpwactdialog" name="wact-dialog">
+    <mxGraphModel dx="1373" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" parent="1" style="text;fontSize=20;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;" value="wact-dialog   ·   Layer 1 — Primitive" vertex="1">
+          <mxGeometry height="30" width="1200" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" parent="1" style="text;fontSize=11;fontColor=#555555;align=left;verticalAlign=top;" value="Purpose: Modal on native &lt;dialog&gt;: scrim, heading, body, optional detail line, Cancel / Confirm. The body is the default slot. The optional detail slot is a muted line under it for&#xa;consequences or caveats (&quot;Results are saved to the league and cannot be undone.&quot;). Confirm can show the wact-button loading spinner for long operations (spec §2.2).&#xa;API sketch: attrs: open, heading, confirm-label, cancel-label, busy; slots: default, detail; events: dialog-confirm, dialog-cancel&#xa;Used by: season actions confirms (7.1), league home view (reopen a file)" vertex="1">
+          <mxGeometry height="66" width="1200" x="20" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" parent="1" style="text;fontSize=10;fontStyle=2;fontColor=#888888;align=left;verticalAlign=top;" value="Frames show the component on its own, at real size, in each state. Blue outline = keyboard focus. Red = error. The grey box under each specimen is its markup; the text under that notes behavior and accessibility." vertex="1">
+          <mxGeometry height="16" width="1200" x="20" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="swimlane;startSize=24;" value="wact-dialog — Anatomy: where each part is set" vertex="1">
+          <mxGeometry height="345" width="652" x="20" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="c1" style="rounded=1;arcSize=4;fillColor=#ffffff;strokeColor=#bbbbbb;shadow=1;" value="" vertex="1">
+          <mxGeometry height="171" width="328" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="c1" style="text;fontSize=14;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Simulate Week 8?" vertex="1">
+          <mxGeometry height="22" width="292" x="34" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="c1" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="The 1 remaining game in Week 8 (Vikings @&#xa;Packers) will be simulated instantly." vertex="1">
+          <mxGeometry height="30" width="292" x="34" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="c1" style="text;fontSize=9.5;fontColor=#888888;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Results are saved to the league and cannot be undone." vertex="1">
+          <mxGeometry height="13" width="292" x="34" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="c1" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#bbbbbb;fontColor=#333333;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="Cancel" vertex="1">
+          <mxGeometry height="34" width="141" x="34" y="153" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="c1" style="rounded=1;arcSize=12;fillColor=#333333;strokeColor=none;fontColor=#ffffff;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="Simulate" vertex="1">
+          <mxGeometry height="34" width="141" x="185" y="153" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="c1" style="fillColor=#d08000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="22" width="4" x="350" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="c1" style="text;fontSize=10;fontStyle=1;fontColor=#d08000;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="heading attribute (accessible name)" vertex="1">
+          <mxGeometry height="22" width="270" x="362" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="c1" style="fillColor=#d08000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="30" width="4" x="350" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="c1" style="text;fontSize=10;fontStyle=1;fontColor=#d08000;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="default slot: body" vertex="1">
+          <mxGeometry height="30" width="270" x="362" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="c1" style="fillColor=#d08000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="13" width="4" x="350" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="c1" style="text;fontSize=10;fontStyle=1;fontColor=#d08000;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="detail slot: muted fine print" vertex="1">
+          <mxGeometry height="13" width="270" x="362" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="c1" style="fillColor=#d08000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="34" width="4" x="350" y="153" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="c1" style="text;fontSize=10;fontStyle=1;fontColor=#d08000;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="cancel-label · confirm-label" vertex="1">
+          <mxGeometry height="34" width="270" x="362" y="153" as="geometry" />
+        </mxCell>
+        <mxCell id="c99" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-dialog heading=&quot;…&quot; confirm-label=&quot;…&quot; cancel-label=&quot;…&quot;&gt;&#xa;body text (default slot)&#xa;&lt;span slot=&quot;detail&quot;&gt;fine print&lt;/span&gt;&#xa;&lt;/wact-dialog&gt;" vertex="1">
+          <mxGeometry height="64" width="620" x="16" y="227" as="geometry" />
+        </mxCell>
+        <mxCell id="c100" parent="c1" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The detail slot is optional: a muted line under the body for consequences (&quot;cannot be undone&quot;) or caveats.&#xa;Without it the body sits straight above the buttons." vertex="1">
+          <mxGeometry height="30" width="620" x="16" y="299" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="1" style="swimlane;startSize=24;" value="wact-dialog — Confirm, compact" vertex="1">
+          <mxGeometry height="539" width="392" x="712" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="c16" style="fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="300" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="c16" style="fillColor=#e0e0e0;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="46" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="c16" style="text;fontSize=18;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=0;spacingTop=0;spacingBottom=0;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="c16" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="260" x="66" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="c16" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="340" x="26" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="c16" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="340" x="26" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="c16" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="340" x="26" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="c16" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="340" x="26" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="c16" style="fillColor=#000000;strokeColor=none;opacity=35;" value="" vertex="1">
+          <mxGeometry height="300" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="c16" style="rounded=1;arcSize=4;fillColor=#ffffff;strokeColor=#bbbbbb;shadow=1;" value="" vertex="1">
+          <mxGeometry height="171" width="328" x="32" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" parent="c16" style="text;fontSize=14;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Simulate Week 8?" vertex="1">
+          <mxGeometry height="22" width="292" x="50" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" parent="c16" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="The 1 remaining game in Week 8 (Vikings @&#xa;Packers) will be simulated instantly." vertex="1">
+          <mxGeometry height="30" width="292" x="50" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="c16" style="text;fontSize=9.5;fontColor=#888888;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Results are saved to the league and cannot be undone." vertex="1">
+          <mxGeometry height="13" width="292" x="50" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="c16" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#bbbbbb;fontColor=#333333;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="Cancel" vertex="1">
+          <mxGeometry height="34" width="141" x="50" y="223" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="c16" style="rounded=1;arcSize=12;fillColor=#333333;strokeColor=none;fontColor=#ffffff;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="Simulate" vertex="1">
+          <mxGeometry height="34" width="141" x="201" y="223" as="geometry" />
+        </mxCell>
+        <mxCell id="c101" parent="c16" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-dialog open heading=&quot;Simulate Week 8?&quot;&#xa;confirm-label=&quot;Simulate&quot;&gt;&#xa;The 1 remaining game in Week 8 (Vikings @ Packers) will be&#xa;simulated instantly.&#xa;&lt;span slot=&quot;detail&quot;&gt;Results are saved to the league and&#xa;cannot be undone.&lt;/span&gt;&#xa;&lt;/wact-dialog&gt;" vertex="1">
+          <mxGeometry height="103" width="360" x="16" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="c102" parent="c16" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Native &lt;dialog&gt; opened with showModal(): focus moves to the&#xa;dialog (heading is its accessible name), Tab is trapped, Escape&#xa;cancels, focus returns to the opener. Buttons share the width on&#xa;compact screens. The muted line is the detail slot." vertex="1">
+          <mxGeometry height="56" width="360" x="16" y="467" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="1" style="swimlane;startSize=24;" value="wact-dialog — Confirm, expanded" vertex="1">
+          <mxGeometry height="461" width="652" x="20" y="739" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="c32" style="fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="300" width="620" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" parent="c32" style="fillColor=#e0e0e0;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="46" width="620" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" parent="c32" style="text;fontSize=18;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=0;spacingTop=0;spacingBottom=0;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" parent="c32" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="520" x="66" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="c32" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="600" x="26" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" parent="c32" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="600" x="26" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="c32" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="600" x="26" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" parent="c32" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="600" x="26" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" parent="c32" style="fillColor=#000000;strokeColor=none;opacity=35;" value="" vertex="1">
+          <mxGeometry height="300" width="620" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" parent="c32" style="rounded=1;arcSize=4;fillColor=#ffffff;strokeColor=#bbbbbb;shadow=1;" value="" vertex="1">
+          <mxGeometry height="171" width="420" x="116" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" parent="c32" style="text;fontSize=14;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Simulate rest of season?" vertex="1">
+          <mxGeometry height="22" width="384" x="134" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" parent="c32" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="All 3 remaining games in Weeks 8–9 will be simulated&#xa;instantly." vertex="1">
+          <mxGeometry height="30" width="384" x="134" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" parent="c32" style="text;fontSize=9.5;fontColor=#888888;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Results are saved to the league and cannot be undone." vertex="1">
+          <mxGeometry height="13" width="384" x="134" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" parent="c32" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#bbbbbb;fontColor=#333333;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="Cancel" vertex="1">
+          <mxGeometry height="34" width="120" x="268" y="223" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" parent="c32" style="rounded=1;arcSize=12;fillColor=#333333;strokeColor=none;fontColor=#ffffff;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="Simulate" vertex="1">
+          <mxGeometry height="34" width="120" x="398" y="223" as="geometry" />
+        </mxCell>
+        <mxCell id="c103" parent="c32" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-dialog open heading=&quot;Simulate rest of season?&quot; confirm-label=&quot;Simulate&quot;&gt;&#xa;All 3 remaining games in Weeks 8–9 will be simulated instantly.&#xa;&lt;span slot=&quot;detail&quot;&gt;Results are saved to the league and cannot be undone.&lt;/span&gt;&#xa;&lt;/wact-dialog&gt;" vertex="1">
+          <mxGeometry height="64" width="620" x="16" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="c104" parent="c32" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Max width 420 px, centered; buttons right-aligned." vertex="1">
+          <mxGeometry height="17" width="620" x="16" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" parent="1" style="swimlane;startSize=24;" value="wact-dialog — Busy (long operation)" vertex="1">
+          <mxGeometry height="435" width="392" x="712" y="739" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" parent="c48" style="fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="300" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c50" parent="c48" style="fillColor=#e0e0e0;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="46" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c51" parent="c48" style="text;fontSize=18;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=0;spacingTop=0;spacingBottom=0;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c52" parent="c48" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="260" x="66" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c53" parent="c48" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="340" x="26" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c54" parent="c48" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="340" x="26" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="c55" parent="c48" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="340" x="26" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="c56" parent="c48" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="340" x="26" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="c57" parent="c48" style="fillColor=#000000;strokeColor=none;opacity=35;" value="" vertex="1">
+          <mxGeometry height="300" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c58" parent="c48" style="rounded=1;arcSize=4;fillColor=#ffffff;strokeColor=#bbbbbb;shadow=1;" value="" vertex="1">
+          <mxGeometry height="150" width="328" x="32" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c59" parent="c48" style="text;fontSize=14;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Simulate rest of season?" vertex="1">
+          <mxGeometry height="22" width="292" x="50" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="c60" parent="c48" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="All 3 remaining games in Weeks 8–9 will be&#xa;simulated instantly." vertex="1">
+          <mxGeometry height="30" width="292" x="50" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="c61" parent="c48" style="rounded=1;arcSize=12;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#aaaaaa;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="Cancel" vertex="1">
+          <mxGeometry height="34" width="141" x="50" y="202" as="geometry" />
+        </mxCell>
+        <mxCell id="c62" parent="c48" style="rounded=1;arcSize=12;fillColor=#333333;strokeColor=none;fontColor=#ffffff;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;opacity=85;" value="◌  Simulating…" vertex="1">
+          <mxGeometry height="34" width="141" x="201" y="202" as="geometry" />
+        </mxCell>
+        <mxCell id="c105" parent="c48" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-dialog open busy …&gt; (no detail slot)" vertex="1">
+          <mxGeometry height="25" width="360" x="16" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="c106" parent="c48" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Confirm shows the button spinner; both buttons and Escape are&#xa;disabled until the host clears busy. aria-busy on the dialog." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="389" as="geometry" />
+        </mxCell>
+        <mxCell id="c63" parent="1" style="swimlane;startSize=24;" value="wact-dialog — With form content (copy season)" vertex="1">
+          <mxGeometry height="527" width="392" x="1144" y="739" as="geometry" />
+        </mxCell>
+        <mxCell id="c64" parent="c63" style="fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="340" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c65" parent="c63" style="fillColor=#e0e0e0;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="46" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c66" parent="c63" style="text;fontSize=18;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=0;spacingTop=0;spacingBottom=0;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c67" parent="c63" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="260" x="66" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c68" parent="c63" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="340" x="26" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c69" parent="c63" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="340" x="26" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="c70" parent="c63" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="340" x="26" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="c71" parent="c63" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="340" x="26" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="c72" parent="c63" style="fillColor=#000000;strokeColor=none;opacity=35;" value="" vertex="1">
+          <mxGeometry height="340" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c73" parent="c63" style="rounded=1;arcSize=4;fillColor=#ffffff;strokeColor=#bbbbbb;shadow=1;" value="" vertex="1">
+          <mxGeometry height="221" width="328" x="32" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c74" parent="c63" style="text;fontSize=14;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Start the 2026 season?" vertex="1">
+          <mxGeometry height="22" width="292" x="50" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="c75" parent="c63" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="A new pre-season is created after 2025." vertex="1">
+          <mxGeometry height="15" width="292" x="50" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="c76" parent="c63" style="rounded=1;arcSize=6;fillColor=none;strokeColor=#333333;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="74" width="292" x="50" y="167" as="geometry" />
+        </mxCell>
+        <mxCell id="c77" parent="c63" style="rounded=1;arcSize=15;fillColor=#333333;strokeColor=#888888;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="60" y="178" as="geometry" />
+        </mxCell>
+        <mxCell id="c78" parent="c63" style="text;fontSize=11;fontStyle=1;fontColor=#ffffff;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="✓" vertex="1">
+          <mxGeometry height="16" width="16" x="60" y="178" as="geometry" />
+        </mxCell>
+        <mxCell id="c79" parent="c63" style="text;fontSize=11;fontStyle=1;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Copy from the 2025 season" vertex="1">
+          <mxGeometry height="18" width="248" x="84" y="177" as="geometry" />
+        </mxCell>
+        <mxCell id="c80" parent="c63" style="text;fontSize=9;fontColor=#999999;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams (with their latest ratings), conferences,&#xa;divisions, and schedule and playoff settings." vertex="1">
+          <mxGeometry height="24" width="248" x="84" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="c81" parent="c63" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#bbbbbb;fontColor=#333333;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="Cancel" vertex="1">
+          <mxGeometry height="34" width="141" x="50" y="263" as="geometry" />
+        </mxCell>
+        <mxCell id="c82" parent="c63" style="rounded=1;arcSize=12;fillColor=#333333;strokeColor=none;fontColor=#ffffff;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="Start Season" vertex="1">
+          <mxGeometry height="34" width="141" x="201" y="263" as="geometry" />
+        </mxCell>
+        <mxCell id="c107" parent="c63" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-dialog open heading=&quot;Start the 2026 season?&quot;&#xa;confirm-label=&quot;Start Season&quot;&gt;&#xa;&lt;wact-checkbox checked label=&quot;Copy from the 2025 season&quot;&#xa;help=&quot;…&quot;&gt;&lt;/wact-checkbox&gt;&#xa;&lt;/wact-dialog&gt;" vertex="1">
+          <mxGeometry height="77" width="360" x="16" y="396" as="geometry" />
+        </mxCell>
+        <mxCell id="c108" parent="c63" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Slotted controls are part of the focus trap; the confirm reads&#xa;their values." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="481" as="geometry" />
+        </mxCell>
+        <mxCell id="c83" parent="1" style="swimlane;startSize=24;" value="wact-dialog — Single action (reopen a file)" vertex="1">
+          <mxGeometry height="487" width="392" x="20" y="1306" as="geometry" />
+        </mxCell>
+        <mxCell id="c84" parent="c83" style="fillColor=#ffffff;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="300" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c85" parent="c83" style="fillColor=#e0e0e0;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="46" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c86" parent="c83" style="text;fontSize=18;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=0;spacingTop=0;spacingBottom=0;" value="☰" vertex="1">
+          <mxGeometry height="46" width="50" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c87" parent="c83" style="text;fontSize=13;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="FootballSim" vertex="1">
+          <mxGeometry height="46" width="260" x="66" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c88" parent="c83" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="340" x="26" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c89" parent="c83" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="340" x="26" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="c90" parent="c83" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="340" x="26" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="c91" parent="c83" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="48" width="340" x="26" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="c92" parent="c83" style="fillColor=#000000;strokeColor=none;opacity=35;" value="" vertex="1">
+          <mxGeometry height="300" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c93" parent="c83" style="rounded=1;arcSize=4;fillColor=#ffffff;strokeColor=#bbbbbb;shadow=1;" value="" vertex="1">
+          <mxGeometry height="199" width="328" x="32" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c94" parent="c83" style="text;fontSize=14;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Reopen Dynasty League?" vertex="1">
+          <mxGeometry height="22" width="292" x="50" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="c95" parent="c83" style="text;fontSize=11;fontColor=#444444;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="This browser can't reopen files by itself.&#xa;Choose dynasty.json in the file picker to&#xa;continue." vertex="1">
+          <mxGeometry height="45" width="292" x="50" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="c96" parent="c83" style="text;fontSize=9.5;fontColor=#888888;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Save will download a copy instead of updating the&#xa;file." vertex="1">
+          <mxGeometry height="26" width="292" x="50" y="207" as="geometry" />
+        </mxCell>
+        <mxCell id="c97" parent="c83" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#bbbbbb;fontColor=#333333;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="Cancel" vertex="1">
+          <mxGeometry height="34" width="141" x="50" y="251" as="geometry" />
+        </mxCell>
+        <mxCell id="c98" parent="c83" style="rounded=1;arcSize=12;fillColor=#333333;strokeColor=none;fontColor=#ffffff;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="Choose File" vertex="1">
+          <mxGeometry height="34" width="141" x="201" y="251" as="geometry" />
+        </mxCell>
+        <mxCell id="c109" parent="c83" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-dialog open heading=&quot;Reopen Dynasty League?&quot;&#xa;confirm-label=&quot;Choose File&quot;&gt;&#xa;This browser can't reopen files by itself. …&#xa;&lt;span slot=&quot;detail&quot;&gt;Save will download a copy instead of&#xa;updating the file.&lt;/span&gt;&#xa;&lt;/wact-dialog&gt;" vertex="1">
+          <mxGeometry height="90" width="360" x="16" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="c110" parent="c83" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Cancel stays; the confirm opens the browser's own file picker." vertex="1">
+          <mxGeometry height="17" width="360" x="16" y="454" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,697 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="cmpwactcard" name="wact-card">
+    <mxGraphModel dx="1373" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" parent="1" style="text;fontSize=20;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;" value="wact-card   ·   Layer 1 — Primitive" vertex="1">
+          <mxGeometry height="30" width="1200" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" parent="1" style="text;fontSize=11;fontColor=#555555;align=left;verticalAlign=top;" value="Purpose: Rounded surface. Text-only with heading and subheading, such as a value and its label (&quot;7-2-0&quot;, &quot;Record&quot;), so no separate stat component is needed; or any slotted content. With&#xa;interactive the whole card is one click target (role=&quot;link&quot; or button, Enter/Space) with hover, focus and pressed states and an optional trailing chevron; nothing inside it is styled as a&#xa;separate button. active marks the current item by emphasizing the whole card (white surface, 2 px dark outline, leading bar, bold subheading) and sets aria-current. Status is plain subheading&#xa;text, never a badge. size=&quot;lg&quot; is the entry card (the type, padding and 12 px radius of today's game-sim mode cards). accept makes it today's Replay card: an upload button (the hidden file&#xa;input) and a status line on the bottom row, and the card itself disabled with a grey arrow until a file passes. Choosing a file fires file-select { file }; the host sets busy (spinner in&#xa;place of the arrow) while it reads and validates it, then ready (card enabled, the arrow at full on-surface colour, white in dark mode; activating fires card-activate) or error (spec §1.5&#xa;container, card stays disabled). This replaces the planned wact-action-card.&#xa;API sketch: attrs: heading, subheading, interactive, chevron, active, disabled, size, accept, status, busy, ready, error; slot: default; events: card-activate, file-select&#xa;Used by: wact-matchup-card, league home view (New League, Open from File), wact-game-sim select view (New Game, Replay), league dashboard, season list, schedule view week tiles, season team&#xa;view (Record, Playoff Status, Magic #, Games Left), league team view (Championship Record, Playoff Record, Playoff Appearances)" vertex="1">
+          <mxGeometry height="156" width="1200" x="20" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" parent="1" style="text;fontSize=10;fontStyle=2;fontColor=#888888;align=left;verticalAlign=top;" value="Frames show the component on its own, at real size, in each state. Blue outline = keyboard focus. Red = error. The grey box under each specimen is its markup; the text under that notes behavior and accessibility." vertex="1">
+          <mxGeometry height="16" width="1200" x="20" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="swimlane;startSize=24;" value="wact-card — Text only: heading and subheading" vertex="1">
+          <mxGeometry height="219" width="392" x="20" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="c1" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="58" width="176" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="c1" style="text;fontSize=16;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="7-2-0" vertex="1">
+          <mxGeometry height="22" width="116" x="30" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="c1" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Record" vertex="1">
+          <mxGeometry height="16" width="116" x="30" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c184" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-card heading=&quot;7-2-0&quot;&#xa;subheading=&quot;Record&quot;&gt;&lt;/wact-card&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="c185" parent="c1" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Not interactive: no role, no tab stop, no hover. The heading is&#xa;the value and the subheading its label; both read in that order&#xa;(&quot;7-2-0, Record&quot;). This replaces the separate wact-stat." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="swimlane;startSize=24;" value="wact-card — Text only: grid of four (season team)" vertex="1">
+          <mxGeometry height="259" width="392" x="452" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="c5" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="58" width="176" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="c5" style="text;fontSize=16;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="7-2-0" vertex="1">
+          <mxGeometry height="22" width="116" x="30" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="c5" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Record" vertex="1">
+          <mxGeometry height="16" width="116" x="30" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="c5" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="58" width="176" x="200" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="c5" style="text;fontSize=16;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Seed 1" vertex="1">
+          <mxGeometry height="22" width="116" x="214" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="c5" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Playoff Status" vertex="1">
+          <mxGeometry height="16" width="116" x="214" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="c5" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="58" width="176" x="16" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="c5" style="text;fontSize=16;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="—" vertex="1">
+          <mxGeometry height="22" width="116" x="30" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="c5" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Magic #" vertex="1">
+          <mxGeometry height="16" width="116" x="30" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="c5" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="58" width="176" x="200" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="c5" style="text;fontSize=16;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="0" vertex="1">
+          <mxGeometry height="22" width="116" x="214" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="c5" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Games Left" vertex="1">
+          <mxGeometry height="16" width="116" x="214" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="c186" parent="c5" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="4 × &lt;wact-card heading=&quot;…&quot; subheading=&quot;…&quot;&gt;" vertex="1">
+          <mxGeometry height="25" width="360" x="16" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="c187" parent="c5" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The season team view: Record, Playoff Status, Magic #, Games&#xa;Left. A missing value is an em dash in the heading." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="213" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="1" style="swimlane;startSize=24;" value="wact-card — Text only: row of three (league team, expanded)" vertex="1">
+          <mxGeometry height="180" width="652" x="884" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="c18" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="58" width="200" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="c18" style="text;fontSize=16;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="1-0" vertex="1">
+          <mxGeometry height="22" width="140" x="30" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="c18" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Championship Record" vertex="1">
+          <mxGeometry height="16" width="140" x="30" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="c18" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="58" width="200" x="226" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="c18" style="text;fontSize=16;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2-1" vertex="1">
+          <mxGeometry height="22" width="140" x="240" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="c18" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Playoff Record" vertex="1">
+          <mxGeometry height="16" width="140" x="240" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="c18" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="58" width="200" x="436" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="c18" style="text;fontSize=16;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2" vertex="1">
+          <mxGeometry height="22" width="140" x="450" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" parent="c18" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Playoff Appearances" vertex="1">
+          <mxGeometry height="16" width="140" x="450" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c188" parent="c18" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="3 × &lt;wact-card heading=&quot;1-0&quot; subheading=&quot;Championship Record&quot;&gt;" vertex="1">
+          <mxGeometry height="25" width="620" x="16" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="c189" parent="c18" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Long subheadings wrap rather than shrink the heading." vertex="1">
+          <mxGeometry height="17" width="620" x="16" y="147" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" parent="1" style="swimlane;startSize=24;" value="wact-card — Slotted content" vertex="1">
+          <mxGeometry height="246" width="392" x="20" y="549" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="c28" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="72" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="c28" style="rounded=1;arcSize=12;fillColor=#cccccc;strokeColor=#bbbbbb;" value="" vertex="1">
+          <mxGeometry height="44" width="44" x="30" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="c28" style="text;fontSize=20;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Bears" vertex="1">
+          <mxGeometry height="26" width="276" x="84" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="c28" style="text;fontSize=12;fontColor=#555555;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025 Champion" vertex="1">
+          <mxGeometry height="18" width="276" x="84" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="c190" parent="c28" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-card&gt;&#xa;&lt;wact-team-identity size=&quot;lg&quot; name=&quot;Bears&quot; meta=&quot;2025&#xa;Champion&quot;&gt;&lt;/wact-team-identity&gt;&#xa;&lt;/wact-card&gt;" vertex="1">
+          <mxGeometry height="64" width="360" x="16" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="c191" parent="c28" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="With no heading, the default slot holds any markup (identity,&#xa;rows, a champion banner). Padding comes from the card." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="1" style="swimlane;startSize=24;" value="wact-card — Interactive, rest" vertex="1">
+          <mxGeometry height="221" width="392" x="452" y="549" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" parent="c33" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="60" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" parent="c33" style="text;fontSize=16;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025" vertex="1">
+          <mxGeometry height="22" width="300" x="30" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" parent="c33" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Week 8 of 9 · In progress" vertex="1">
+          <mxGeometry height="16" width="300" x="30" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="c33" style="text;fontSize=16;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="60" width="30" x="336" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c192" parent="c33" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-card interactive chevron heading=&quot;2025&quot;&#xa;subheading=&quot;Week 8 of 9 · In progress&quot;&gt;&lt;/wact-card&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="c193" parent="c33" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The whole card is one click target (role=&quot;link&quot; when it&#xa;navigates, &quot;button&quot; otherwise). It must not contain other&#xa;buttons or links." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" parent="1" style="swimlane;startSize=24;" value="wact-card — Interactive, hover" vertex="1">
+          <mxGeometry height="195" width="392" x="884" y="549" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="c38" style="rounded=1;arcSize=6;fillColor=#e6e6e6;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="60" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" parent="c38" style="text;fontSize=16;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025" vertex="1">
+          <mxGeometry height="22" width="300" x="30" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" parent="c38" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Week 8 of 9 · In progress" vertex="1">
+          <mxGeometry height="16" width="300" x="30" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" parent="c38" style="text;fontSize=16;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="60" width="30" x="336" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c194" parent="c38" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-card interactive chevron heading=&quot;2025&quot;&#xa;subheading=&quot;Week 8 of 9 · In progress&quot;&gt;&lt;/wact-card&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="c195" parent="c38" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Pointer hover darkens the surface; cursor: pointer." vertex="1">
+          <mxGeometry height="17" width="360" x="16" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" parent="1" style="swimlane;startSize=24;" value="wact-card — Interactive, focus" vertex="1">
+          <mxGeometry height="211" width="392" x="20" y="835" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" parent="c43" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="60" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" parent="c43" style="text;fontSize=16;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025" vertex="1">
+          <mxGeometry height="22" width="300" x="30" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" parent="c43" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Week 8 of 9 · In progress" vertex="1">
+          <mxGeometry height="16" width="300" x="30" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" parent="c43" style="text;fontSize=16;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="60" width="30" x="336" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" parent="c43" style="rounded=1;arcSize=6;fillColor=none;strokeColor=#4a90d9;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="66" width="366" x="13" y="37" as="geometry" />
+        </mxCell>
+        <mxCell id="c196" parent="c43" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-card interactive chevron heading=&quot;2025&quot;&#xa;subheading=&quot;Week 8 of 9 · In progress&quot;&gt;&lt;/wact-card&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="c197" parent="c43" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Tab focuses the card; Enter (and Space for role=&quot;button&quot;) fires&#xa;card-activate. The focus ring follows the card radius." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" parent="1" style="swimlane;startSize=24;" value="wact-card — Interactive, pressed" vertex="1">
+          <mxGeometry height="195" width="392" x="452" y="835" as="geometry" />
+        </mxCell>
+        <mxCell id="c50" parent="c49" style="rounded=1;arcSize=6;fillColor=#dddddd;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="60" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c51" parent="c49" style="text;fontSize=16;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025" vertex="1">
+          <mxGeometry height="22" width="300" x="30" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="c52" parent="c49" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Week 8 of 9 · In progress" vertex="1">
+          <mxGeometry height="16" width="300" x="30" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="c53" parent="c49" style="text;fontSize=16;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="60" width="30" x="336" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c198" parent="c49" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-card interactive chevron heading=&quot;2025&quot;&#xa;subheading=&quot;Week 8 of 9 · In progress&quot;&gt;&lt;/wact-card&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="c199" parent="c49" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Pressed while the pointer or key is down." vertex="1">
+          <mxGeometry height="17" width="360" x="16" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="c54" parent="1" style="swimlane;startSize=24;" value="wact-card — Interactive, disabled" vertex="1">
+          <mxGeometry height="208" width="392" x="884" y="835" as="geometry" />
+        </mxCell>
+        <mxCell id="c55" parent="c54" style="rounded=1;arcSize=6;fillColor=#f7f7f7;strokeColor=#e6e6e6;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="60" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c56" parent="c54" style="text;fontSize=16;fontStyle=1;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2026" vertex="1">
+          <mxGeometry height="22" width="300" x="30" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="c57" parent="c54" style="text;fontSize=10;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Not started" vertex="1">
+          <mxGeometry height="16" width="300" x="30" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="c58" parent="c54" style="text;fontSize=16;fontColor=#cccccc;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="60" width="30" x="336" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c200" parent="c54" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-card interactive chevron disabled heading=&quot;2026&quot;&#xa;subheading=&quot;Not started&quot;&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="c201" parent="c54" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="aria-disabled=&quot;true&quot;; not focusable; no hover. Used when a&#xa;destination is not available yet." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="c59" parent="1" style="swimlane;startSize=24;" value="wact-card — Interactive, active (current item)" vertex="1">
+          <mxGeometry height="304" width="392" x="20" y="1086" as="geometry" />
+        </mxCell>
+        <mxCell id="c60" parent="c59" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="60" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c61" parent="c59" style="fillColor=#333333;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="60" width="5" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c62" parent="c59" style="text;fontSize=16;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2025" vertex="1">
+          <mxGeometry height="22" width="300" x="33" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="c63" parent="c59" style="text;fontSize=10;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Current season · Week 8 of 9" vertex="1">
+          <mxGeometry height="16" width="300" x="33" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="c64" parent="c59" style="text;fontSize=16;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="60" width="30" x="336" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c65" parent="c59" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="60" width="360" x="16" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c66" parent="c59" style="text;fontSize=16;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2024" vertex="1">
+          <mxGeometry height="22" width="300" x="30" y="121" as="geometry" />
+        </mxCell>
+        <mxCell id="c67" parent="c59" style="text;fontSize=10;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Completed · Champion: Bears" vertex="1">
+          <mxGeometry height="16" width="300" x="30" y="143" as="geometry" />
+        </mxCell>
+        <mxCell id="c68" parent="c59" style="text;fontSize=16;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="60" width="30" x="336" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c202" parent="c59" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-card interactive active chevron heading=&quot;2025&quot;&#xa;subheading=&quot;Current season · Week 8 of 9&quot;&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="c203" parent="c59" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="active emphasizes the whole card: white surface, 2 px dark&#xa;outline and a leading bar, bold subheading. Sets&#xa;aria-current=&quot;true&quot; so the emphasis is announced too. Hover and&#xa;focus work as on any interactive card." vertex="1">
+          <mxGeometry height="56" width="360" x="16" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="c69" parent="1" style="swimlane;startSize=24;" value="wact-card — In use: week tiles (schedule view)" vertex="1">
+          <mxGeometry height="290" width="392" x="452" y="1086" as="geometry" />
+        </mxCell>
+        <mxCell id="c70" parent="c69" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="54" width="176" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c71" parent="c69" style="text;fontSize=12;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Week 6" vertex="1">
+          <mxGeometry height="18" width="176" x="16" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c72" parent="c69" style="text;fontSize=10;fontColor=#888888;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Final" vertex="1">
+          <mxGeometry height="16" width="176" x="16" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c73" parent="c69" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="54" width="176" x="198" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c74" parent="c69" style="text;fontSize=12;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Week 7" vertex="1">
+          <mxGeometry height="18" width="176" x="198" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c75" parent="c69" style="text;fontSize=10;fontColor=#888888;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Final" vertex="1">
+          <mxGeometry height="16" width="176" x="198" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c76" parent="c69" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="54" width="176" x="16" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="c77" parent="c69" style="fillColor=#333333;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="54" width="5" x="16" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="c78" parent="c69" style="text;fontSize=12;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Week 8" vertex="1">
+          <mxGeometry height="18" width="176" x="16" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c79" parent="c69" style="text;fontSize=10;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="In progress" vertex="1">
+          <mxGeometry height="16" width="176" x="16" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c80" parent="c69" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="54" width="176" x="198" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="c81" parent="c69" style="text;fontSize=12;fontStyle=1;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Week 9" vertex="1">
+          <mxGeometry height="18" width="176" x="198" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c82" parent="c69" style="text;fontSize=10;fontColor=#888888;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Pending" vertex="1">
+          <mxGeometry height="16" width="176" x="198" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c204" parent="c69" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-card interactive heading=&quot;Week 8&quot; subheading=&quot;In&#xa;progress&quot; active&gt;&lt;/wact-card&gt;&#xa;&lt;wact-card interactive heading=&quot;Week 9&quot;&#xa;subheading=&quot;Pending&quot;&gt;&lt;/wact-card&gt;" vertex="1">
+          <mxGeometry height="64" width="360" x="16" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="c205" parent="c69" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="A CSS grid of interactive cards. The status is the subheading&#xa;text; the current week is the active card. No badges." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="c83" parent="1" style="swimlane;startSize=24;" value="wact-card — In use: league dashboard team card" vertex="1">
+          <mxGeometry height="238" width="392" x="884" y="1086" as="geometry" />
+        </mxCell>
+        <mxCell id="c84" parent="c83" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="64" width="176" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c85" parent="c83" style="text;fontSize=12;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Bears" vertex="1">
+          <mxGeometry height="20" width="120" x="28" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c86" parent="c83" style="text;fontSize=9.5;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="1 championship" vertex="1">
+          <mxGeometry height="14" width="140" x="28" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="c87" parent="c83" style="text;fontSize=10;fontColor=#777777;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="6-2-0" vertex="1">
+          <mxGeometry height="14" width="100" x="28" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c88" parent="c83" style="text;fontSize=14;fontColor=#555555;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="64" width="20" x="166" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c89" parent="c83" style="rounded=1;arcSize=6;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="64" width="176" x="198" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c90" parent="c83" style="text;fontSize=12;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Lions" vertex="1">
+          <mxGeometry height="20" width="120" x="210" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c91" parent="c83" style="text;fontSize=9.5;fontColor=#888888;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="1 championship" vertex="1">
+          <mxGeometry height="14" width="140" x="210" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="c92" parent="c83" style="text;fontSize=10;fontColor=#777777;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="5-3-0" vertex="1">
+          <mxGeometry height="14" width="100" x="210" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c93" parent="c83" style="text;fontSize=14;fontColor=#555555;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="64" width="20" x="348" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c206" parent="c83" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-card interactive chevron&gt;&#xa;&lt;wact-team-identity name=&quot;Bears&quot; meta=&quot;1&#xa;championship&quot;&gt;&lt;/wact-team-identity&gt; 6-2-0&#xa;&lt;/wact-card&gt;" vertex="1">
+          <mxGeometry height="64" width="360" x="16" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c207" parent="c83" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Two-column grid on the league dashboard; each card opens the&#xa;team." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="c94" parent="1" style="swimlane;startSize=24;" value="wact-card — size=&quot;lg&quot; (entry card)" vertex="1">
+          <mxGeometry height="265" width="392" x="20" y="1430" as="geometry" />
+        </mxCell>
+        <mxCell id="c95" parent="c94" style="rounded=1;arcSize=9;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="104" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c96" parent="c94" style="text;fontSize=15;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="New League" vertex="1">
+          <mxGeometry height="22" width="316" x="38" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c97" parent="c94" style="text;fontSize=11;fontColor=#888888;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Start a new league from scratch" vertex="1">
+          <mxGeometry height="14" width="316" x="38" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c98" parent="c94" style="text;fontSize=18;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="36" width="36" x="326" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c208" parent="c94" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-card interactive size=&quot;lg&quot; heading=&quot;New League&quot;&#xa;subheading=&quot;Start a new league from scratch&quot;&gt;&lt;/wact-card&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="16" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c209" parent="c94" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Replaces wact-action-card: the larger type, padding and 12 px&#xa;radius of today's game-sim mode cards. With no accept the whole&#xa;card is one target with a muted trailing arrow." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="c99" parent="1" style="swimlane;startSize=24;" value="wact-card — size=&quot;lg&quot;, hover" vertex="1">
+          <mxGeometry height="193" width="392" x="452" y="1430" as="geometry" />
+        </mxCell>
+        <mxCell id="c100" parent="c99" style="rounded=1;arcSize=9;fillColor=#e6e6e6;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="104" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c101" parent="c99" style="text;fontSize=15;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="New League" vertex="1">
+          <mxGeometry height="22" width="316" x="38" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c102" parent="c99" style="text;fontSize=11;fontColor=#888888;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Start a new league from scratch" vertex="1">
+          <mxGeometry height="14" width="316" x="38" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c103" parent="c99" style="text;fontSize=18;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="36" width="36" x="326" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c210" parent="c99" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The whole surface darkens." vertex="1">
+          <mxGeometry height="17" width="360" x="16" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c104" parent="1" style="swimlane;startSize=24;" value="wact-card — size=&quot;lg&quot;, focus" vertex="1">
+          <mxGeometry height="196" width="392" x="884" y="1430" as="geometry" />
+        </mxCell>
+        <mxCell id="c105" parent="c104" style="rounded=1;arcSize=9;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="104" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c106" parent="c104" style="text;fontSize=15;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="New League" vertex="1">
+          <mxGeometry height="22" width="316" x="38" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c107" parent="c104" style="text;fontSize=11;fontColor=#888888;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Start a new league from scratch" vertex="1">
+          <mxGeometry height="14" width="316" x="38" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c108" parent="c104" style="text;fontSize=18;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="36" width="36" x="326" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c109" parent="c104" style="rounded=1;arcSize=9;fillColor=none;strokeColor=#4a90d9;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="110" width="366" x="13" y="37" as="geometry" />
+        </mxCell>
+        <mxCell id="c211" parent="c104" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Enter or Space activates. The ring follows the card." vertex="1">
+          <mxGeometry height="17" width="360" x="16" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="c110" parent="1" style="swimlane;startSize=24;" value="wact-card — File card: no file yet (disabled)" vertex="1">
+          <mxGeometry height="341" width="392" x="20" y="1735" as="geometry" />
+        </mxCell>
+        <mxCell id="c111" parent="c110" style="rounded=1;arcSize=9;fillColor=#f7f7f7;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="128" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c112" parent="c110" style="text;fontSize=15;fontStyle=1;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Open from File" vertex="1">
+          <mxGeometry height="22" width="316" x="38" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c113" parent="c110" style="text;fontSize=11;fontColor=#bbbbbb;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Load a saved league from your computer" vertex="1">
+          <mxGeometry height="14" width="316" x="38" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c114" parent="c110" style="rounded=1;arcSize=20;fillColor=#e0e0e0;strokeColor=none;strokeWidth=2;fontSize=15;fontColor=#333333;align=center;verticalAlign=middle;" value="⬆" vertex="1">
+          <mxGeometry height="40" width="40" x="38" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="c115" parent="c110" style="text;fontSize=10.5;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="No file selected" vertex="1">
+          <mxGeometry height="44" width="210" x="88" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c116" parent="c110" style="text;fontSize=20;fontColor=#c4c4c4;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="44" width="44" x="310" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c212" parent="c110" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-card interactive size=&quot;lg&quot; heading=&quot;Open from File&quot;&#xa;subheading=&quot;Load a saved league from your computer&quot;&#xa;accept=&quot;.json&quot; status=&quot;No file selected&quot;&gt;&lt;/wact-card&gt;" vertex="1">
+          <mxGeometry height="51" width="360" x="16" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="c213" parent="c110" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="As today's Replay card. accept adds the upload button (the&#xa;default wact-button as in the game sim today: filled, 8 px&#xa;corners; the only live control) and a hidden &lt;input&#xa;type=&quot;file&quot;&gt;; the status line is muted. The card itself is&#xa;disabled (aria-disabled, muted text, grey arrow) until the host&#xa;marks the file ready." vertex="1">
+          <mxGeometry height="82" width="360" x="16" y="243" as="geometry" />
+        </mxCell>
+        <mxCell id="c117" parent="1" style="swimlane;startSize=24;" value="wact-card — File card: upload button focused" vertex="1">
+          <mxGeometry height="243" width="392" x="452" y="1735" as="geometry" />
+        </mxCell>
+        <mxCell id="c118" parent="c117" style="rounded=1;arcSize=9;fillColor=#f7f7f7;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="128" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c119" parent="c117" style="text;fontSize=15;fontStyle=1;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Open from File" vertex="1">
+          <mxGeometry height="22" width="316" x="38" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c120" parent="c117" style="text;fontSize=11;fontColor=#bbbbbb;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Load a saved league from your computer" vertex="1">
+          <mxGeometry height="14" width="316" x="38" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c121" parent="c117" style="rounded=1;arcSize=20;fillColor=#e0e0e0;strokeColor=#4a90d9;strokeWidth=2;fontSize=15;fontColor=#333333;align=center;verticalAlign=middle;" value="⬆" vertex="1">
+          <mxGeometry height="40" width="40" x="38" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="c122" parent="c117" style="text;fontSize=10.5;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="No file selected" vertex="1">
+          <mxGeometry height="44" width="210" x="88" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c123" parent="c117" style="text;fontSize=20;fontColor=#c4c4c4;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="44" width="44" x="310" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c214" parent="c117" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The upload button is a tab stop with aria-label &quot;Upload league&#xa;file&quot; (from heading). Enter or Space opens the picker; choosing&#xa;a file fires file-select { file }." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="c124" parent="1" style="swimlane;startSize=24;" value="wact-card — File card: checking the file (busy)" vertex="1">
+          <mxGeometry height="302" width="392" x="884" y="1735" as="geometry" />
+        </mxCell>
+        <mxCell id="c125" parent="c124" style="rounded=1;arcSize=9;fillColor=#f7f7f7;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="128" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c126" parent="c124" style="text;fontSize=15;fontStyle=1;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Open from File" vertex="1">
+          <mxGeometry height="22" width="316" x="38" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c127" parent="c124" style="text;fontSize=11;fontColor=#bbbbbb;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Load a saved league from your computer" vertex="1">
+          <mxGeometry height="14" width="316" x="38" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c128" parent="c124" style="rounded=1;arcSize=20;fillColor=#eeeeee;strokeColor=none;strokeWidth=2;fontSize=15;fontColor=#aaaaaa;align=center;verticalAlign=middle;" value="⬆" vertex="1">
+          <mxGeometry height="40" width="40" x="38" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="c129" parent="c124" style="text;fontSize=10.5;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="dynasty.json" vertex="1">
+          <mxGeometry height="44" width="210" x="88" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c130" parent="c124" style="ellipse;fillColor=none;strokeColor=#bbbbbb;strokeWidth=3;dashed=1;dashPattern=6 4;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="320" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="c215" parent="c124" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-card interactive size=&quot;lg&quot; heading=&quot;Open from File&quot;&#xa;subheading=&quot;Load a saved league from your computer&quot;&#xa;accept=&quot;.json&quot; status=&quot;dynasty.json&quot; busy&gt;&lt;/wact-card&gt;" vertex="1">
+          <mxGeometry height="51" width="360" x="16" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="c216" parent="c124" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The host sets busy while it reads and validates the file: the&#xa;arrow becomes the spinner, the upload button is disabled and the&#xa;card sets aria-busy." vertex="1">
+          <mxGeometry height="43" width="360" x="16" y="243" as="geometry" />
+        </mxCell>
+        <mxCell id="c131" parent="1" style="swimlane;startSize=24;" value="wact-card — File card: ready (enabled)" vertex="1">
+          <mxGeometry height="328" width="392" x="20" y="2116" as="geometry" />
+        </mxCell>
+        <mxCell id="c132" parent="c131" style="rounded=1;arcSize=9;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="128" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c133" parent="c131" style="text;fontSize=15;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Open from File" vertex="1">
+          <mxGeometry height="22" width="316" x="38" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c134" parent="c131" style="text;fontSize=11;fontColor=#888888;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Load a saved league from your computer" vertex="1">
+          <mxGeometry height="14" width="316" x="38" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c135" parent="c131" style="rounded=1;arcSize=20;fillColor=#e0e0e0;strokeColor=none;strokeWidth=2;fontSize=15;fontColor=#333333;align=center;verticalAlign=middle;" value="⬆" vertex="1">
+          <mxGeometry height="40" width="40" x="38" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="c136" parent="c131" style="text;fontSize=10.5;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="dynasty.json" vertex="1">
+          <mxGeometry height="44" width="210" x="88" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c137" parent="c131" style="text;fontSize=20;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="44" width="44" x="310" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c217" parent="c131" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-card interactive size=&quot;lg&quot; heading=&quot;Open from File&quot;&#xa;subheading=&quot;Load a saved league from your computer&quot;&#xa;accept=&quot;.json&quot; status=&quot;dynasty.json&quot; ready&gt;&lt;/wact-card&gt;" vertex="1">
+          <mxGeometry height="51" width="360" x="16" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="c218" parent="c131" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="When the file passes the host sets ready: the card turns on&#xa;(surface, pointer, role=&quot;button&quot;, tab stop) and the arrow turns&#xa;from grey to full on-surface colour (white in dark mode). No&#xa;circle behind it. Activating the card fires card-activate.&#xa;Choosing another file clears ready." vertex="1">
+          <mxGeometry height="69" width="360" x="16" y="243" as="geometry" />
+        </mxCell>
+        <mxCell id="c138" parent="1" style="swimlane;startSize=24;" value="wact-card — File card: ready, hover" vertex="1">
+          <mxGeometry height="230" width="392" x="452" y="2116" as="geometry" />
+        </mxCell>
+        <mxCell id="c139" parent="c138" style="rounded=1;arcSize=9;fillColor=#e6e6e6;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="128" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c140" parent="c138" style="text;fontSize=15;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Open from File" vertex="1">
+          <mxGeometry height="22" width="316" x="38" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c141" parent="c138" style="text;fontSize=11;fontColor=#888888;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Load a saved league from your computer" vertex="1">
+          <mxGeometry height="14" width="316" x="38" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c142" parent="c138" style="rounded=1;arcSize=20;fillColor=#e0e0e0;strokeColor=none;strokeWidth=2;fontSize=15;fontColor=#333333;align=center;verticalAlign=middle;" value="⬆" vertex="1">
+          <mxGeometry height="40" width="40" x="38" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="c143" parent="c138" style="text;fontSize=10.5;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="dynasty.json" vertex="1">
+          <mxGeometry height="44" width="210" x="88" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c144" parent="c138" style="text;fontSize=20;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="44" width="44" x="310" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c219" parent="c138" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Hover and pressed darken the whole surface, as on every&#xa;interactive card." vertex="1">
+          <mxGeometry height="30" width="360" x="16" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="c145" parent="1" style="swimlane;startSize=24;" value="wact-card — File card: ready, focus" vertex="1">
+          <mxGeometry height="220" width="392" x="884" y="2116" as="geometry" />
+        </mxCell>
+        <mxCell id="c146" parent="c145" style="rounded=1;arcSize=9;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="128" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c147" parent="c145" style="text;fontSize=15;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Open from File" vertex="1">
+          <mxGeometry height="22" width="316" x="38" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c148" parent="c145" style="text;fontSize=11;fontColor=#888888;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Load a saved league from your computer" vertex="1">
+          <mxGeometry height="14" width="316" x="38" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c149" parent="c145" style="rounded=1;arcSize=20;fillColor=#e0e0e0;strokeColor=none;strokeWidth=2;fontSize=15;fontColor=#333333;align=center;verticalAlign=middle;" value="⬆" vertex="1">
+          <mxGeometry height="40" width="40" x="38" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="c150" parent="c145" style="text;fontSize=10.5;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="dynasty.json" vertex="1">
+          <mxGeometry height="44" width="210" x="88" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c151" parent="c145" style="text;fontSize=20;fontColor=#333333;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="44" width="44" x="310" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c152" parent="c145" style="rounded=1;arcSize=9;fillColor=none;strokeColor=#4a90d9;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="134" width="366" x="13" y="37" as="geometry" />
+        </mxCell>
+        <mxCell id="c220" parent="c145" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The ring follows the card." vertex="1">
+          <mxGeometry height="17" width="360" x="16" y="187" as="geometry" />
+        </mxCell>
+        <mxCell id="c153" parent="1" style="swimlane;startSize=24;" value="wact-card — File card: invalid file" vertex="1">
+          <mxGeometry height="368" width="392" x="20" y="2484" as="geometry" />
+        </mxCell>
+        <mxCell id="c154" parent="c153" style="rounded=1;arcSize=9;fillColor=#f7f7f7;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="168" width="360" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c155" parent="c153" style="text;fontSize=15;fontStyle=1;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Open from File" vertex="1">
+          <mxGeometry height="22" width="316" x="38" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c156" parent="c153" style="text;fontSize=11;fontColor=#bbbbbb;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Load a saved league from your computer" vertex="1">
+          <mxGeometry height="14" width="316" x="38" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c157" parent="c153" style="rounded=1;arcSize=20;fillColor=#e0e0e0;strokeColor=none;strokeWidth=2;fontSize=15;fontColor=#333333;align=center;verticalAlign=middle;" value="⬆" vertex="1">
+          <mxGeometry height="40" width="40" x="38" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="c158" parent="c153" style="text;fontSize=10.5;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="notes.json" vertex="1">
+          <mxGeometry height="44" width="210" x="88" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c159" parent="c153" style="text;fontSize=20;fontColor=#c4c4c4;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="44" width="44" x="310" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c160" parent="c153" style="rounded=1;arcSize=20;fillColor=#ffe6e6;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="30" width="316" x="38" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="c161" parent="c153" style="text;fontSize=10;fontColor=#c0392b;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="This file is not a FootballSim league file." vertex="1">
+          <mxGeometry height="30" width="296" x="48" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="c221" parent="c153" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-card interactive size=&quot;lg&quot; heading=&quot;Open from File&quot;&#xa;subheading=&quot;Load a saved league from your computer&quot;&#xa;accept=&quot;.json&quot; status=&quot;notes.json&quot; error=&quot;This file is not&#xa;a FootballSim league file.&quot;&gt;&lt;/wact-card&gt;" vertex="1">
+          <mxGeometry height="64" width="360" x="16" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="c222" parent="c153" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The card stays disabled with the grey arrow, and the spec §1.5&#xa;error container shows below the file row (role=&quot;alert&quot;). The&#xa;upload button stays live to choose another file; the error&#xa;clears when one is chosen." vertex="1">
+          <mxGeometry height="56" width="360" x="16" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="c162" parent="1" style="swimlane;startSize=24;" value="wact-card — In use: game sim select view (refactor)" vertex="1">
+          <mxGeometry height="289" width="652" x="452" y="2484" as="geometry" />
+        </mxCell>
+        <mxCell id="c163" parent="c162" style="rounded=1;arcSize=9;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="104" width="300" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c164" parent="c162" style="text;fontSize=15;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="New Game" vertex="1">
+          <mxGeometry height="22" width="256" x="38" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c165" parent="c162" style="text;fontSize=11;fontColor=#888888;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Simulate a new game" vertex="1">
+          <mxGeometry height="14" width="256" x="38" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c166" parent="c162" style="text;fontSize=18;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="36" width="36" x="266" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c167" parent="c162" style="rounded=1;arcSize=9;fillColor=#f7f7f7;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="128" width="300" x="336" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c168" parent="c162" style="text;fontSize=15;fontStyle=1;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Replay" vertex="1">
+          <mxGeometry height="22" width="256" x="358" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c169" parent="c162" style="text;fontSize=11;fontColor=#bbbbbb;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Play-back a game that has already been&#xa;simulated" vertex="1">
+          <mxGeometry height="28" width="256" x="358" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c170" parent="c162" style="rounded=1;arcSize=20;fillColor=#e0e0e0;strokeColor=none;strokeWidth=2;fontSize=15;fontColor=#333333;align=center;verticalAlign=middle;" value="⬆" vertex="1">
+          <mxGeometry height="40" width="40" x="358" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="c171" parent="c162" style="text;fontSize=10.5;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="No game selected" vertex="1">
+          <mxGeometry height="44" width="150" x="408" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c172" parent="c162" style="text;fontSize=20;fontColor=#c4c4c4;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="44" width="44" x="570" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c223" parent="c162" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-card interactive size=&quot;lg&quot; heading=&quot;New Game&quot; subheading=&quot;Simulate a new game&quot;&gt;&lt;/wact-card&gt;&#xa;&lt;wact-card interactive size=&quot;lg&quot; heading=&quot;Replay&quot; subheading=&quot;Play-back a game that has already been&#xa;simulated&quot; accept=&quot;.json&quot; status=&quot;No game selected&quot;&gt;&lt;/wact-card&gt;" vertex="1">
+          <mxGeometry height="51" width="620" x="16" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="c224" parent="c162" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Today these are the inline .game-sim__mode-card elements. The refactor keeps today's Replay flow: upload, the&#xa;spinner while the file is checked, then click the enabled card." vertex="1">
+          <mxGeometry height="30" width="620" x="16" y="243" as="geometry" />
+        </mxCell>
+        <mxCell id="c173" parent="1" style="swimlane;startSize=24;" value="wact-card — In use: league home" vertex="1">
+          <mxGeometry height="276" width="652" x="20" y="2892" as="geometry" />
+        </mxCell>
+        <mxCell id="c174" parent="c173" style="rounded=1;arcSize=9;fillColor=#f0f0f0;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="104" width="300" x="16" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c175" parent="c173" style="text;fontSize=15;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="New League" vertex="1">
+          <mxGeometry height="22" width="256" x="38" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c176" parent="c173" style="text;fontSize=11;fontColor=#888888;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Start a new league from scratch" vertex="1">
+          <mxGeometry height="14" width="256" x="38" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c177" parent="c173" style="text;fontSize=18;fontColor=#555555;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="36" width="36" x="266" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c178" parent="c173" style="rounded=1;arcSize=9;fillColor=#f7f7f7;strokeColor=#dddddd;" value="" vertex="1">
+          <mxGeometry height="128" width="300" x="336" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c179" parent="c173" style="text;fontSize=15;fontStyle=1;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Open from File" vertex="1">
+          <mxGeometry height="22" width="256" x="358" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c180" parent="c173" style="text;fontSize=11;fontColor=#bbbbbb;align=left;verticalAlign=top;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Load a saved league from your computer" vertex="1">
+          <mxGeometry height="14" width="256" x="358" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c181" parent="c173" style="rounded=1;arcSize=20;fillColor=#e0e0e0;strokeColor=none;strokeWidth=2;fontSize=15;fontColor=#333333;align=center;verticalAlign=middle;" value="⬆" vertex="1">
+          <mxGeometry height="40" width="40" x="358" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="c182" parent="c173" style="text;fontSize=10.5;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="No file selected" vertex="1">
+          <mxGeometry height="44" width="150" x="408" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c183" parent="c173" style="text;fontSize=20;fontColor=#c4c4c4;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→" vertex="1">
+          <mxGeometry height="44" width="44" x="570" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c225" parent="c173" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-card interactive size=&quot;lg&quot; heading=&quot;New League&quot; …&gt;&#xa;&lt;wact-card interactive size=&quot;lg&quot; heading=&quot;Open from File&quot; subheading=&quot;Load a saved league from your&#xa;computer&quot; accept=&quot;.json&quot; status=&quot;No file selected&quot;&gt;" vertex="1">
+          <mxGeometry height="51" width="620" x="16" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="c226" parent="c173" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The same pair on the league home view: upload a league file, then open it with the card." vertex="1">
+          <mxGeometry height="17" width="620" x="16" y="243" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

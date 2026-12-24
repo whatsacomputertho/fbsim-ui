@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-team-skills</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel.narrow { max-width: 420px; }
+      .panel h2 {
+        margin: 0 0 8px;
+        font-size: 1em;
+      }
+      .panel p {
+        margin: 8px 0 0;
+        font-size: 0.85em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-team-skills</h1>
+      <p>
+        A team's skills: Offense, Defense and Coach accordions of <code>wact-rating-field</code>.
+        <code>value</code> is a <code>fbsim-core</code> team's <code>offense</code>,
+        <code>defense</code> and <code>coach</code>, from <code>FootballTeam.fromOveralls</code>; the
+        rows are its skills in <code>fbsim-core</code>'s order. Edit a field to log its event.
+      </p>
+      <p id="event-log" role="status">Edit a field to see its event here.</p>
+
+      <div class="stack">
+        <section class="panel">
+          <h2>All collapsed</h2>
+          <wact-team-skills class="skills" data-offense="70" data-defense="60"></wact-team-skills>
+          <p>Three independent <code>wact-accordion</code> sections, each a column of <code>wact-rating-field</code> (0–100), one skill per row.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Offense open, editable (bar, default)</h2>
+          <wact-team-skills class="skills" data-offense="85" data-defense="60" open="offense" indicator="bar"></wact-team-skills>
+          <p><code>indicator</code> passes to every rating field; bar is the default. <code>field-change</code> bubbles from each field and <code>value</code> updates.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Offense open, indicator="grade"</h2>
+          <wact-team-skills class="skills" data-offense="45" data-defense="60" open="offense" indicator="grade"></wact-team-skills>
+          <p>Letter grades instead of bars.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Offense open, indicator="both"</h2>
+          <wact-team-skills class="skills" data-offense="25" data-defense="60" open="offense" indicator="both"></wact-team-skills>
+          <p>Bar and letter on every row.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Offense open, readonly</h2>
+          <wact-team-skills class="skills" data-offense="90" data-defense="60" open="offense" readonly indicator="both"></wact-team-skills>
+          <p>Season team (pre-season) and league team views: values as bold text, indicator kept.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Coach open, editable</h2>
+          <wact-team-skills class="skills" data-offense="70" data-defense="40" open="coach"></wact-team-skills>
+          <p>The focused field's bar follows the value as it is typed.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Out-of-range value</h2>
+          <wact-team-skills id="invalid" open="coach"></wact-team-skills>
+          <p><wact-button id="check">Check skills</wact-button></p>
+          <p>Each field validates 0–100. "Check skills" calls <code>reportValidity()</code>: it shows the error, opens the group and focuses the field, whose track is empty.</p>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-team-skills.ts"></script>
+  </body>
+</html>

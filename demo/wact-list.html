@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-list</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        a { color: #7b9ef5; }
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel h3 {
+        margin: 0 0 16px;
+        font-size: 1em;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      .panel p {
+        margin: 12px 0 0;
+        font-size: 0.85em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-list</h1>
+      <p>
+        The list owns the surface, the dividers and <code>role="list"</code>. Its interactive
+        items are one Tab stop: Tab enters on the item focused last, &uarr; / &darr; move,
+        Home / End jump to the ends, Enter opens, and Tab leaves.
+      </p>
+      <p id="event-log" role="status">Open a row or press a bar action to see its event.</p>
+
+      <div class="stack">
+        <section class="panel">
+          <h3>Static list with dividers</h3>
+          <wact-list aria-label="Past seasons">
+            <wact-list-item>2024<span slot="supporting">Champion: Bears</span><span slot="trailing">Completed</span></wact-list-item>
+            <wact-list-item>2023<span slot="supporting">Champion: Packers</span><span slot="trailing">Completed</span></wact-list-item>
+            <wact-list-item>2022<span slot="supporting">Champion: Lions</span><span slot="trailing">Completed</span></wact-list-item>
+          </wact-list>
+        </section>
+
+        <section class="panel">
+          <h3>Interactive items, roving focus</h3>
+          <wact-list aria-label="Teams">
+            <wact-list-item interactive chevron data-name="Bears">Bears<span slot="trailing">6-2-0</span></wact-list-item>
+            <wact-list-item interactive chevron data-name="Lions">Lions<span slot="trailing">5-3-0</span></wact-list-item>
+            <wact-list-item interactive chevron disabled data-name="Vikings">Vikings<span slot="trailing">2-6-0</span></wact-list-item>
+            <wact-list-item interactive chevron data-name="Packers">Packers<span slot="trailing">4-4-0</span></wact-list-item>
+          </wact-list>
+          <p>Vikings is disabled, so the arrow keys skip it.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Grouped (with wact-list-group)</h3>
+          <wact-section label="Conferences">
+            <span slot="meta">2 conferences</span>
+            <wact-list>
+              <wact-list-group label="East Conference">
+                <wact-button slot="action" data-name="+ Add Team (East Conference)">+ Add Team<span class="visually-hidden"> to East Conference</span></wact-button>
+                <wact-list-item interactive chevron data-name="Bears">Bears<span slot="trailing">6-2-0</span></wact-list-item>
+                <wact-list-item interactive chevron data-name="Lions">Lions<span slot="trailing">5-3-0</span></wact-list-item>
+              </wact-list-group>
+              <wact-list-group label="West Conference">
+                <wact-button slot="action" data-name="+ Add Team (West Conference)">+ Add Team<span class="visually-hidden"> to West Conference</span></wact-button>
+                <wact-list-item interactive chevron data-name="Steelers">Steelers<span slot="trailing">7-1-0</span></wact-list-item>
+                <wact-list-item interactive chevron data-name="Vikings">Vikings<span slot="trailing">3-5-0</span></wact-list-item>
+              </wact-list-group>
+            </wact-list>
+          </wact-section>
+          <p>The list sits in a <code>wact-section</code>, which names the region; each group is named by its bar. Every group has the same
+            actions, so no group stands out. The arrow keys move across groups without stopping on
+            the bars; each bar button is its own Tab stop.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Empty</h3>
+          <wact-list aria-label="Previous seasons">
+            <wact-empty-state message="No previous seasons yet"></wact-empty-state>
+          </wact-list>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/src/demo/wact-list.ts"></script>
+  </body>
+</html>

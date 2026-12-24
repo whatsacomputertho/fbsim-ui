@@ -5,6 +5,8 @@ import { SHAPE_CSS } from '../styles';
 import { SPACING_CSS } from '../styles';
 import { STATE_CSS } from '../styles';
 import { TYPEFACE_CSS } from '../styles';
+import { VISUALLY_HIDDEN_CSS, bool, reflect } from './shared.js';
+import { WACTElement } from './wact-element.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -99,6 +101,9 @@ template.innerHTML = `
       display: none !important;
     }
 
+    /* Read by assistive technology through aria-describedby, never shown. */
+    ${VISUALLY_HIDDEN_CSS}
+
     #btn-spinner {
       --wact-comp-icon-size: var(--wact-comp-button-icon-size);
     }
@@ -113,6 +118,7 @@ template.innerHTML = `
       background: var(--wact-comp-button-tooltip-container-color);
       color: var(--wact-comp-button-tooltip-label-color);
       font-size: var(--wact-comp-button-tooltip-label-size);
+      line-height: var(--wact-sys-typeface-line-height-body);
       border-radius: var(--wact-comp-button-tooltip-container-shape);
       white-space: nowrap;
       opacity: 0;
@@ -130,47 +136,86 @@ template.innerHTML = `
     <wact-icon id="btn-spinner" icon="spinner" class="hidden"></wact-icon>
     <span id="btn-confirm" class="hidden"></span>
   </button>
+  <span id="btn-description" class="visually-hidden"></span>
 `;
 
-export class WACTButton extends HTMLElement {
+/**
+ * Popup state that a host such as wact-menu sets on the button element; it is mirrored onto the
+ * inner <button>, which is what assistive technology sees.
+ */
+const FORWARDED_ARIA = ['aria-expanded', 'aria-haspopup'] as const;
+
+export class WACTButton extends WACTElement {
   static readonly tagName = 'wact-button' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   private _confirmTimeout: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
-  static get observedAttributes(): string[] {
-    return ['variant', 'tooltip', 'disabled'];
+  static readonly observedAttributes = [
+    'variant',
+    'tooltip',
+    'disabled',
+    'description',
+    ...FORWARDED_ARIA,
+  ] as const;
+
+  declare disabled: boolean;
+
+  static {
+    reflect(this, {
+      disabled: bool('disabled'),
+    });
   }
 
-  get disabled(): boolean {
-    return this.hasAttribute('disabled');
+  /** Extra context read after the label (e.g. why the button is disabled); never shown. */
+  get description(): string {
+    return this.getAttribute('description') ?? '';
   }
 
-  set disabled(value: boolean) {
+  set description(value: string) {
     if (value) {
-      this.setAttribute('disabled', '');
+      this.setAttribute('description', value);
     } else {
-      this.removeAttribute('disabled');
+      this.removeAttribute('description');
+    }
+  }
+
+  private syncDescription(): void {
+    const btn = this.el<HTMLButtonElement>('btn');
+    const description = this.el<HTMLSpanElement>('btn-description');
+    description.textContent = this.description;
+    if (this.description) {
+      btn.setAttribute('aria-describedby', 'btn-description');
+    } else {
+      btn.removeAttribute('aria-describedby');
     }
   }
 
   private syncDisabled(): void {
-    const btn = this.root.getElementById('btn') as HTMLButtonElement;
+    const btn = this.el<HTMLButtonElement>('btn');
     btn.disabled = this.disabled;
   }
 
+  private syncAria(attribute: string): void {
+    const btn = this.el<HTMLButtonElement>('btn');
+    const value = this.getAttribute(attribute);
+    if (value === null) {
+      btn.removeAttribute(attribute);
+    } else {
+      btn.setAttribute(attribute, value);
+    }
+  }
+
+  /** Focuses the inner button, so a host can return focus here (e.g. when a menu closes). */
+  override focus(options?: FocusOptions): void {
+    this.el<HTMLButtonElement>('btn').focus(options);
+  }
+
   private syncTooltip(): void {
-    const btn = this.root.getElementById('btn') as HTMLButtonElement;
+    const btn = this.el<HTMLButtonElement>('btn');
     const tooltip = this.getAttribute('tooltip');
     if (tooltip) {
       btn.dataset.tooltip = tooltip;
@@ -192,6 +237,13 @@ export class WACTButton extends HTMLElement {
       case 'tooltip':
         this.syncTooltip();
         break;
+      case 'description':
+        this.syncDescription();
+        break;
+      case 'aria-expanded':
+      case 'aria-haspopup':
+        this.syncAria(attribute);
+        break;
     }
   }
 
@@ -201,16 +253,17 @@ export class WACTButton extends HTMLElement {
 
     this.syncDisabled();
     this.syncTooltip();
+    this.syncDescription();
+    for (const attribute of FORWARDED_ARIA) this.syncAria(attribute);
 
-    this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   startLoading(): void {
-    const btn = this.root.getElementById('btn') as HTMLButtonElement;
-    const content = this.root.getElementById('btn-content') as HTMLSpanElement;
-    const spinner = this.root.getElementById('btn-spinner') as HTMLSpanElement;
-    const confirm = this.root.getElementById('btn-confirm') as HTMLSpanElement;
+    const btn = this.el<HTMLButtonElement>('btn');
+    const content = this.el<HTMLSpanElement>('btn-content');
+    const spinner = this.el<HTMLSpanElement>('btn-spinner');
+    const confirm = this.el<HTMLSpanElement>('btn-confirm');
 
     content.classList.add('hidden');
     confirm.classList.add('hidden');
@@ -219,12 +272,12 @@ export class WACTButton extends HTMLElement {
   }
 
   stopLoading(confirmText?: string, duration?: number): void {
-    const spinner = this.root.getElementById('btn-spinner') as HTMLSpanElement;
+    const spinner = this.el<HTMLSpanElement>('btn-spinner');
     spinner.classList.add('hidden');
 
     if (confirmText) {
-      const content = this.root.getElementById('btn-content') as HTMLSpanElement;
-      const confirm = this.root.getElementById('btn-confirm') as HTMLSpanElement;
+      const content = this.el<HTMLSpanElement>('btn-content');
+      const confirm = this.el<HTMLSpanElement>('btn-confirm');
 
       content.classList.add('hidden');
       confirm.textContent = confirmText;
@@ -245,23 +298,14 @@ export class WACTButton extends HTMLElement {
       this._confirmTimeout = null;
     }
 
-    const btn = this.root.getElementById('btn') as HTMLButtonElement;
-    const content = this.root.getElementById('btn-content') as HTMLSpanElement;
-    const spinner = this.root.getElementById('btn-spinner') as HTMLSpanElement;
-    const confirm = this.root.getElementById('btn-confirm') as HTMLSpanElement;
+    const btn = this.el<HTMLButtonElement>('btn');
+    const content = this.el<HTMLSpanElement>('btn-content');
+    const spinner = this.el<HTMLSpanElement>('btn-spinner');
+    const confirm = this.el<HTMLSpanElement>('btn-confirm');
 
     spinner.classList.add('hidden');
     confirm.classList.add('hidden');
     content.classList.remove('hidden');
     btn.disabled = this.disabled;
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

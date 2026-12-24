@@ -1,20 +1,35 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
+import type { GameContext } from '@whatsacomputertho/fbsim-core/web';
 import { WACTScoreboard } from '../../components/wact-scoreboard.js';
+import { initFbsimCore } from '../../services/fbsim-core.js';
 
 describe('WACTScoreboard', () => {
   let el: WACTScoreboard;
+  /** fbsim-core's opening context; each test changes only what it is about. */
+  let opening: GameContext;
+
+  const part = (id: string): HTMLElement => el.root.getElementById(id) as HTMLElement;
+  const context = (changes: Partial<GameContext> = {}): GameContext => ({ ...opening, ...changes });
+
+  beforeAll(async () => {
+    const core = await initFbsimCore();
+    opening = core.createGameContext() as GameContext;
+  });
 
   beforeEach(async () => {
     if (!customElements.get('wact-scoreboard')) {
       customElements.define('wact-scoreboard', WACTScoreboard);
     }
     el = document.createElement('wact-scoreboard') as WACTScoreboard;
+    el.setAttribute('home-team', 'PHI');
+    el.setAttribute('away-team', 'DAL');
     document.body.appendChild(el);
     await el.whenReady();
   });
 
   afterEach(() => {
     el.remove();
+    vi.useRealTimers();
   });
 
   it('should have the correct tag name', () => {
@@ -26,136 +41,95 @@ describe('WACTScoreboard', () => {
     expect(el.root.mode).toBe('open');
   });
 
-  it('should update home team name when attribute changes', () => {
-    el.setAttribute('home-team', 'PHI');
-    const name = el.root.getElementById('scoreboard__home-name') as HTMLSpanElement;
-    expect(name.textContent).toBe('PHI');
+  it('shows the team names from attributes', () => {
+    expect(part('scoreboard__home-name').textContent).toBe('PHI');
+    expect(part('scoreboard__away-name').textContent).toBe('DAL');
+    el.homeTeam = 'NYG';
+    expect(part('scoreboard__home-name').textContent).toBe('NYG');
   });
 
-  it('should update away team name when attribute changes', () => {
-    el.setAttribute('away-team', 'DAL');
-    const name = el.root.getElementById('scoreboard__away-name') as HTMLSpanElement;
-    expect(name.textContent).toBe('DAL');
-  });
-
-  it('should update home score when attribute changes', () => {
-    el.setAttribute('home-score', '21');
-    const score = el.root.getElementById('scoreboard__home-score') as HTMLSpanElement;
-    expect(score.textContent).toBe('21');
-  });
-
-  it('should update away score when attribute changes', () => {
-    el.setAttribute('away-score', '14');
-    const score = el.root.getElementById('scoreboard__away-score') as HTMLSpanElement;
-    expect(score.textContent).toBe('14');
-  });
-
-  it('should show possession indicator on home side', () => {
-    el.setAttribute('home-possession', '');
-    const home = el.root.getElementById('scoreboard__home') as HTMLDivElement;
-    const away = el.root.getElementById('scoreboard__away') as HTMLDivElement;
-    expect(home.classList.contains('scoreboard__team--possession')).toBe(true);
-    expect(away.classList.contains('scoreboard__team--possession')).toBe(false);
-  });
-
-  it('should show possession indicator on away side when home-possession removed', () => {
-    el.setAttribute('home-possession', '');
-    el.removeAttribute('home-possession');
-    const home = el.root.getElementById('scoreboard__home') as HTMLDivElement;
-    const away = el.root.getElementById('scoreboard__away') as HTMLDivElement;
-    expect(home.classList.contains('scoreboard__team--possession')).toBe(false);
-    expect(away.classList.contains('scoreboard__team--possession')).toBe(true);
-  });
-
-  it('should display quarter in context bar', () => {
-    el.setAttribute('quarter', '2');
-    const quarter = el.root.getElementById('scoreboard__quarter') as HTMLSpanElement;
-    expect(quarter.textContent).toBe('2Q');
-  });
-
-  it('should display clock in MM:SS format', () => {
-    el.setAttribute('clock', '1800');
-    const clock = el.root.getElementById('scoreboard__clock') as HTMLSpanElement;
-    expect(clock.textContent).toBe('15:00');
-  });
-
-  it('should display down and distance', () => {
-    el.setAttribute('down', '3');
-    el.setAttribute('distance', '7');
-    const dd = el.root.getElementById('scoreboard__down-distance') as HTMLSpanElement;
-    expect(dd.textContent).toBe('3rd & 7');
-  });
-
-  it('should display status text', () => {
-    el.setAttribute('status', 'Pregame');
-    const status = el.root.getElementById('scoreboard__status') as HTMLSpanElement;
-    expect(status.textContent).toBe('Pregame');
-  });
-
-  it('should have getter/setter for homeTeam', () => {
-    el.homeTeam = 'Eagles';
-    expect(el.homeTeam).toBe('Eagles');
-  });
-
-  it('should have getter/setter for awayScore', () => {
-    el.awayScore = '28';
-    expect(el.awayScore).toBe('28');
-  });
-
-  it('should update home logo src when attribute changes', () => {
+  it('loads a logo from an attribute', () => {
     el.setAttribute('home-logo', 'https://example.com/home.png');
-    const logo = el.root.getElementById('scoreboard__home-logo') as HTMLImageElement;
-    expect(logo.src).toBe('https://example.com/home.png');
+    expect((part('scoreboard__home-logo') as HTMLImageElement).src).toBe(
+      'https://example.com/home.png',
+    );
   });
 
-  it('should display yard line with team side indicator at 50', () => {
-    el.setAttribute('down', '1');
-    el.setAttribute('yard-line', '50');
-    const yardLine = el.root.getElementById('scoreboard__yard-line') as HTMLSpanElement;
-    expect(yardLine.textContent).toBe('Ball on 50');
-  });
-
-  it('should display yard line with home team name when on home side (home-positive-direction)', () => {
-    el.setAttribute('home-team', 'PHI');
-    el.setAttribute('away-team', 'DAL');
-    el.setAttribute('home-positive-direction', '');
-    el.setAttribute('down', '1');
-    el.setAttribute('yard-line', '25');
-    const yardLine = el.root.getElementById('scoreboard__yard-line') as HTMLSpanElement;
-    expect(yardLine.textContent).toBe('Ball on PHI 25');
-  });
-
-  it('should display yard line with away team name when on away side (home-positive-direction)', () => {
-    el.setAttribute('home-team', 'PHI');
-    el.setAttribute('away-team', 'DAL');
-    el.setAttribute('home-positive-direction', '');
-    el.setAttribute('down', '1');
-    el.setAttribute('yard-line', '75');
-    const yardLine = el.root.getElementById('scoreboard__yard-line') as HTMLSpanElement;
-    expect(yardLine.textContent).toBe('Ball on DAL 25');
-  });
-
-  it('should hide yard-line and down-distance when down is absent', () => {
+  it('shows the status text', () => {
     el.setAttribute('status', 'Pregame');
-    el.setAttribute('quarter', '1');
-    el.setAttribute('clock', '1800');
-    const yardLine = el.root.getElementById('scoreboard__yard-line') as HTMLSpanElement;
-    const downDist = el.root.getElementById('scoreboard__down-distance') as HTMLSpanElement;
-    expect(yardLine.style.display).toBe('none');
-    expect(downDist.style.display).toBe('none');
+    expect(part('scoreboard__status').textContent).toBe('Pregame');
   });
 
-  it('should show yard-line and down-distance when down is present', () => {
-    el.setAttribute('down', '2');
-    el.setAttribute('distance', '8');
-    el.setAttribute('yard-line', '40');
-    const yardLine = el.root.getElementById('scoreboard__yard-line') as HTMLSpanElement;
-    const downDist = el.root.getElementById('scoreboard__down-distance') as HTMLSpanElement;
-    expect(yardLine.style.display).not.toBe('none');
-    expect(downDist.style.display).not.toBe('none');
+  it('shows 0–0 and no game details without a context', () => {
+    expect(el.context).toBeNull();
+    expect(part('scoreboard__home-score').textContent).toBe('0');
+    expect(part('scoreboard__quarter').textContent).toBe('');
+    expect(part('scoreboard__yard-line').hidden).toBe(true);
   });
 
-  it('should have home-positive-direction in observedAttributes', () => {
-    expect(WACTScoreboard.observedAttributes).toContain('home-positive-direction');
+  it('shows the scores from the context', () => {
+    el.context = context({ home_score: 21, away_score: 14 });
+    expect(part('scoreboard__home-score').textContent).toBe('21');
+    expect(part('scoreboard__away-score').textContent).toBe('14');
+  });
+
+  it('flashes a score that changes, not one that stays', () => {
+    el.context = context({ home_score: 7, away_score: 0 });
+    el.context = context({ home_score: 14, away_score: 0 });
+    expect(part('scoreboard__home-score').classList).toContain('scoreboard__team-score--flash');
+    expect(part('scoreboard__away-score').classList).not.toContain('scoreboard__team-score--flash');
+  });
+
+  it('marks the team with the ball', () => {
+    el.context = context({ home_possession: true });
+    expect(part('scoreboard__home').classList).toContain('scoreboard__team--possession');
+    expect(part('scoreboard__away').classList).not.toContain('scoreboard__team--possession');
+    el.context = context({ home_possession: false });
+    expect(part('scoreboard__home').classList).not.toContain('scoreboard__team--possession');
+    expect(part('scoreboard__away').classList).toContain('scoreboard__team--possession');
+  });
+
+  it('shows the period and the clock left in the quarter', () => {
+    el.context = context({ quarter: 2, half_seconds: 1800 });
+    expect(part('scoreboard__quarter').textContent).toBe('Q2');
+    expect(part('scoreboard__clock').textContent).toBe('15:00');
+    el.context = context({ quarter: 3, half_seconds: 1500 });
+    expect(part('scoreboard__quarter').textContent).toBe('Q3');
+    expect(part('scoreboard__clock').textContent).toBe('10:00');
+    el.context = context({ quarter: 5, half_seconds: 600 });
+    expect(part('scoreboard__quarter').textContent).toBe('OT');
+  });
+
+  it('shows the down and distance during a down', () => {
+    el.context = context({ down: 3, distance: 7 });
+    expect(part('scoreboard__down-distance').textContent).toBe('3rd & 7');
+    expect(part('scoreboard__down-distance').hidden).toBe(false);
+  });
+
+  it('hides the ball spot and down outside a down', () => {
+    el.context = context({ down: 0 });
+    expect(part('scoreboard__yard-line').hidden).toBe(true);
+    expect(part('scoreboard__down-distance').hidden).toBe(true);
+  });
+
+  it.each([
+    [true, 25, 'Ball on PHI 25'],
+    [true, 75, 'Ball on DAL 25'],
+    [false, 25, 'Ball on DAL 25'],
+    [false, 75, 'Ball on PHI 25'],
+    [true, 50, 'Ball on 50'],
+  ])(
+    'names the ball spot by end zone (home toward 100: %s, yard %i)',
+    (homePositive, yardLine, text) => {
+      el.context = context({ down: 1, yard_line: yardLine, home_positive_direction: homePositive });
+      expect(part('scoreboard__yard-line').textContent).toBe(text);
+    },
+  );
+
+  it('keeps its own copy of the context', () => {
+    const given = context({ home_score: 3 });
+    el.context = given;
+    given.home_score = 99;
+    expect(el.context?.home_score).toBe(3);
   });
 });

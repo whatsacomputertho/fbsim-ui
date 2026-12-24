@@ -30,8 +30,11 @@ const REF_LAYOUT_CSS = `
     --wact-ref-layout-px-1:     1px;
     --wact-ref-layout-px-2:     2px;
     --wact-ref-layout-px-4:     4px;
+    --wact-ref-layout-px-6:     6px;
     --wact-ref-layout-px-8:     8px;
     --wact-ref-layout-px-16:    16px;
+    --wact-ref-layout-px-20:    20px;
+    --wact-ref-layout-px-24:    24px;
     --wact-ref-layout-px-32:    32px;
     --wact-ref-layout-px-48:    48px;
     --wact-ref-layout-px-64:    64px;
@@ -42,6 +45,7 @@ const REF_LAYOUT_CSS = `
     --wact-ref-layout-px-256:   256px;
     --wact-ref-layout-px-320:   320px;
     --wact-ref-layout-px-384:   386px;
+    --wact-ref-layout-px-420:   420px;
     --wact-ref-layout-px-512:   512px;
     --wact-ref-layout-px-600:   600px;
     --wact-ref-layout-px-640:   640px;

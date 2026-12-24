@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-breadcrumb</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel h2 {
+        margin: 0 0 8px;
+        font-size: 1em;
+      }
+      .panel p {
+        margin: 8px 0 0;
+        font-size: 0.85em;
+      }
+      /* What wact-page-header will supply: a list row that wraps. */
+      .trail {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-breadcrumb</h1>
+      <p>
+        One step of a breadcrumb trail, written like a link: <code>href</code> holds the
+        destination and the text is the label. Each crumb is a list item; here each trail sits in
+        a <code>&lt;nav aria-label="Breadcrumb"&gt;</code> list, which <code>wact-page-header</code>
+        will provide. This page cancels the link clicks, as the header will, and logs the route.
+      </p>
+      <p id="event-log" role="status">Choose a crumb to see its route here.</p>
+
+      <div class="stack">
+        <section class="panel">
+          <h2>Links and the current page</h2>
+          <nav aria-label="Breadcrumb: links and the current page">
+            <div class="trail" role="list">
+              <wact-breadcrumb href="/league/seasons">Seasons</wact-breadcrumb>
+              <wact-breadcrumb href="/league/seasons/2025">2025</wact-breadcrumb>
+              <wact-breadcrumb>Teams</wact-breadcrumb>
+            </div>
+          </nav>
+          <p>
+            Links darken and underline on hover and show a light fill while pressed. The last
+            crumb has no <code>href</code>: it is the current page (<code>aria-current="page"</code>),
+            plain text and not a tab stop.
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>Middle crumb without a page</h2>
+          <nav aria-label="Breadcrumb: middle crumb without a page">
+            <div class="trail" role="list">
+              <wact-breadcrumb href="/league/seasons">Seasons</wact-breadcrumb>
+              <wact-breadcrumb href="/league/seasons/2025">2025</wact-breadcrumb>
+              <wact-breadcrumb>Conferences</wact-breadcrumb>
+              <wact-breadcrumb>East</wact-breadcrumb>
+            </div>
+          </nav>
+          <p>"Conferences" has no <code>href</code> but is not last: plain text naming a level with no page of its own.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Short trail</h2>
+          <nav aria-label="Breadcrumb: short trail">
+            <div class="trail" role="list">
+              <wact-breadcrumb href="/league">Dashboard</wact-breadcrumb>
+              <wact-breadcrumb>Teams</wact-breadcrumb>
+            </div>
+          </nav>
+        </section>
+
+        <section class="panel">
+          <h2>Long label truncated</h2>
+          <nav aria-label="Breadcrumb: long label truncated">
+            <div class="trail" role="list">
+              <wact-breadcrumb href="/league/teams">Teams</wact-breadcrumb>
+              <wact-breadcrumb href="/league/teams/7">The Extraordinarily Long Team Name Club</wact-breadcrumb>
+              <wact-breadcrumb>Stats</wact-breadcrumb>
+            </div>
+          </nav>
+          <p>Labels wider than 160 px end in an ellipsis; hover for the full name, which is also the link's accessible name.</p>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/src/demo/wact-breadcrumb.ts"></script>
+  </body>
+</html>
