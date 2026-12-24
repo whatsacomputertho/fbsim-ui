@@ -1,7 +1,7 @@
 .PHONY: dependencies lint test build release sec dev
 
 dependencies:
-	npm install
+	npm ci
 
 lint: dependencies
 	npx prettier --check "src/**/*.ts"

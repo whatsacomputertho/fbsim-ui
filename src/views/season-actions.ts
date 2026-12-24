@@ -15,11 +15,7 @@ import { emit } from '../components/shared.js';
 
 /** Where the season stands, which decides the items. */
 export type SeasonPhase =
-  | 'pre-season'
-  | 'regular-season'
-  | 'regular-season-complete'
-  | 'playoffs'
-  | 'complete';
+  'pre-season' | 'regular-season' | 'regular-season-complete' | 'playoffs' | 'complete';
 
 /** `wact-league-intent` from the season actions: simulate part of the season. */
 export type SeasonSimIntent =
