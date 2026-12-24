@@ -12,6 +12,8 @@ import {
 } from '@whatsacomputertho/fbsim-core/web';
 import type {
   LeagueSeasonMatchup,
+  LeagueSeasonPlayoffOptions,
+  LeagueSeasonPlayoffs,
   LeagueSeasonWeek,
   LeagueTeamRecord,
   PlayoffPicture,
@@ -237,4 +239,126 @@ export function teamsFixture(): TeamsFixture {
   pre.free();
   regular.free();
   return fixture;
+}
+
+/** One season's values for the playoff views, each as fbsim-core gives it. */
+export interface PlayoffSeason {
+  teams: Map<number, SeasonTeam>;
+  conferences: ConferenceData[];
+  /** The regular season with two weeks left, and its picture for `options`. */
+  race: { weeks: LeagueSeasonWeek[]; picture: PlayoffPicture };
+  /** The regular season played. */
+  weeks: LeagueSeasonWeek[];
+  options: LeagueSeasonPlayoffOptions;
+  /** The picture of the played season for `options`, for the seeds. */
+  picture: PlayoffPicture;
+  /** Just generated with `options`: no game played. */
+  pending: LeagueSeasonPlayoffs;
+  /** The first game of the first round played. */
+  started: LeagueSeasonPlayoffs;
+}
+
+export interface PlayoffsFixture {
+  year: number;
+  /** Bears, Lions, Packers, Vikings without conferences; four make the playoffs. */
+  combined: PlayoffSeason;
+  /** East (Bears, Lions, Packers, Vikings) and West (Steelers, Ravens, Patriots, Browns), one
+   *  division each; conference brackets of two. */
+  conferences: PlayoffSeason;
+  /** The same two conferences in one bracket of four. */
+  crossConference: PlayoffSeason;
+}
+
+const PLAYOFF_TEAMS: readonly [string, string, number, number][] = [
+  ['Bears', 'CHI', 62, 72],
+  ['Lions', 'DET', 68, 64],
+  ['Packers', 'GB', 64, 60],
+  ['Vikings', 'MIN', 56, 58],
+  ['Steelers', 'PIT', 70, 68],
+  ['Ravens', 'BAL', 66, 62],
+  ['Patriots', 'NE', 60, 61],
+  ['Browns', 'CLE', 55, 57],
+];
+
+/** Seeded seasons with their playoffs, built and played by fbsim-core. */
+export function playoffsFixture(): PlayoffsFixture {
+  const build = (conferences: boolean): { season: LeagueSeason; rng: Rng } => {
+    const rng = Rng.fromSeed(conferences ? 21n : 7n);
+    const season = new LeagueSeason();
+    PLAYOFF_TEAMS.slice(0, conferences ? 8 : 4).forEach(([name, short, offense, defense], id) => {
+      season.addTeam(id, FootballTeam.fromOveralls(name, short, offense, defense));
+    });
+    if (conferences) {
+      ['East', 'West'].forEach((name, index) => {
+        const conference = LeagueConference.withName(name);
+        const division = LeagueDivision.withName(name);
+        for (let id = index * 4; id < index * 4 + 4; id++) division.addTeam(id);
+        conference.addDivision(division);
+        season.addConference(conference);
+      });
+    }
+    season.generateSchedule(
+      {
+        weeks: conferences ? undefined : 9,
+        shift: undefined,
+        permute: undefined,
+        division_games: undefined,
+        conference_games: undefined,
+        cross_conference_games: undefined,
+      },
+      rng,
+    );
+    return { season, rng };
+  };
+
+  const seasonOf = (conferences: boolean, options: LeagueSeasonPlayoffOptions): PlayoffSeason => {
+    const pictureCount =
+      conferences && options.use_conference_brackets
+        ? options.playoff_teams_per_conference
+        : options.num_playoff_teams;
+    const { season, rng } = build(conferences);
+    const total = (season.weeks as LeagueSeasonWeek[]).length;
+    for (let week = 0; week < total - 2; week++) season.simWeek(week, rng);
+    const race = {
+      weeks: season.weeks as LeagueSeasonWeek[],
+      picture: season.playoffPicture(pictureCount) as PlayoffPicture,
+    };
+    season.simRegularSeason(rng);
+    const weeks = season.weeks as LeagueSeasonWeek[];
+    const picture = season.playoffPicture(pictureCount) as PlayoffPicture;
+    season.generatePlayoffs(options, rng);
+    const pending = season.playoffs as LeagueSeasonPlayoffs;
+    season.simPlayoffMatchup(0, 0, 0, rng);
+    const started = season.playoffs as LeagueSeasonPlayoffs;
+    const teams = new Map<number, SeasonTeam>();
+    for (const [id, team] of season.teams as Map<number, FootballTeam>) {
+      teams.set(id, { ...team, color: COLORS[id % COLORS.length] } as SeasonTeam);
+    }
+    const value: PlayoffSeason = {
+      teams,
+      conferences: season.conferences as ConferenceData[],
+      race,
+      weeks,
+      options,
+      picture,
+      pending,
+      started,
+    };
+    season.free();
+    rng.free();
+    return value;
+  };
+
+  const options = (brackets: boolean): LeagueSeasonPlayoffOptions => ({
+    num_playoff_teams: 4,
+    use_conference_brackets: brackets,
+    playoff_teams_per_conference: 2,
+    division_winners_guaranteed: false,
+  });
+  return {
+    year: 2025,
+    combined: seasonOf(false, options(false)),
+    conferences: seasonOf(true, options(true)),
+    crossConference: seasonOf(true, options(false)),
+  };
 }

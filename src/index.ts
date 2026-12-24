@@ -57,6 +57,10 @@ export {
   WACTGameContext,
   WACTGameSim,
   WACTMatchupView,
+  WACTPlayoffBracketView,
+  WACTPlayoffPictureView,
+  WACTPlayoffsStartView,
+  WACTScheduleFormView,
   WACTScheduleView,
   WACTWeekView,
   WACTSeasonTeamFormView,
@@ -89,11 +93,10 @@ export type {
 } from './views/season-actions.js';
 export { seasonActions } from './views/season-actions.js';
 export type { SeasonTeam } from './views/season-view.js';
+export type { ScheduleGenerateIntent } from './views/wact-schedule-form-view.js';
+export type { PlayoffsStartIntent, PlayoffsStartStep } from './views/wact-playoffs-start-view.js';
 export type { SeasonTeamIntent, Standings } from './views/season-teams.js';
-export type {
-  TeamStatsCategory,
-  TeamStatsScope,
-} from './views/wact-team-stats-view.js';
+export type { TeamStatsCategory, TeamStatsScope } from './views/wact-team-stats-view.js';
 export type {
   FormControl,
   FormSubmitDetail,

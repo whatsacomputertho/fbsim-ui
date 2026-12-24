@@ -38,6 +38,20 @@ export function playoffStatusShort(status: PlayoffStatus): string {
   return status === 'Eliminated' ? 'Eliminated' : 'In the hunt';
 }
 
+/** The rounds a single-elimination bracket of `teams` teams needs (byes fill the first). */
+export function bracketRounds(teams: number): number {
+  return teams > 1 ? Math.ceil(Math.log2(teams)) : 0;
+}
+
+/** A round's name, counted back from the last: Championship, Semifinals, Quarterfinals. */
+export function roundName(round: number, total: number): string {
+  const fromEnd = total - 1 - round;
+  if (fromEnd === 0) return 'Championship';
+  if (fromEnd === 1) return 'Semifinals';
+  if (fromEnd === 2) return 'Quarterfinals';
+  return `Round ${round + 1}`;
+}
+
 /** 1 → "1st", 2 → "2nd", 11 → "11th": a place in a division or table. */
 export function ordinal(place: number): string {
   const tens = place % 100;

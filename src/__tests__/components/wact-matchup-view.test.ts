@@ -1,10 +1,7 @@
 import { describe, it, expect, beforeAll, beforeEach, afterEach } from 'vitest';
 import type { LeagueSeasonMatchup } from '@whatsacomputertho/fbsim-core/web';
 import '../../register.js';
-import type {
-  WACTMatchupView,
-  MatchupPlayIntent,
-} from '../../views/wact-matchup-view.js';
+import type { WACTMatchupView, MatchupPlayIntent } from '../../views/wact-matchup-view.js';
 import type { WACTGameSim } from '../../components/wact-game-sim.js';
 import type { WACTGameContext } from '../../components/wact-game-context.js';
 import type { GameFile } from '../../services/game-file.js';

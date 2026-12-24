@@ -8,7 +8,7 @@ import type {
 } from '@whatsacomputertho/fbsim-core/web';
 import { COLOR_CSS, LAYOUT_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
 import { matchupWinner, type ConferenceData } from './core-stand-ins.js';
-import { seedOf } from './league-labels.js';
+import { bracketRounds, roundName, seedOf } from './league-labels.js';
 import {
   CONTAINER_WIDTH,
   FOCUS_KEY,
@@ -715,18 +715,8 @@ function bySeed(a: Row, b: Row): number {
  */
 function roundCount(playoffs: LeagueSeasonPlayoffs): number {
   const brackets = [...playoffs.teams.teams.values()];
-  const roundsFor = (teams: number): number => (teams > 1 ? Math.ceil(Math.log2(teams)) : 0);
-  const conferenceRounds = Math.max(0, ...brackets.map((teams) => roundsFor(teams.size)));
-  return conferenceRounds + (brackets.length > 1 ? roundsFor(brackets.length) : 0);
-}
-
-/** A round's name, counted back from the last: Championship, Semifinals, Quarterfinals. */
-function roundName(round: number, total: number): string {
-  const fromEnd = total - 1 - round;
-  if (fromEnd === 0) return 'Championship';
-  if (fromEnd === 1) return 'Semifinals';
-  if (fromEnd === 2) return 'Quarterfinals';
-  return `Round ${round + 1}`;
+  const conferenceRounds = Math.max(0, ...brackets.map((teams) => bracketRounds(teams.size)));
+  return conferenceRounds + (brackets.length > 1 ? bracketRounds(brackets.length) : 0);
 }
 
 function cellText(row: Row, column: Column): string {

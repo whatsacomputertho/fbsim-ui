@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-playoff-bracket-view</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+      }
+      .view-frame {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .view-frame { background-color: #1e1e2e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-playoff-bracket-view</h1>
+      <p>
+        The playoff bracket of four teams, one game played. With <code>?conferences</code>, East and West conference brackets feeding the Winners Bracket; with <code>?combined</code>, one bracket across both conferences; with <code>?pending</code>, just generated. Narrow the window below 840&nbsp;px for the compact view. The season actions simulate a round, or the rest of the playoffs, with <code>fbsim-core</code>.
+      </p>
+      <div class="controls">
+        <label><input type="checkbox" id="fail-next"> Fail the next simulate</label>
+      </div>
+      <p id="event-log" role="status">Events from the view show here.</p>
+      <div class="view-frame">
+        <wact-playoff-bracket-view id="playoff-bracket-view"></wact-playoff-bracket-view>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-playoff-bracket-view.ts"></script>
+  </body>
+</html>

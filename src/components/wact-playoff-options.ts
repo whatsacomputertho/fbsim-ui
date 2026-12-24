@@ -165,8 +165,11 @@ export interface PlayoffOptionsChangeDetail {
  * Attributes:
  * - `team-count`: the number of teams in the season, the most a combined bracket can take.
  * - `label`: the heading (default "Playoff Options"); `heading-level`: 2 to 6 (default 2).
- * - `disabled`: every field disabled, with the lock notice first (a `wact-feedback-ribbon
- *   tone="locked"`); `locked-message` words it.
+ * - `disabled`: every field disabled, as for any form field (a `wact-form` sets it while it is
+ *   busy). No notice shows.
+ * - `locked`: the options cannot change any more (the bracket is generated): every field
+ *   disabled, with the lock notice first (a `wact-feedback-ribbon tone="locked"`);
+ *   `locked-message` words it.
  * - `name`, `error`: as a field of a `wact-form` (the form reads `value` under `name`).
  *
  * Slot `note`: a line under the fields ("Can be changed in Season Settings until the playoffs
@@ -203,6 +206,7 @@ export class WACTPlayoffOptions extends WACTElement {
     'heading-level',
     'team-count',
     'disabled',
+    'locked',
     'locked-message',
     'error',
   ] as const;
@@ -256,12 +260,14 @@ export class WACTPlayoffOptions extends WACTElement {
   }
 
   declare disabled: boolean;
+  declare locked: boolean;
   /** The name a `wact-form` gives `value` in its values. */
   declare name: string;
 
   static {
     reflect(this, {
       disabled: bool('disabled'),
+      locked: bool('locked'),
       name: text('name'),
     });
   }
@@ -356,9 +362,10 @@ export class WACTPlayoffOptions extends WACTElement {
   /** Everything but the count's text, which is left alone while the user types. */
   private render(): void {
     this.upgradeFields();
-    const disabled = this.disabled;
+    // Locked options are disabled too; only locked ones say why.
+    const disabled = this.disabled || this.locked;
     const locked = this.el('locked');
-    locked.hidden = !disabled;
+    locked.hidden = !this.locked;
     locked.textContent = this.lockedMessage;
 
     const section = this.el<WACTSection>('section');
