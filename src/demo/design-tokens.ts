@@ -9,7 +9,7 @@ template.innerHTML = `
       display: block;
       background-color: var(--wact-sys-color-background);
       color: var(--wact-sys-color-on-background);
-      font-family: var(--wact-sys-typescale-font-family);
+      font-family: var(--wact-sys-typeface-font-family);
     }
 
     .dt-page {
@@ -26,14 +26,14 @@ template.innerHTML = `
     }
 
     .dt-section-title {
-      font-size: var(--wact-sys-typescale-title-medium-size);
-      font-weight: var(--wact-sys-typescale-weight-bold);
+      font-size: var(--wact-sys-typeface-title-medium-size);
+      font-weight: var(--wact-sys-typeface-weight-bold);
       margin: 0 0 var(--wact-sys-spacing-xs) 0;
       color: var(--wact-sys-color-on-background);
     }
 
     .dt-section-desc {
-      font-size: var(--wact-sys-typescale-body-medium-size);
+      font-size: var(--wact-sys-typeface-body-medium-size);
       color: var(--wact-sys-color-on-surface-muted);
       margin: 0 0 var(--wact-sys-spacing-lg) 0;
     }
@@ -45,8 +45,8 @@ template.innerHTML = `
     }
 
     .dt-family-title {
-      font-size: var(--wact-sys-typescale-body-medium-size);
-      font-weight: var(--wact-sys-typescale-weight-bold);
+      font-size: var(--wact-sys-typeface-body-medium-size);
+      font-weight: var(--wact-sys-typeface-weight-bold);
       color: var(--wact-sys-color-on-surface-variant);
       margin: var(--wact-sys-spacing-lg) 0 var(--wact-sys-spacing-sm) 0;
     }
@@ -90,8 +90,8 @@ template.innerHTML = `
     }
 
     .dt-color-group-title {
-      font-size: var(--wact-sys-typescale-body-small-size);
-      font-weight: var(--wact-sys-typescale-weight-bold);
+      font-size: var(--wact-sys-typeface-body-small-size);
+      font-weight: var(--wact-sys-typeface-weight-bold);
       color: var(--wact-sys-color-on-surface-variant);
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -278,7 +278,7 @@ template.innerHTML = `
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: var(--wact-sys-typescale-label-medium-size);
+      font-size: var(--wact-sys-typeface-label-medium-size);
       color: var(--wact-sys-color-on-surface-muted);
     }
 
@@ -637,100 +637,92 @@ template.innerHTML = `
         <!-- font-family -->
         <div class="dt-type-row dt-type-row--baseline">
           <div class="dt-type-meta">
-            <div class="dt-type-token">--wact-sys-typescale-font-family</div>
+            <div class="dt-type-token">--wact-sys-typeface-font-family</div>
             <div class="dt-type-value">sans-serif</div>
           </div>
-          <div class="dt-type-sample" style="font-family:var(--wact-sys-typescale-font-family)">The quick brown fox jumps over the lazy dog.</div>
+          <div class="dt-type-sample" style="font-family:var(--wact-sys-typeface-font-family)">The quick brown fox jumps over the lazy dog.</div>
         </div>
 
         <!-- weights -->
         <div class="dt-type-row dt-type-row--baseline">
           <div class="dt-type-meta">
-            <div class="dt-type-token">--wact-sys-typescale-weight-normal</div>
+            <div class="dt-type-token">--wact-sys-typeface-weight-normal</div>
             <div class="dt-type-value">normal</div>
           </div>
-          <div class="dt-type-sample" style="font-weight:var(--wact-sys-typescale-weight-normal)">The quick brown fox jumps over the lazy dog.</div>
+          <div class="dt-type-sample" style="font-weight:var(--wact-sys-typeface-weight-normal)">The quick brown fox jumps over the lazy dog.</div>
         </div>
 
         <div class="dt-type-row dt-type-row--baseline">
           <div class="dt-type-meta">
-            <div class="dt-type-token">--wact-sys-typescale-weight-bold</div>
+            <div class="dt-type-token">--wact-sys-typeface-weight-bold</div>
             <div class="dt-type-value">bold</div>
           </div>
-          <div class="dt-type-sample" style="font-weight:var(--wact-sys-typescale-weight-bold)">The quick brown fox jumps over the lazy dog.</div>
+          <div class="dt-type-sample" style="font-weight:var(--wact-sys-typeface-weight-bold)">The quick brown fox jumps over the lazy dog.</div>
         </div>
 
         <!-- sizes -->
         <div class="dt-type-row">
           <div class="dt-type-meta">
-            <div class="dt-type-token">--wact-sys-typescale-label-small-size</div>
+            <div class="dt-type-token">--wact-sys-typeface-label-small-size</div>
             <div class="dt-type-value">0.7em — field labels</div>
           </div>
-          <div class="dt-type-sample" style="font-size:var(--wact-sys-typescale-label-small-size)">The quick brown fox jumps over the lazy dog.</div>
+          <div class="dt-type-sample" style="font-size:var(--wact-sys-typeface-label-small-size)">The quick brown fox jumps over the lazy dog.</div>
         </div>
 
         <div class="dt-type-row">
           <div class="dt-type-meta">
-            <div class="dt-type-token">--wact-sys-typescale-label-medium-size</div>
+            <div class="dt-type-token">--wact-sys-typeface-label-medium-size</div>
             <div class="dt-type-value">0.75em — tooltips, metadata</div>
           </div>
-          <div class="dt-type-sample" style="font-size:var(--wact-sys-typescale-label-medium-size)">The quick brown fox jumps over the lazy dog.</div>
+          <div class="dt-type-sample" style="font-size:var(--wact-sys-typeface-label-medium-size)">The quick brown fox jumps over the lazy dog.</div>
         </div>
 
         <div class="dt-type-row">
           <div class="dt-type-meta">
-            <div class="dt-type-token">--wact-sys-typescale-body-small-size</div>
+            <div class="dt-type-token">--wact-sys-typeface-body-small-size</div>
             <div class="dt-type-value">0.85em — error messages</div>
           </div>
-          <div class="dt-type-sample" style="font-size:var(--wact-sys-typescale-body-small-size)">The quick brown fox jumps over the lazy dog.</div>
+          <div class="dt-type-sample" style="font-size:var(--wact-sys-typeface-body-small-size)">The quick brown fox jumps over the lazy dog.</div>
         </div>
 
         <div class="dt-type-row">
           <div class="dt-type-meta">
-            <div class="dt-type-token">--wact-sys-typescale-body-medium-size</div>
+            <div class="dt-type-token">--wact-sys-typeface-body-medium-size</div>
             <div class="dt-type-value">0.9em — secondary body, play descriptions</div>
           </div>
-          <div class="dt-type-sample" style="font-size:var(--wact-sys-typescale-body-medium-size)">The quick brown fox jumps over the lazy dog.</div>
+          <div class="dt-type-sample" style="font-size:var(--wact-sys-typeface-body-medium-size)">The quick brown fox jumps over the lazy dog.</div>
         </div>
 
         <div class="dt-type-row">
           <div class="dt-type-meta">
-            <div class="dt-type-token">--wact-sys-typescale-body-default-size</div>
-            <div class="dt-type-value">1em — standard body</div>
-          </div>
-          <div class="dt-type-sample" style="font-size:var(--wact-sys-typescale-body-default-size)">The quick brown fox jumps over the lazy dog.</div>
-        </div>
-
-        <div class="dt-type-row">
-          <div class="dt-type-meta">
-            <div class="dt-type-token">--wact-sys-typescale-body-large-size</div>
+            <div class="dt-type-token">--wact-sys-typeface-body-large-size</div>
             <div class="dt-type-value">1.1em — scoreboard team names</div>
           </div>
-          <div class="dt-type-sample" style="font-size:var(--wact-sys-typescale-body-large-size)">The quick brown fox jumps over the lazy dog.</div>
+          <div class="dt-type-sample" style="font-size:var(--wact-sys-typeface-body-large-size)">The quick brown fox jumps over the lazy dog.</div>
         </div>
 
         <div class="dt-type-row">
           <div class="dt-type-meta">
-            <div class="dt-type-token">--wact-sys-typescale-title-small-size</div>
+            <div class="dt-type-token">--wact-sys-typeface-title-small-size</div>
             <div class="dt-type-value">1.2em — final score line</div>
           </div>
-          <div class="dt-type-sample" style="font-size:var(--wact-sys-typescale-title-small-size)">The quick brown fox jumps over the lazy dog.</div>
+          <div class="dt-type-sample" style="font-size:var(--wact-sys-typeface-title-small-size)">The quick brown fox jumps over the lazy dog.</div>
         </div>
 
         <div class="dt-type-row">
           <div class="dt-type-meta">
-            <div class="dt-type-token">--wact-sys-typescale-title-medium-size</div>
+            <div class="dt-type-token">--wact-sys-typeface-title-medium-size</div>
             <div class="dt-type-value">1.4em — mode card titles</div>
           </div>
-          <div class="dt-type-sample" style="font-size:var(--wact-sys-typescale-title-medium-size)">The quick brown fox jumps over the lazy dog.</div>
+          <div class="dt-type-sample" style="font-size:var(--wact-sys-typeface-title-medium-size)">The quick brown fox jumps over the lazy dog.</div>
         </div>
 
         <div class="dt-type-row">
           <div class="dt-type-meta">
-            <div class="dt-type-token">--wact-sys-typescale-title-large-size</div>
+            <div class="dt-type-token">--wact-sys-typeface-title-large-size</div>
             <div class="dt-type-value">1.5em — start button, postgame winner</div>
           </div>
-          <div class="dt-type-sample" style="font-size:var(--wact-sys-typescale-title-large-size)">The quick brown fox jumps over the lazy dog.</div>
+          <div class="dt-type-sample" style="font-size:var(--wact-sys-typeface-title-large-size)">The quick brown fox jumps over the lazy dog.</div>
         </div>
 
       </div>

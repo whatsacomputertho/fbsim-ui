@@ -56,3 +56,4 @@ export { WACTTeamConfig } from './wact-team-config.js';
 export { WACTMatchupConfig } from './wact-matchup-config.js';
 export { WACTGameContext } from './wact-game-context.js';
 export { WACTGameSim } from './wact-game-sim.js';
+export { WACTMatchupView } from './league/wact-matchup-view.js';

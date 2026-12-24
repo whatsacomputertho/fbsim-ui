@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-matchup-view</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 1em;
+      }
+      .controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+      }
+      .view-frame {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .view-frame { background-color: #1e1e2e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-matchup-view</h1>
+      <p>
+        One season matchup: a page header with breadcrumbs, then <code>wact-game-sim</code> in
+        season mode. A game still to play shows both teams locked (only colors change) with their
+        records; Start Game fires <code>wact-league-intent</code> and the page answers with a
+        replay, played from the start. A played game opens finished when its replay is at hand,
+        or shows its final stats with a note when play-by-play was not kept. The view takes
+        <code>fbsim-core</code> values as its properties; this page plays the part of the league
+        page, and every team and game on it comes from <code>fbsim-core</code>.
+      </p>
+      <div class="controls" role="group" aria-label="Matchup">
+        <wact-button data-case="pending" aria-pressed="true">Week 8: still to play</wact-button>
+        <wact-button data-case="replay" aria-pressed="false">Week 7: played, replay kept</wact-button>
+        <wact-button data-case="final" aria-pressed="false">Week 7: played, no replay</wact-button>
+        <label><input type="checkbox" id="fail-next"> Fail the next Start Game</label>
+      </div>
+      <p id="event-log" role="status">Events from the view show here.</p>
+      <div class="view-frame">
+        <wact-matchup-view id="matchup-view"></wact-matchup-view>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-matchup-view.ts"></script>
+  </body>
+</html>

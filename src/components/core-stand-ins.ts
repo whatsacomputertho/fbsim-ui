@@ -32,7 +32,11 @@ export function gameStarted(context: GameContext): boolean {
  * is over and for a tie.
  */
 export function winningSide(matchup: LeagueSeasonMatchup): 'away' | 'home' | null {
-  const { context } = matchup;
+  return winningSideOf(matchup.context);
+}
+
+/** `winningSide()` from a game's context alone, for a game outside a league (request 2). */
+export function winningSideOf(context: GameContext): 'away' | 'home' | null {
   if (!context.game_over) return null;
   if (context.home_score > context.away_score) return 'home';
   if (context.away_score > context.home_score) return 'away';

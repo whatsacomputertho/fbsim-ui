@@ -183,6 +183,21 @@ template.innerHTML = `
       pointer-events: none;
     }
 
+    /* A caption that stays (a final game's "FINAL"), unlike the play overlays that fade. */
+    #field__caption {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: var(--wact-comp-field-display-layer-ball-emoji);
+      pointer-events: none;
+      font-size: var(--wact-comp-field-display-label-font-size);
+      font-weight: var(--wact-sys-typeface-weight-bold);
+      color: var(--wact-comp-field-display-on-field-color);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+      white-space: nowrap;
+    }
+
     #field__text-overlay {
       position: absolute;
       top: 50%;
@@ -228,6 +243,7 @@ template.innerHTML = `
     <div id="field__endzone-away">AWAY</div>
     <div id="field__animation-overlay"></div>
     <div id="field__text-overlay"></div>
+    <div id="field__caption" hidden></div>
   </div>
 `;
 
@@ -239,7 +255,7 @@ export class WACTFieldDisplay extends WACTElement {
     this.renderYardLines();
   }
 
-  static readonly observedAttributes = ['home-color', 'away-color'] as const;
+  static readonly observedAttributes = ['home-color', 'away-color', 'caption'] as const;
 
   private yardLineToPercent(yardLine: number): number {
     return (yardLine / 100) * 100;
@@ -525,6 +541,12 @@ export class WACTFieldDisplay extends WACTElement {
       case 'away-color': {
         const awayEndzone = this.el<HTMLDivElement>('field__endzone-away');
         awayEndzone.style.backgroundColor = newValue ?? '#922b21';
+        break;
+      }
+      case 'caption': {
+        const caption = this.el('field__caption');
+        caption.textContent = newValue ?? '';
+        caption.hidden = !newValue;
         break;
       }
     }

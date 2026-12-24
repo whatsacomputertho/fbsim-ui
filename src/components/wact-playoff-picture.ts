@@ -21,6 +21,7 @@ import {
   emit,
   bool,
   reflect,
+  recordText,
 } from './shared.js';
 import { createMark, type TeamMark } from './wact-team-mark.js';
 import { WACTElement } from './wact-element.js';
@@ -739,16 +740,12 @@ function roundName(round: number, total: number): string {
   return `Round ${round + 1}`;
 }
 
-function recordText(record: LeagueTeamRecord | null): string {
-  return record ? `${record.wins}-${record.losses}-${record.ties}` : '—';
-}
-
 function cellText(row: Row, column: Column): string {
   switch (column) {
     case 'seed':
       return row.seed === null ? '' : String(row.seed);
     case 'record':
-      return recordText(row.record);
+      return row.record ? recordText(row.record) : '—';
     case 'magic':
       return row.magic;
     case 'gb':

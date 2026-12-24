@@ -56,11 +56,24 @@ export {
   WACTMatchupConfig,
   WACTGameContext,
   WACTGameSim,
+  WACTMatchupView,
 } from './components/index.js';
 export type { AccordionToggleDetail } from './components/wact-accordion.js';
 export type { CardFileSelectDetail } from './components/wact-card.js';
 export type { CheckboxFieldChangeDetail, CheckboxValidator } from './components/wact-checkbox.js';
 export type { FeedbackRibbonTone } from './components/wact-feedback-ribbon.js';
+export type {
+  FinalGame,
+  GameSimMode,
+  GameStartDetail,
+  GameStateChangeDetail,
+  LoadGameFileOptions,
+  SimState,
+} from './components/wact-game-sim.js';
+export type { GameContextFinalStats, GameContextView } from './components/wact-game-context.js';
+export type { GameSummaryRow } from './components/game-summary.js';
+export { buildGameSummaryRows } from './components/game-summary.js';
+export type { MatchupPlayIntent } from './components/league/wact-matchup-view.js';
 export type {
   FormControl,
   FormSubmitDetail,

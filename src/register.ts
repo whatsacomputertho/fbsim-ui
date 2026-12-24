@@ -56,6 +56,7 @@ import { WACTTeamConfig } from './components/wact-team-config.js';
 import { WACTMatchupConfig } from './components/wact-matchup-config.js';
 import { WACTGameContext } from './components/wact-game-context.js';
 import { WACTGameSim } from './components/wact-game-sim.js';
+import { WACTMatchupView } from './components/league/wact-matchup-view.js';
 
 const components = [
   WACTIcon,
@@ -116,6 +117,7 @@ const components = [
   WACTMatchupConfig,
   WACTGameContext,
   WACTGameSim,
+  WACTMatchupView,
 ] as const;
 
 for (const Component of components) {

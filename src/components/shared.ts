@@ -1,3 +1,5 @@
+import type { LeagueTeamRecord } from '@whatsacomputertho/fbsim-core/web';
+
 /** Helpers the components share: accessible text, copies of input, attributes and focus. */
 
 /** CSS for `.visually-hidden`: text a screen reader reads that is not drawn. */
@@ -272,4 +274,9 @@ export function reflect(
   for (const [name, descriptor] of Object.entries(properties)) {
     Object.defineProperty(component.prototype, name, { ...descriptor, configurable: true });
   }
+}
+
+/** A team's record as shown everywhere: "4-4-0" (wins, losses, ties). */
+export function recordText(record: LeagueTeamRecord): string {
+  return `${record.wins}-${record.losses}-${record.ties}`;
 }

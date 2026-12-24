@@ -14,6 +14,7 @@ import {
   emit,
   bool,
   reflect,
+  recordText,
 } from './shared.js';
 import type { TeamMark } from './wact-team-mark.js';
 import { WACTElement } from './wact-element.js';
@@ -512,8 +513,4 @@ function identity(entry: TeamListTeam): HTMLElement {
   ];
   for (const [name, value] of attrs) if (value?.trim()) el.setAttribute(name, value.trim());
   return el;
-}
-
-function recordText(record: LeagueTeamRecord): string {
-  return `${record.wins}-${record.losses}-${record.ties}`;
 }

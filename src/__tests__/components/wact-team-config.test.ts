@@ -153,4 +153,121 @@ describe('WACTTeamConfig', () => {
   it('should have away as an observed attribute', () => {
     expect(WACTTeamConfig.observedAttributes).toContain('away');
   });
+
+  it('keeps an edited name after a team file is loaded', async () => {
+    await load(teamFile());
+    const name = el.root.getElementById('team-config__name') as HTMLInputElement;
+    name.value = 'Monsters';
+    expect(el.teamConfig.name).toBe('Monsters');
+  });
+
+  describe('team property', () => {
+    const team = (): FootballTeam & { color: string; logo: string } =>
+      ({
+        ...teamFile(),
+        color: '#0b162a',
+        logo: 'https://example.com/bears.png',
+      }) as unknown as FootballTeam & { color: string; logo: string };
+
+    it('fills every field from a team with its marks', () => {
+      el.team = team();
+      const config = el.teamConfig;
+      const expected = teamFile();
+      expect(config.name).toBe('Bears');
+      expect(config.short_name).toBe('CHI');
+      expect(config.color).toBe('#0b162a');
+      expect(el.logo).toBe('https://example.com/bears.png');
+      expect(config.offense).toEqual(expected.offense);
+      expect(config.coach).toEqual(expected.coach);
+    });
+
+    it('takes a core FootballTeam as it is', () => {
+      const core = FootballTeam.fromOveralls('Lions', 'DET', 66, 64);
+      try {
+        el.team = core;
+        expect(el.teamConfig.name).toBe('Lions');
+        expect(el.teamConfig.offense).toEqual(core.toJSON().offense);
+      } finally {
+        core.free();
+      }
+    });
+
+    it('reads back the fields as edited, with the new color', () => {
+      el.team = team();
+      const color = el.root.getElementById('team-config__color') as HTMLInputElement;
+      color.value = '#c83803';
+      const read = el.team as unknown as Record<string, unknown>;
+      expect(read.color).toBe('#c83803');
+      expect(read.name).toBe('Bears');
+      expect(read.offense).toEqual(teamFile().offense);
+    });
+  });
+
+  describe('locked', () => {
+    const input = (id: string): HTMLInputElement =>
+      el.root.getElementById(`team-config__${id}`) as HTMLInputElement;
+
+    it('makes everything but Color read-only', () => {
+      el.locked = true;
+      expect(el.hasAttribute('locked')).toBe(true);
+      expect(input('name').readOnly).toBe(true);
+      expect(input('short-name').readOnly).toBe(true);
+      expect(input('color').readOnly).toBe(false);
+      expect(skills().hasAttribute('readonly')).toBe(true);
+    });
+
+    it('collapses the skills, and opens them again when unlocked', () => {
+      el.locked = true;
+      expect(skills().getAttribute('open')).toBe('');
+      el.locked = false;
+      expect(input('name').readOnly).toBe(false);
+      expect(skills().hasAttribute('readonly')).toBe(false);
+      expect(skills().getAttribute('open')).toBe('offense defense coach');
+    });
+
+    it('removes the logo address and file loading', () => {
+      el.locked = true;
+      for (const id of ['logo-url-wrapper', 'load-btn']) {
+        const part = el.root.getElementById(`team-config__${id}`) as HTMLElement;
+        expect(getComputedStyle(part).display).toBe('none');
+      }
+    });
+  });
+
+  describe('header', () => {
+    const label = (): HTMLElement =>
+      el.root.getElementById('team-config__header-label') as HTMLElement;
+    const record = (): HTMLElement => el.root.getElementById('team-config__record') as HTMLElement;
+
+    it('is a level-2 heading reading Home or Away, with the skills one level below', () => {
+      expect(label().getAttribute('role')).toBe('heading');
+      expect(label().getAttribute('aria-level')).toBe('2');
+      expect(label().textContent).toBe('Home');
+      expect(skills().getAttribute('heading-level')).toBe('3');
+      el.away = true;
+      expect(label().textContent).toBe('Away');
+    });
+
+    it('follows heading-level', () => {
+      el.setAttribute('heading-level', '3');
+      expect(label().getAttribute('aria-level')).toBe('3');
+      expect(skills().getAttribute('heading-level')).toBe('4');
+    });
+
+    it('shows heading in place of Home / Away', () => {
+      el.heading = 'Packers';
+      expect(label().textContent).toBe('Packers');
+      el.heading = null;
+      expect(label().textContent).toBe('Home');
+    });
+
+    it('shows the record beside the heading only when there is one', () => {
+      expect(record().hidden).toBe(true);
+      el.record = '4-4-0';
+      expect(record().hidden).toBe(false);
+      expect(record().textContent).toBe('4-4-0');
+      el.removeAttribute('record');
+      expect(record().hidden).toBe(true);
+    });
+  });
 });

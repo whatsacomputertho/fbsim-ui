@@ -1,0 +1,105 @@
+/*
+ * Test data for the season matchup components, made by fbsim-core at run time: a seeded season,
+ * scheduled and partly simulated, and real game files played through the WASM sim service.
+ * Nothing here is written by hand.
+ */
+import { FootballTeam, LeagueSeason, Rng } from '@whatsacomputertho/fbsim-core/web';
+import type {
+  LeagueSeasonMatchup,
+  LeagueSeasonWeek,
+  LeagueTeamRecord,
+} from '@whatsacomputertho/fbsim-core/web';
+import type { GameFile } from '../../services/game-file.js';
+import type { Drive, MatchupConfig } from '../../services/types.js';
+import type { TeamMark } from '../../components/wact-team-mark.js';
+import { WasmSimService } from '../../services/wasm-sim-service.js';
+
+/** A season team as the views take it. */
+export type SeasonTeam = FootballTeam & TeamMark;
+
+export interface SeasonFixture {
+  year: number;
+  teams: Map<number, SeasonTeam>;
+  records: Map<number, LeagueTeamRecord>;
+  /** Week 1 (index 0), every game played. */
+  finals: LeagueSeasonMatchup[];
+  /** Week 3 (index 2), no game started. */
+  pending: LeagueSeasonMatchup[];
+}
+
+const COLORS = ['#203731', '#4f2683', '#0076b6', '#0b162a'];
+
+/** Four teams, three weeks scheduled, weeks 1 and 2 played; seeded, so always the same. */
+export function seasonFixture(): SeasonFixture {
+  const rng = Rng.fromSeed(11n);
+  const season = new LeagueSeason();
+  season.addTeam(0, FootballTeam.fromOveralls('Packers', 'GB', 70, 58));
+  season.addTeam(1, FootballTeam.fromOveralls('Vikings', 'MIN', 68, 60));
+  season.addTeam(2, FootballTeam.fromOveralls('Lions', 'DET', 66, 64));
+  season.addTeam(3, FootballTeam.fromOveralls('Bears', 'CHI', 62, 70));
+  season.generateSchedule(
+    {
+      weeks: 3,
+      shift: undefined,
+      permute: undefined,
+      division_games: undefined,
+      conference_games: undefined,
+      cross_conference_games: undefined,
+    },
+    rng,
+  );
+  for (const week of [0, 1]) season.simWeek(week, rng);
+
+  const weeks = season.weeks as LeagueSeasonWeek[];
+  const teams = new Map<number, SeasonTeam>();
+  for (const [id, team] of season.teams as Map<number, FootballTeam>) {
+    teams.set(id, { ...team, color: COLORS[id] } as SeasonTeam);
+  }
+  const fixture: SeasonFixture = {
+    year: 2025,
+    teams,
+    records: new Map(season.standings as [number, LeagueTeamRecord][]),
+    finals: weeks[0].matchups,
+    pending: weeks[2].matchups,
+  };
+  season.free();
+  rng.free();
+  return fixture;
+}
+
+/** The matchup's two teams, as the game services take them. */
+export function matchupConfigOf(
+  fixture: SeasonFixture,
+  matchup: LeagueSeasonMatchup,
+): MatchupConfig {
+  const side = (id: number): MatchupConfig['home'] => {
+    const team = fixture.teams.get(id);
+    if (!team) throw new Error(`No team with id ${id}`);
+    return { logo: '', color: '#000000', ...team } as unknown as MatchupConfig['home'];
+  };
+  return { home: side(matchup.home_team), away: side(matchup.away_team) };
+}
+
+/** A whole game between the matchup's teams, played by fbsim-core, as a game file. */
+export async function gameFileOf(
+  fixture: SeasonFixture,
+  matchup: LeagueSeasonMatchup,
+): Promise<GameFile> {
+  const service = new WasmSimService();
+  await service.initialize();
+  const matchupConfig = matchupConfigOf(fixture, matchup);
+  service.createGame(matchupConfig);
+  const final = service.simRemainder();
+  const drives: Drive[] = [];
+  for (let i = 0; i < final.driveCount; i++) drives.push(service.getDrive(i));
+  const file: GameFile = {
+    version: 1,
+    matchupConfig,
+    drives,
+    finalContext: final.context,
+    homeStats: service.getHomeStats(),
+    awayStats: service.getAwayStats(),
+  };
+  service.destroyGame();
+  return file;
+}
