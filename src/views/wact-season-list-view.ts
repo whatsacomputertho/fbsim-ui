@@ -1,19 +1,17 @@
 import type { SeasonData } from '../components/core-stand-ins.js';
 import type { BreadcrumbNavigateDetail } from '../components/wact-page-header.js';
-import type { WACTCheckbox } from '../components/wact-checkbox.js';
 import { WACTElement } from '../components/wact-element.js';
 import { emit } from '../components/shared.js';
-import { playoffsChampion } from '../components/core-stand-ins.js';
 import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
-import { playoffsLayout, playoffsStageText } from './playoff-bracket-layout.js';
-import { SEASON_VIEW_CSS, seasonPhase, weekStageText } from './season-view.js';
+import {
+  SEASON_CREATE_DIALOG,
+  SeasonCreateDialog,
+  seasonCard,
+  seasonStatusText,
+} from './season-create.js';
+import { SEASON_VIEW_CSS, seasonPhase } from './season-view.js';
 
-/** `wact-league-intent` from the season list: start the league's next season. */
-export interface SeasonCreateIntent {
-  type: 'season-create';
-  /** The season to copy teams, conferences and settings from; without it the season is empty. */
-  copyFrom?: number;
-}
+export type { SeasonCreateIntent } from './season-create.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -70,11 +68,7 @@ template.innerHTML = `
       <p id="season-list-view__no-previous" class="note" hidden>No previous seasons yet</p>
     </wact-section>
   </div>
-  <wact-dialog id="season-list-view__dialog" heading="Start a New Season?" confirm-label="Start Season">
-    <p id="season-list-view__dialog-body"></p>
-    <wact-checkbox id="season-list-view__copy" checked></wact-checkbox>
-    <span id="season-list-view__dialog-detail" slot="detail"></span>
-  </wact-dialog>
+  ${SEASON_CREATE_DIALOG('season-list-view')}
 `;
 
 /**
@@ -83,10 +77,8 @@ template.innerHTML = `
  * when there is none; then the previous seasons, newest first, each with its champion. Once the
  * current season is complete, "+ New Season" sits beside its heading.
  *
- * "+ New Season" opens a dialog. When the league has a season before, a checkbox (checked by
- * default) copies that season's teams with their latest ratings, conferences, divisions, and
- * schedule and playoff settings; unchecked, the season starts empty. fbsim-core's
- * `League.addSeason()` only starts an empty season (doc/fbsim-core-requests.md, request 19).
+ * "+ New Season" opens the start-season dialog (`SeasonCreateDialog`, shared with the league
+ * dashboard): when the league has a season before, a checkbox (checked by default) copies it.
  *
  * Properties (fbsim-core values, as the page has them): `current` (`League.currentSeason`, or
  * null) and `seasons` (`League.seasons`, the archived ones). Until both are set, placeholders
@@ -104,24 +96,19 @@ export class WACTSeasonListView extends WACTElement {
   private _current: SeasonData | null | undefined = undefined;
   private _seasons: SeasonData[] | null = null;
   private renderQueued = false;
+  private readonly dialog: SeasonCreateDialog;
 
   constructor() {
     super(template);
-    const dialog = this.el('season-list-view__dialog');
+    this.dialog = new SeasonCreateDialog(
+      this,
+      this.root,
+      'season-list-view',
+      () => this.latestYear,
+    );
     for (const id of ['new', 'new-after']) {
-      this.el(`season-list-view__${id}`).addEventListener('click', () => this.openDialog());
+      this.el(`season-list-view__${id}`).addEventListener('click', () => this.dialog.open());
     }
-    dialog.addEventListener('dialog-confirm', (event) => {
-      event.stopPropagation();
-      if (dialog.hasAttribute('busy')) return;
-      dialog.setAttribute('busy', '');
-      const from = this.latestYear;
-      const copy = this.el<WACTCheckbox>('season-list-view__copy').checked;
-      const intent: SeasonCreateIntent = { type: 'season-create' };
-      if (from !== null && copy) intent.copyFrom = from;
-      emit<SeasonCreateIntent>(this, 'wact-league-intent', intent, { composed: true });
-    });
-    dialog.addEventListener('dialog-cancel', (event) => event.stopPropagation());
     this.el('season-list-view__body').addEventListener('card-activate', (event) => {
       event.stopPropagation();
       const year = (event.target as HTMLElement).dataset.year;
@@ -162,63 +149,14 @@ export class WACTSeasonListView extends WACTElement {
   }
 
   settleAction(error?: string): void {
-    const dialog = this.el('season-list-view__dialog');
-    dialog.removeAttribute('busy');
-    if (!error) dialog.removeAttribute('open');
+    this.dialog.settle(error);
     const ribbon = this.el('season-list-view__error');
     ribbon.textContent = error ?? '';
     ribbon.hidden = !error;
   }
 
-  private openDialog(): void {
-    const from = this.latestYear;
-    const copy = this.el<WACTCheckbox>('season-list-view__copy');
-    copy.hidden = from === null;
-    copy.checked = true;
-    copy.setAttribute('label', `Copy from the ${from ?? ''} season`);
-    const next = from === null ? null : from + 1;
-    this.el('season-list-view__dialog').setAttribute(
-      'heading',
-      next === null ? 'Start a New Season?' : `Start the ${next} Season?`,
-    );
-    this.el('season-list-view__dialog-body').textContent =
-      from === null
-        ? 'The season starts empty: add teams from your league to it next.'
-        : 'Copying brings over its teams with their latest ratings, its conferences and divisions, and its schedule and playoff settings. Without it, the season starts empty.';
-    this.el('season-list-view__dialog-detail').textContent =
-      'The season starts in the pre-season, ready for its schedule.';
-    this.el('season-list-view__dialog').setAttribute('open', '');
-  }
-
   private navigate(route: string): void {
     emit<BreadcrumbNavigateDetail>(this, 'breadcrumb-navigate', { route }, { composed: true });
-  }
-
-  /** Where a season stands, under its year. */
-  private statusText(season: SeasonData): string {
-    const phase = seasonPhase(season);
-    if (phase === 'pre-season') return 'Pre-Season';
-    if (phase === 'regular-season') return weekStageText(season.weeks) ?? 'Regular Season';
-    if (phase === 'regular-season-complete') return 'Regular Season Complete';
-    if (phase === 'playoffs') {
-      return `Playoffs · ${playoffsStageText(playoffsLayout(season.playoffs, season.conferences))}`;
-    }
-    const champion = playoffsChampion(season.playoffs);
-    const name = champion === null ? null : season.teams.get(champion)?.name;
-    return name ? `Completed · Champion: ${name}` : 'Completed';
-  }
-
-  private card(season: SeasonData, current: boolean): HTMLElement {
-    const card = document.createElement('wact-card');
-    card.setAttribute('interactive', 'link');
-    card.setAttribute('chevron', '');
-    card.setAttribute('heading', String(season.year));
-    card.setAttribute(
-      'subheading',
-      current ? `Current Season · ${this.statusText(season)}` : this.statusText(season),
-    );
-    card.dataset.year = String(season.year);
-    return card;
   }
 
   private queueRender(): void {
@@ -247,10 +185,8 @@ export class WACTSeasonListView extends WACTElement {
     this.el('season-list-view__new-after').hidden =
       current === null || seasonPhase(current) !== 'complete';
     if (current) {
-      const fresh = this.card(current, true);
-      for (const name of ['heading', 'subheading']) {
-        card.setAttribute(name, fresh.getAttribute(name) ?? '');
-      }
+      card.setAttribute('heading', String(current.year));
+      card.setAttribute('subheading', `Current Season · ${seasonStatusText(current)}`);
       card.dataset.year = String(current.year);
     }
 
@@ -259,7 +195,7 @@ export class WACTSeasonListView extends WACTElement {
     this.el('season-list-view__previous-list').replaceChildren(
       ...previous.map((season) => {
         const item = document.createElement('li');
-        item.append(this.card(season, false));
+        item.append(seasonCard(season, seasonStatusText(season)));
         return item;
       }),
     );

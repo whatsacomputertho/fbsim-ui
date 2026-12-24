@@ -1,6 +1,7 @@
 import type { SeasonData } from '../components/core-stand-ins.js';
 import type { BreadcrumbNavigateDetail } from '../components/wact-page-header.js';
-import type { WACTTeamList } from '../components/wact-team-list.js';
+import type { WACTButton } from '../components/wact-button.js';
+import type { TeamListTeam, WACTTeamList } from '../components/wact-team-list.js';
 import { WACTElement } from '../components/wact-element.js';
 import { emit } from '../components/shared.js';
 import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
@@ -11,6 +12,33 @@ import type { SeasonTeam } from './season-view.js';
 /** `wact-league-intent` from the league teams view: add a bare league team. */
 export interface LeagueTeamCreateIntent {
   type: 'league-team-create';
+}
+
+/**
+ * The league's teams as `wact-team-list` entries, by id: each named as of its most recent
+ * season, its championships as the supporting line, and that season's record (shared with the
+ * league dashboard).
+ */
+export function leagueTeamEntries(
+  teams: ReadonlyMap<number, SeasonTeam | null>,
+  seasons: readonly SeasonData[],
+  championships: ReadonlyMap<number, number>,
+): TeamListTeam[] {
+  const newestFirst = [...seasons].sort((a, b) => b.year - a.year);
+  return [...teams.keys()]
+    .sort((a, b) => a - b)
+    .map((id) => {
+      const team = teams.get(id) ?? null;
+      const latest = newestFirst.find((season) => season.teams.has(id));
+      const wins = championships.get(id) ?? 0;
+      return {
+        id,
+        team,
+        record: latest ? seasonRecord(latest, id) : null,
+        supporting: `${wins} ${wins === 1 ? 'championship' : 'championships'}`,
+        mark: team ? { logo: team.logo, color: team.color } : null,
+      };
+    });
 }
 
 const template = document.createElement('template');
@@ -78,14 +106,14 @@ export class WACTLeagueTeamsView extends WACTElement {
   private _seasons: SeasonData[] | null = null;
   private _championships: ReadonlyMap<number, number> | null = null;
   private renderQueued = false;
+  private adding = false;
 
   constructor() {
     super(template);
-    const add = this.el('league-teams-view__add');
-    add.addEventListener('click', () => {
-      if (add.hasAttribute('disabled')) return;
-      add.setAttribute('disabled', '');
-      this.el('league-teams-view__body').setAttribute('aria-busy', 'true');
+    this.el('league-teams-view__add').addEventListener('click', () => {
+      if (this.adding) return;
+      this.adding = true;
+      this.el<WACTButton>('league-teams-view__add').startLoading();
       emit<LeagueTeamCreateIntent>(
         this,
         'wact-league-intent',
@@ -138,8 +166,8 @@ export class WACTLeagueTeamsView extends WACTElement {
   }
 
   settleAction(error?: string): void {
-    this.el('league-teams-view__add').removeAttribute('disabled');
-    this.el('league-teams-view__body').setAttribute('aria-busy', 'false');
+    this.adding = false;
+    this.el<WACTButton>('league-teams-view__add').stopLoading();
     const ribbon = this.el('league-teams-view__error');
     ribbon.textContent = error ?? '';
     ribbon.hidden = !error;
@@ -171,21 +199,7 @@ export class WACTLeagueTeamsView extends WACTElement {
     if (!ready) return;
 
     this.el('league-teams-view__stats').hidden = seasons.length === 0;
-    const newestFirst = [...seasons].sort((a, b) => b.year - a.year);
-    list.teams = [...teams.keys()]
-      .sort((a, b) => a - b)
-      .map((id) => {
-        const team = teams.get(id) ?? null;
-        const latest = newestFirst.find((season) => season.teams.has(id));
-        const wins = this._championships?.get(id) ?? 0;
-        return {
-          id,
-          team,
-          record: latest ? seasonRecord(latest, id) : null,
-          supporting: `${wins} ${wins === 1 ? 'championship' : 'championships'}`,
-          mark: team ? { logo: team.logo, color: team.color } : null,
-        };
-      });
+    list.teams = leagueTeamEntries(teams, seasons, this._championships ?? new Map());
   }
 
   connectedCallback(): void {

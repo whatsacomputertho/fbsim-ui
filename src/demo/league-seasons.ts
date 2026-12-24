@@ -200,3 +200,17 @@ export async function addLeagueTeam(fail = false): Promise<string | undefined> {
   }
   return undefined;
 }
+
+/**
+ * Saves the league as the page would: `League.toJSON()` is what it writes to the file (the demo
+ * keeps it). `fail` stands in for a file that cannot be written.
+ */
+export async function saveLeague(fail = false): Promise<string | undefined> {
+  await wait(500);
+  if (fail) return 'The league file could not be written. Try again.';
+  saved = league.toJSON() as object;
+  return undefined;
+}
+
+/** What the last save wrote, or null before one. */
+export let saved: object | null = null;

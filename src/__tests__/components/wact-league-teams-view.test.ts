@@ -114,11 +114,14 @@ describe('WACTLeagueTeamsView', () => {
     part('add').click();
     part('add').click();
     expect(intents).toEqual([{ type: 'league-team-create' }]);
-    expect(part('add').hasAttribute('disabled')).toBe(true);
-    expect(part('body').getAttribute('aria-busy')).toBe('true');
+    const spinner = (): boolean =>
+      !part('add').shadowRoot!.getElementById('btn-spinner')!.classList.contains('hidden');
+    expect(spinner()).toBe(true);
     el.settleAction('The league could not add a team');
-    expect(part('add').hasAttribute('disabled')).toBe(false);
-    expect(part('body').getAttribute('aria-busy')).toBe('false');
+    expect(spinner()).toBe(false);
+    part('add').click();
+    expect(intents).toHaveLength(2);
+    el.settleAction('The league could not add a team');
     expect(part('error').hidden).toBe(false);
     expect(part('error').textContent).toBe('The league could not add a team');
     el.settleAction();

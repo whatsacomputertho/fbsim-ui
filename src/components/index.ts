@@ -76,3 +76,4 @@ export { WACTSeasonSettingsView } from '../views/wact-season-settings-view.js';
 export { WACTStandingsView } from '../views/wact-standings-view.js';
 export { WACTLeagueTeamView } from '../views/wact-league-team-view.js';
 export { WACTLeagueTeamsView } from '../views/wact-league-teams-view.js';
+export { WACTLeagueDashboardView } from '../views/wact-league-dashboard-view.js';
