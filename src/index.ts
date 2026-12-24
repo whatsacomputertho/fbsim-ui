@@ -1,4 +1,47 @@
 export {
+  WACTAccordion,
+  WACTCard,
+  WACTCheckbox,
+  WACTDialog,
+  WACTEmptyState,
+  WACTForm,
+  WACTFormField,
+  WACTRatingField,
+  DEFAULT_RATING_BANDS,
+  WACTList,
+  WACTListGroup,
+  WACTListItem,
+  WACTMenu,
+  WACTMenuItem,
+  WACTSection,
+  WACTSelect,
+  WACTOption,
+  WACTOptgroup,
+  WACTSkeleton,
+  WACTTable,
+  WACTThead,
+  WACTTbody,
+  WACTTr,
+  WACTTh,
+  WACTTd,
+  WACTTabs,
+  WACTTab,
+  WACTAppShell,
+  WACTBreadcrumb,
+  WACTPageHeader,
+  WACTBracketMatchup,
+  WACTBracketRound,
+  WACTBracket,
+  WACTMatchupCard,
+  WACTMatchupList,
+  WACTMatchupGroups,
+  WACTPlayoffOptions,
+  WACTPlayoffPicture,
+  WACTStandingsTable,
+  WACTTeamIdentity,
+  WACTTeamMark,
+  WACTTeamList,
+  WACTTeamSkills,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,
@@ -14,6 +57,59 @@ export {
   WACTGameContext,
   WACTGameSim,
 } from './components/index.js';
+export type { AccordionToggleDetail } from './components/wact-accordion.js';
+export type { CardFileSelectDetail } from './components/wact-card.js';
+export type { CheckboxFieldChangeDetail, CheckboxValidator } from './components/wact-checkbox.js';
+export type { FeedbackRibbonTone } from './components/wact-feedback-ribbon.js';
+export type {
+  FormControl,
+  FormSubmitDetail,
+  FormValidator,
+  FormValidityChangeDetail,
+  FormValues,
+} from './components/wact-form.js';
+export type {
+  FormFieldChangeDetail,
+  FormFieldType,
+  FormFieldValidator,
+} from './components/wact-form-field.js';
+export type { ListFocusItem } from './components/wact-list.js';
+export type { ListGroupVariant } from './components/wact-list-group.js';
+export type { MenuSelectDetail } from './components/wact-menu.js';
+export type { MenuItemActivateDetail } from './components/wact-menu-item.js';
+export type { PlayoffOptionsChangeDetail } from './components/wact-playoff-options.js';
+export type {
+  PlayoffPictureColumns,
+  PlayoffPictureTeamOpenDetail,
+} from './components/wact-playoff-picture.js';
+export type {
+  StandingsColumns,
+  StandingsGrouping,
+  StandingsTeamOpenDetail,
+} from './components/wact-standings-table.js';
+export type { TeamIdentitySize } from './components/wact-team-identity.js';
+export type { TeamMark } from './components/wact-team-mark.js';
+export type {
+  TeamListGroup,
+  TeamListGroupDetail,
+  TeamListLayout,
+  TeamListTeam,
+  TeamListTeamOpenDetail,
+} from './components/wact-team-list.js';
+export type { TeamSkillGroup, TeamSkills } from './components/wact-team-skills.js';
+export type { RatingBand, RatingIndicator } from './components/wact-rating-field.js';
+export type { SectionHeadingLevel } from './components/wact-section.js';
+export type {
+  SelectActionDetail,
+  SelectChangeDetail,
+  SelectValidator,
+} from './components/wact-select.js';
+export type { SkeletonShape } from './components/wact-skeleton.js';
+export type { TableRowActivateDetail, TableSortChangeDetail } from './components/wact-table.js';
+export type { TableSortDirection } from './components/wact-th.js';
+export type { TabChangeDetail, TabsActivation } from './components/wact-tabs.js';
+export type { NavSelectDetail } from './components/wact-app-shell.js';
+export type { BreadcrumbNavigateDetail } from './components/wact-page-header.js';
 
 export type {
   SimService,
@@ -33,7 +129,10 @@ export type {
 } from './services/index.js';
 export {
   WasmSimService,
+  initFbsimCore,
   ApiSimService,
   downloadGameFile,
+  parseGameFile,
   PlaybackSimService,
 } from './services/index.js';
+export { safeHref, safeImageUrl } from './safe-url.js';

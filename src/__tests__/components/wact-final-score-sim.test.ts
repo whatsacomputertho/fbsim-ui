@@ -111,13 +111,12 @@ describe('WACTFinalScoreSim', () => {
     const resultWrapper = el.root.getElementById(
       'final-score-sim__result-wrapper',
     ) as HTMLDivElement;
-    expect(resultWrapper.style.display).toBe('block');
+    expect(resultWrapper.hidden).toBe(false);
 
     const boxScore = el.root.getElementById('final-score-sim__result') as WACTBoxScore;
     expect(boxScore.getAttribute('home-team')).toBe('Eagles');
     expect(boxScore.getAttribute('away-team')).toBe('Cowboys');
-    expect(boxScore.getAttribute('home-score')).toBe('31');
-    expect(boxScore.getAttribute('away-score')).toBe('17');
+    expect(boxScore.score).toMatchObject({ home_score: 31, away_score: 17 });
   });
 
   it('should initialize service if not ready when simulate is clicked', async () => {

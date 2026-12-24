@@ -19,6 +19,7 @@ import {
   SPACING_CSS,
   TYPEFACE_CSS,
 } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
 
 type SimState = 'select' | 'config' | 'pregame' | 'playing' | 'paused' | 'postgame';
 
@@ -60,13 +61,17 @@ template.innerHTML = `
       --wact-comp-game-sim-btn-padding-sm:              var(--wact-sys-spacing-sm);
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     #game-sim__wrapper {
       margin-bottom: 3%;
     }
 
     /* Select view */
     #game-sim__select-view {
-      display: flex;
+      display: none;
       flex-direction: row;
       gap: var(--wact-sys-spacing-xl);
       padding: var(--wact-sys-spacing-2xl);
@@ -180,7 +185,6 @@ template.innerHTML = `
     }
 
     #game-sim__file-error {
-      display: none;
       color: var(--wact-comp-game-sim-error-label-color);
       font-size: var(--wact-sys-typeface-body-small-size);
       margin-top: var(--wact-sys-spacing-sm);
@@ -318,7 +322,6 @@ template.innerHTML = `
     }
 
     #game-sim__error {
-      display: none;
       color: var(--wact-comp-game-sim-error-label-color);
       font-size: var(--wact-sys-typeface-body-small-size);
       margin-top: var(--wact-sys-spacing-sm);
@@ -326,6 +329,32 @@ template.innerHTML = `
       background-color: var(--wact-comp-game-sim-error-container-color);
       border-radius: var(--wact-comp-game-sim-container-shape);
       text-align: center;
+    }
+
+    /* The view shown follows the state (data-state on the host); the stats view covers the game. */
+    :host([data-state='select']) #game-sim__select-view {
+      display: flex;
+    }
+
+    :host([data-state='config']) #game-sim__config-view {
+      display: block;
+    }
+
+    :host(:is([data-state='pregame'], [data-state='playing'], [data-state='paused'], [data-state='postgame']))
+      #game-sim__game-view {
+      display: flex;
+    }
+
+    :host([data-state='postgame']) :is(#game-sim__game-right, #game-sim__postgame-overlay) {
+      display: block;
+    }
+
+    :host([data-stats]) #game-sim__game-view {
+      display: none;
+    }
+
+    :host([data-stats]) #game-sim__stats-view {
+      display: block;
     }
 
     @media only screen and (max-width: 600px) {
@@ -367,13 +396,13 @@ template.innerHTML = `
             <div id="game-sim__replay-arrow" class="game-sim__mode-icon" aria-hidden="true">
               <wact-icon icon="arrow-right"></wact-icon>
             </div>
-            <div id="game-sim__replay-spinner" class="game-sim__mode-icon" aria-hidden="true" style="display:none">
+            <div id="game-sim__replay-spinner" class="game-sim__mode-icon" aria-hidden="true" hidden>
               <wact-icon icon="spinner" class="game-sim__card-spinner"></wact-icon>
             </div>
           </div>
         </div>
         <input type="file" id="game-sim__file-input" accept=".json,application/json" style="display:none">
-        <div id="game-sim__file-error"></div>
+        <div id="game-sim__file-error" hidden></div>
       </div>
     </div>
 
@@ -383,7 +412,7 @@ template.innerHTML = `
       <div id="game-sim__start-button-wrapper">
         <wact-button id="game-sim__start-button" variant="primary">Start Game</wact-button>
       </div>
-      <div id="game-sim__error"></div>
+      <div id="game-sim__error" hidden></div>
     </div>
 
     <!-- Game view -->
@@ -437,10 +466,8 @@ template.innerHTML = `
   </div>
 `;
 
-export class WACTGameSim extends HTMLElement {
+export class WACTGameSim extends WACTElement {
   static readonly tagName = 'wact-game-sim' as const;
-
-  readonly root: ShadowRoot;
   private simService: PlayByPlaySimService | null = null;
   private state: SimState = 'select';
   private playbackTimer: ReturnType<typeof setTimeout> | null = null;
@@ -452,18 +479,8 @@ export class WACTGameSim extends HTMLElement {
   private finalGameState: GameState | null = null;
   private selectedGameFile: File | null = null;
 
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
-  }
-
-  static get observedAttributes(): string[] {
-    return [];
+    super(template);
   }
 
   setSimService(service: PlayByPlaySimService): void {
@@ -498,7 +515,7 @@ export class WACTGameSim extends HTMLElement {
     this.setupScoreboard(gameState);
     this.setupField(gameState.context.home_positive_direction);
 
-    const context = this.root.getElementById('game-sim__context') as WACTGameContext;
+    const context = this.el<WACTGameContext>('game-sim__context');
     context.scoreboard.setAttribute('status', 'Pregame');
     context.gameLog.clear();
     context.gameLog.setTeamLogos(this.matchupConfig.home.logo, this.matchupConfig.away.logo);
@@ -507,31 +524,31 @@ export class WACTGameSim extends HTMLElement {
   }
 
   async loadGameFile(source: File | GameFile): Promise<void> {
-    let gameFile: GameFile;
-
+    let data: unknown = source;
     if (source instanceof File) {
       const text = await source.text();
-      let parsed: GameFile;
       try {
-        parsed = JSON.parse(text) as GameFile;
+        data = JSON.parse(text);
       } catch {
         throw new Error('Invalid game file: not valid JSON.');
       }
-      if (!parsed || parsed.version !== 1) {
-        throw new Error('Invalid game file: unsupported version or format.');
-      }
-      gameFile = parsed;
-    } else {
-      gameFile = source;
     }
+
+    // Check the file and load the replay before touching the current game, so a bad file
+    // leaves the game that is on screen as it was.
+    const [{ parseGameFile }, { PlaybackSimService }] = await Promise.all([
+      import('../services/game-file.js'),
+      import('../services/playback-sim-service.js'),
+    ]);
+    const gameFile = parseGameFile(data);
+    const svc = new PlaybackSimService();
+    const gameState = svc.loadGame(gameFile);
 
     this.clearTimer();
     if (this.simService?.hasActiveGame()) {
       this.simService.destroyGame();
     }
 
-    const { PlaybackSimService } = await import('../services/playback-sim-service.js');
-    const svc = new PlaybackSimService();
     this.simService = svc;
     this.mode = 'playback';
     this.matchupConfig = gameFile.matchupConfig;
@@ -539,12 +556,10 @@ export class WACTGameSim extends HTMLElement {
     this.lastHomePositiveDirection = null;
     this.finalGameState = null;
 
-    const gameState = svc.loadGame(gameFile);
-
     this.setupScoreboard(gameState);
     this.setupField(gameState.context.home_positive_direction);
 
-    const context = this.root.getElementById('game-sim__context') as WACTGameContext;
+    const context = this.el<WACTGameContext>('game-sim__context');
     context.scoreboard.setAttribute('status', 'Pregame');
     context.gameLog.clear();
     context.gameLog.setTeamLogos(this.matchupConfig.home.logo, this.matchupConfig.away.logo);
@@ -577,88 +592,37 @@ export class WACTGameSim extends HTMLElement {
 
   private resetSelectView(): void {
     this.selectedGameFile = null;
-    const replayCard = this.root.getElementById('game-sim__replay-card') as HTMLElement | null;
-    const statusEl = this.root.getElementById('game-sim__replay-status') as HTMLElement | null;
-    const fileError = this.root.getElementById('game-sim__file-error') as HTMLElement | null;
-    const arrow = this.root.getElementById('game-sim__replay-arrow') as HTMLElement | null;
-    const spinner = this.root.getElementById('game-sim__replay-spinner') as HTMLElement | null;
-    if (replayCard) {
-      replayCard.classList.remove('game-sim__mode-card--active');
-      replayCard.removeAttribute('role');
-      replayCard.removeAttribute('tabindex');
-    }
-    if (statusEl) statusEl.textContent = 'No game selected';
-    if (fileError) {
-      fileError.style.display = 'none';
-      fileError.textContent = '';
-    }
-    if (arrow) arrow.style.display = 'flex';
-    if (spinner) spinner.style.display = 'none';
+    const replayCard = this.el('game-sim__replay-card');
+    replayCard.classList.remove('game-sim__mode-card--active');
+    replayCard.removeAttribute('role');
+    replayCard.removeAttribute('tabindex');
+    this.el('game-sim__replay-status').textContent = 'No game selected';
+    const fileError = this.el('game-sim__file-error');
+    fileError.hidden = true;
+    fileError.textContent = '';
+    this.el('game-sim__replay-arrow').hidden = false;
+    this.el('game-sim__replay-spinner').hidden = true;
   }
 
   private transitionTo(newState: SimState): void {
     this.state = newState;
-
-    const selectView = this.root.getElementById('game-sim__select-view') as HTMLDivElement;
-    const configView = this.root.getElementById('game-sim__config-view') as HTMLDivElement;
-    const gameView = this.root.getElementById('game-sim__game-view') as HTMLDivElement;
-    const statsView = this.root.getElementById('game-sim__stats-view') as HTMLDivElement;
-    const postgameOverlay = this.root.getElementById(
-      'game-sim__postgame-overlay',
-    ) as HTMLDivElement;
-    const controls = this.root.getElementById('game-sim__controls') as WACTPlaybackControls;
-
-    const gameRight = this.root.getElementById('game-sim__game-right') as HTMLDivElement;
-
-    selectView.style.display = 'none';
-    configView.style.display = 'none';
-    gameView.style.display = 'none';
-    statsView.style.display = 'none';
-    postgameOverlay.style.display = 'none';
-    gameRight.style.display = 'none';
-
-    switch (newState) {
-      case 'select':
-        selectView.style.display = 'flex';
-        this.resetSelectView();
-        break;
-      case 'config':
-        configView.style.display = 'block';
-        break;
-      case 'pregame':
-        gameView.style.display = 'flex';
-        controls.disabled = false;
-        controls.playing = false;
-        break;
-      case 'playing':
-        gameView.style.display = 'flex';
-        controls.disabled = false;
-        controls.playing = true;
-        break;
-      case 'paused':
-        gameView.style.display = 'flex';
-        controls.disabled = false;
-        controls.playing = false;
-        break;
-      case 'postgame':
-        gameView.style.display = 'flex';
-        gameRight.style.display = 'block';
-        postgameOverlay.style.display = 'block';
-        controls.disabled = true;
-        controls.playing = false;
-        break;
-    }
+    // The view shown follows data-state, in CSS; any move closes the stats view.
+    this.dataset.state = newState;
+    this.removeAttribute('data-stats');
+    if (newState === 'select') this.resetSelectView();
+    if (newState === 'select' || newState === 'config') return;
+    const controls = this.el<WACTPlaybackControls>('game-sim__controls');
+    controls.disabled = newState === 'postgame';
+    controls.playing = newState === 'playing';
   }
 
   private async startGame(): Promise<void> {
-    const startButton = this.root.getElementById('game-sim__start-button') as WACTButton;
-    const errorEl = this.root.getElementById('game-sim__error') as HTMLDivElement;
+    const startButton = this.el<WACTButton>('game-sim__start-button');
+    const errorEl = this.el<HTMLDivElement>('game-sim__error');
 
     startButton.startLoading();
 
-    const matchupConfigEl = this.root.getElementById(
-      'game-sim__matchup-config',
-    ) as WACTMatchupConfig;
+    const matchupConfigEl = this.el<WACTMatchupConfig>('game-sim__matchup-config');
     const config = matchupConfigEl.matchupConfig;
 
     try {
@@ -666,71 +630,55 @@ export class WACTGameSim extends HTMLElement {
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       errorEl.textContent = message;
-      errorEl.style.display = 'block';
+      errorEl.hidden = false;
       startButton.stopLoading();
       return;
     }
 
     errorEl.textContent = '';
-    errorEl.style.display = 'none';
+    errorEl.hidden = true;
     startButton.reset();
   }
 
   private async startPlaybackFromFile(file: File): Promise<void> {
-    const arrow = this.root.getElementById('game-sim__replay-arrow') as HTMLDivElement;
-    const spinner = this.root.getElementById('game-sim__replay-spinner') as HTMLDivElement;
-    const fileError = this.root.getElementById('game-sim__file-error') as HTMLDivElement;
+    const arrow = this.el<HTMLDivElement>('game-sim__replay-arrow');
+    const spinner = this.el<HTMLDivElement>('game-sim__replay-spinner');
+    const fileError = this.el<HTMLDivElement>('game-sim__file-error');
 
-    fileError.style.display = 'none';
-    arrow.style.display = 'none';
-    spinner.style.display = 'flex';
+    fileError.hidden = true;
+    arrow.hidden = true;
+    spinner.hidden = false;
 
     try {
       await this.loadGameFile(file);
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       fileError.textContent = message;
-      fileError.style.display = 'block';
-      spinner.style.display = 'none';
-      arrow.style.display = 'flex';
+      fileError.hidden = false;
+      spinner.hidden = true;
+      arrow.hidden = false;
     }
   }
 
   private async handleExportClick(): Promise<void> {
-    const exportBtn = this.root.getElementById('game-sim__export-button') as WACTButton;
+    const exportBtn = this.el<WACTButton>('game-sim__export-button');
     exportBtn.startLoading();
     await this.exportGame();
     exportBtn.stopLoading('Exported!', 1500);
   }
 
   private setupScoreboard(gameState: GameState): void {
-    const context = this.root.getElementById('game-sim__context') as WACTGameContext;
-    const scoreboard = context.scoreboard;
-
-    scoreboard.setAttribute('home-team', this.matchupConfig!.home.short_name);
-    scoreboard.setAttribute('away-team', this.matchupConfig!.away.short_name);
-    scoreboard.setAttribute('home-logo', this.matchupConfig!.home.logo);
-    scoreboard.setAttribute('away-logo', this.matchupConfig!.away.logo);
-    scoreboard.setAttribute('home-score', String(gameState.context.home_score));
-    scoreboard.setAttribute('away-score', String(gameState.context.away_score));
-    scoreboard.setAttribute('quarter', String(gameState.context.quarter));
-    scoreboard.setAttribute('clock', String(gameState.context.half_seconds));
-    scoreboard.setAttribute('down', String(gameState.context.down));
-    scoreboard.setAttribute('distance', String(gameState.context.distance));
-    scoreboard.setAttribute('yard-line', String(gameState.context.yard_line));
-    scoreboard.setAttribute(
-      'home-positive-direction',
-      String(gameState.context.home_positive_direction),
-    );
-    if (gameState.context.home_possession) {
-      scoreboard.setAttribute('home-possession', '');
-    } else {
-      scoreboard.removeAttribute('home-possession');
-    }
+    const { scoreboard } = this.el<WACTGameContext>('game-sim__context');
+    const { home, away } = this.matchupConfig!;
+    scoreboard.setAttribute('home-team', home.short_name);
+    scoreboard.setAttribute('away-team', away.short_name);
+    scoreboard.setAttribute('home-logo', home.logo);
+    scoreboard.setAttribute('away-logo', away.logo);
+    scoreboard.context = gameState.context;
   }
 
   private setupField(homePositiveDirection: boolean): void {
-    const field = this.root.getElementById('game-sim__field') as WACTFieldDisplay;
+    const field = this.el<WACTFieldDisplay>('game-sim__field');
     field.clear();
 
     const homeColor = this.matchupConfig!.home.color;
@@ -740,50 +688,21 @@ export class WACTGameSim extends HTMLElement {
     field.setAttribute('home-color', homeColor);
     field.setAttribute('away-color', awayColor);
 
-    // Set endzone labels and colors. Left endzone is yard 0, right is yard 100.
-    // When home_positive_direction is true, home scores toward yard 100,
-    // so left (yard 0) = home's own endzone, right (yard 100) = away's.
-    // When false, away is on the left, home on the right.
-    const leftEndzone = field.root.getElementById('field__endzone-home') as HTMLDivElement;
-    const rightEndzone = field.root.getElementById('field__endzone-away') as HTMLDivElement;
-    if (homePositiveDirection) {
-      leftEndzone.textContent = this.matchupConfig!.home.short_name;
-      leftEndzone.style.backgroundColor = homeColor;
-      rightEndzone.textContent = this.matchupConfig!.away.short_name;
-      rightEndzone.style.backgroundColor = awayColor;
-    } else {
-      leftEndzone.textContent = this.matchupConfig!.away.short_name;
-      leftEndzone.style.backgroundColor = awayColor;
-      rightEndzone.textContent = this.matchupConfig!.home.short_name;
-      rightEndzone.style.backgroundColor = homeColor;
-    }
+    // Yard 0's end zone belongs to the team attacking toward yard 100.
+    const homeZone = { label: this.matchupConfig!.home.short_name, color: homeColor };
+    const awayZone = { label: this.matchupConfig!.away.short_name, color: awayColor };
+    if (homePositiveDirection) field.setEndzones(homeZone, awayZone);
+    else field.setEndzones(awayZone, homeZone);
   }
 
   private updateFromGameState(gameState: GameState): void {
-    const context = this.root.getElementById('game-sim__context') as WACTGameContext;
+    const context = this.el<WACTGameContext>('game-sim__context');
     const scoreboard = context.scoreboard;
     const gameLog = context.gameLog;
-    const field = this.root.getElementById('game-sim__field') as WACTFieldDisplay;
+    const field = this.el<WACTFieldDisplay>('game-sim__field');
 
-    // Update scoreboard
-    scoreboard.setAttribute('home-score', String(gameState.context.home_score));
-    scoreboard.setAttribute('away-score', String(gameState.context.away_score));
-    scoreboard.setAttribute('quarter', String(gameState.context.quarter));
-    scoreboard.setAttribute('clock', String(gameState.context.half_seconds));
-    scoreboard.setAttribute('down', String(gameState.context.down));
-    scoreboard.setAttribute('distance', String(gameState.context.distance));
-    scoreboard.setAttribute('yard-line', String(gameState.context.yard_line));
-    scoreboard.setAttribute(
-      'home-positive-direction',
-      String(gameState.context.home_positive_direction),
-    );
-    scoreboard.setAttribute('status', '');
-
-    if (gameState.context.home_possession) {
-      scoreboard.setAttribute('home-possession', '');
-    } else {
-      scoreboard.removeAttribute('home-possession');
-    }
+    scoreboard.context = gameState.context;
+    scoreboard.removeAttribute('status');
 
     // Always update ball position and first-down line immediately
     field.updateMarkers(gameState.context);
@@ -924,14 +843,14 @@ export class WACTGameSim extends HTMLElement {
     if (gameState.driveCount > 0) {
       const lastDriveIndex = gameState.driveCount - 1;
       const lastDrive = this.simService!.getDrive(lastDriveIndex);
-      const context = this.root.getElementById('game-sim__context') as WACTGameContext;
+      const context = this.el<WACTGameContext>('game-sim__context');
       context.gameLog.completeDrive(lastDriveIndex, lastDrive);
       context.gameLog.collapseAll();
       context.scoreboard.setAttribute('status', 'Final');
     }
 
     // Clear any lingering field animations so they don't replay on view toggle
-    const field = this.root.getElementById('game-sim__field') as WACTFieldDisplay;
+    const field = this.el<WACTFieldDisplay>('game-sim__field');
     field.clearAnimations();
 
     this.showPostgame(gameState);
@@ -940,8 +859,8 @@ export class WACTGameSim extends HTMLElement {
   private showPostgame(gameState: GameState): void {
     this.finalGameState = gameState;
 
-    const winnerBanner = this.root.getElementById('game-sim__winner-banner') as HTMLDivElement;
-    const finalScore = this.root.getElementById('game-sim__final-score') as HTMLDivElement;
+    const winnerBanner = this.el<HTMLDivElement>('game-sim__winner-banner');
+    const finalScore = this.el<HTMLDivElement>('game-sim__final-score');
 
     const homeScore = gameState.context.home_score;
     const awayScore = gameState.context.away_score;
@@ -969,7 +888,7 @@ export class WACTGameSim extends HTMLElement {
     const gameState = this.simService.simRemainder();
 
     // Update all drives in the game log
-    const context = this.root.getElementById('game-sim__context') as WACTGameContext;
+    const context = this.el<WACTGameContext>('game-sim__context');
 
     // Add all plays from drives we haven't processed yet
     for (let i = this.lastDriveCount; i < gameState.driveCount; i++) {
@@ -1002,29 +921,26 @@ export class WACTGameSim extends HTMLElement {
     const homeStats = this.simService.getHomeStats();
     const awayStats = this.simService.getAwayStats();
 
-    const homeHeader = this.root.getElementById(
-      'game-sim__stats-home-header',
-    ) as HTMLTableCellElement;
-    const awayHeader = this.root.getElementById(
-      'game-sim__stats-away-header',
-    ) as HTMLTableCellElement;
+    const homeHeader = this.el<HTMLTableCellElement>('game-sim__stats-home-header');
+    const awayHeader = this.el<HTMLTableCellElement>('game-sim__stats-away-header');
     homeHeader.textContent = this.matchupConfig!.home.short_name;
     awayHeader.textContent = this.matchupConfig!.away.short_name;
 
-    const tbody = this.root.getElementById('game-sim__stats-body') as HTMLTableSectionElement;
-    tbody.innerHTML = '';
+    const tbody = this.el<HTMLTableSectionElement>('game-sim__stats-body');
+    tbody.replaceChildren();
 
     const statsRows = this.buildStatsRows(homeStats, awayStats);
     for (const row of statsRows) {
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${row.label}</td><td>${row.home}</td><td>${row.away}</td>`;
+      for (const text of [row.label, row.home, row.away]) {
+        const td = document.createElement('td');
+        td.textContent = String(text);
+        tr.appendChild(td);
+      }
       tbody.appendChild(tr);
     }
 
-    const gameView = this.root.getElementById('game-sim__game-view') as HTMLDivElement;
-    const statsView = this.root.getElementById('game-sim__stats-view') as HTMLDivElement;
-    gameView.style.display = 'none';
-    statsView.style.display = 'block';
+    this.toggleAttribute('data-stats', true);
   }
 
   private buildStatsRows(
@@ -1071,13 +987,10 @@ export class WACTGameSim extends HTMLElement {
   }
 
   private hideStats(): void {
-    const gameView = this.root.getElementById('game-sim__game-view') as HTMLDivElement;
-    const statsView = this.root.getElementById('game-sim__stats-view') as HTMLDivElement;
-    gameView.style.display = 'flex';
-    statsView.style.display = 'none';
+    this.removeAttribute('data-stats');
 
     // Clear field animations so they don't replay when game view reappears
-    const field = this.root.getElementById('game-sim__field') as WACTFieldDisplay;
+    const field = this.el<WACTFieldDisplay>('game-sim__field');
     field.clearAnimations();
   }
 
@@ -1110,7 +1023,7 @@ export class WACTGameSim extends HTMLElement {
     this.transitionTo(this.state);
 
     // Select view — Start card
-    const startCard = this.root.getElementById('game-sim__start-card') as HTMLElement;
+    const startCard = this.el('game-sim__start-card');
     startCard.addEventListener('click', () => this.transitionTo('config'));
     startCard.addEventListener('keydown', (e: KeyboardEvent) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -1120,9 +1033,9 @@ export class WACTGameSim extends HTMLElement {
     });
 
     // Select view — Replay card
-    const replayCard = this.root.getElementById('game-sim__replay-card') as HTMLElement;
-    const fileInput = this.root.getElementById('game-sim__file-input') as HTMLInputElement;
-    const uploadBtn = this.root.getElementById('game-sim__replay-upload-btn') as WACTButton;
+    const replayCard = this.el('game-sim__replay-card');
+    const fileInput = this.el<HTMLInputElement>('game-sim__file-input');
+    const uploadBtn = this.el<WACTButton>('game-sim__replay-upload-btn');
 
     uploadBtn.addEventListener('click', (e: MouseEvent) => {
       e.stopPropagation();
@@ -1134,9 +1047,9 @@ export class WACTGameSim extends HTMLElement {
     });
 
     fileInput.addEventListener('change', () => {
-      const statusEl = this.root.getElementById('game-sim__replay-status') as HTMLElement;
-      const fileError = this.root.getElementById('game-sim__file-error') as HTMLDivElement;
-      fileError.style.display = 'none';
+      const statusEl = this.el('game-sim__replay-status');
+      const fileError = this.el<HTMLDivElement>('game-sim__file-error');
+      fileError.hidden = true;
       if (fileInput.files && fileInput.files.length > 0) {
         this.selectedGameFile = fileInput.files[0];
         statusEl.textContent = fileInput.files[0].name;
@@ -1166,11 +1079,11 @@ export class WACTGameSim extends HTMLElement {
     });
 
     // Start button
-    const startButton = this.root.getElementById('game-sim__start-button') as HTMLElement;
+    const startButton = this.el('game-sim__start-button');
     startButton.addEventListener('click', () => void this.startGame());
 
     // Playback controls
-    const controls = this.root.getElementById('game-sim__controls') as WACTPlaybackControls;
+    const controls = this.el<WACTPlaybackControls>('game-sim__controls');
     controls.addEventListener('play', () => {
       if (this.state === 'pregame' || this.state === 'paused') {
         this.transitionTo('playing');
@@ -1194,33 +1107,25 @@ export class WACTGameSim extends HTMLElement {
     });
 
     // Postgame buttons
-    const summaryButton = this.root.getElementById('game-sim__summary-button') as HTMLElement;
+    const summaryButton = this.el('game-sim__summary-button');
     summaryButton.addEventListener('click', () => this.showStats());
 
-    const newGameButton = this.root.getElementById('game-sim__new-game-button') as HTMLElement;
+    const newGameButton = this.el('game-sim__new-game-button');
     newGameButton.addEventListener('click', () => this.newGame());
 
-    const exportButton = this.root.getElementById('game-sim__export-button') as HTMLElement;
+    const exportButton = this.el('game-sim__export-button');
     exportButton.addEventListener('click', () => void this.handleExportClick());
 
     // Stats back button
-    const statsBackButton = this.root.getElementById('game-sim__stats-back-button') as HTMLElement;
+    const statsBackButton = this.el('game-sim__stats-back-button');
     statsBackButton.addEventListener('click', () => this.hideStats());
 
-    this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   disconnectedCallback(): void {
     this.clearTimer();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    // The timer is gone, so a game that was playing is paused; Play resumes it.
+    if (this.state === 'playing') this.transitionTo('paused');
   }
 }

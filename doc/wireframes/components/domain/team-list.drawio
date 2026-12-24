@@ -91,7 +91,7 @@
         <mxCell id="c162" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-team-list .teams=${teams}&gt;&lt;/wact-team-list&gt;" vertex="1">
           <mxGeometry height="25" width="360" x="16" y="254" as="geometry" />
         </mxCell>
-        <mxCell id="c163" parent="c1" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Each team is an interactive list item; team-open { teamId } on&#xa;activate. Supporting text and trailing record come from the&#xa;data." vertex="1">
+        <mxCell id="c163" parent="c1" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Each team is an interactive list item; team-open { id } on&#xa;activate. Supporting text and trailing record come from the&#xa;data." vertex="1">
           <mxGeometry height="43" width="360" x="16" y="287" as="geometry" />
         </mxCell>
         <mxCell id="c26" parent="1" style="swimlane;startSize=24;" value="wact-team-list — Grouped, pre-season editing" vertex="1">
@@ -184,7 +184,7 @@
         <mxCell id="c55" parent="c26" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#bbbbbb;fontColor=#333333;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="+ Add Conference" vertex="1">
           <mxGeometry height="34" width="360" x="16" y="270" as="geometry" />
         </mxCell>
-        <mxCell id="c164" parent="c26" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-team-list grouping=&quot;conference&quot; group-editable&#xa;group-action-label=&quot;+ Add Team&quot; footer-action-label=&quot;+ Add&#xa;Conference&quot;&gt;" vertex="1">
+        <mxCell id="c164" parent="c26" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-team-list .groups=${groups} group-editable&#xa;group-action-label=&quot;+ Add Team&quot; footer-action-label=&quot;+ Add&#xa;Conference&quot;&gt;" vertex="1">
           <mxGeometry height="51" width="360" x="16" y="320" as="geometry" />
         </mxCell>
         <mxCell id="c165" parent="c26" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="group-edit { groupId } from ✎, group-action { groupId } from &quot;+&#xa;Add Team&quot;, footer-action from the footer button." vertex="1">
@@ -286,7 +286,7 @@
         <mxCell id="c85" parent="c72" style="text;fontSize=16;fontColor=#999999;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="›" vertex="1">
           <mxGeometry height="40" width="20" x="350" y="108" as="geometry" />
         </mxCell>
-        <mxCell id="c168" parent="c72" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="A group with id &quot;unassigned&quot;" vertex="1">
+        <mxCell id="c168" parent="c72" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="A group with actions: false and a hint" vertex="1">
           <mxGeometry height="25" width="360" x="16" y="164" as="geometry" />
         </mxCell>
         <mxCell id="c169" parent="c72" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Teams outside every division (possible in CLI-built files). No ✎&#xa;or &quot;+ Add Team&quot;; a hint in the bar instead." vertex="1">
@@ -376,7 +376,7 @@
         <mxCell id="c113" parent="c86" style="text;fontSize=16;fontColor=#999999;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="›" vertex="1">
           <mxGeometry height="40" width="20" x="350" y="188" as="geometry" />
         </mxCell>
-        <mxCell id="c170" parent="c86" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-team-list ranked grouping=&quot;conference&quot;&gt;" vertex="1">
+        <mxCell id="c170" parent="c86" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-team-list ranked .groups=${conferenceGroups}&gt;" vertex="1">
           <mxGeometry height="25" width="360" x="16" y="244" as="geometry" />
         </mxCell>
         <mxCell id="c171" parent="c86" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Rank column shows position within the group." vertex="1">
@@ -454,7 +454,7 @@
         <mxCell id="c137" parent="c114" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#bbbbbb;fontColor=#333333;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="+ Add Division" vertex="1">
           <mxGeometry height="34" width="360" x="16" y="230" as="geometry" />
         </mxCell>
-        <mxCell id="c172" parent="c114" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-team-list grouping=&quot;division&quot; group-action-label=&quot;+&#xa;Assign Team&quot; footer-action-label=&quot;+ Add Division&quot;&gt;" vertex="1">
+        <mxCell id="c172" parent="c114" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-team-list .groups=${divisionGroups} group-action-label=&quot;+&#xa;Assign Team&quot; footer-action-label=&quot;+ Add Division&quot;&gt;" vertex="1">
           <mxGeometry height="38" width="360" x="16" y="280" as="geometry" />
         </mxCell>
         <mxCell id="c173" parent="c114" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Conference view. &quot;+ Assign Team&quot; fires group-action { groupId };&#xa;the view navigates to the division assign view, where the user&#xa;picks the team. No menu opens in place." vertex="1">

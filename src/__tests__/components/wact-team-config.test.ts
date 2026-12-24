@@ -1,13 +1,52 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterEach } from 'vitest';
+import { FootballTeam } from '@whatsacomputertho/fbsim-core/web';
 import { WACTTeamConfig } from '../../components/wact-team-config.js';
+import { WACTTeamSkills } from '../../components/wact-team-skills.js';
+import { WACTAccordion } from '../../components/wact-accordion.js';
+import { WACTFormField } from '../../components/wact-form-field.js';
+import { WACTRatingField } from '../../components/wact-rating-field.js';
+import { WACTIcon } from '../../components/wact-icon.js';
+
+/** A team file as fbsim-core writes it, with the UI's logo and color. */
+function teamFile(extra: Record<string, unknown> = {}): Record<string, unknown> {
+  const team = FootballTeam.fromOveralls('Bears', 'CHI', 80, 30);
+  const json = team.toJSON() as Record<string, unknown>;
+  team.free();
+  return { ...json, ...extra };
+}
 
 describe('WACTTeamConfig', () => {
   let el: WACTTeamConfig;
 
-  beforeEach(async () => {
-    if (!customElements.get('wact-team-config')) {
-      customElements.define('wact-team-config', WACTTeamConfig);
+  const skills = (): WACTTeamSkills =>
+    el.root.getElementById('team-config__skills') as unknown as WACTTeamSkills;
+  const error = (): HTMLElement => el.root.getElementById('team-config__error') as HTMLElement;
+  const load = (data: unknown): Promise<void> =>
+    (el as unknown as { loadTeam(data: unknown): Promise<void> }).loadTeam(data);
+  /** Loads a file through the file input, as the user would. */
+  const choose = async (text: string): Promise<void> => {
+    const input = el.root.getElementById('team-config__file-input') as HTMLInputElement;
+    const file = new File([text], 'team.json', { type: 'application/json' });
+    Object.defineProperty(input, 'files', { value: [file], configurable: true });
+    await (
+      el as unknown as { handleFileChange(input: HTMLInputElement): Promise<void> }
+    ).handleFileChange(input);
+  };
+
+  beforeAll(() => {
+    for (const ctor of [
+      WACTTeamConfig,
+      WACTTeamSkills,
+      WACTAccordion,
+      WACTFormField,
+      WACTRatingField,
+      WACTIcon,
+    ]) {
+      if (!customElements.get(ctor.tagName)) customElements.define(ctor.tagName, ctor);
     }
+  });
+
+  beforeEach(async () => {
     el = document.createElement('wact-team-config') as WACTTeamConfig;
     document.body.appendChild(el);
     await el.whenReady();
@@ -21,102 +60,94 @@ describe('WACTTeamConfig', () => {
     expect(WACTTeamConfig.tagName).toBe('wact-team-config');
   });
 
-  it('should create a shadow root', () => {
-    expect(el.root).toBeDefined();
-    expect(el.root.mode).toBe('open');
-  });
-
-  it('should return default team config', () => {
+  it('starts with fbsim-core’s default team’s skills', () => {
+    const defaults = new FootballTeam();
+    const json = defaults.toJSON();
+    defaults.free();
     const config = el.teamConfig;
     expect(config.name).toBe('Home Team');
     expect(config.short_name).toBe('HOME');
-    expect(config.offense.passing).toBe(50);
-    expect(config.defense.blitzing).toBe(50);
-    expect(config.coach.risk_taking).toBe(50);
+    expect(config.offense).toEqual(json.offense);
+    expect(config.defense).toEqual(json.defense);
+    expect(config.coach).toEqual(json.coach);
   });
 
-  it('should return updated values from inputs', () => {
-    const nameInput = el.root.getElementById('team-config__name') as HTMLInputElement;
-    nameInput.value = 'Eagles';
+  it('shows the skills in a wact-team-skills, every group open', () => {
+    expect(skills().value).not.toBeNull();
+    expect(skills().getAttribute('open')).toBe('offense defense coach');
+  });
 
-    const passingInput = el.root.querySelector(
-      '[data-field="offense.passing"]',
-    ) as HTMLInputElement;
-    passingInput.value = '85';
-
+  it('reads the names and skills as edited', () => {
+    (el.root.getElementById('team-config__name') as HTMLInputElement).value = 'Eagles';
+    const passing = skills().root.querySelector('[data-skill="offense.passing"]') as HTMLElement;
+    passing.setAttribute('value', '85');
     const config = el.teamConfig;
     expect(config.name).toBe('Eagles');
     expect(config.offense.passing).toBe(85);
   });
 
-  it('should toggle to away mode', () => {
+  it('switches between home and away', () => {
+    const header = el.root.getElementById('team-config__header-label') as HTMLElement;
     el.away = true;
-    const header = el.root.getElementById('team-config__header-label') as HTMLSpanElement;
     expect(header.textContent).toBe('Away');
-  });
-
-  it('should toggle back to home mode', () => {
-    el.away = true;
+    expect(el.teamConfig.short_name).toBe('AWAY');
     el.away = false;
-    const header = el.root.getElementById('team-config__header-label') as HTMLSpanElement;
     expect(header.textContent).toBe('Home');
   });
 
-  it('should have all offense fields', () => {
-    const offenseFields = [
-      'offense.passing',
-      'offense.blocking',
-      'offense.rushing',
-      'offense.receiving',
-      'offense.scrambling',
-      'offense.turnovers',
-      'offense.field_goals',
-      'offense.punting',
-      'offense.kickoffs',
-      'offense.kick_return_defense',
-    ];
-    for (const field of offenseFields) {
-      const input = el.root.querySelector(`[data-field="${field}"]`) as HTMLInputElement;
-      expect(input).not.toBeNull();
-    }
+  it('sets up the away side when created with the attribute', async () => {
+    const away = document.createElement('wact-team-config') as WACTTeamConfig;
+    away.setAttribute('away', '');
+    document.body.appendChild(away);
+    await away.whenReady();
+    expect(away.teamConfig.name).toBe('Away Team');
+    away.remove();
   });
 
-  it('should have all defense fields', () => {
-    const defenseFields = [
-      'defense.blitzing',
-      'defense.rush_defense',
-      'defense.pass_defense',
-      'defense.coverage',
-      'defense.turnovers',
-      'defense.kick_returning',
-    ];
-    for (const field of defenseFields) {
-      const input = el.root.querySelector(`[data-field="${field}"]`) as HTMLInputElement;
-      expect(input).not.toBeNull();
-    }
+  it('loads a team file that fbsim-core accepts, with its logo and color', async () => {
+    const data = teamFile({ logo: 'https://example.com/bears.png', color: '#0b162a' });
+    await load(data);
+    const config = el.teamConfig;
+    expect(config.name).toBe('Bears');
+    expect(config.short_name).toBe('CHI');
+    expect(config.offense).toEqual(data.offense);
+    expect(config.color).toBe('#0b162a');
+    expect(el.logo).toBe('https://example.com/bears.png');
   });
 
-  it('should have all coach fields', () => {
-    const coachFields = ['coach.risk_taking', 'coach.run_pass', 'coach.up_tempo'];
-    for (const field of coachFields) {
-      const input = el.root.querySelector(`[data-field="${field}"]`) as HTMLInputElement;
-      expect(input).not.toBeNull();
-    }
+  it('keeps everything when fbsim-core rejects a file, and says why', async () => {
+    const before = el.teamConfig;
+    await choose(JSON.stringify({ name: 'Bears', offense: { passing: 77 } }));
+    expect(el.teamConfig).toEqual(before);
+    expect(error().hidden).toBe(false);
+    expect(error().textContent).toContain('team.json');
+  });
+
+  it('reports a file that is not JSON', async () => {
+    await choose('{ not json');
+    expect(error().textContent).toBe('Failed to load "team.json": invalid JSON format.');
+  });
+
+  it('clears the error after a good file', async () => {
+    await choose('{ not json');
+    await choose(JSON.stringify(teamFile()));
+    expect(error().hidden).toBe(true);
+    expect(el.teamConfig.name).toBe('Bears');
+  });
+
+  it('does not show a logo from a file that is not an image address', async () => {
+    await load(teamFile({ logo: 'javascript:alert(1)' }));
+    expect(el.logo).toBe('');
+  });
+
+  it('ignores a color that is not a #rrggbb value', async () => {
+    const before = el.teamConfig.color;
+    await load(teamFile({ color: 'red; background: url(x)' }));
+    expect(el.teamConfig.color).toBe(before);
   });
 
   it('should return logo URL', () => {
     expect(el.logo).toBe('https://official-flc.com/img/default-club-picture.png');
-  });
-
-  it('should toggle section collapse on header click', () => {
-    const header = el.root.querySelector('[data-section="offense"]') as HTMLDivElement;
-    const content = el.root.getElementById('team-config__offense') as HTMLDivElement;
-
-    header.click();
-    expect(content.classList.contains('team-config__section-content--collapsed')).toBe(true);
-
-    header.click();
-    expect(content.classList.contains('team-config__section-content--collapsed')).toBe(false);
   });
 
   it('should have away as an observed attribute', () => {

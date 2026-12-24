@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-list-item</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        a { color: #7b9ef5; }
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel h3 {
+        margin: 0 0 16px;
+        font-size: 1em;
+      }
+      .panel p {
+        margin: 12px 0 0;
+        font-size: 0.85em;
+      }
+      .narrow { max-width: 320px; }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-list-item</h1>
+      <p>
+        One list row: <code>leading</code>, the title, <code>supporting</code>,
+        <code>trailing</code> and an optional chevron. With <code>interactive</code> the whole
+        row is one target. Rows sit in a <code>wact-list</code>, which draws the surface and the dividers.
+      </p>
+      <p id="event-log" role="status">Activate a row to see its event.</p>
+
+      <div class="stack">
+        <section class="panel">
+          <h3>Anatomy</h3>
+          <wact-list>
+            <wact-list-item interactive chevron data-name="Bears">
+              <span slot="leading">1</span>
+              <img slot="leading" alt="" width="24" height="24" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23c83803'/%3E%3C/svg%3E">
+              Bears
+              <span slot="supporting">1 championship</span>
+              <span slot="trailing">6-2-0</span>
+            </wact-list-item>
+          </wact-list>
+        </section>
+
+        <section class="panel">
+          <h3>Title only (static)</h3>
+          <wact-list>
+            <wact-list-item>Default Conference</wact-list-item>
+          </wact-list>
+        </section>
+
+        <section class="panel">
+          <h3>Logo, title, trailing and chevron</h3>
+          <wact-list>
+            <wact-list-item interactive chevron data-name="Lions">
+              <img slot="leading" alt="" width="24" height="24" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%230076b6'/%3E%3C/svg%3E">
+              Lions
+              <span slot="trailing">5-3-0</span>
+            </wact-list-item>
+          </wact-list>
+        </section>
+
+        <section class="panel">
+          <h3>Rank and logo (ranked lists)</h3>
+          <wact-list>
+            <wact-list-item interactive chevron data-name="Steelers">
+              <span slot="leading">1</span>
+              <img slot="leading" alt="" width="24" height="24" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffb612'/%3E%3C/svg%3E">
+              Steelers
+              <span slot="trailing">7-1-0</span>
+            </wact-list-item>
+            <wact-list-item interactive chevron data-name="Lions">
+              <span slot="leading">2</span>
+              <img slot="leading" alt="" width="24" height="24" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%230076b6'/%3E%3C/svg%3E">
+              Lions
+              <span slot="trailing">5-3-0</span>
+            </wact-list-item>
+            <wact-list-item interactive chevron data-name="Packers">
+              <span slot="leading">12</span>
+              <img slot="leading" alt="" width="24" height="24" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23203731'/%3E%3C/svg%3E">
+              Packers
+              <span slot="trailing">4-4-0</span>
+            </wact-list-item>
+          </wact-list>
+        </section>
+
+        <section class="panel">
+          <h3>Supporting line (a link row)</h3>
+          <wact-list>
+            <wact-list-item interactive="link" chevron data-name="Dynasty League">
+              Dynasty League
+              <span slot="supporting">dynasty.json · Local file · Opened today</span>
+            </wact-list-item>
+          </wact-list>
+          <p><code>interactive="link"</code> gives <code>role="link"</code>: Enter only.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Long title truncates</h3>
+          <wact-list class="narrow">
+            <wact-list-item interactive chevron data-name="The Extraordinarily Long Team Name Club">
+              <img slot="leading" alt="" width="24" height="24" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23777777'/%3E%3C/svg%3E">
+              The Extraordinarily Long Team Name Club
+              <span slot="trailing">4-4-0</span>
+            </wact-list-item>
+          </wact-list>
+          <p>This list is held to 320&nbsp;px so the title truncates at any window width. Hover the title for the full name; the record and chevron never move.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Disabled</h3>
+          <wact-list>
+            <wact-list-item interactive chevron disabled data-name="Vikings">
+              Vikings
+              <span slot="trailing">2-6-0</span>
+            </wact-list-item>
+          </wact-list>
+          <p><code>aria-disabled</code>; not focusable; no event.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Muted (eliminated / missed)</h3>
+          <wact-list>
+            <wact-list-item interactive chevron muted data-name="Vikings">
+              Vikings
+              <span slot="trailing">Eliminated</span>
+            </wact-list-item>
+          </wact-list>
+          <p>Lower emphasis; the row still opens.</p>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/src/demo/wact-list-item.ts"></script>
+  </body>
+</html>

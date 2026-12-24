@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-accordion</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        a { color: #7b9ef5; }
+      }
+      .specimen {
+        margin-bottom: 1.5em;
+      }
+      .field {
+        display: flex;
+        justify-content: space-between;
+        padding: 4px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-accordion</h1>
+      <p>
+        Expandable section: a bold header button with the chevron on the right and no container.
+        Attributes: <code>label</code>, <code>open</code>, <code>disabled</code>,
+        <code>heading-level</code> (default 3). Fires <code>accordion-toggle</code> with
+        <code>{ open }</code> when the user toggles it.
+      </p>
+      <p id="toggle-log" role="status">Toggle an accordion to see its event.</p>
+
+      <h2>Closed and open</h2>
+      <div class="specimen">
+        <wact-accordion label="Offense">
+          <div class="field"><span>Passing</span><span>78</span></div>
+          <div class="field"><span>Blocking</span><span>64</span></div>
+        </wact-accordion>
+        <wact-accordion label="Coach" open>
+          <div class="field"><span>Risk Taking</span><span>70</span></div>
+          <div class="field"><span>Run/Pass</span><span>55</span></div>
+          <div class="field"><span>Up Tempo</span><span>40</span></div>
+        </wact-accordion>
+      </div>
+
+      <h2>Disabled</h2>
+      <p>Not focusable and does not toggle; its content stays as it was.</p>
+      <div class="specimen">
+        <wact-accordion label="Coach" disabled></wact-accordion>
+        <wact-accordion label="Defense" open disabled>
+          <div class="field"><span>Run Stopping</span><span>66</span></div>
+        </wact-accordion>
+      </div>
+
+      <h2>Stacked, independent</h2>
+      <p>Opening one does not close the others. Tab moves between headers; Enter or Space toggles.</p>
+      <div class="specimen">
+        <wact-accordion label="Offense" heading-level="3">
+          <div class="field"><span>Passing</span><span>78</span></div>
+        </wact-accordion>
+        <wact-accordion label="Defense" heading-level="3">
+          <div class="field"><span>Pass Defense</span><span>72</span></div>
+        </wact-accordion>
+        <wact-accordion label="Coach" heading-level="3">
+          <div class="field"><span>Risk Taking</span><span>70</span></div>
+        </wact-accordion>
+      </div>
+
+      <h2>Focusable content</h2>
+      <p>While closed, its content is hidden from the tab order and from screen readers.</p>
+      <div class="specimen">
+        <wact-accordion label="Advanced options">
+          <label class="field">Shift <input type="number" value="0" min="0"></label>
+          <label class="field">Seed <input type="number" value="48213"></label>
+          <label class="field"><span>Permute</span> <input type="checkbox"></label>
+        </wact-accordion>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-accordion.ts"></script>
+  </body>
+</html>

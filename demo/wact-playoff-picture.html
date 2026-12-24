@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-playoff-picture</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel.narrow { max-width: 420px; }
+      .panel h2 {
+        margin: 0 0 8px;
+        font-size: 1em;
+      }
+      .panel p {
+        margin: 8px 0 0;
+        font-size: 0.85em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-playoff-picture</h1>
+      <p>
+        The playoff race as a playoff picture. <code>picture</code> is <code>fbsim-core</code>'s
+        <code>PlayoffPicture</code>, <code>playoffs</code> its <code>LeagueSeasonPlayoffs</code> and
+        <code>conferences</code> the season's conference list, all from seasons scheduled and
+        simulated by <code>fbsim-core</code>. <code>columns</code> picks the phase. Open a team to log
+        its event.
+      </p>
+      <p id="event-log" role="status">Open a team to see its event here.</p>
+
+      <div class="stack">
+        <section class="panel">
+          <h2>columns="race": regular season, expanded</h2>
+          <wact-playoff-picture id="race"></wact-playoff-picture>
+          <p>At 720 px and wider the picture adds a Status column that spells out each position.</p>
+        </section>
+
+        <section class="panel narrow">
+          <h2>race, compact</h2>
+          <wact-playoff-picture id="race-compact"></wact-playoff-picture>
+        </section>
+
+        <section class="panel">
+          <h2>race, one conference (conference brackets)</h2>
+          <wact-playoff-picture id="race-conference" conference="East"></wact-playoff-picture>
+          <p>The view picks the conference; there are no tags, and an empty section keeps its heading with a short line.</p>
+        </section>
+
+        <section class="panel">
+          <h2>race, by conference</h2>
+          <wact-playoff-picture id="race-split"></wact-playoff-picture>
+          <p>A picture of a season with conferences is by conference, so each conference gets a block with seeds counted from 1.</p>
+        </section>
+
+        <section class="panel">
+          <h2>columns="seeding" (start playoffs)</h2>
+          <wact-playoff-picture id="seeding" columns="seeding"></wact-playoff-picture>
+        </section>
+
+        <section class="panel">
+          <h2>seeding, split by conference</h2>
+          <wact-playoff-picture id="seeding-split" columns="seeding" split></wact-playoff-picture>
+        </section>
+
+        <section class="panel">
+          <h2>columns="playoffs" (season dashboard)</h2>
+          <wact-playoff-picture id="playoffs" columns="playoffs"></wact-playoff-picture>
+          <p>After the semifinals: the winners play for the championship, and the teams that lost are muted.</p>
+        </section>
+
+        <section class="panel">
+          <h2>playoffs, combined bracket with conferences</h2>
+          <wact-playoff-picture id="playoffs-combined" columns="playoffs"></wact-playoff-picture>
+          <p>One combined bracket: each team is tagged with its conference. Its clinch letters come from the season's picture, which <code>fbsim-core</code> can only build by conference for a season with conferences, so each conference has its own z- (doc/fbsim-core-requests.md, request 8).</p>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-playoff-picture.ts"></script>
+  </body>
+</html>

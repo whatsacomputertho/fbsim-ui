@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-form</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        a { color: #7b9ef5; }
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel h3 {
+        margin: 0 0 16px;
+        font-size: 1em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-form</h1>
+      <p>
+        Wraps the slotted fields and renders Cancel and submit. The buttons are right-aligned at
+        600&nbsp;px and wider and share the width below that; resize the window to see both.
+        Field rules come from the fields; rules across fields go in the form's
+        <code>validator</code>.
+      </p>
+      <p id="event-log" role="status">Submit or cancel a form to see its events.</p>
+
+      <div class="stack">
+        <section class="panel">
+          <h3>Anatomy: fields and the action row</h3>
+          <wact-form id="conference-form" submit-label="Add Conference" cancel-label="Cancel">
+            <wact-form-field name="name" label="Conference Name" placeholder="e.g., East Conference" required></wact-form-field>
+            <wact-form-field name="division1" label="Division 1" placeholder="e.g., North Division"></wact-form-field>
+          </wact-form>
+        </section>
+
+        <section class="panel">
+          <h3>Edit: Save Changes</h3>
+          <wact-form submit-label="Save Changes">
+            <wact-form-field name="name" label="Conference Name" value="East Conference" required></wact-form-field>
+          </wact-form>
+        </section>
+
+        <section class="panel">
+          <h3>Rules 1: constraint attributes on each field</h3>
+          <wact-form submit-label="Save">
+            <wact-form-field name="name" label="Conference Name" placeholder="e.g., East Conference" required maxlength="40"></wact-form-field>
+            <wact-form-field type="number" name="weeks" label="Weeks" min="3" max="9" value="12" required></wact-form-field>
+            <wact-form-field name="logo" label="Logo URL" type="url" placeholder="https://example.com/logo.png"></wact-form-field>
+          </wact-form>
+        </section>
+
+        <section class="panel">
+          <h3>Rules 2: a custom rule on one field (try "East Conference")</h3>
+          <wact-form submit-label="Add Conference">
+            <wact-form-field id="unique-name" name="name" label="Conference Name" value="East Conference" required></wact-form-field>
+          </wact-form>
+        </section>
+
+        <section class="panel">
+          <h3>Rules 3: rules across fields, on the form</h3>
+          <wact-form id="playoff-form" submit-label="Save">
+            <wact-form-field type="number" name="playoffTeams" label="Playoff Teams" hint="per conference" min="1" max="8" value="5"></wact-form-field>
+            <wact-checkbox name="conferenceBrackets" label="Conference brackets" checked></wact-checkbox>
+          </wact-form>
+        </section>
+
+        <section class="panel">
+          <h3>submit-when="valid" (opt-in)</h3>
+          <wact-form submit-label="Add Team" submit-when="valid" submit-hint="Choose a league team to continue">
+            <wact-form-field name="team" label="League Team" placeholder="Type a league team" required></wact-form-field>
+          </wact-form>
+        </section>
+
+        <section class="panel">
+          <h3>Submit failed (host error), then busy: submit 16 weeks, then 9</h3>
+          <wact-form id="schedule-form" submit-label="Generate Schedule">
+            <wact-form-field type="number" name="weeks" label="Weeks" min="1" max="20" value="16"></wact-form-field>
+          </wact-form>
+        </section>
+
+        <section class="panel">
+          <h3>Back only (locked)</h3>
+          <wact-form cancel-label="Back" no-submit>
+            <wact-form-field type="number" name="playoffTeams" label="Playoff Teams" value="2" disabled></wact-form-field>
+          </wact-form>
+        </section>
+
+        <section class="panel">
+          <h3>Multi-step (Back / Next)</h3>
+          <wact-form cancel-label="Back" submit-label="Next: First Round"></wact-form>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/src/demo/wact-form.ts"></script>
+  </body>
+</html>

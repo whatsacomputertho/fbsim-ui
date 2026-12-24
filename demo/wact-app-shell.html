@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-app-shell</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel h2 {
+        margin: 0 0 16px;
+        font-size: 1em;
+      }
+      .panel > p {
+        margin: 12px 0 0;
+        font-size: 0.85em;
+      }
+      /* A shell normally fills the viewport; here each one gets a fixed box. */
+      wact-app-shell {
+        height: 360px;
+        border: 1px solid #bbb;
+      }
+      wact-app-shell.compact {
+        width: 360px;
+        max-width: 100%;
+      }
+      .view {
+        padding: 16px;
+      }
+      .view h3 {
+        margin: 0 0 8px;
+      }
+      .view p {
+        margin: 0 0 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-app-shell</h1>
+      <p>
+        The responsive frame around every page. Narrower than 768 px (the shell's own width, not
+        the window's) the navigation is a drawer behind the menu button; from 768 px the same
+        navigation is a sidebar. Nav items are ordinary links in the <code>nav</code> slot, and
+        <code>active</code> marks the current one. A real page has one shell; this page has
+        three, each named by <code>nav-label</code>.
+      </p>
+      <p id="event-log" role="status">Choose a nav item to see its event here.</p>
+
+      <div class="stack">
+        <section class="panel">
+          <h2>Compact: drawer</h2>
+          <wact-app-shell class="compact" brand="FootballSim" active="league" nav-label="Compact demo">
+            <a slot="nav" href="#/game" data-value="game">Game</a>
+            <a slot="nav" href="#/league" data-value="league">League</a>
+            <div class="view" data-view="game" hidden>
+              <h3>Game</h3>
+              <p>The game sim would be here.</p>
+            </div>
+            <div class="view" data-view="league">
+              <h3>League</h3>
+              <p>The active view fills the default slot and scrolls inside the shell.</p>
+            </div>
+          </wact-app-shell>
+          <p>
+            Open the menu: focus moves to the first item and stays in the drawer. Escape, the
+            close button or the scrim close it and return focus to the menu button. Choosing an
+            item closes it and focuses the content. Tab from the top of the shell to find the
+            "Skip to content" link.
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>Expanded: sidebar</h2>
+          <wact-app-shell brand="FootballSim" active="league" nav-label="Expanded demo">
+            <a slot="nav" href="#/game" data-value="game">Game</a>
+            <a slot="nav" href="#/league" data-value="league">League</a>
+            <div class="view" data-view="game" hidden>
+              <h3>Game</h3>
+              <p>The game sim would be here.</p>
+            </div>
+            <div class="view" data-view="league">
+              <h3>League</h3>
+              <p>From 768 px the navigation is a persistent 160 px sidebar and the bar is hidden.</p>
+              <p>Narrow the window to see this shell switch to the drawer.</p>
+            </div>
+          </wact-app-shell>
+          <p>The sidebar is the same <code>nav</code> element as the drawer, restyled and never moved.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Views keep their state</h2>
+          <wact-app-shell class="compact" brand="FootballSim" active="game" nav-label="State demo">
+            <a slot="nav" href="#/game" data-value="game">Game</a>
+            <a slot="nav" href="#/league" data-value="league">League</a>
+            <div class="view" data-view="game">
+              <h3>Game</h3>
+              <p><label>Notes <input type="text" value="Type here, then switch views"></label></p>
+            </div>
+            <div class="view" data-view="league" hidden>
+              <h3>League</h3>
+              <p>Switch back to Game: its notes are still there.</p>
+            </div>
+          </wact-app-shell>
+          <p>
+            The page cancels <code>nav-select</code>, sets <code>active</code> and hides the other
+            view instead of removing it.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/src/demo/wact-app-shell.ts"></script>
+  </body>
+</html>

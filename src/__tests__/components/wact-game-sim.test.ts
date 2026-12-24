@@ -158,11 +158,28 @@ describe('WACTGameSim', () => {
     expect(el.root.mode).toBe('open');
   });
 
-  it('should show select view by default with config view hidden', () => {
-    const selectView = el.root.getElementById('game-sim__select-view') as HTMLDivElement;
-    const configView = el.root.getElementById('game-sim__config-view') as HTMLDivElement;
-    expect(selectView.style.display).not.toBe('none');
-    expect(configView.style.display).toBe('none');
+  it('should start on the select view (the view shown follows data-state)', () => {
+    expect(el.dataset.state).toBe('select');
+    expect(el.hasAttribute('data-stats')).toBe(false);
+  });
+
+  it('sets the state on the host and the controls on each move', () => {
+    const sim = el as unknown as { transitionTo(state: string): void };
+    const controls = el.root.getElementById('game-sim__controls') as unknown as {
+      disabled: boolean;
+      playing: boolean;
+    };
+    sim.transitionTo('playing');
+    expect(el.dataset.state).toBe('playing');
+    expect(controls.playing).toBe(true);
+    expect(controls.disabled).toBe(false);
+    sim.transitionTo('postgame');
+    expect(el.dataset.state).toBe('postgame');
+    expect(controls.playing).toBe(false);
+    expect(controls.disabled).toBe(true);
+    el.toggleAttribute('data-stats', true);
+    sim.transitionTo('select');
+    expect(el.hasAttribute('data-stats')).toBe(false);
   });
 
   it('should have select view mode cards', () => {
@@ -200,6 +217,34 @@ describe('WACTGameSim', () => {
     expect(summaryBtn).not.toBeNull();
     expect(newGameBtn).not.toBeNull();
     expect(exportBtn).not.toBeNull();
+  });
+
+  it('keeps the current game when a game file is invalid', async () => {
+    const service = createMockService();
+    el.setSimService(service);
+    await expect(el.loadGameFile({ version: 1 } as never)).rejects.toThrow(
+      'Invalid game file: missing the teams.',
+    );
+    expect(service.destroyGame).not.toHaveBeenCalled();
+  });
+
+  it('keeps the current game when a file is not JSON', async () => {
+    const service = createMockService();
+    el.setSimService(service);
+    const file = new File(['{ not json'], 'game.json', { type: 'application/json' });
+    await expect(el.loadGameFile(file)).rejects.toThrow('Invalid game file: not valid JSON.');
+    expect(service.destroyGame).not.toHaveBeenCalled();
+  });
+
+  it('pauses a playing game when removed from the page', () => {
+    const sim = el as unknown as { state: string; transitionTo(state: string): void };
+    sim.transitionTo('playing');
+    el.remove();
+    expect(sim.state).toBe('paused');
+    const controls = el.root.getElementById('game-sim__controls') as unknown as {
+      playing: boolean;
+    };
+    expect(controls.playing).toBe(false);
   });
 
   it('should accept a PlayByPlaySimService', () => {

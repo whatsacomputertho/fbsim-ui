@@ -8,6 +8,11 @@ import {
   SPACING_CSS,
   TYPEFACE_CSS,
 } from '../styles/index.js';
+import { safeImageUrl } from '../safe-url.js';
+import { WACTElement } from './wact-element.js';
+import type { TeamSkills, WACTTeamSkills } from './wact-team-skills.js';
+import { plainCopy, bool, reflect } from './shared.js';
+import { initFbsimCore } from '../services/fbsim-core.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -28,8 +33,6 @@ template.innerHTML = `
       --wact-comp-team-config-label-color:                var(--wact-sys-color-on-surface-muted);
       --wact-comp-team-config-input-outline-color:        var(--wact-sys-color-outline);
       --wact-comp-team-config-input-focus-color:          var(--wact-sys-color-primary);
-      --wact-comp-team-config-section-header-color:       var(--wact-sys-color-on-surface);
-      --wact-comp-team-config-section-hover-color:        var(--wact-sys-color-primary);
       --wact-comp-team-config-error-label-color:          var(--wact-sys-color-error);
       --wact-comp-team-config-error-container-color:      var(--wact-sys-color-error-container);
       --wact-comp-team-config-image-shape:                var(--wact-sys-shape-corner-extra-small);
@@ -95,8 +98,7 @@ template.innerHTML = `
       margin-bottom: var(--wact-comp-team-config-row-gap);
     }
 
-    .team-config__input-group input[type="text"],
-    .team-config__input-group input[type="number"] {
+    .team-config__input-group input[type="text"] {
       background-color: rgba(0, 0, 0, 0);
       border: none;
       border-bottom: 2px solid var(--wact-comp-team-config-input-outline-color);
@@ -107,17 +109,9 @@ template.innerHTML = `
     }
 
     .team-config__input-group input[type="text"]:focus,
-    .team-config__input-group input[type="text"]:hover,
-    .team-config__input-group input[type="number"]:focus,
-    .team-config__input-group input[type="number"]:hover {
+    .team-config__input-group input[type="text"]:hover {
       border-color: var(--wact-comp-team-config-input-focus-color);
       outline: none;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .team-config__input-group input[type="number"] {
-        color-scheme: dark;
-      }
     }
 
     .team-config__input-group input[type="color"] {
@@ -200,44 +194,9 @@ template.innerHTML = `
       outline: none;
     }
 
-    .team-config__section-header {
-      font-weight: var(--wact-sys-typescale-weight-bold);
-      font-size: var(--wact-sys-typescale-body-default-size);
+    #team-config__skills {
+      display: block;
       margin-top: var(--wact-sys-spacing-md);
-      margin-bottom: var(--wact-sys-spacing-xs);
-      color: var(--wact-comp-team-config-section-header-color);
-      cursor: pointer;
-      user-select: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: color var(--wact-sys-motion-duration-short2) var(--wact-sys-motion-easing-standard);
-    }
-
-    .team-config__section-header:hover {
-      color: var(--wact-comp-team-config-section-hover-color);
-    }
-
-    .team-config__section-chevron {
-      font-size: var(--wact-sys-typescale-label-small-size);
-      transition: transform var(--wact-sys-motion-duration-short2) var(--wact-sys-motion-easing-standard);
-    }
-
-    .team-config__section-chevron--collapsed {
-      transform: rotate(-90deg);
-    }
-
-    .team-config__section-content {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--wact-sys-spacing-xs) var(--wact-sys-spacing-md);
-      max-height: var(--wact-ref-layout-px-512);
-      overflow: hidden;
-      transition: max-height var(--wact-sys-motion-duration-short2) var(--wact-sys-motion-easing-standard);
-    }
-
-    .team-config__section-content--collapsed {
-      max-height: 0;
     }
 
     #team-config__load-btn {
@@ -254,8 +213,11 @@ template.innerHTML = `
       display: none;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     #team-config__error {
-      display: none;
       color: var(--wact-comp-team-config-error-label-color);
       font-size: var(--wact-sys-typescale-body-small-size);
       margin-top: var(--wact-sys-spacing-xs);
@@ -265,9 +227,6 @@ template.innerHTML = `
     }
 
     @media only screen and (max-width: 600px) {
-      .team-config__section-content {
-        grid-template-columns: 1fr;
-      }
 
       #team-config__image-wrapper {
         height: var(--wact-comp-team-config-banner-height-mobile);
@@ -302,302 +261,166 @@ template.innerHTML = `
     </div>
     <wact-button id="team-config__load-btn" tooltip="Load from file"><wact-icon icon="upload"></wact-icon></wact-button>
     <input id="team-config__file-input" type="file" accept=".json">
-    <div id="team-config__error"></div>
+    <div id="team-config__error" role="alert" hidden></div>
 
-    <div class="team-config__section-header" data-section="offense">
-      <span>Offense</span>
-      <span class="team-config__section-chevron">&#9660;</span>
-    </div>
-    <div id="team-config__offense" class="team-config__section-content">
-      <div class="team-config__input-group"><label>Passing</label><input data-field="offense.passing" type="number" value="50" min="0" max="100"></div>
-      <div class="team-config__input-group"><label>Blocking</label><input data-field="offense.blocking" type="number" value="50" min="0" max="100"></div>
-      <div class="team-config__input-group"><label>Rushing</label><input data-field="offense.rushing" type="number" value="50" min="0" max="100"></div>
-      <div class="team-config__input-group"><label>Receiving</label><input data-field="offense.receiving" type="number" value="50" min="0" max="100"></div>
-      <div class="team-config__input-group"><label>Scrambling</label><input data-field="offense.scrambling" type="number" value="50" min="0" max="100"></div>
-      <div class="team-config__input-group"><label>Turnovers</label><input data-field="offense.turnovers" type="number" value="50" min="0" max="100"></div>
-      <div class="team-config__input-group"><label>Field Goals</label><input data-field="offense.field_goals" type="number" value="50" min="0" max="100"></div>
-      <div class="team-config__input-group"><label>Punting</label><input data-field="offense.punting" type="number" value="50" min="0" max="100"></div>
-      <div class="team-config__input-group"><label>Kickoffs</label><input data-field="offense.kickoffs" type="number" value="50" min="0" max="100"></div>
-      <div class="team-config__input-group"><label>Kick Return Def</label><input data-field="offense.kick_return_defense" type="number" value="50" min="0" max="100"></div>
-    </div>
-
-    <div class="team-config__section-header" data-section="defense">
-      <span>Defense</span>
-      <span class="team-config__section-chevron">&#9660;</span>
-    </div>
-    <div id="team-config__defense" class="team-config__section-content">
-      <div class="team-config__input-group"><label>Blitzing</label><input data-field="defense.blitzing" type="number" value="50" min="0" max="100"></div>
-      <div class="team-config__input-group"><label>Rush Defense</label><input data-field="defense.rush_defense" type="number" value="50" min="0" max="100"></div>
-      <div class="team-config__input-group"><label>Pass Defense</label><input data-field="defense.pass_defense" type="number" value="50" min="0" max="100"></div>
-      <div class="team-config__input-group"><label>Coverage</label><input data-field="defense.coverage" type="number" value="50" min="0" max="100"></div>
-      <div class="team-config__input-group"><label>Turnovers</label><input data-field="defense.turnovers" type="number" value="50" min="0" max="100"></div>
-      <div class="team-config__input-group"><label>Kick Returning</label><input data-field="defense.kick_returning" type="number" value="50" min="0" max="100"></div>
-    </div>
-
-    <div class="team-config__section-header" data-section="coach">
-      <span>Coach</span>
-      <span class="team-config__section-chevron">&#9660;</span>
-    </div>
-    <div id="team-config__coach" class="team-config__section-content">
-      <div class="team-config__input-group"><label>Risk Taking</label><input data-field="coach.risk_taking" type="number" value="50" min="0" max="100"></div>
-      <div class="team-config__input-group"><label>Run/Pass</label><input data-field="coach.run_pass" type="number" value="50" min="0" max="100"></div>
-      <div class="team-config__input-group"><label>Up Tempo</label><input data-field="coach.up_tempo" type="number" value="50" min="0" max="100"></div>
-    </div>
+    <wact-team-skills id="team-config__skills" open="offense defense coach" indicator="both"></wact-team-skills>
   </div>
 `;
 
-export class WACTTeamConfig extends HTMLElement {
+/**
+ * One side of a matchup: the team's name, abbreviation, color and logo, and its skills in a
+ * `wact-team-skills` (Offense, Defense and Coach). The skills start as fbsim-core's default
+ * team; "Load from file" reads a team JSON file, which fbsim-core checks
+ * (`FootballTeam.fromJSON`) before anything is changed; the file's `logo` and `color`, which
+ * the core does not keep, are taken as well.
+ *
+ * Attribute `away`: the away side (its header, default name and color).
+ * Properties: `teamConfig` (the team as the game services take it), `logo`.
+ * `whenReady()` resolves once the default skills are in.
+ */
+export class WACTTeamConfig extends WACTElement {
   static readonly tagName = 'wact-team-config' as const;
+  static readonly observedAttributes = ['away'] as const;
 
-  readonly root: ShadowRoot;
   private imageUrlTimeout: ReturnType<typeof setTimeout> | null = null;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
+  /** The skills last set, for `teamConfig` before the skills field is defined. */
+  private _skills: TeamSkills | null = null;
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
-  static get observedAttributes(): string[] {
-    return ['away'];
-  }
+  declare away: boolean;
 
-  get away(): boolean {
-    return this.hasAttribute('away');
-  }
-
-  set away(value: boolean) {
-    if (value) {
-      this.setAttribute('away', '');
-    } else {
-      this.removeAttribute('away');
-    }
+  static {
+    reflect(this, {
+      away: bool('away'),
+    });
   }
 
   get logo(): string {
-    return (
-      (this.root.getElementById('team-config__logo') as HTMLImageElement).getAttribute('src') ?? ''
-    );
+    return this.el<HTMLImageElement>('team-config__logo').getAttribute('src') ?? '';
   }
 
   get teamConfig(): TeamConfig {
-    const name = (this.root.getElementById('team-config__name') as HTMLInputElement).value;
-    const shortName = (this.root.getElementById('team-config__short-name') as HTMLInputElement)
-      .value;
-    const logo =
-      (this.root.getElementById('team-config__logo') as HTMLImageElement).getAttribute('src') ?? '';
-    const color = (this.root.getElementById('team-config__color') as HTMLInputElement).value;
-
-    const getField = (field: string): number => {
-      const input = this.root.querySelector(`[data-field="${field}"]`) as HTMLInputElement;
-      return parseInt(input.value) || 50;
-    };
-
+    const skills = this.skillsField.value ?? this._skills;
     return {
-      name,
-      short_name: shortName,
-      logo,
-      color,
-      offense: {
-        passing: getField('offense.passing'),
-        blocking: getField('offense.blocking'),
-        rushing: getField('offense.rushing'),
-        receiving: getField('offense.receiving'),
-        scrambling: getField('offense.scrambling'),
-        turnovers: getField('offense.turnovers'),
-        field_goals: getField('offense.field_goals'),
-        punting: getField('offense.punting'),
-        kickoffs: getField('offense.kickoffs'),
-        kick_return_defense: getField('offense.kick_return_defense'),
-      },
-      defense: {
-        blitzing: getField('defense.blitzing'),
-        rush_defense: getField('defense.rush_defense'),
-        pass_defense: getField('defense.pass_defense'),
-        coverage: getField('defense.coverage'),
-        turnovers: getField('defense.turnovers'),
-        kick_returning: getField('defense.kick_returning'),
-      },
-      coach: {
-        risk_taking: getField('coach.risk_taking'),
-        run_pass: getField('coach.run_pass'),
-        up_tempo: getField('coach.up_tempo'),
-      },
+      name: this.el<HTMLInputElement>('team-config__name').value,
+      short_name: this.el<HTMLInputElement>('team-config__short-name').value,
+      logo: this.logo,
+      color: this.el<HTMLInputElement>('team-config__color').value,
+      ...(plainCopy(skills) as unknown as Pick<TeamConfig, 'offense' | 'defense' | 'coach'>),
     };
+  }
+
+  private get skillsField(): WACTTeamSkills {
+    return this.el<WACTTeamSkills>('team-config__skills');
+  }
+
+  private setSkills(skills: TeamSkills): void {
+    this._skills = plainCopy(skills);
+    this.skillsField.value = this._skills;
   }
 
   private toggleAway(): void {
     const homeAwayText = this.away ? 'Away' : 'Home';
-    const header = this.root.getElementById('team-config__header-label') as HTMLSpanElement;
-    header.textContent = homeAwayText;
-    const nameInput = this.root.getElementById('team-config__name') as HTMLInputElement;
-    nameInput.value = `${homeAwayText} Team`;
-    const shortInput = this.root.getElementById('team-config__short-name') as HTMLInputElement;
-    shortInput.value = homeAwayText.substring(0, 4).toUpperCase();
-    const colorInput = this.root.getElementById('team-config__color') as HTMLInputElement;
-    colorInput.value = this.away ? '#922b21' : '#1a5276';
+    this.el('team-config__header-label').textContent = homeAwayText;
+    this.el<HTMLInputElement>('team-config__name').value = `${homeAwayText} Team`;
+    this.el<HTMLInputElement>('team-config__short-name').value = homeAwayText
+      .substring(0, 4)
+      .toUpperCase();
+    this.el<HTMLInputElement>('team-config__color').value = this.away ? '#922b21' : '#1a5276';
   }
 
   private refreshImageUrl(): void {
-    if (this.imageUrlTimeout) {
-      clearTimeout(this.imageUrlTimeout);
-    }
+    if (this.imageUrlTimeout) clearTimeout(this.imageUrlTimeout);
     this.imageUrlTimeout = setTimeout(() => {
-      const imageDisplay = this.root.getElementById('team-config__logo') as HTMLImageElement;
-      const imageInput = this.root.getElementById(
-        'team-config__logo-url-input',
-      ) as HTMLInputElement;
-      imageDisplay.setAttribute('src', imageInput.value);
+      const imageInput = this.el<HTMLInputElement>('team-config__logo-url-input');
+      this.setLogo(imageInput.value);
     }, 500);
   }
 
+  private setLogo(url: string): void {
+    this.el('team-config__logo').setAttribute('src', safeImageUrl(url));
+  }
+
   private setErrorMessage(message: string): void {
-    const errorEl = this.root.getElementById('team-config__error') as HTMLDivElement;
-    if (message) {
-      errorEl.textContent = message;
-      errorEl.style.display = 'block';
-    } else {
-      errorEl.textContent = '';
-      errorEl.style.display = 'none';
+    const errorEl = this.el('team-config__error');
+    errorEl.textContent = message;
+    errorEl.hidden = !message;
+  }
+
+  /**
+   * Takes a team file's contents, once fbsim-core has accepted them: the names and skills from
+   * the core's team, the logo and color (which the core does not keep) from the file.
+   */
+  private async loadTeam(data: unknown): Promise<void> {
+    const core = await initFbsimCore();
+    const team = core.FootballTeam.fromJSON(data);
+    try {
+      this.el<HTMLInputElement>('team-config__name').value = team.name;
+      this.el<HTMLInputElement>('team-config__short-name').value = team.shortName;
+      this.setSkills(team);
+    } finally {
+      team.free();
+    }
+    const { logo, color } = data as { logo?: unknown; color?: unknown };
+    if (typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color)) {
+      this.el<HTMLInputElement>('team-config__color').value = color;
+    }
+    if (typeof logo === 'string' && logo) {
+      if (this.imageUrlTimeout) clearTimeout(this.imageUrlTimeout);
+      this.imageUrlTimeout = null;
+      this.el<HTMLInputElement>('team-config__logo-url-input').value = logo;
+      this.setLogo(logo);
     }
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  private populateFromJSON(data: any): void {
-    if (data.name) {
-      (this.root.getElementById('team-config__name') as HTMLInputElement).value = data.name;
-    }
-    if (data.short_name) {
-      (this.root.getElementById('team-config__short-name') as HTMLInputElement).value =
-        data.short_name;
-    }
-
-    if (data.color) {
-      (this.root.getElementById('team-config__color') as HTMLInputElement).value = data.color;
-    }
-
-    if (data.logo) {
-      if (this.imageUrlTimeout) {
-        clearTimeout(this.imageUrlTimeout);
-        this.imageUrlTimeout = null;
-      }
-      const imageInput = this.root.getElementById(
-        'team-config__logo-url-input',
-      ) as HTMLInputElement;
-      imageInput.value = data.logo;
-      const imageDisplay = this.root.getElementById('team-config__logo') as HTMLImageElement;
-      imageDisplay.setAttribute('src', data.logo);
-    }
-
-    const sections = ['offense', 'defense', 'coach'] as const;
-    for (const section of sections) {
-      if (data[section]) {
-        for (const [key, value] of Object.entries(data[section])) {
-          const input = this.root.querySelector(
-            `[data-field="${section}.${key}"]`,
-          ) as HTMLInputElement | null;
-          if (input && typeof value === 'number') {
-            input.value = String(value);
-          }
-        }
-      }
-    }
-  }
-
-  private handleFileLoad(): void {
-    const fileInput = this.root.getElementById('team-config__file-input') as HTMLInputElement;
-    fileInput.click();
-  }
-
-  private handleFileChange(event: Event): void {
-    const input = event.target as HTMLInputElement;
+  private async handleFileChange(input: HTMLInputElement): Promise<void> {
     const file = input.files?.[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = (e): void => {
-      try {
-        const data = JSON.parse(e.target?.result as string);
-
-        if (!data.offense && !data.defense && !data.coach) {
-          const msg = `Invalid team config in "${file.name}": missing offense, defense, or coach sections.`;
-          console.error(msg);
-          this.setErrorMessage(msg);
-          return;
-        }
-
-        this.populateFromJSON(data);
-        this.setErrorMessage('');
-      } catch (err) {
-        const msg = `Failed to load "${file.name}": invalid JSON format.`;
-        console.error(msg, err);
-        this.setErrorMessage(msg);
-      }
-    };
-    reader.readAsText(file);
     input.value = '';
-  }
-
-  private setupSectionToggles(): void {
-    const headers = this.root.querySelectorAll(
-      '.team-config__section-header',
-    ) as NodeListOf<HTMLDivElement>;
-    for (const header of headers) {
-      header.addEventListener('click', () => {
-        const sectionName = header.dataset.section;
-        if (!sectionName) return;
-        const content = this.root.getElementById(`team-config__${sectionName}`) as HTMLDivElement;
-        const chevron = header.querySelector('.team-config__section-chevron') as HTMLSpanElement;
-        content.classList.toggle('team-config__section-content--collapsed');
-        chevron.classList.toggle('team-config__section-chevron--collapsed');
-      });
+    if (!file) return;
+    try {
+      await this.loadTeam(JSON.parse(await file.text()));
+      this.setErrorMessage('');
+    } catch (err) {
+      const reason = err instanceof SyntaxError ? 'invalid JSON format' : String(err);
+      this.setErrorMessage(`Failed to load "${file.name}": ${reason}.`);
     }
   }
 
-  attributeChangedCallback(
-    attribute: string,
-    _previousValue: string | null,
-    _newValue: string | null,
-  ): void {
-    if (attribute.toLowerCase() !== 'away') return;
-    if (!this.isConnected) return;
-    if (typeof this.toggleAway !== 'function') return;
-    this.toggleAway();
+  attributeChangedCallback(): void {
+    // Only `away` is observed; before the first connection the defaults are set then.
+    if (this._initialized) this.toggleAway();
   }
 
   connectedCallback(): void {
-    if (this._initialized || !this.root) return;
+    if (this._initialized) return;
     this._initialized = true;
 
-    const imageUrlInput = this.root.getElementById(
-      'team-config__logo-url-input',
-    ) as HTMLInputElement;
-    imageUrlInput.addEventListener('input', this.refreshImageUrl.bind(this));
-    imageUrlInput.addEventListener('change', this.refreshImageUrl.bind(this));
+    const imageUrlInput = this.el<HTMLInputElement>('team-config__logo-url-input');
+    imageUrlInput.addEventListener('input', () => this.refreshImageUrl());
+    imageUrlInput.addEventListener('change', () => this.refreshImageUrl());
 
-    const loadBtn = this.root.getElementById('team-config__load-btn') as HTMLElement;
-    loadBtn.addEventListener('click', () => this.handleFileLoad());
+    const fileInput = this.el<HTMLInputElement>('team-config__file-input');
+    this.el('team-config__load-btn').addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => void this.handleFileChange(fileInput));
 
-    const fileInput = this.root.getElementById('team-config__file-input') as HTMLInputElement;
-    fileInput.addEventListener('change', (e) => this.handleFileChange(e));
-
-    this.setupSectionToggles();
+    if (this.away) this.toggleAway();
     this.refreshImageUrl();
 
-    this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    // The default skills are fbsim-core's default team's.
+    void initFbsimCore()
+      .then((core) => {
+        if (this._skills) return;
+        const team = new core.FootballTeam();
+        try {
+          this.setSkills(team);
+        } finally {
+          team.free();
+        }
+      })
+      .catch((err: unknown) => this.setErrorMessage(`Could not load the default skills: ${err}`))
+      .finally(() => this.resolveReady());
   }
 }

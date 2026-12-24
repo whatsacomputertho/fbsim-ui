@@ -82,7 +82,7 @@
         <mxCell id="c23" parent="c1" style="text;fontSize=16;fontColor=#999999;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="›" vertex="1">
           <mxGeometry height="64" width="18" x="352" y="136" as="geometry" />
         </mxCell>
-        <mxCell id="c73" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-matchup-list label=&quot;Week 8 — In Progress&quot; meta=&quot;1 of&#xa;2 final&quot; action-label=&quot;View week →&quot; .matchups=${games}&gt;" vertex="1">
+        <mxCell id="c73" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-matchup-list label=&quot;Week 8 — In Progress&quot; meta=&quot;1 of&#xa;2 final&quot; action-label=&quot;View week →&quot;&gt;&#xa;&lt;wact-matchup-card&gt;… &lt;/wact-matchup-list&gt;" vertex="1">
           <mxGeometry height="38" width="360" x="16" y="216" as="geometry" />
         </mxCell>
         <mxCell id="c74" parent="c1" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="A wact-section around a stack of cards; the list is role=&quot;list&quot;&#xa;so the count is announced." vertex="1">
@@ -247,7 +247,7 @@
         <mxCell id="c72" parent="c69" style="text;fontSize=11;fontColor=#999999;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="No games this week" vertex="1">
           <mxGeometry height="40" width="360" x="16" y="64" as="geometry" />
         </mxCell>
-        <mxCell id="c79" parent="c69" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value=".matchups=${[]}" vertex="1">
+        <mxCell id="c79" parent="c69" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-matchup-list label=&quot;Week 9&quot; empty-message=&quot;No games this week&quot;&gt;" vertex="1">
           <mxGeometry height="25" width="360" x="16" y="120" as="geometry" />
         </mxCell>
       </root>

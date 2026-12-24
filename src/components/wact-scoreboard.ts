@@ -1,4 +1,9 @@
 import { COLOR_CSS, LAYOUT_CSS, MOTION_CSS, SHAPE_CSS, SPACING_CSS } from '../styles/index.js';
+import { safeImageUrl } from '../safe-url.js';
+import type { GameContext } from '@whatsacomputertho/fbsim-core/web';
+import { WACTElement } from './wact-element.js';
+import { downText, periodText, quarterClock } from './game-clock.js';
+import { nullableText, reflect } from './shared.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -146,6 +151,9 @@ template.innerHTML = `
         flex-wrap: wrap;
       }
     }
+    .scoreboard__context-item[hidden] {
+      display: none;
+    }
   </style>
   <div id="scoreboard__wrapper">
     <div id="scoreboard__teams">
@@ -171,190 +179,102 @@ template.innerHTML = `
   </div>
 `;
 
-export class WACTScoreboard extends HTMLElement {
+/**
+ * The live score bar above the field: each team's logo, short name and score, then the period,
+ * clock, ball position, down and distance, and a status line ("Pregame", "Final").
+ *
+ * Attributes: `home-team`, `away-team` (short names), `home-logo`, `away-logo`, `status`.
+ * Property: `context`, the fbsim-core `GameContext` of the moment shown. The scores, period,
+ * clock, down and distance, ball position, possession and direction all come from it, so the
+ * scoreboard follows a game by being given each new context. A score that changes flashes.
+ */
+export class WACTScoreboard extends WACTElement {
   static readonly tagName = 'wact-scoreboard' as const;
+  static readonly observedAttributes = [
+    'home-team',
+    'home-logo',
+    'away-team',
+    'away-logo',
+    'status',
+  ] as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
+  private _context: GameContext | null = null;
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
-  static get observedAttributes(): string[] {
-    return [
-      'home-team',
-      'home-logo',
-      'home-score',
-      'away-team',
-      'away-logo',
-      'away-score',
-      'home-possession',
-      'home-positive-direction',
-      'quarter',
-      'clock',
-      'yard-line',
-      'down',
-      'distance',
-      'status',
-    ];
+  declare homeTeam: string | null;
+  declare homeLogo: string | null;
+  declare awayTeam: string | null;
+  declare awayLogo: string | null;
+
+  static {
+    reflect(this, {
+      homeTeam: nullableText('home-team'),
+      homeLogo: nullableText('home-logo'),
+      awayTeam: nullableText('away-team'),
+      awayLogo: nullableText('away-logo'),
+    });
   }
 
-  get homeTeam(): string | null {
-    return this.getAttribute('home-team');
+  /** The game state shown, as fbsim-core gives it; `null` shows 0–0 and no game details. */
+  get context(): GameContext | null {
+    return this._context;
   }
 
-  set homeTeam(value: string) {
-    this.setAttribute('home-team', value);
+  set context(value: GameContext | null) {
+    const previous = this._context;
+    this._context = value ? { ...value } : null;
+    this.renderScores(previous);
+    this.renderContextBar();
   }
 
-  get homeLogo(): string | null {
-    return this.getAttribute('home-logo');
+  private renderScores(previous: GameContext | null): void {
+    const context = this._context;
+    this.setScore('home', context?.home_score ?? 0, previous?.home_score);
+    this.setScore('away', context?.away_score ?? 0, previous?.away_score);
+    const homeHasBall = context?.home_possession === true;
+    const awayHasBall = context !== null && !context.home_possession;
+    this.el('scoreboard__home').classList.toggle('scoreboard__team--possession', homeHasBall);
+    this.el('scoreboard__away').classList.toggle('scoreboard__team--possession', awayHasBall);
   }
 
-  set homeLogo(value: string) {
-    this.setAttribute('home-logo', value);
+  private setScore(side: 'home' | 'away', score: number, previous: number | undefined): void {
+    const scoreEl = this.el(`scoreboard__${side}-score`);
+    scoreEl.textContent = String(score);
+    if (previous !== undefined && previous !== score) this.flashScore(scoreEl);
   }
 
-  get homeScore(): string | null {
-    return this.getAttribute('home-score');
+  private renderContextBar(): void {
+    const context = this._context;
+    this.el('scoreboard__quarter').textContent = context ? periodText(context.quarter) : '';
+    this.el('scoreboard__clock').textContent = context ? quarterClock(context) : '';
+    // Down and distance (and so the ball's spot) only mean something during a down.
+    const inDown = context !== null && context.down > 0;
+    const yardLine = this.el('scoreboard__yard-line');
+    const downDistance = this.el('scoreboard__down-distance');
+    yardLine.hidden = !inDown;
+    downDistance.hidden = !inDown;
+    yardLine.textContent = inDown ? this.ballOn(context) : '';
+    downDistance.textContent = inDown ? `${downText(context.down)} & ${context.distance}` : '';
   }
 
-  set homeScore(value: string) {
-    this.setAttribute('home-score', value);
+  /** "Ball on CHI 35": the side of the field the ball is on, named by whose end zone it is. */
+  private ballOn(context: GameContext): string {
+    const yardLine = context.yard_line;
+    if (yardLine === 50) return 'Ball on 50';
+    // Yard 0 is the end zone of the team that attacks toward yard 100.
+    const homeTeam = this.homeTeam ?? 'HOME';
+    const awayTeam = this.awayTeam ?? 'AWAY';
+    const nearZeroTeam = context.home_positive_direction ? homeTeam : awayTeam;
+    const nearHundredTeam = context.home_positive_direction ? awayTeam : homeTeam;
+    return yardLine < 50
+      ? `Ball on ${nearZeroTeam} ${yardLine}`
+      : `Ball on ${nearHundredTeam} ${100 - yardLine}`;
   }
 
-  get awayTeam(): string | null {
-    return this.getAttribute('away-team');
-  }
-
-  set awayTeam(value: string) {
-    this.setAttribute('away-team', value);
-  }
-
-  get awayLogo(): string | null {
-    return this.getAttribute('away-logo');
-  }
-
-  set awayLogo(value: string) {
-    this.setAttribute('away-logo', value);
-  }
-
-  get awayScore(): string | null {
-    return this.getAttribute('away-score');
-  }
-
-  set awayScore(value: string) {
-    this.setAttribute('away-score', value);
-  }
-
-  private formatClock(quarter: number, halfSeconds: number): string {
-    let clockTotal: number;
-    if (halfSeconds < 900 || (halfSeconds == 900 && quarter % 2 == 0 && quarter <= 4)) {
-      clockTotal = halfSeconds;
-    } else {
-      clockTotal = halfSeconds - 900;
-    }
-    const minutes = Math.floor(clockTotal / 60);
-    const seconds = clockTotal % 60;
-    return `${minutes}:${String(seconds).padStart(2, '0')}`;
-  }
-
-  private formatQuarter(q: number): string {
-    if (q < 5) {
-      return `${q}Q`;
-    } else {
-      return `OT${q - 4}`;
-    }
-  }
-
-  private formatDown(down: number): string {
-    let downPrefix: string;
-    switch (down) {
-      case 1:
-        downPrefix = 'st';
-        break;
-      case 2:
-        downPrefix = 'nd';
-        break;
-      case 3:
-        downPrefix = 'rd';
-        break;
-      default:
-        downPrefix = 'th';
-        break;
-    }
-    return `${down}${downPrefix}`;
-  }
-
-  private formatYardLine(yardLine: number): string {
-    const homeTeam = this.getAttribute('home-team') ?? 'HOME';
-    const awayTeam = this.getAttribute('away-team') ?? 'AWAY';
-    const homePositiveDirection = this.hasAttribute('home-positive-direction');
-
-    if (yardLine === 50) {
-      return 'Ball on 50';
-    }
-
-    if (yardLine < 50) {
-      // Ball is on the home-endzone side (yard_line 0 = home endzone)
-      const displayYard = yardLine;
-      const sideName = homePositiveDirection ? homeTeam : awayTeam;
-      return `Ball on ${sideName} ${displayYard}`;
-    }
-
-    // yardLine > 50: ball is on the away-endzone side
-    const displayYard = 100 - yardLine;
-    const sideName = homePositiveDirection ? awayTeam : homeTeam;
-    return `Ball on ${sideName} ${displayYard}`;
-  }
-
-  private updatePossession(): void {
-    const homePoss = this.hasAttribute('home-possession');
-    const homeEl = this.root.getElementById('scoreboard__home') as HTMLDivElement;
-    const awayEl = this.root.getElementById('scoreboard__away') as HTMLDivElement;
-    homeEl.classList.toggle('scoreboard__team--possession', homePoss);
-    awayEl.classList.toggle('scoreboard__team--possession', !homePoss);
-  }
-
-  private updateContextBar(): void {
-    const quarter = this.getAttribute('quarter');
-    const clock = this.getAttribute('clock');
-    const yardLine = this.getAttribute('yard-line');
-    const down = this.getAttribute('down');
-    const distance = this.getAttribute('distance');
-    const status = this.getAttribute('status');
-
-    const quarterEl = this.root.getElementById('scoreboard__quarter') as HTMLSpanElement;
-    const clockEl = this.root.getElementById('scoreboard__clock') as HTMLSpanElement;
-    const yardLineEl = this.root.getElementById('scoreboard__yard-line') as HTMLSpanElement;
-    const downDistEl = this.root.getElementById('scoreboard__down-distance') as HTMLSpanElement;
-    const statusEl = this.root.getElementById('scoreboard__status') as HTMLSpanElement;
-
-    const quarterValue = quarter ? parseInt(quarter) : 0;
-    quarterEl.textContent = quarter ? this.formatQuarter(quarterValue) : '';
-    clockEl.textContent = clock ? this.formatClock(quarterValue, parseInt(clock)) : '';
-
-    if (down) {
-      yardLineEl.style.display = '';
-      downDistEl.style.display = '';
-      yardLineEl.textContent = yardLine ? this.formatYardLine(parseInt(yardLine)) : '';
-      downDistEl.textContent =
-        down && distance ? `${this.formatDown(parseInt(down))} & ${distance}` : '';
-    } else {
-      yardLineEl.style.display = 'none';
-      downDistEl.style.display = 'none';
-    }
-
-    statusEl.textContent = status ?? '';
-  }
-
-  private flashScore(scoreEl: HTMLSpanElement): void {
+  private flashScore(scoreEl: HTMLElement): void {
     scoreEl.classList.add('scoreboard__team-score--flash');
     setTimeout(() => {
       scoreEl.classList.remove('scoreboard__team-score--flash');
@@ -362,57 +282,27 @@ export class WACTScoreboard extends HTMLElement {
   }
 
   attributeChangedCallback(
-    attribute: string,
+    attribute: (typeof WACTScoreboard.observedAttributes)[number],
     _previousValue: string | null,
     newValue: string | null,
   ): void {
-    if (!this.root) return;
-    switch (attribute.toLowerCase()) {
+    switch (attribute) {
       case 'home-team':
-        (this.root.getElementById('scoreboard__home-name') as HTMLSpanElement).textContent =
-          newValue ?? '';
-        this.updateContextBar();
-        break;
-      case 'home-logo':
-        (this.root.getElementById('scoreboard__home-logo') as HTMLImageElement).src =
-          newValue ?? '';
-        break;
-      case 'home-score': {
-        const homeScoreEl = this.root.getElementById('scoreboard__home-score') as HTMLSpanElement;
-        homeScoreEl.textContent = newValue ?? '0';
-        if (_previousValue !== null && _previousValue !== newValue) {
-          this.flashScore(homeScoreEl);
-        }
+      case 'away-team': {
+        const side = attribute === 'home-team' ? 'home' : 'away';
+        this.el(`scoreboard__${side}-name`).textContent = newValue ?? '';
+        // The ball's spot is named by team.
+        this.renderContextBar();
         break;
       }
-      case 'away-team':
-        (this.root.getElementById('scoreboard__away-name') as HTMLSpanElement).textContent =
-          newValue ?? '';
-        this.updateContextBar();
+      case 'home-logo':
+        this.el<HTMLImageElement>('scoreboard__home-logo').src = safeImageUrl(newValue);
         break;
       case 'away-logo':
-        (this.root.getElementById('scoreboard__away-logo') as HTMLImageElement).src =
-          newValue ?? '';
+        this.el<HTMLImageElement>('scoreboard__away-logo').src = safeImageUrl(newValue);
         break;
-      case 'away-score': {
-        const awayScoreEl = this.root.getElementById('scoreboard__away-score') as HTMLSpanElement;
-        awayScoreEl.textContent = newValue ?? '0';
-        if (_previousValue !== null && _previousValue !== newValue) {
-          this.flashScore(awayScoreEl);
-        }
-        break;
-      }
-      case 'home-possession':
-        this.updatePossession();
-        break;
-      case 'home-positive-direction':
-      case 'quarter':
-      case 'clock':
-      case 'yard-line':
-      case 'down':
-      case 'distance':
       case 'status':
-        this.updateContextBar();
+        this.el('scoreboard__status').textContent = newValue ?? '';
         break;
     }
   }
@@ -420,16 +310,7 @@ export class WACTScoreboard extends HTMLElement {
   connectedCallback(): void {
     if (this._initialized) return;
     this._initialized = true;
-    this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this.renderContextBar();
+    this.resolveReady();
   }
 }
