@@ -16,6 +16,8 @@ import { WACTButton } from '../../components/wact-button.js';
 import { WACTCard } from '../../components/wact-card.js';
 import { WACTEmptyState } from '../../components/wact-empty-state.js';
 import { WACTIcon } from '../../components/wact-icon.js';
+import { WACTSection } from '../../components/wact-section.js';
+import { WACTTeamMark } from '../../components/wact-team-mark.js';
 
 // A season scheduled and played by fbsim-core; the list takes its teams and standings as they
 // are. Casts: these bindings return `any` (doc/fbsim-core-requests.md, request 3).
@@ -69,6 +71,8 @@ describe('WACTTeamList', () => {
       WACTCard,
       WACTEmptyState,
       WACTIcon,
+      WACTSection,
+      WACTTeamMark,
     ]) {
       if (!customElements.get(ctor.tagName)) customElements.define(ctor.tagName, ctor);
     }
@@ -125,13 +129,26 @@ describe('WACTTeamList', () => {
     it('puts the supporting line under the name and passes the mark', async () => {
       await create((l) => {
         l.teams = [
-          { id: 0, team: TEAMS.get(0), supporting: '1 championship', logo: '/b.svg', color: 'red' },
+          {
+            id: 0,
+            team: TEAMS.get(0),
+            supporting: '1 championship',
+            mark: { logo: '/b.svg', color: 'red' },
+          },
         ];
       });
       const identity = identityOf(items()[0]);
       expect(identity.getAttribute('meta')).toBe('1 championship');
       expect(identity.getAttribute('logo')).toBe('/b.svg');
       expect(identity.getAttribute('color')).toBe('red');
+    });
+
+    it('takes fbsim-core team objects as well as team data', async () => {
+      const bears = FootballTeam.fromOveralls('Bears', 'CHI', 70, 60);
+      await create((l) => (l.teams = [{ id: 0, team: bears }]));
+      bears.free();
+      expect(identityOf(items()[0]).getAttribute('name')).toBe('Bears');
+      expect(el.teams[0].team?.name).toBe('Bears');
     });
 
     it('has no trailing record without one, and names a team without data "Team N"', async () => {
@@ -300,6 +317,33 @@ describe('WACTTeamList', () => {
     });
   });
 
+  describe('focus', () => {
+    it("stays on the same team's row when the teams change", async () => {
+      await create((l) => (l.teams = RANKED));
+      const item = items()[2];
+      item.focus();
+      expect(el.root.activeElement).toBe(item);
+      el.teams = [...RANKED].reverse();
+      const focused = el.root.activeElement as HTMLElement;
+      expect(focused).not.toBe(item);
+      expect(Number(focused.dataset.teamId)).toBe(RANKED[2].id);
+    });
+
+    it('stays on the footer button when the list is rebuilt', async () => {
+      await create((l) => {
+        l.groups = GROUPS;
+        l.setAttribute('footer-action-label', '+ Add Conference');
+      });
+      const footer = el.root.querySelector('.footer-action') as HTMLElement;
+      footer.focus();
+      expect(el.root.activeElement).toBe(footer);
+      el.ranked = true;
+      const focused = el.root.activeElement as HTMLElement;
+      expect(focused).not.toBe(footer);
+      expect(focused.classList.contains('footer-action')).toBe(true);
+    });
+  });
+
   describe('footer action', () => {
     it('is a button under the list that fires footer-action', async () => {
       await create((l) => {
@@ -325,18 +369,53 @@ describe('WACTTeamList', () => {
   describe('layout="grid"', () => {
     const cards = (): HTMLElement[] => [...el.root.querySelectorAll<HTMLElement>('wact-card')];
 
-    it('shows interactive cards in a list, every team without group bars', async () => {
+    const grids = (): HTMLElement[] => [...el.root.querySelectorAll<HTMLElement>('.grid')];
+    const sections = (): HTMLElement[] => [
+      ...el.root.querySelectorAll<HTMLElement>('wact-section'),
+    ];
+
+    it('shows interactive cards in a named list', async () => {
       await create((l) => {
-        l.groups = GROUPS;
+        l.teams = RANKED;
         l.layout = 'grid';
       });
-      const grid = el.root.querySelector('.grid') as HTMLElement;
+      const [grid] = grids();
       expect(grid.getAttribute('role')).toBe('list');
       expect(grid.getAttribute('aria-label')).toBe('Teams');
       expect([...grid.children].every((c) => c.getAttribute('role') === 'listitem')).toBe(true);
-      expect(groups()).toHaveLength(0);
+      expect(sections()).toHaveLength(0);
       expect(cards().map((c) => Number(c.dataset.teamId))).toEqual(RANKED.map((t) => t.id));
       expect(cards()[0].getAttribute('interactive')).toBe('link');
+    });
+
+    it('keeps groups: a heading, buttons and a grid each, with limit per group', async () => {
+      await create((l) => {
+        l.groups = GROUPS;
+        l.layout = 'grid';
+        l.limit = 1;
+        l.groupEditable = true;
+        l.setAttribute('group-action-label', '+ Add Team');
+        l.setAttribute('heading-level', '3');
+      });
+      expect(groups()).toHaveLength(0);
+      expect(sections().map((s) => s.getAttribute('label'))).toEqual(GROUPS.map((g) => g.label));
+      expect(sections().every((s) => s.getAttribute('heading-level') === '3')).toBe(true);
+      expect(grids().map((g) => g.getAttribute('aria-label'))).toEqual(GROUPS.map((g) => g.label));
+      expect(grids().map((g) => g.children.length)).toEqual([1, 1]);
+      const actions = sections()[1].querySelector('[slot="action"]') as HTMLElement;
+      expect(buttons(actions).map((b) => b.dataset.action)).toEqual(['edit', 'group']);
+      const events: TeamListGroupDetail[] = [];
+      el.addEventListener('group-action', (e) => events.push((e as CustomEvent).detail));
+      buttons(actions)[1].click();
+      expect(events).toEqual([{ groupId: GROUPS[1].id }]);
+    });
+
+    it('says so in a group with no teams', async () => {
+      await create((l) => {
+        l.groups = [...GROUPS, { id: 'conference:2', label: 'West Conference', teams: [] }];
+        l.layout = 'grid';
+      });
+      expect(emptyMessage(sections()[2])).toBe('No teams yet');
     });
 
     it('shows the identity and the record, capped by limit', async () => {

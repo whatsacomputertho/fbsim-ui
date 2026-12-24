@@ -1,4 +1,6 @@
 import { COLOR_CSS, LAYOUT_CSS, SHAPE_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
+import { reflect, text } from './shared.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -90,43 +92,30 @@ template.innerHTML = `
  * removes it again when the action is enabled or leaves the slot. A description the host set
  * itself is left alone.
  */
-export class WACTEmptyState extends HTMLElement {
+export class WACTEmptyState extends WACTElement {
   static readonly tagName = 'wact-empty-state' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   /** Actions whose description this element set, so it only ever clears its own. */
   private _described = new Set<Element>();
   private _observer = new MutationObserver(() => this.syncDescriptions());
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
     this.actionSlot.addEventListener('slotchange', () => this.syncAction());
   }
 
-  static get observedAttributes(): string[] {
-    return ['message'];
-  }
+  static readonly observedAttributes = ['message'] as const;
 
-  get message(): string {
-    return this.getAttribute('message') ?? '';
-  }
+  declare message: string;
 
-  set message(value: string) {
-    this.setAttribute('message', value);
+  static {
+    reflect(this, {
+      message: text('message'),
+    });
   }
 
   private get actionSlot(): HTMLSlotElement {
     return this.root.querySelector('slot[name="action"]') as HTMLSlotElement;
-  }
-
-  private el(id: string): HTMLElement {
-    return this.root.getElementById(id) as HTMLElement;
   }
 
   private actions(): Element[] {
@@ -206,22 +195,10 @@ export class WACTEmptyState extends HTMLElement {
     this.syncMessage();
     this.syncAction();
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   disconnectedCallback(): void {
     this._observer.disconnect();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

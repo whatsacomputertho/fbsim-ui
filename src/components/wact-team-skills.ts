@@ -2,12 +2,17 @@ import type { FootballTeam } from '@whatsacomputertho/fbsim-core/web';
 import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
 import type { FormFieldChangeDetail } from './wact-form-field.js';
 import type { RatingIndicator } from './wact-rating-field.js';
+import { plainCopy, emit, bool, reflect, text } from './shared.js';
+import { WACTElement } from './wact-element.js';
 
 /** fbsim-core's three skill groups of a team. */
 export type TeamSkills = Pick<FootballTeam, 'offense' | 'defense' | 'coach'>;
 
 /** One of the skill groups, which is also an accordion. */
 export type TeamSkillGroup = keyof TeamSkills;
+
+/** The skills as plain numbers by group and skill name: what the component keeps and edits. */
+type SkillValues = Record<TeamSkillGroup, Record<string, number>>;
 
 const GROUPS: readonly { key: TeamSkillGroup; label: string }[] = [
   { key: 'offense', label: 'Offense' },
@@ -109,67 +114,61 @@ interface RatingFieldLike extends HTMLElement {
  * Event (bubbles, not composed): `field-change { name, value, valueAsNumber }` from each field,
  * named by group and skill (`offense.passing`).
  */
-export class WACTTeamSkills extends HTMLElement {
+export class WACTTeamSkills extends WACTElement {
   static readonly tagName = 'wact-team-skills' as const;
 
-  readonly root: ShadowRoot;
-
-  private _value: TeamSkills | null = null;
+  private _value: SkillValues | null = null;
   /** The skill names last rendered, per group, to rebuild only when they change. */
   private _layout = '';
 
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
     // A field's change stays in this shadow root; the host fires it with the skill's name.
     this.root.addEventListener('field-change', (e) => {
       const field = e.target as HTMLElement;
-      if (field === (this as HTMLElement) || !field.dataset.skill) return;
+      if (!field.dataset.skill) return;
       e.stopPropagation();
       const detail = (e as CustomEvent<FormFieldChangeDetail>).detail;
-      this.dispatchEvent(
-        new CustomEvent<FormFieldChangeDetail>('field-change', {
-          detail: { ...detail, name: field.dataset.skill },
-          bubbles: true,
-          composed: false,
-        }),
-      );
+      emit<FormFieldChangeDetail>(this, 'field-change', { ...detail, name: field.dataset.skill });
     });
   }
 
-  static get observedAttributes(): string[] {
-    return ['indicator', 'readonly', 'disabled', 'heading-level', 'error'];
-  }
+  static readonly observedAttributes = [
+    'indicator',
+    'readonly',
+    'disabled',
+    'heading-level',
+    'error',
+  ] as const;
 
   get value(): TeamSkills | null {
     if (!this._value) return null;
-    const value = structuredClone(this._value) as unknown as Record<string, Record<string, number>>;
+    const values = plainCopy(this._value);
     for (const field of this.fields()) {
-      const [group, skill] = (field.dataset.skill ?? '').split('.');
+      const [group, skill] = (field.dataset.skill ?? '').split('.') as [TeamSkillGroup, string];
       const number = parseNumber(field.getAttribute('value'));
-      if (number !== null && value[group] && skill in value[group]) value[group][skill] = number;
+      if (number !== null && values[group] && skill in values[group]) {
+        values[group][skill] = number;
+      }
     }
-    return value as unknown as TeamSkills;
+    return toSkills(values);
   }
 
   set value(value: TeamSkills | null | undefined) {
-    // Through unknown: plain skill data cannot satisfy the core type, which is merged with its
-    // class (doc/fbsim-core-requests.md, request 1).
-    this._value = value ? (plain(value) as unknown as TeamSkills) : null;
+    this._value = value ? toValues(value) : null;
     this.render();
   }
 
-  get name(): string {
-    return this.getAttribute('name') ?? '';
-  }
+  declare name: string;
+  declare readOnly: boolean;
+  declare disabled: boolean;
 
-  set name(value: string) {
-    this.setAttribute('name', value);
+  static {
+    reflect(this, {
+      name: text('name'),
+      readOnly: bool('readonly'),
+      disabled: bool('disabled'),
+    });
   }
 
   /** A host error (from a `wact-form` rule), shown under the accordions. */
@@ -189,22 +188,6 @@ export class WACTTeamSkills extends HTMLElement {
 
   set indicator(value: RatingIndicator) {
     this.setAttribute('indicator', value);
-  }
-
-  get readOnly(): boolean {
-    return this.hasAttribute('readonly');
-  }
-
-  set readOnly(value: boolean) {
-    this.toggleAttribute('readonly', value);
-  }
-
-  get disabled(): boolean {
-    return this.hasAttribute('disabled');
-  }
-
-  set disabled(value: boolean) {
-    this.toggleAttribute('disabled', value);
   }
 
   /** True when every field holds a whole number from 0 to 100. */
@@ -246,15 +229,12 @@ export class WACTTeamSkills extends HTMLElement {
   }
 
   private skillsOf(group: TeamSkillGroup): [string, number][] {
-    const skills = (this._value?.[group] ?? {}) as unknown as Record<string, unknown>;
-    return Object.entries(skills).filter(
-      (entry): entry is [string, number] => typeof entry[1] === 'number',
-    );
+    return Object.entries(this._value?.[group] ?? {});
   }
 
   private render(): void {
     if (!this._initialized) return;
-    const sections = this.root.getElementById('sections') as HTMLElement;
+    const sections = this.el('sections');
     const layout = JSON.stringify(
       GROUPS.map(({ key }) => this.skillsOf(key).map(([skill]) => skill)),
     );
@@ -265,8 +245,7 @@ export class WACTTeamSkills extends HTMLElement {
     // Only a new value writes the fields' values; attribute changes keep what is typed.
     for (const field of this.fields()) {
       const [group, skill] = (field.dataset.skill ?? '').split('.');
-      const skills = this._value?.[group as TeamSkillGroup] as unknown as Record<string, number>;
-      field.setAttribute('value', String(skills?.[skill] ?? ''));
+      field.setAttribute('value', String(this._value?.[group as TeamSkillGroup]?.[skill] ?? ''));
     }
     this.sync();
   }
@@ -304,7 +283,7 @@ export class WACTTeamSkills extends HTMLElement {
       field.toggleAttribute('readonly', this.readOnly);
       field.toggleAttribute('disabled', this.disabled);
     }
-    const error = this.root.getElementById('error') as HTMLElement;
+    const error = this.el('error');
     error.textContent = this.error;
     error.hidden = !this.error;
   }
@@ -317,36 +296,43 @@ export class WACTTeamSkills extends HTMLElement {
   connectedCallback(): void {
     if (!this._initialized) {
       this._initialized = true;
-      this._readyPromise ??= new Promise((r) => (this._resolveReady = r));
-      this._resolveReady?.();
+      this.resolveReady();
     }
     this.render();
   }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
-  }
 }
 
-/**
- * The skill groups as plain data: a fbsim-core `FootballTeam` object gives its JSON (its
- * skill getters are camelCase), plain data is copied.
+/*
+ * The only two casts between fbsim-core's skill types and plain numbers. The core's skill
+ * interfaces are merged with their classes, so plain skill data cannot satisfy them
+ * (doc/fbsim-core-requests.md, request 1); both casts go through `unknown` until that is fixed.
  */
-function plain(value: TeamSkills): Record<TeamSkillGroup, Record<string, number>> {
-  const json =
-    typeof (value as { toJSON?: unknown }).toJSON === 'function'
-      ? (value as unknown as { toJSON(): TeamSkills }).toJSON()
-      : value;
-  const out = {} as Record<TeamSkillGroup, Record<string, number>>;
-  for (const { key } of GROUPS) {
-    out[key] = structuredClone({ ...(json[key] as unknown as Record<string, number>) });
+
+/**
+ * The skills as plain numbers: a core `FootballTeam` object is read through its JSON (its
+ * skill getters are camelCase, the JSON keys are the core's names); plain data is copied.
+ */
+function toValues(value: TeamSkills): SkillValues {
+  const data = plainCopy(value) as unknown as Partial<Record<TeamSkillGroup, unknown>>;
+  const values = {} as SkillValues;
+  for (const { key } of GROUPS) values[key] = numbersOf(data[key]);
+  return values;
+}
+
+/** The plain numbers in the core's shape, for `value`. */
+function toSkills(values: SkillValues): TeamSkills {
+  return values as unknown as TeamSkills;
+}
+
+/** The numeric entries of one group, in their order. */
+function numbersOf(group: unknown): Record<string, number> {
+  const numbers: Record<string, number> = {};
+  if (group && typeof group === 'object') {
+    for (const [skill, value] of Object.entries(group)) {
+      if (typeof value === 'number') numbers[skill] = value;
+    }
   }
-  return out;
+  return numbers;
 }
 
 /** "kick_return_defense" → "Kick Return Defense". */

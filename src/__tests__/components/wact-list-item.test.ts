@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { WACTIcon } from '../../components/wact-icon.js';
 import { WACTListItem } from '../../components/wact-list-item.js';
 
@@ -359,6 +359,30 @@ describe('WACTListItem', () => {
       const ready = el.whenReady();
       document.body.appendChild(el);
       await expect(ready).resolves.toBeUndefined();
+    });
+  });
+
+  describe('cleanup', () => {
+    it('watches its text for truncation only while connected', async () => {
+      const observe = vi.fn();
+      const disconnect = vi.fn();
+      const original = globalThis.ResizeObserver;
+      globalThis.ResizeObserver = class {
+        observe = observe;
+        unobserve(): void {}
+        disconnect = disconnect;
+      } as unknown as typeof ResizeObserver;
+      try {
+        el = await create({}, 'Bears');
+        expect(observe).toHaveBeenCalledWith(part('title'));
+        el.remove();
+        expect(disconnect).toHaveBeenCalledTimes(1);
+        observe.mockClear();
+        document.body.appendChild(el);
+        expect(observe).toHaveBeenCalledWith(part('title'));
+      } finally {
+        globalThis.ResizeObserver = original;
+      }
     });
   });
 });

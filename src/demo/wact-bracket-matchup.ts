@@ -3,6 +3,7 @@ import { FootballTeam, LeagueSeason, Rng } from '@whatsacomputertho/fbsim-core/w
 import type { LeagueSeasonMatchup, LeagueSeasonWeek } from '@whatsacomputertho/fbsim-core/web';
 import { WACTBracketMatchup } from '../components/wact-bracket-matchup.js';
 import { initFbsimCore } from '../services/fbsim-core.js';
+import { markOf } from './shared.js';
 
 await Promise.all([initFbsimCore(), customElements.whenDefined(WACTBracketMatchup.tagName)]);
 
@@ -65,36 +66,6 @@ const topSeed = [...playoffs.seeds].find(([, seed]) => seed === 1)?.[0] ?? 0;
 
 const box = (id: string): WACTBracketMatchup => document.getElementById(id) as WACTBracketMatchup;
 
-/** A plain shield logo in two colors, as an inline SVG, so the demo needs no image files. */
-const shield = (fill: string, stripe: string): string =>
-  'data:image/svg+xml,' +
-  encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">` +
-      `<path d="M8 1 14 3v5c0 3.5-2.6 6-6 7-3.4-1-6-3.5-6-7V3z" fill="${fill}"/>` +
-      `<path d="M7 2.4h2v11.8l-1 .5-1-.5z" fill="${stripe}"/></svg>`,
-  );
-
-/**
- * Display extras per team id; fbsim-core's team has no logo or color yet
- * (doc/fbsim-core-requests.md, request 4). Some teams have a logo, some only a color, and one
- * has a logo URL that fails, so the box falls back to its color.
- */
-const LOOKS: Record<number, { logo?: string; color: string }> = {
-  0: { logo: shield('#1f4e79', '#f2c14e'), color: '#1f4e79' },
-  1: { logo: shield('#7a1f3d', '#e8e8e8'), color: '#7a1f3d' },
-  2: { color: '#2e6b30' },
-  3: { logo: '/does-not-exist.png', color: '#b45309' },
-  4: { logo: shield('#4b3b8f', '#9ad1d4'), color: '#4b3b8f' },
-  5: { color: '#0f766e' },
-};
-
-/** Sets a side's logo and color attributes from LOOKS. */
-function look(el: WACTBracketMatchup, side: 'away' | 'home', id: number): void {
-  const { logo, color } = LOOKS[id] ?? {};
-  if (logo) el.setAttribute(`${side}-logo`, logo);
-  if (color) el.setAttribute(`${side}-color`, color);
-}
-
 /** Puts a core matchup and its two teams in a box, with seeds in a playoff game. */
 function show(
   id: string,
@@ -106,8 +77,8 @@ function show(
   el.matchup = matchup;
   el.awayTeam = teams.get(matchup.away_team) ?? null;
   el.homeTeam = teams.get(matchup.home_team) ?? null;
-  look(el, 'away', matchup.away_team);
-  look(el, 'home', matchup.home_team);
+  el.awayMark = markOf(matchup.away_team);
+  el.homeMark = markOf(matchup.home_team);
   if (!seeded) return;
   el.setAttribute('away-seed', String(playoffs.seeds.get(matchup.away_team)));
   el.setAttribute('home-seed', String(playoffs.seeds.get(matchup.home_team)));
@@ -122,9 +93,9 @@ show('preview', playoffs.firstRound.matchups[0], playoffs.teams, true);
 // Later rounds: no league game yet, and only the top seed is known.
 box('one-tbd').awayTeam = playoffs.teams.get(topSeed) ?? null;
 box('one-tbd').setAttribute('away-seed', '1');
-look(box('one-tbd'), 'away', topSeed);
+box('one-tbd').awayMark = markOf(topSeed);
 box('one-source').awayTeam = playoffs.teams.get(topSeed) ?? null;
-look(box('one-source'), 'away', topSeed);
+box('one-source').awayMark = markOf(topSeed);
 
 show('long', playoffs.firstRoundFinal.matchups[1], playoffs.teams, true);
 const long = box('long');

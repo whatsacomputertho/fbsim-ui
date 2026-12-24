@@ -1,6 +1,8 @@
 import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
 import type { WACTMatchupList } from './wact-matchup-list.js';
 import type { WACTSection } from './wact-section.js';
+import { CONTAINER_WIDTH, headingLevel, emit, bool, reflect, text } from './shared.js';
+import { WACTElement } from './wact-element.js';
 
 const LIST_TAG = 'wact-matchup-list';
 
@@ -47,7 +49,7 @@ template.innerHTML = `
      * width as wact-matchup-list's columns; custom properties cannot be used in a container
      * condition, so it is written out.
      */
-    @container (min-width: 640px) {
+    @container (min-width: ${CONTAINER_WIDTH.twoColumns}px) {
       #groups {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -91,70 +93,50 @@ template.innerHTML = `
  *
  * Events (bubble, not composed): `section-action`; `matchup-open` comes from the cards.
  */
-export class WACTMatchupGroups extends HTMLElement {
+export class WACTMatchupGroups extends WACTElement {
   static readonly tagName = 'wact-matchup-groups' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
 
     this.listSlot.addEventListener('slotchange', () => this.syncLists());
     this.el('action').addEventListener('click', (e) => {
       // The groups have no address to go to; the view handles the action.
       e.preventDefault();
-      this.dispatchEvent(new CustomEvent('section-action', { bubbles: true, composed: false }));
+      emit(this, 'section-action');
     });
   }
 
-  static get observedAttributes(): string[] {
-    return ['label', 'heading-level', 'meta', 'action-label', 'stacked'];
-  }
+  static readonly observedAttributes = [
+    'label',
+    'heading-level',
+    'meta',
+    'action-label',
+    'stacked',
+  ] as const;
 
-  get label(): string {
-    return this.getAttribute('label') ?? '';
-  }
-
-  set label(value: string) {
-    this.setAttribute('label', value);
-  }
-
-  get meta(): string {
-    return this.getAttribute('meta') ?? '';
-  }
-
-  set meta(value: string) {
-    this.setAttribute('meta', value);
-  }
-
-  get actionLabel(): string {
-    return this.getAttribute('action-label') ?? '';
-  }
-
-  set actionLabel(value: string) {
-    this.setAttribute('action-label', value);
-  }
-
+  declare label: string;
+  declare meta: string;
+  declare actionLabel: string;
   /** One list per row at any width, instead of two once two fit. */
-  get stacked(): boolean {
-    return this.hasAttribute('stacked');
-  }
+  declare stacked: boolean;
 
-  set stacked(value: boolean) {
-    this.toggleAttribute('stacked', value);
+  static {
+    reflect(this, {
+      label: text('label'),
+      meta: text('meta'),
+      actionLabel: text('action-label'),
+      stacked: bool('stacked'),
+    });
   }
 
   /** The heading level, 2 to 5, so every list can sit one level below it. */
   get headingLevel(): number {
-    const level = Math.round(Number(this.getAttribute('heading-level') ?? DEFAULT_HEADING_LEVEL));
-    if (!Number.isFinite(level)) return DEFAULT_HEADING_LEVEL;
-    return Math.min(MAX_HEADING_LEVEL - 1, Math.max(DEFAULT_HEADING_LEVEL, level));
+    return headingLevel(this, {
+      min: 2,
+      max: MAX_HEADING_LEVEL - 1,
+      fallback: DEFAULT_HEADING_LEVEL,
+    });
   }
 
   set headingLevel(value: number) {
@@ -170,10 +152,6 @@ export class WACTMatchupGroups extends HTMLElement {
 
   private get listSlot(): HTMLSlotElement {
     return this.root.querySelector('slot') as HTMLSlotElement;
-  }
-
-  private el<T extends HTMLElement = HTMLElement>(id: string): T {
-    return this.root.getElementById(id) as T;
   }
 
   /**
@@ -221,16 +199,6 @@ export class WACTMatchupGroups extends HTMLElement {
     this.render();
     if (this._initialized) return;
     this._initialized = true;
-    this._readyPromise ??= new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this.resolveReady();
   }
 }

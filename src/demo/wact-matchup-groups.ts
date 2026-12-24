@@ -11,6 +11,7 @@ import type { WACTMatchupCard } from '../components/wact-matchup-card.js';
 import type { WACTMatchupList } from '../components/wact-matchup-list.js';
 import { WACTMatchupGroups } from '../components/wact-matchup-groups.js';
 import { initFbsimCore } from '../services/fbsim-core.js';
+import { markOf } from './shared.js';
 
 await Promise.all([initFbsimCore(), customElements.whenDefined(WACTMatchupGroups.tagName)]);
 
@@ -71,18 +72,6 @@ const finals = finalsOf();
 league.free();
 rng.free();
 
-/** Team colors by id; fbsim-core's team has no color yet (doc/fbsim-core-requests.md, 4). */
-const COLORS = [
-  '#1f4e79',
-  '#b45309',
-  '#2e6b30',
-  '#7a1f3d',
-  '#4b3b8f',
-  '#0f766e',
-  '#8a4b08',
-  '#334155',
-];
-
 function cardFor(matchup: LeagueSeasonMatchup): WACTMatchupCard {
   const card = document.createElement('wact-matchup-card') as WACTMatchupCard;
   card.matchup = matchup;
@@ -90,8 +79,8 @@ function cardFor(matchup: LeagueSeasonMatchup): WACTMatchupCard {
   card.homeTeam = teams.get(matchup.home_team) ?? null;
   card.setAttribute('away-seed', String(seeds.get(matchup.away_team)));
   card.setAttribute('home-seed', String(seeds.get(matchup.home_team)));
-  card.setAttribute('away-color', COLORS[matchup.away_team] ?? '');
-  card.setAttribute('home-color', COLORS[matchup.home_team] ?? '');
+  card.awayMark = markOf(matchup.away_team);
+  card.homeMark = markOf(matchup.home_team);
   return card;
 }
 

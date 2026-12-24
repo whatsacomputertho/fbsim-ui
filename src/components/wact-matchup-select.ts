@@ -1,6 +1,7 @@
 import type { MatchupInput } from '../services/types.js';
 import type { WACTTeamSelect } from './wact-team-select.js';
 import { LAYOUT_CSS } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -37,48 +38,30 @@ template.innerHTML = `
   </div>
 `;
 
-export class WACTMatchupSelect extends HTMLElement {
+export class WACTMatchupSelect extends WACTElement {
   static readonly tagName = 'wact-matchup-select' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
   get homeLogo(): string {
-    return (this.root.getElementById('matchup-select__home') as WACTTeamSelect).logo;
+    return this.el<WACTTeamSelect>('matchup-select__home').logo;
   }
 
   get awayLogo(): string {
-    return (this.root.getElementById('matchup-select__away') as WACTTeamSelect).logo;
+    return this.el<WACTTeamSelect>('matchup-select__away').logo;
   }
 
   get matchup(): MatchupInput {
-    const home = (this.root.getElementById('matchup-select__home') as WACTTeamSelect).team;
-    const away = (this.root.getElementById('matchup-select__away') as WACTTeamSelect).team;
+    const home = this.el<WACTTeamSelect>('matchup-select__home').team;
+    const away = this.el<WACTTeamSelect>('matchup-select__away').team;
     return { home, away };
   }
 
   connectedCallback(): void {
     if (this._initialized) return;
     this._initialized = true;
-    this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this.resolveReady();
   }
 }

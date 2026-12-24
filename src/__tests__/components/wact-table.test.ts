@@ -288,6 +288,14 @@ describe('WACTTable', () => {
       expect(activations()).toEqual([{ href: '#/matchups/7' }]);
     });
 
+    it('should neither follow nor report a javascript: href', async () => {
+      el = await create(schedule);
+      rows()[0].setAttribute('href', 'javascript:alert(1)');
+      const activations = record<TableRowActivateDetail>('row-activate');
+      press(rows()[0], 'Enter');
+      expect(activations()).toEqual([{ href: null }]);
+    });
+
     it('should activate an interactive row with Space, but not a link row', async () => {
       el = await create(schedule);
       const activations = record<TableRowActivateDetail>('row-activate');

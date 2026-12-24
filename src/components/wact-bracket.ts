@@ -1,6 +1,8 @@
 import { COLOR_CSS, LAYOUT_CSS, SHAPE_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
 import type { WACTBracketMatchup } from './wact-bracket-matchup.js';
 import type { WACTBracketRound } from './wact-bracket-round.js';
+import { WACTElement } from './wact-element.js';
+import { reflect, text } from './shared.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -277,35 +279,26 @@ const finalOf = (bracket: Element): WACTBracketMatchup | null =>
  * bottom, skipping games that cannot be opened yet. Scrolls sideways when wider than its
  * container.
  */
-export class WACTBracket extends HTMLElement {
+export class WACTBracket extends WACTElement {
   static readonly tagName = 'wact-bracket' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   private _layoutPending = false;
   private _mutationObserver: MutationObserver | null = null;
   private _resizeObserver: ResizeObserver | null = null;
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
     this.root.querySelector('slot')?.addEventListener('slotchange', () => this.scheduleLayout());
   }
 
-  static get observedAttributes(): string[] {
-    return ['champion-label', 'label'];
-  }
+  static readonly observedAttributes = ['champion-label', 'label'] as const;
 
-  get label(): string {
-    return this.getAttribute('label') ?? '';
-  }
+  declare label: string;
 
-  set label(value: string) {
-    this.setAttribute('label', value);
+  static {
+    reflect(this, {
+      label: text('label'),
+    });
   }
 
   get championLabel(): string | null {
@@ -341,10 +334,6 @@ export class WACTBracket extends HTMLElement {
   get champion(): string | null {
     const final = this.final;
     return final && 'winner' in final ? (final.winner?.name ?? null) : null;
-  }
-
-  private el<T extends Element = HTMLElement>(id: string): T {
-    return this.root.getElementById(id) as unknown as T;
   }
 
   /** Coalesces the changes of one task into one layout pass. */
@@ -466,22 +455,12 @@ export class WACTBracket extends HTMLElement {
 
     if (this._initialized) return;
     this._initialized = true;
-    this._readyPromise ??= new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   disconnectedCallback(): void {
     this._mutationObserver?.disconnect();
     this._resizeObserver?.disconnect();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }
 

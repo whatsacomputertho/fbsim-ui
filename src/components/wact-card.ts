@@ -7,6 +7,8 @@ import {
   STATE_CSS,
   TYPEFACE_CSS,
 } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
+import { KeyActivation, emit, bool, reflect, text } from './shared.js';
 
 const DEFAULT_UPLOAD_LABEL = 'Upload file';
 
@@ -356,129 +358,69 @@ export interface CardFileSelectDetail {
  * Slot: default (any markup; no buttons or links inside an interactive card).
  * Events (bubble, not composed): `card-activate`; `file-select` with `{ file }`.
  */
-export class WACTCard extends HTMLElement {
+export class WACTCard extends WACTElement {
   static readonly tagName = 'wact-card' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
+  private readonly _keys: KeyActivation;
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
 
     this.el('card').addEventListener('click', () => this.activate());
-    this.el('card').addEventListener('keydown', (e) => this.onKeyDown(e));
-    this.el('card').addEventListener('keyup', (e) => this.onKeyUp(e));
-    this.el('card').addEventListener('focusout', () => this.setPressed(false));
+    this._keys = new KeyActivation(this.el('card'), {
+      target: (): HTMLElement => this.focusTarget,
+      enabled: (): boolean => this.enabled,
+      activate: (): void => this.activate(),
+    });
     this.el('upload').addEventListener('click', (e) => this.onUploadClick(e));
     this.el('file').addEventListener('click', (e) => e.stopPropagation());
     this.el('file').addEventListener('change', () => this.onFileChange());
   }
 
-  static get observedAttributes(): string[] {
-    return [
-      'heading',
-      'subheading',
-      'interactive',
-      'chevron',
-      'active',
-      'subdued',
-      'recessed',
-      'disabled',
-      'size',
-      'accept',
-      'status',
-      'busy',
-      'ready',
-      'error',
-      'upload-label',
-    ];
-  }
+  static readonly observedAttributes = [
+    'heading',
+    'subheading',
+    'interactive',
+    'chevron',
+    'active',
+    'subdued',
+    'recessed',
+    'disabled',
+    'size',
+    'accept',
+    'status',
+    'busy',
+    'ready',
+    'error',
+    'upload-label',
+  ] as const;
 
-  get heading(): string {
-    return this.getAttribute('heading') ?? '';
-  }
-
-  set heading(value: string) {
-    this.setAttribute('heading', value);
-  }
-
-  get subheading(): string {
-    return this.getAttribute('subheading') ?? '';
-  }
-
-  set subheading(value: string) {
-    this.setAttribute('subheading', value);
-  }
-
-  get interactive(): boolean {
-    return this.hasAttribute('interactive');
-  }
-
-  set interactive(value: boolean) {
-    this.toggleAttribute('interactive', value);
-  }
-
-  get active(): boolean {
-    return this.hasAttribute('active');
-  }
-
-  set active(value: boolean) {
-    this.toggleAttribute('active', value);
-  }
-
+  declare heading: string;
+  declare subheading: string;
+  declare interactive: boolean;
+  declare active: boolean;
   /** Lower emphasis for an item that is still available, such as a pending week. */
-  get subdued(): boolean {
-    return this.hasAttribute('subdued');
-  }
-
-  set subdued(value: boolean) {
-    this.toggleAttribute('subdued', value);
-  }
-
+  declare subdued: boolean;
   /** Recessed surface, for an item that is finished, such as a final week. */
-  get recessed(): boolean {
-    return this.hasAttribute('recessed');
-  }
+  declare recessed: boolean;
+  declare disabled: boolean;
+  declare status: string;
+  declare busy: boolean;
+  declare ready: boolean;
 
-  set recessed(value: boolean) {
-    this.toggleAttribute('recessed', value);
-  }
-
-  get disabled(): boolean {
-    return this.hasAttribute('disabled');
-  }
-
-  set disabled(value: boolean) {
-    this.toggleAttribute('disabled', value);
-  }
-
-  get status(): string {
-    return this.getAttribute('status') ?? '';
-  }
-
-  set status(value: string) {
-    this.setAttribute('status', value);
-  }
-
-  get busy(): boolean {
-    return this.hasAttribute('busy');
-  }
-
-  set busy(value: boolean) {
-    this.toggleAttribute('busy', value);
-  }
-
-  get ready(): boolean {
-    return this.hasAttribute('ready');
-  }
-
-  set ready(value: boolean) {
-    this.toggleAttribute('ready', value);
+  static {
+    reflect(this, {
+      heading: text('heading'),
+      subheading: text('subheading'),
+      interactive: bool('interactive'),
+      active: bool('active'),
+      subdued: bool('subdued'),
+      recessed: bool('recessed'),
+      disabled: bool('disabled'),
+      status: text('status'),
+      busy: bool('busy'),
+      ready: bool('ready'),
+    });
   }
 
   get error(): string {
@@ -507,10 +449,6 @@ export class WACTCard extends HTMLElement {
 
   private get cardRole(): 'link' | 'button' {
     return this.getAttribute('interactive') === 'link' ? 'link' : 'button';
-  }
-
-  private el<T extends HTMLElement = HTMLElement>(id: string): T {
-    return this.root.getElementById(id) as T;
   }
 
   /** The element that carries the role and takes focus. */
@@ -565,7 +503,7 @@ export class WACTCard extends HTMLElement {
     card.classList.toggle('recessed', this.recessed && !this.active);
     card.classList.toggle('ready', fileCard && this.ready);
     card.toggleAttribute('aria-busy', fileCard && this.busy);
-    if (!this.enabled) this.setPressed(false);
+    if (!this.enabled) this._keys.release();
 
     this.el('chevron').hidden = !(this.hasAttribute('chevron') && this.interactive && !fileCard);
 
@@ -604,40 +542,9 @@ export class WACTCard extends HTMLElement {
     if (this.enabled) this.focusTarget.focus(options);
   }
 
-  private setPressed(pressed: boolean): void {
-    this.el('card').classList.toggle('pressed', pressed);
-  }
-
-  private fromFocusTarget(e: KeyboardEvent): boolean {
-    return e.composedPath()[0] === this.focusTarget;
-  }
-
-  private onKeyDown(e: KeyboardEvent): void {
-    if (!this.enabled || !this.fromFocusTarget(e)) return;
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      this.activate();
-    } else if (e.key === ' ' && this.focusTargetRole() === 'button') {
-      // Space activates a button on release, as a native button does; stop the page scrolling.
-      e.preventDefault();
-      this.setPressed(true);
-    }
-  }
-
-  private onKeyUp(e: KeyboardEvent): void {
-    if (e.key !== ' ' || !this.fromFocusTarget(e)) return;
-    const wasPressed = this.el('card').classList.contains('pressed');
-    this.setPressed(false);
-    if (wasPressed && this.enabled) this.activate();
-  }
-
-  private focusTargetRole(): string | null {
-    return this.focusTarget.getAttribute('role');
-  }
-
   private activate(): void {
     if (!this.enabled) return;
-    this.dispatchEvent(new CustomEvent('card-activate', { bubbles: true, composed: false }));
+    emit(this, 'card-activate');
   }
 
   private onUploadClick(e: MouseEvent): void {
@@ -654,13 +561,7 @@ export class WACTCard extends HTMLElement {
     if (!file) return;
     this.removeAttribute('ready');
     this.removeAttribute('error');
-    this.dispatchEvent(
-      new CustomEvent<CardFileSelectDetail>('file-select', {
-        detail: { file },
-        bubbles: true,
-        composed: false,
-      }),
-    );
+    emit<CardFileSelectDetail>(this, 'file-select', { file });
   }
 
   attributeChangedCallback(
@@ -678,24 +579,12 @@ export class WACTCard extends HTMLElement {
 
     this.render();
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   /** Opens the file picker of a file card. */
   openFilePicker(): void {
     if (!this.isFileCard || this.disabled || this.busy) return;
     this.el<HTMLInputElement>('file').click();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

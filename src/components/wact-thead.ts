@@ -1,3 +1,4 @@
+import { WACTElement } from './wact-element.js';
 const template = document.createElement('template');
 template.innerHTML = `
   <style>
@@ -22,18 +23,15 @@ template.innerHTML = `
  *
  * Slot: default (`wact-tr`).
  */
-export class WACTThead extends HTMLElement {
+export class WACTThead extends WACTElement {
   static readonly tagName = 'wact-thead' as const;
 
-  readonly root: ShadowRoot;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
   connectedCallback(): void {
     if (!this.hasAttribute('role')) this.setAttribute('role', 'rowgroup');
+    this.resolveReady();
   }
 }

@@ -7,6 +7,8 @@ import {
   STATE_CSS,
   TYPEFACE_CSS,
 } from '../styles/index.js';
+import { emit, bool, reflect, text } from './shared.js';
+import { WACTFormControl, setAria } from './wact-form-control.js';
 
 /** The value a checked checkbox submits in a plain `<form>`, as a native checkbox does. */
 const SUBMIT_VALUE = 'on';
@@ -221,57 +223,47 @@ export type CheckboxValidator = (value: boolean) => string | null | undefined;
  * click target and names it; help and error describe it. `readonly` keeps it focusable but
  * stops changes (`aria-readonly`). Focus on the host moves to the checkbox.
  */
-export class WACTCheckbox extends HTMLElement {
+export class WACTCheckbox extends WACTFormControl {
   static readonly tagName = 'wact-checkbox' as const;
-  static readonly formAssociated = true;
-
-  readonly root: ShadowRoot;
   /** Validator for rules the attributes cannot express. */
   validator: CheckboxValidator | null = null;
 
-  private readonly _internals: ElementInternals | null;
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   private _defaultChecked = false;
-  private _formDisabled = false;
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open', delegatesFocus: true });
-    this.root.append(template.content.cloneNode(true));
-    this._internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
+    super(template);
 
     this.input.addEventListener('click', (e) => this.onInputClick(e));
     this.input.addEventListener('change', () => this.onInputChange());
   }
 
-  static get observedAttributes(): string[] {
-    return ['name', 'label', 'checked', 'help', 'error', 'disabled', 'readonly', 'required'];
-  }
+  static readonly observedAttributes = [
+    'name',
+    'label',
+    'checked',
+    'help',
+    'error',
+    'disabled',
+    'readonly',
+    'required',
+  ] as const;
 
-  get name(): string {
-    return this.getAttribute('name') ?? '';
-  }
+  declare name: string;
+  declare label: string;
+  declare checked: boolean;
+  declare disabled: boolean;
+  declare readOnly: boolean;
+  declare required: boolean;
 
-  set name(value: string) {
-    this.setAttribute('name', value);
-  }
-
-  get label(): string {
-    return this.getAttribute('label') ?? '';
-  }
-
-  set label(value: string) {
-    this.setAttribute('label', value);
-  }
-
-  get checked(): boolean {
-    return this.hasAttribute('checked');
-  }
-
-  set checked(value: boolean) {
-    this.toggleAttribute('checked', value);
+  static {
+    reflect(this, {
+      name: text('name'),
+      label: text('label'),
+      checked: bool('checked'),
+      disabled: bool('disabled'),
+      readOnly: bool('readonly'),
+      required: bool('required'),
+    });
   }
 
   /** The field value: the checked state. */
@@ -292,45 +284,6 @@ export class WACTCheckbox extends HTMLElement {
     else this.removeAttribute('help');
   }
 
-  /** The error message shown under the field (set by the host or by `reportValidity()`). */
-  get error(): string {
-    return this.getAttribute('error') ?? '';
-  }
-
-  set error(value: string) {
-    if (value) this.setAttribute('error', value);
-    else this.removeAttribute('error');
-  }
-
-  get disabled(): boolean {
-    return this.hasAttribute('disabled');
-  }
-
-  set disabled(value: boolean) {
-    this.toggleAttribute('disabled', value);
-  }
-
-  get readOnly(): boolean {
-    return this.hasAttribute('readonly');
-  }
-
-  set readOnly(value: boolean) {
-    this.toggleAttribute('readonly', value);
-  }
-
-  get required(): boolean {
-    return this.hasAttribute('required');
-  }
-
-  set required(value: boolean) {
-    this.toggleAttribute('required', value);
-  }
-
-  /** The owning form, when the browser supports form-associated custom elements. */
-  get form(): HTMLFormElement | null {
-    return this._internals?.form ?? null;
-  }
-
   /** The message for the current value, or an empty string when it is valid. */
   get validationMessage(): string {
     if (this.required && !this.checked) {
@@ -339,29 +292,13 @@ export class WACTCheckbox extends HTMLElement {
     return this.validator?.(this.checked) || '';
   }
 
-  /** True when the current value passes `required` and the `validator`. */
-  checkValidity(): boolean {
-    return this.validationMessage === '';
-  }
-
-  /** Checks the value and shows the message under the field (or clears it). */
-  reportValidity(): boolean {
-    const message = this.validationMessage;
-    this.error = message;
-    return message === '';
-  }
-
   /** Toggles from code. Does not fire `field-change`. */
   toggle(force?: boolean): void {
     this.checked = force ?? !this.checked;
   }
 
   private get input(): HTMLInputElement {
-    return this.root.getElementById('input') as HTMLInputElement;
-  }
-
-  private get isDisabled(): boolean {
-    return this.disabled || this._formDisabled;
+    return this.el<HTMLInputElement>('input');
   }
 
   private onInputClick(e: MouseEvent): void {
@@ -377,44 +314,29 @@ export class WACTCheckbox extends HTMLElement {
     this.checked = this.input.checked;
     // A shown error updates as the user changes the value (doc section 4.4).
     if (this.error) this.reportValidity();
-    this.dispatchEvent(
-      new CustomEvent<CheckboxFieldChangeDetail>('field-change', {
-        detail: { name: this.name, value: this.checked },
-        bubbles: true,
-        composed: false,
-      }),
-    );
+    emit<CheckboxFieldChangeDetail>(this, 'field-change', { name: this.name, value: this.checked });
   }
 
   private syncText(id: 'label' | 'help' | 'error', text: string): void {
-    const node = this.root.getElementById(id) as HTMLElement;
+    const node = this.el(id);
     node.textContent = text;
     if (id !== 'label') node.hidden = !text;
   }
 
-  private syncState(): void {
+  protected syncState(): void {
     const input = this.input;
     input.checked = this.checked;
     input.disabled = this.isDisabled;
     input.required = this.required;
-    if (this.readOnly) input.setAttribute('aria-readonly', 'true');
-    else input.removeAttribute('aria-readonly');
-    if (this.error) input.setAttribute('aria-invalid', 'true');
-    else input.removeAttribute('aria-invalid');
+    setAria(input, 'aria-readonly', this.readOnly);
+    setAria(input, 'aria-invalid', this.error !== '');
     this.syncForm();
   }
 
   private syncForm(): void {
-    if (!this._internals) return;
-    this._internals.setFormValue(this.checked ? SUBMIT_VALUE : null, String(this.checked));
-    const message = this.validationMessage;
-    if (message) {
-      const flags: ValidityStateFlags =
-        this.required && !this.checked ? { valueMissing: true } : { customError: true };
-      this._internals.setValidity(flags, message, this.input);
-    } else {
-      this._internals.setValidity({});
-    }
+    const flags = this.required && !this.checked ? { valueMissing: true } : { customError: true };
+    const value = this.checked ? SUBMIT_VALUE : null;
+    this.reportToForm(value, String(this.checked), this.validationMessage, flags, this.input);
   }
 
   attributeChangedCallback(
@@ -449,10 +371,7 @@ export class WACTCheckbox extends HTMLElement {
     this.syncText('error', this.error);
     this.syncState();
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   /** Form reset: back to the checked state the element started with, and no error. */
@@ -461,23 +380,8 @@ export class WACTCheckbox extends HTMLElement {
     this.error = '';
   }
 
-  /** A disabled ancestor `<fieldset>` disables the checkbox too. */
-  formDisabledCallback(disabled: boolean): void {
-    this._formDisabled = disabled;
-    this.syncState();
-  }
-
   /** Restores the state the browser saved (back/forward navigation, autofill). */
   formStateRestoreCallback(state: string | File | FormData | null): void {
     this.checked = state === 'true';
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

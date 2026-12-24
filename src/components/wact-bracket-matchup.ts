@@ -6,11 +6,20 @@ import {
   SPACING_CSS,
   TYPEFACE_CSS,
 } from '../styles/index.js';
-import type {
-  FootballTeam,
-  GameContext,
-  LeagueSeasonMatchup,
-} from '@whatsacomputertho/fbsim-core/web';
+import type { FootballTeam, LeagueSeasonMatchup } from '@whatsacomputertho/fbsim-core/web';
+import { gameStarted, winningSide } from './core-stand-ins.js';
+import {
+  VISUALLY_HIDDEN_CSS,
+  plainCopy,
+  ResizeWatch,
+  titleIfTruncated,
+  KeyActivation,
+  emit,
+  bool,
+  reflect,
+} from './shared.js';
+import { applyMark, type TeamMark } from './wact-team-mark.js';
+import { WACTElement } from './wact-element.js';
 
 type Side = 'away' | 'home';
 
@@ -27,32 +36,6 @@ const STATUS_TEXT: Record<Status, string> = {
   'in-progress': 'in progress',
   final: 'final',
 };
-
-/*
- * TEMPORARY stand-ins for fbsim-core logic that its WASM module does not expose yet. Delete
- * both and call the core's `matchupStatus()` and `matchupWinner()` instead once they exist
- * (doc/fbsim-core-requests.md, request 2). Do not add logic here.
- */
-
-/** Stand-in for `GameContext::started()`. */
-function started(context: GameContext): boolean {
-  return (
-    context.down > 0 ||
-    context.home_score > 0 ||
-    context.away_score > 0 ||
-    context.quarter > 1 ||
-    context.half_seconds < 1800
-  );
-}
-
-/** Stand-in for `LeagueSeasonMatchup::winner()`, as a side. */
-function winnerOf(matchup: LeagueSeasonMatchup): Side | null {
-  const { context } = matchup;
-  if (!context.game_over) return null;
-  if (context.home_score > context.away_score) return 'home';
-  if (context.away_score > context.home_score) return 'away';
-  return null;
-}
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -75,7 +58,6 @@ template.innerHTML = `
       --wact-comp-bracket-matchup-gap:                var(--wact-sys-spacing-xs);
       --wact-comp-bracket-matchup-seed-width:         var(--wact-ref-layout-px-16);
       --wact-comp-bracket-matchup-mark-size:          var(--wact-ref-layout-px-16);
-      --wact-comp-bracket-matchup-swatch-ring-width:  var(--wact-ref-layout-px-1);
       --wact-comp-bracket-matchup-border-width:       var(--wact-ref-layout-px-1);
       --wact-comp-bracket-matchup-divider-width:      var(--wact-ref-layout-px-1);
       --wact-comp-bracket-matchup-focus-width:        var(--wact-ref-layout-px-2);
@@ -94,7 +76,6 @@ template.innerHTML = `
       --wact-comp-bracket-matchup-label-color:        var(--wact-sys-color-on-surface);
       --wact-comp-bracket-matchup-subtle-color:       var(--wact-sys-color-on-surface-subtle);
       --wact-comp-bracket-matchup-focus-color:        var(--wact-sys-color-primary);
-      --wact-comp-bracket-matchup-swatch-ring-color:  var(--wact-sys-color-outline);
 
       /* Shape */
       --wact-comp-bracket-matchup-shape:              var(--wact-sys-shape-corner-small);
@@ -199,34 +180,9 @@ template.innerHTML = `
       display: none;
     }
 
-    /* The team's mark: its logo as drawn, or its color in a circle when there is no logo. */
+    /* The team's mark: its logo, or its color in a circle (wact-team-mark). */
     .mark {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: var(--wact-comp-bracket-matchup-mark-size);
-      height: var(--wact-comp-bracket-matchup-mark-size);
-    }
-
-    .logo {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .swatch {
-      box-sizing: border-box;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      /* A ring keeps a color close to the surface visible; with no color, only the ring shows. */
-      box-shadow: inset 0 0 0 var(--wact-comp-bracket-matchup-swatch-ring-width)
-        var(--wact-comp-bracket-matchup-swatch-ring-color);
-    }
-
-    .logo[hidden],
-    .swatch[hidden] {
-      display: none;
+      --wact-comp-team-mark-size: var(--wact-comp-bracket-matchup-mark-size);
     }
 
     .name {
@@ -265,17 +221,7 @@ template.innerHTML = `
       color: var(--wact-comp-bracket-matchup-subtle-color);
     }
 
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-      border: 0;
-    }
+    ${VISUALLY_HIDDEN_CSS}
 
     @media (forced-colors: active) {
       #box {
@@ -296,30 +242,18 @@ template.innerHTML = `
       :host(:focus-visible) #box {
         outline-color: Highlight;
       }
-
-      /* Keep the team color: it identifies the team, as a logo does. */
-      .swatch {
-        forced-color-adjust: none;
-        box-shadow: inset 0 0 0 var(--wact-comp-bracket-matchup-swatch-ring-width) CanvasText;
-      }
     }
   </style>
   <div id="box" part="box" aria-hidden="true">
     <div id="away" class="row" part="row away">
       <span class="seed" part="seed"></span>
-      <span class="mark" part="mark">
-        <img class="logo" part="logo" alt="" hidden>
-        <span class="swatch" part="swatch"></span>
-      </span>
+      <wact-team-mark class="mark" part="mark" exportparts="logo, swatch"></wact-team-mark>
       <span class="name" part="name"></span>
       <span class="score" part="score"></span>
     </div>
     <div id="home" class="row" part="row home">
       <span class="seed" part="seed"></span>
-      <span class="mark" part="mark">
-        <img class="logo" part="logo" alt="" hidden>
-        <span class="swatch" part="swatch"></span>
-      </span>
+      <wact-team-mark class="mark" part="mark" exportparts="logo, swatch"></wact-team-mark>
       <span class="name" part="name"></span>
       <span class="score" part="score"></span>
     </div>
@@ -327,60 +261,59 @@ template.innerHTML = `
   <span id="summary" class="visually-hidden"></span>
 `;
 
-export class WACTBracketMatchup extends HTMLElement {
+/**
+ * One game in a bracket: two rows of seed, mark, name and score.
+ *
+ * Properties (fbsim-core values, copied in):
+ * - `matchup`: the `LeagueSeasonMatchup`; `null` for a game that does not exist yet.
+ * - `awayTeam`, `homeTeam`: the teams (`FootballTeam`, as data or a core object); `null` while
+ *   a side is not known ("TBD", or its placeholder).
+ * - `awayMark`, `homeMark`: each team's logo and color (`TeamMark`), until fbsim-core's team
+ *   holds them (doc/fbsim-core-requests.md, request 4). Without one the mark is an empty ring.
+ *
+ * Attributes: `away-seed`, `home-seed`, `away-conference`, `home-conference`,
+ * `away-placeholder`, `home-placeholder`, `preview` (not interactive) and `bye` (keeps its
+ * slot, draws nothing).
+ *
+ * Events (bubble, not composed): `matchup-open`, when an interactive box is activated.
+ */
+export class WACTBracketMatchup extends WACTElement {
   static readonly tagName = 'wact-bracket-matchup' as const;
-
-  readonly root: ShadowRoot;
 
   private _matchup: LeagueSeasonMatchup | null = null;
   private _teams: Record<Side, FootballTeam | null> = { away: null, home: null };
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-  private _resizeObserver: ResizeObserver | null = null;
-  /** A logo URL per side that failed to load; that side shows its color instead. */
-  private _brokenLogo: Record<Side, string | null> = { away: null, home: null };
+  private _marks: Record<Side, TeamMark | null> = { away: null, home: null };
+  private readonly _resize = new ResizeWatch(() => this.syncTooltips());
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
-
-    for (const side of SIDES) {
-      this.logo(side).addEventListener('error', () => {
-        this._brokenLogo[side] = this.logo(side).getAttribute('src');
-        this.render();
-      });
-    }
+    super(template);
 
     this.addEventListener('click', () => this.activate());
-    this.addEventListener('keydown', (e) => this.onKeyDown(e));
+    new KeyActivation(this, {
+      target: (): HTMLElement => this,
+      enabled: (): boolean => this.interactive,
+      activate: (): void => this.activate(),
+    });
   }
 
-  static get observedAttributes(): string[] {
-    return [
-      'away-seed',
-      'home-seed',
-      'away-conference',
-      'home-conference',
-      'away-placeholder',
-      'home-placeholder',
-      'away-logo',
-      'home-logo',
-      'away-color',
-      'home-color',
-      'preview',
-      'bye',
-    ];
-  }
+  static readonly observedAttributes = [
+    'away-seed',
+    'home-seed',
+    'away-conference',
+    'home-conference',
+    'away-placeholder',
+    'home-placeholder',
+    'preview',
+    'bye',
+  ] as const;
 
   /** The core matchup; `null` for a game that does not exist yet. Reading returns a copy. */
   get matchup(): LeagueSeasonMatchup | null {
-    return this._matchup ? structuredClone(this._matchup) : null;
+    return this._matchup ? plainCopy(this._matchup) : null;
   }
 
   set matchup(value: LeagueSeasonMatchup | null) {
-    this._matchup = value ? structuredClone(value) : null;
+    this._matchup = value ? plainCopy(value) : null;
     this.render();
   }
 
@@ -402,20 +335,34 @@ export class WACTBracketMatchup extends HTMLElement {
     this.setTeam('home', value);
   }
 
-  get preview(): boolean {
-    return this.hasAttribute('preview');
+  /** The away team's logo and color; `null` for an empty ring. Reading returns a copy. */
+  get awayMark(): TeamMark | null {
+    return this._marks.away ? { ...this._marks.away } : null;
   }
 
-  set preview(value: boolean) {
-    this.toggleAttribute('preview', value);
+  set awayMark(value: TeamMark | null) {
+    this._marks.away = value ? { ...value } : null;
+    this.render();
   }
 
-  get bye(): boolean {
-    return this.hasAttribute('bye');
+  /** The home team's logo and color; `null` for an empty ring. Reading returns a copy. */
+  get homeMark(): TeamMark | null {
+    return this._marks.home ? { ...this._marks.home } : null;
   }
 
-  set bye(value: boolean) {
-    this.toggleAttribute('bye', value);
+  set homeMark(value: TeamMark | null) {
+    this._marks.home = value ? { ...value } : null;
+    this.render();
+  }
+
+  declare preview: boolean;
+  declare bye: boolean;
+
+  static {
+    reflect(this, {
+      preview: bool('preview'),
+      bye: bool('bye'),
+    });
   }
 
   /** The state of the game, from the core matchup. */
@@ -423,12 +370,12 @@ export class WACTBracketMatchup extends HTMLElement {
     const matchup = this._matchup;
     if (!matchup) return this._teams.away && this._teams.home ? 'pending' : 'waiting';
     if (matchup.context.game_over) return 'final';
-    return started(matchup.context) ? 'in-progress' : 'pending';
+    return gameStarted(matchup.context) ? 'in-progress' : 'pending';
   }
 
   /** The team that won, once the game is final; `null` before that, or for a tie. A copy. */
   get winner(): FootballTeam | null {
-    const side = this._matchup ? winnerOf(this._matchup) : null;
+    const side = this._matchup ? winningSide(this._matchup) : null;
     return side ? this.team(side) : null;
   }
 
@@ -443,7 +390,7 @@ export class WACTBracketMatchup extends HTMLElement {
     const parts = SIDES.map((side) => this.sideLabel(side));
     const status = this.status;
     if (status === 'final') {
-      const winner = this._matchup ? winnerOf(this._matchup) : null;
+      const winner = this._matchup ? winningSide(this._matchup) : null;
       const team = winner ? this._teams[winner] : null;
       parts.push(team ? `final, ${team.name} won` : 'final, tie');
     } else if (STATUS_TEXT[status]) {
@@ -454,11 +401,11 @@ export class WACTBracketMatchup extends HTMLElement {
 
   private team(side: Side): FootballTeam | null {
     const team = this._teams[side];
-    return team ? structuredClone(team) : null;
+    return team ? plainCopy(team) : null;
   }
 
   private setTeam(side: Side, value: FootballTeam | null): void {
-    this._teams[side] = value ? structuredClone(value) : null;
+    this._teams[side] = value ? plainCopy(value) : null;
     this.render();
   }
 
@@ -492,46 +439,13 @@ export class WACTBracketMatchup extends HTMLElement {
       .join(' ');
   }
 
-  private el<T extends HTMLElement = HTMLElement>(id: string): T {
-    return this.root.getElementById(id) as T;
-  }
-
-  private cell(side: Side, name: 'seed' | 'name' | 'score' | 'swatch'): HTMLElement {
+  private cell(side: Side, name: 'seed' | 'name' | 'score' | 'mark'): HTMLElement {
     return this.el(side).querySelector(`.${name}`) as HTMLElement;
-  }
-
-  private logo(side: Side): HTMLImageElement {
-    return this.el(side).querySelector('.logo') as HTMLImageElement;
-  }
-
-  /** The side's color, or `null` when it is missing or not a valid CSS color. */
-  private color(side: Side): string | null {
-    const value = this.getAttribute(`${side}-color`)?.trim();
-    if (!value) return null;
-    const supports = typeof CSS !== 'undefined' && typeof CSS.supports === 'function';
-    return !supports || CSS.supports('color', value) ? value : null;
-  }
-
-  /** Shows the side's logo, or its color in a circle when it has no logo or the logo fails. */
-  private renderMark(side: Side): void {
-    const img = this.logo(side);
-    const swatch = this.cell(side, 'swatch');
-    const url = this.getAttribute(`${side}-logo`)?.trim() || null;
-    const showLogo = url !== null && url !== this._brokenLogo[side];
-
-    if (showLogo) {
-      if (img.getAttribute('src') !== url) img.setAttribute('src', url);
-    } else {
-      img.removeAttribute('src');
-    }
-    img.hidden = !showLogo;
-    swatch.hidden = showLogo;
-    swatch.style.backgroundColor = showLogo ? '' : (this.color(side) ?? '');
   }
 
   private render(): void {
     const box = this.el('box');
-    const winner = this._matchup ? winnerOf(this._matchup) : null;
+    const winner = this._matchup ? winningSide(this._matchup) : null;
     const known = SIDES.filter((side) => this._teams[side] !== null);
 
     box.classList.toggle(
@@ -552,7 +466,7 @@ export class WACTBracketMatchup extends HTMLElement {
       this.cell(side, 'seed').textContent = seed === null ? '' : String(seed);
       this.cell(side, 'name').textContent = this.sideName(side);
       this.cell(side, 'score').textContent = score === null ? '' : String(score);
-      this.renderMark(side);
+      applyMark(this.cell(side, 'mark'), this._marks[side]);
     }
 
     this.el('summary').textContent = this.label;
@@ -580,23 +494,12 @@ export class WACTBracketMatchup extends HTMLElement {
 
   /** A tooltip with the full name, only on a name that is cut short. */
   private syncTooltips(): void {
-    for (const side of SIDES) {
-      const name = this.cell(side, 'name');
-      if (name.scrollWidth > name.clientWidth) name.title = name.textContent ?? '';
-      else name.removeAttribute('title');
-    }
-  }
-
-  private onKeyDown(e: KeyboardEvent): void {
-    // A link activates on Enter only.
-    if (e.key !== 'Enter' || e.target !== this) return;
-    e.preventDefault();
-    this.activate();
+    for (const side of SIDES) titleIfTruncated(this.cell(side, 'name'));
   }
 
   private activate(): void {
     if (!this.interactive) return;
-    this.dispatchEvent(new CustomEvent('matchup-open', { bubbles: true, composed: false }));
+    emit(this, 'matchup-open');
   }
 
   attributeChangedCallback(_name: string, oldValue: string | null, newValue: string | null): void {
@@ -605,27 +508,14 @@ export class WACTBracketMatchup extends HTMLElement {
   }
 
   connectedCallback(): void {
-    if (typeof ResizeObserver === 'function') {
-      this._resizeObserver ??= new ResizeObserver(() => this.syncTooltips());
-      this._resizeObserver.observe(this.el('box'));
-    }
+    this._resize.watch(this.el('box'));
     this.render();
     if (this._initialized) return;
     this._initialized = true;
-    this._readyPromise ??= new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   disconnectedCallback(): void {
-    this._resizeObserver?.disconnect();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this._resize.stop();
   }
 }

@@ -1,4 +1,6 @@
 import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
+import { reflect, text } from './shared.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -52,37 +54,27 @@ template.innerHTML = `
  * Attribute: `label`.
  * Slot: default (`wact-option` children).
  */
-export class WACTOptgroup extends HTMLElement {
+export class WACTOptgroup extends WACTElement {
   static readonly tagName = 'wact-optgroup' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
-  static get observedAttributes(): string[] {
-    return ['label'];
-  }
+  static readonly observedAttributes = ['label'] as const;
 
-  get label(): string {
-    return this.getAttribute('label') ?? '';
-  }
+  declare label: string;
 
-  set label(value: string) {
-    this.setAttribute('label', value);
+  static {
+    reflect(this, {
+      label: text('label'),
+    });
   }
 
   /** The visible label is hidden from assistive technology; `aria-label` names the group. */
   private syncLabel(): void {
     const label = this.label;
-    const node = this.root.getElementById('label') as HTMLElement;
+    const node = this.el('label');
     node.textContent = label;
     node.hidden = !label;
     if (label) this.setAttribute('aria-label', label);
@@ -104,18 +96,6 @@ export class WACTOptgroup extends HTMLElement {
     if (this._initialized) return;
     this._initialized = true;
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this.resolveReady();
   }
 }

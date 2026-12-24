@@ -154,6 +154,16 @@ describe('WACTPageHeader', () => {
       expect(el.parentCrumb?.label).toBe('2025');
     });
 
+    it('skips a crumb whose href is not a safe link', async () => {
+      el = await create(
+        '<wact-breadcrumb href="/2025">2025</wact-breadcrumb>' +
+          '<wact-breadcrumb href="javascript:alert(1)">Conferences</wact-breadcrumb>' +
+          '<wact-breadcrumb>East</wact-breadcrumb>',
+      );
+      expect(part('back').getAttribute('href')).toBe('/2025');
+      expect(part('back').getAttribute('aria-label')).toBe('Back to 2025');
+    });
+
     it('skips an earlier crumb without a page', async () => {
       el = await create(
         '<wact-breadcrumb href="/2025">2025</wact-breadcrumb>' +

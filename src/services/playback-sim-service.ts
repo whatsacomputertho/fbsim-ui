@@ -24,16 +24,20 @@ export class PlaybackSimService implements PlayByPlaySimService {
   private _active = false;
 
   loadGame(gameFile: GameFile): GameState {
-    this._drives = gameFile.drives;
-    this._allPlays = [];
-    this._playDriveMap = [];
-
+    const allPlays: Play[] = [];
+    const playDriveMap: number[] = [];
     for (let i = 0; i < gameFile.drives.length; i++) {
       for (const play of gameFile.drives[i].plays) {
-        this._allPlays.push(play);
-        this._playDriveMap.push(i);
+        allPlays.push(play);
+        playDriveMap.push(i);
       }
     }
+    // Checked before any state changes, so a failed load leaves a loaded game as it was.
+    if (allPlays.length === 0) throw new Error('Invalid game file: no plays.');
+
+    this._drives = gameFile.drives;
+    this._allPlays = allPlays;
+    this._playDriveMap = playDriveMap;
 
     this._finalContext = gameFile.finalContext;
     this._homeStats = gameFile.homeStats;

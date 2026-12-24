@@ -1,5 +1,7 @@
 import { COLOR_CSS, LAYOUT_CSS, SHAPE_CSS, SPACING_CSS } from '../styles/index.js';
 import { WACTTab } from './wact-tab.js';
+import { WACTElement } from './wact-element.js';
+import { emit } from './shared.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -69,29 +71,20 @@ export type TabsActivation = 'manual' | 'automatic';
  * Slot: default (`wact-tab`).
  * Event (bubbles, not composed): `tab-change` with `{ value }`.
  */
-export class WACTTabs extends HTMLElement {
+export class WACTTabs extends WACTElement {
   static readonly tagName = 'wact-tabs' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   private readonly _observer = new MutationObserver(() => this.sync());
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
 
     // On the host, so events from the slotted tabs count wherever they are dispatched.
     this.addEventListener('click', (e) => this.onClick(e));
     this.addEventListener('keydown', (e) => this.onKeyDown(e));
   }
 
-  static get observedAttributes(): string[] {
-    return ['selected'];
-  }
+  static readonly observedAttributes = ['selected'] as const;
 
   /** The tabs, in order. */
   get tabs(): WACTTab[] {
@@ -198,13 +191,7 @@ export class WACTTabs extends HTMLElement {
     if (tab === this.selectedTab) return;
     const value = WACTTab.valueOf(tab);
     this.setAttribute('selected', value);
-    this.dispatchEvent(
-      new CustomEvent<TabChangeDetail>('tab-change', {
-        detail: { value },
-        bubbles: true,
-        composed: false,
-      }),
-    );
+    emit<TabChangeDetail>(this, 'tab-change', { value });
   }
 
   /** Marks the selected tab, keeps it the one tab stop, and shows its panel. */
@@ -259,22 +246,10 @@ export class WACTTabs extends HTMLElement {
     if (this._initialized) return;
     this._initialized = true;
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   disconnectedCallback(): void {
     this._observer.disconnect();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

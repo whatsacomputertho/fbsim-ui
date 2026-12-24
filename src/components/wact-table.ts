@@ -9,6 +9,9 @@ import {
 import type { TableSortDirection, WACTTh } from './wact-th.js';
 import type { WACTTbody } from './wact-tbody.js';
 import type { WACTTr } from './wact-tr.js';
+import { VISUALLY_HIDDEN_CSS, emit, bool, reflect } from './shared.js';
+import { safeHref } from '../safe-url.js';
+import { WACTElement } from './wact-element.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -115,17 +118,7 @@ template.innerHTML = `
       border-radius: 0 var(--wact-comp-table-container-shape) var(--wact-comp-table-container-shape) 0;
     }
 
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-      border: 0;
-    }
+    ${VISUALLY_HIDDEN_CSS}
 
     [hidden] {
       display: none !important;
@@ -180,23 +173,16 @@ export interface TableRowActivateDetail {
  * focusable `role="region"` named by the caption, so keyboard users can scroll it.
  * All events bubble and are not composed.
  */
-export class WACTTable extends HTMLElement {
+export class WACTTable extends WACTElement {
   static readonly tagName = 'wact-table' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   /** The interactive row that holds the tab stop. */
   private _current: WACTTr | null = null;
   private readonly _observer = new MutationObserver(() => this.sync());
   private _resizeObserver: ResizeObserver | null = null;
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
 
     // On the host, so events from slotted parts count wherever they are dispatched.
     this.addEventListener('click', (e) => this.onClick(e));
@@ -206,9 +192,7 @@ export class WACTTable extends HTMLElement {
     this.emptySlot.addEventListener('slotchange', () => this.syncEmpty());
   }
 
-  static get observedAttributes(): string[] {
-    return ['caption'];
-  }
+  static readonly observedAttributes = ['caption'] as const;
 
   get caption(): string {
     return this.getAttribute('caption') ?? '';
@@ -219,20 +203,14 @@ export class WACTTable extends HTMLElement {
     else this.removeAttribute('caption');
   }
 
-  get dense(): boolean {
-    return this.hasAttribute('dense');
-  }
+  declare dense: boolean;
+  declare stickyFirst: boolean;
 
-  set dense(value: boolean) {
-    this.toggleAttribute('dense', value);
-  }
-
-  get stickyFirst(): boolean {
-    return this.hasAttribute('sticky-first');
-  }
-
-  set stickyFirst(value: boolean) {
-    this.toggleAttribute('sticky-first', value);
+  static {
+    reflect(this, {
+      dense: bool('dense'),
+      stickyFirst: bool('sticky-first'),
+    });
   }
 
   /** This table's bodies, in order. */
@@ -266,10 +244,6 @@ export class WACTTable extends HTMLElement {
     const next = direction ?? (header ? WACTTable.nextDirection(header) : 'ascending');
     this.markSorted(header, next);
     this.sortRows(column, next, header?.hasAttribute('numeric') ?? false);
-  }
-
-  private el(id: string): HTMLElement {
-    return this.root.getElementById(id) as HTMLElement;
   }
 
   private get emptySlot(): HTMLSlotElement {
@@ -430,27 +404,27 @@ export class WACTTable extends HTMLElement {
     const column = headerRow ? WACTTable.cellsOf(headerRow).indexOf(header) : -1;
     if (column < 0) return;
     const direction = WACTTable.nextDirection(header);
-    const event = new CustomEvent<TableSortChangeDetail>('sort-change', {
-      detail: { column, direction },
-      bubbles: true,
-      composed: false,
-      cancelable: true,
-    });
-    const proceed = this.dispatchEvent(event);
+    const proceed = emit<TableSortChangeDetail>(
+      this,
+      'sort-change',
+      { column, direction },
+      { cancelable: true },
+    );
     // The header shows the new order either way; a cancelled event leaves the rows to the host.
     this.markSorted(header, direction);
     if (proceed) this.sortRows(column, direction, header.hasAttribute('numeric'));
   }
 
   private activate(row: WACTTr): void {
-    const href = row.getAttribute('href');
-    const event = new CustomEvent<TableRowActivateDetail>('row-activate', {
-      detail: { href },
-      bubbles: true,
-      composed: false,
-      cancelable: true,
-    });
-    if (row.dispatchEvent(event) && href) window.location.assign(href);
+    // A `javascript:` or other unsafe target is never followed, and the event reports no href.
+    const href = safeHref(row.getAttribute('href'));
+    const proceed = emit<TableRowActivateDetail>(
+      row,
+      'row-activate',
+      { href },
+      { cancelable: true },
+    );
+    if (proceed && href) window.location.assign(href);
   }
 
   private makeCurrent(row: WACTTr): void {
@@ -530,24 +504,12 @@ export class WACTTable extends HTMLElement {
     if (this._initialized) return;
     this._initialized = true;
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   disconnectedCallback(): void {
     this._observer.disconnect();
     this._resizeObserver?.disconnect();
     this._resizeObserver = null;
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

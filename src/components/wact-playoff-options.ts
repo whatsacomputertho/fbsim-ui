@@ -3,15 +3,9 @@ import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
 import type { WACTCheckbox } from './wact-checkbox.js';
 import type { WACTFormField } from './wact-form-field.js';
 import type { WACTSection } from './wact-section.js';
-
-/**
- * TEMPORARY: a conference as `LeagueSeason.conferences` lists it, until fbsim-core declares
- * `LeagueConferenceData` (doc/fbsim-core-requests.md, request 3). Only the parts read here.
- */
-interface ConferenceData {
-  name: string;
-  divisions: { teams: number[] }[];
-}
+import type { ConferenceData } from './core-stand-ins.js';
+import { plainCopy, emit, bool, reflect, text } from './shared.js';
+import { WACTElement } from './wact-element.js';
 
 /**
  * TEMPORARY: `LeagueSeasonPlayoffOptions::default()` in fbsim-core, which is not exposed
@@ -190,31 +184,28 @@ export interface PlayoffOptionsChangeDetail {
  * Events (bubble, not composed): `field-change { name, value }` from each field, named by the
  * option it sets; `value` then holds the whole options.
  */
-export class WACTPlayoffOptions extends HTMLElement {
+export class WACTPlayoffOptions extends WACTElement {
   static readonly tagName = 'wact-playoff-options' as const;
-
-  readonly root: ShadowRoot;
 
   private _value: LeagueSeasonPlayoffOptions = defaultOptions();
   private _conferences: ConferenceData[] = [];
 
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
     // A field defined after this one is upgraded then; render sets its validator.
     for (const tag of FIELD_TAGS) customElements.whenDefined(tag).then(() => this.render());
     // The fields' events do not leave this shadow root; the host fires its own.
     this.root.addEventListener('field-change', (e) => this.onFieldChange(e));
   }
 
-  static get observedAttributes(): string[] {
-    return ['label', 'heading-level', 'team-count', 'disabled', 'locked-message', 'error'];
-  }
+  static readonly observedAttributes = [
+    'label',
+    'heading-level',
+    'team-count',
+    'disabled',
+    'locked-message',
+    'error',
+  ] as const;
 
   get value(): LeagueSeasonPlayoffOptions {
     const value = { ...this._value };
@@ -228,17 +219,17 @@ export class WACTPlayoffOptions extends HTMLElement {
   }
 
   set value(value: Partial<LeagueSeasonPlayoffOptions>) {
-    this._value = { ...defaultOptions(), ...structuredClone(value) };
+    this._value = { ...defaultOptions(), ...plainCopy(value) };
     this.render();
     this.syncCount();
   }
 
   get conferences(): ConferenceData[] {
-    return structuredClone(this._conferences);
+    return plainCopy(this._conferences);
   }
 
   set conferences(value: readonly ConferenceData[] | null | undefined) {
-    this._conferences = structuredClone([...(value ?? [])]);
+    this._conferences = plainCopy([...(value ?? [])]);
     this.render();
     this.syncCount();
   }
@@ -264,12 +255,15 @@ export class WACTPlayoffOptions extends HTMLElement {
     this.setAttribute('label', value);
   }
 
-  get disabled(): boolean {
-    return this.hasAttribute('disabled');
-  }
+  declare disabled: boolean;
+  /** The name a `wact-form` gives `value` in its values. */
+  declare name: string;
 
-  set disabled(value: boolean) {
-    this.toggleAttribute('disabled', value);
+  static {
+    reflect(this, {
+      disabled: bool('disabled'),
+      name: text('name'),
+    });
   }
 
   get lockedMessage(): string {
@@ -278,15 +272,6 @@ export class WACTPlayoffOptions extends HTMLElement {
 
   set lockedMessage(value: string) {
     this.setAttribute('locked-message', value);
-  }
-
-  /** The name a `wact-form` gives `value` in its values. */
-  get name(): string {
-    return this.getAttribute('name') ?? '';
-  }
-
-  set name(value: string) {
-    this.setAttribute('name', value);
   }
 
   /** A host error (from a `wact-form` rule), shown under Playoff Teams. */
@@ -366,10 +351,6 @@ export class WACTPlayoffOptions extends HTMLElement {
 
   private get countField(): WACTFormField {
     return this.el<WACTFormField>('count');
-  }
-
-  private el<T extends HTMLElement = HTMLElement>(id: string): T {
-    return this.root.getElementById(id) as T;
   }
 
   /** Everything but the count's text, which is left alone while the user types. */
@@ -463,13 +444,7 @@ export class WACTPlayoffOptions extends HTMLElement {
   }
 
   private emitChange(detail: PlayoffOptionsChangeDetail): void {
-    this.dispatchEvent(
-      new CustomEvent<PlayoffOptionsChangeDetail>('field-change', {
-        detail,
-        bubbles: true,
-        composed: false,
-      }),
-    );
+    emit<PlayoffOptionsChangeDetail>(this, 'field-change', detail);
   }
 
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void {
@@ -490,19 +465,9 @@ export class WACTPlayoffOptions extends HTMLElement {
       this._initialized = true;
       const slot = this.root.querySelector('slot[name="note"]') as HTMLSlotElement;
       slot.addEventListener('slotchange', () => this.syncNote());
-      this._readyPromise ??= new Promise((r) => (this._resolveReady = r));
-      this._resolveReady?.();
+      this.resolveReady();
     }
     this.render();
     this.syncCount();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

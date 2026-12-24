@@ -74,8 +74,10 @@ describe('WACTDialog', () => {
       expect(heading().textContent).toBe('Simulate Week 8?');
     });
 
-    it('should fall back to h2 for an invalid heading-level', () => {
+    it('should clamp heading-level to 6 and fall back to h2 for a non-number', () => {
       el.setAttribute('heading-level', '9');
+      expect(heading().tagName).toBe('H6');
+      el.setAttribute('heading-level', 'abc');
       expect(heading().tagName).toBe('H2');
     });
 
@@ -180,6 +182,58 @@ describe('WACTDialog', () => {
       vi.advanceTimersByTime(200);
       expect(dialog().open).toBe(true);
       expect(dialog().classList.contains('closing')).toBe(false);
+    });
+  });
+
+  describe('removed from and put back in the page', () => {
+    beforeEach(async () => {
+      el = await create({}, 'Body');
+    });
+
+    it('does not throw when opened while detached, and opens modally once connected', () => {
+      el.remove();
+      expect(() => (el.open = true)).not.toThrow();
+      expect(dialog().open).toBe(false);
+      const spy = vi.spyOn(dialog(), 'showModal');
+      document.body.appendChild(el);
+      expect(spy).toHaveBeenCalledTimes(1);
+      expect(dialog().open).toBe(true);
+    });
+
+    it('closes at once when closed while detached', () => {
+      el.open = true;
+      el.remove();
+      el.open = false;
+      expect(dialog().open).toBe(false);
+      document.body.appendChild(el);
+      expect(dialog().open).toBe(false);
+    });
+
+    it('finishes a close animation when removed during it', () => {
+      vi.useFakeTimers();
+      el.style.setProperty('--wact-comp-dialog-duration', '200ms');
+      el.open = true;
+      el.open = false;
+      expect(dialog().classList.contains('closing')).toBe(true);
+      el.remove();
+      expect(dialog().classList.contains('closing')).toBe(false);
+      expect(dialog().open).toBe(false);
+      document.body.appendChild(el);
+      expect(dialog().open).toBe(false);
+    });
+
+    it('stays open, as a modal again, when moved while open', async () => {
+      el.open = true;
+      const cancels = events('dialog-cancel');
+      const other = document.createElement('div');
+      document.body.appendChild(other);
+      const spy = vi.spyOn(dialog(), 'showModal');
+      other.appendChild(el);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(spy).toHaveBeenCalledTimes(1);
+      expect(el.open).toBe(true);
+      expect(dialog().open).toBe(true);
+      expect(cancels()).toBe(0);
     });
   });
 

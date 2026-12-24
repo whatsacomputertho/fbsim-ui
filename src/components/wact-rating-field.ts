@@ -189,9 +189,10 @@ export class WACTRatingField extends WACTFormField {
     this.input.setAttribute('aria-describedby', 'grade-description hint help error');
   }
 
-  static get observedAttributes(): string[] {
-    return [...super.observedAttributes, 'indicator'];
-  }
+  static readonly observedAttributes: readonly string[] = [
+    ...super.observedAttributes,
+    'indicator',
+  ];
 
   /** Always a number field. */
   override get type(): FormFieldType {

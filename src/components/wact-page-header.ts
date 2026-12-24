@@ -7,6 +7,9 @@ import {
   TYPEFACE_CSS,
 } from '../styles/index.js';
 import { WACTBreadcrumb } from './wact-breadcrumb.js';
+import { safeHref } from '../safe-url.js';
+import { WACTElement } from './wact-element.js';
+import { emit, reflect, text } from './shared.js';
 
 /** The fewest crumbs worth collapsing: the first and the last two stay, so at least one hides. */
 const COLLAPSE_MIN_CRUMBS = 4;
@@ -278,48 +281,33 @@ export interface BreadcrumbNavigateDetail {
  * links, then the actions. The "…" button says how many crumbs it hides and carries the full
  * trail as its tooltip.
  */
-export class WACTPageHeader extends HTMLElement {
+export class WACTPageHeader extends WACTElement {
   static readonly tagName = 'wact-page-header' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   private _expanded = false;
   private _crumbs: WACTBreadcrumb[] = [];
   private _resizeObserver: ResizeObserver | null = null;
   private readonly _observer = new MutationObserver(() => this.sync());
 
   constructor() {
-    super();
     // Manual slots, so the "…" item can sit between the first crumb and the rest.
-    this.root = this.attachShadow({ mode: 'open', slotAssignment: 'manual' });
-    this.root.append(template.content.cloneNode(true));
+    super(template, { slotAssignment: 'manual' });
 
     this.el('more-button').addEventListener('click', () => this.expandTrail());
     this.addEventListener('click', (e) => this.onClick(e));
     this.addEventListener('auxclick', (e) => this.onAuxClick(e));
   }
 
-  static get observedAttributes(): string[] {
-    return ['heading', 'subheading'];
-  }
+  static readonly observedAttributes = ['heading', 'subheading'] as const;
 
-  get heading(): string {
-    return this.getAttribute('heading') ?? '';
-  }
+  declare heading: string;
+  declare subheading: string;
 
-  set heading(value: string) {
-    this.setAttribute('heading', value);
-  }
-
-  get subheading(): string {
-    return this.getAttribute('subheading') ?? '';
-  }
-
-  set subheading(value: string) {
-    this.setAttribute('subheading', value);
+  static {
+    reflect(this, {
+      heading: text('heading'),
+      subheading: text('subheading'),
+    });
   }
 
   /** The breadcrumbs, in order. */
@@ -340,17 +328,13 @@ export class WACTPageHeader extends HTMLElement {
   get parentCrumb(): WACTBreadcrumb | null {
     const crumbs = this.crumbs;
     for (let i = crumbs.length - 2; i >= 0; i--) {
-      if (crumbs[i].hasAttribute('href')) return crumbs[i];
+      if (safeHref(crumbs[i].getAttribute('href')) !== null) return crumbs[i];
     }
     return null;
   }
 
   private get actionElements(): Element[] {
     return Array.from(this.children).filter((child) => child.getAttribute('slot') === 'actions');
-  }
-
-  private el<T extends HTMLElement = HTMLElement>(id: string): T {
-    return this.root.getElementById(id) as T;
   }
 
   private slotById(id: string): HTMLSlotElement {
@@ -361,13 +345,7 @@ export class WACTPageHeader extends HTMLElement {
     const route = this.routeOf(e);
     if (route === null) return;
     e.preventDefault();
-    this.dispatchEvent(
-      new CustomEvent<BreadcrumbNavigateDetail>('breadcrumb-navigate', {
-        detail: { route },
-        bubbles: true,
-        composed: true,
-      }),
-    );
+    emit<BreadcrumbNavigateDetail>(this, 'breadcrumb-navigate', { route }, { composed: true });
   }
 
   /** A middle click would open the route in a new tab; routes are not page URLs. */
@@ -381,10 +359,12 @@ export class WACTPageHeader extends HTMLElement {
     const back = this.el('back');
     if (path.includes(back)) return back.hidden ? null : (back.getAttribute('href') ?? '');
     const crumb = this.crumbs.find((candidate) => path.includes(candidate));
-    if (!crumb?.hasAttribute('href')) return null;
+    // A crumb with no href, or an unsafe one (drawn as plain text), is not a route.
+    const href = safeHref(crumb?.getAttribute('href'));
+    if (!crumb || href === null) return null;
     // Only the link itself, not the separator beside it.
     const link = crumb.root.getElementById('crumb');
-    return link && path.includes(link) ? crumb.href : null;
+    return link && path.includes(link) ? href : null;
   }
 
   private expandTrail(): void {
@@ -418,7 +398,7 @@ export class WACTPageHeader extends HTMLElement {
     const parent = this.parentCrumb;
     back.hidden = parent === null;
     if (parent) {
-      back.setAttribute('href', parent.href);
+      back.setAttribute('href', safeHref(parent.href) ?? '');
       back.setAttribute('aria-label', `Back to ${parent.label}`);
     } else {
       back.removeAttribute('href');
@@ -492,21 +472,11 @@ export class WACTPageHeader extends HTMLElement {
     this._initialized = true;
     this.syncText('heading');
     this.syncText('subheading');
-    this._readyPromise ??= new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   disconnectedCallback(): void {
     this._observer.disconnect();
     this._resizeObserver?.disconnect();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

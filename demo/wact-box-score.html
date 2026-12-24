@@ -4,22 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Demo: wact-box-score</title>
+    <link rel="stylesheet" href="/demo/demo.css">
     <style>
-      body {
-        margin: auto;
-        background-color: #e0e0e0;
-        font-family: sans-serif;
-        color: #333;
-      }
       a { color: #2c4494; }
       @media (prefers-color-scheme: dark) {
         body { background-color: #11111f; color: #e0e0e0; }
         a { color: #7b9ef5; }
-      }
-      .demo-wrapper {
-        padding: 2em;
-        max-width: 960px;
-        margin: 0 auto;
       }
     </style>
   </head>
@@ -27,26 +17,27 @@
     <div class="demo-wrapper">
       <p><a href="/">&larr; Back to index</a></p>
       <h2>wact-box-score</h2>
+      <p>The names and logos are attributes; the result is the <code>score</code> property (<code>{ home_score, away_score }</code>, as a simulation result holds it). This page sets it from the <code>data-</code> attributes.</p>
       <h3>Home win</h3>
       <wact-box-score
         home-team="Eagles"
         away-team="Cowboys"
-        home-score="28"
-        away-score="14"
+        data-home-score="28"
+        data-away-score="14"
       ></wact-box-score>
       <h3>Away win</h3>
       <wact-box-score
         home-team="Giants"
         away-team="Commanders"
-        home-score="10"
-        away-score="24"
+        data-home-score="10"
+        data-away-score="24"
       ></wact-box-score>
       <h3>Tie</h3>
       <wact-box-score
         home-team="Team A"
         away-team="Team B"
-        home-score="17"
-        away-score="17"
+        data-home-score="17"
+        data-away-score="17"
       ></wact-box-score>
     </div>
     <script type="module" src="/src/demo/wact-box-score.ts"></script>

@@ -6,6 +6,9 @@ import {
   SPACING_CSS,
   TYPEFACE_CSS,
 } from '../styles/index.js';
+import { safeHref } from '../safe-url.js';
+import { WACTElement } from './wact-element.js';
+import { ResizeWatch, titleIfTruncated, reflect, text } from './shared.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -145,34 +148,25 @@ template.innerHTML = `
  * Accessibility: each link is a 48 x 48 px target. A label wider than 160 px ends in an
  * ellipsis and shows its full text as a tooltip; the accessible name is always the full text.
  */
-export class WACTBreadcrumb extends HTMLElement {
+export class WACTBreadcrumb extends WACTElement {
   static readonly tagName = 'wact-breadcrumb' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-  private _resizeObserver: ResizeObserver | null = null;
+  private readonly _resize = new ResizeWatch(() => this.syncTooltip());
   private readonly _siblingObserver = new MutationObserver(() => this.syncPosition());
   private readonly _textObserver = new MutationObserver(() => this.syncTooltip());
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
-  static get observedAttributes(): string[] {
-    return ['href'];
-  }
+  static readonly observedAttributes = ['href'] as const;
 
-  get href(): string {
-    return this.getAttribute('href') ?? '';
-  }
+  declare href: string;
 
-  set href(value: string) {
-    this.setAttribute('href', value);
+  static {
+    reflect(this, {
+      href: text('href'),
+    });
   }
 
   /** True when no crumb comes before this one. */
@@ -207,14 +201,10 @@ export class WACTBreadcrumb extends HTMLElement {
     return node;
   }
 
-  private el<T extends HTMLElement = HTMLElement>(id: string): T {
-    return this.root.getElementById(id) as T;
-  }
-
-  /** Renders a link with `href`, or plain text without it. */
+  /** Renders a link with a safe `href`, or plain text without one (a `javascript:` href too). */
   private syncHref(): void {
     const old = this.el('crumb');
-    const href = this.getAttribute('href');
+    const href = safeHref(this.getAttribute('href'));
     const tag = href === null ? 'span' : 'a';
     let crumb = old;
     if (old.localName !== tag) {
@@ -240,11 +230,7 @@ export class WACTBreadcrumb extends HTMLElement {
 
   /** A tooltip with the full label, only while it is cut short. */
   private syncTooltip(): void {
-    const label = this.el('label');
-    const crumb = this.el('crumb');
-    const truncated = label.scrollWidth > label.clientWidth;
-    if (truncated && this.label) crumb.setAttribute('title', this.label);
-    else crumb.removeAttribute('title');
+    titleIfTruncated(this.el('label'), this.label, this.el('crumb'));
   }
 
   /** Watches the parent, so adding or removing a crumb updates first and last. */
@@ -262,31 +248,18 @@ export class WACTBreadcrumb extends HTMLElement {
   connectedCallback(): void {
     this.watchSiblings();
     this._textObserver.observe(this, { childList: true, characterData: true, subtree: true });
-    if (typeof ResizeObserver === 'function') {
-      this._resizeObserver ??= new ResizeObserver(() => this.syncTooltip());
-      this._resizeObserver.observe(this.el('label'));
-    }
+    this._resize.watch(this.el('label'));
     this.syncPosition();
     this.syncTooltip();
     if (this._initialized) return;
     this._initialized = true;
-    this._readyPromise ??= new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   disconnectedCallback(): void {
     this._siblingObserver.disconnect();
     this._textObserver.disconnect();
-    this._resizeObserver?.disconnect();
+    this._resize.stop();
     // The crumbs left behind see the removal through their own sibling observers.
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

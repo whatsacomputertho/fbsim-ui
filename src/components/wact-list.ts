@@ -1,4 +1,5 @@
 import { COLOR_CSS, LAYOUT_CSS, SHAPE_CSS } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -76,22 +77,15 @@ const ITEM_SELECTOR = 'wact-list-item';
  * Slot: default (items and groups, or a `wact-empty-state` while there are none; the list
  * keeps `role="list"` with no items).
  */
-export class WACTList extends HTMLElement {
+export class WACTList extends WACTElement {
   static readonly tagName = 'wact-list' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   /** The item Tab enters on. */
   private _current: ListFocusItem | null = null;
   private _observer = new MutationObserver(() => this.syncFocus());
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
     this.addEventListener('keydown', (e) => this.onKeyDown(e));
     this.addEventListener('focusin', (e) => this.onFocusIn(e));
   }
@@ -191,22 +185,10 @@ export class WACTList extends HTMLElement {
     if (this._initialized) return;
     this._initialized = true;
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   disconnectedCallback(): void {
     this._observer.disconnect();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

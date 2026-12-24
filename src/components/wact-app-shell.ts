@@ -6,6 +6,8 @@ import {
   SPACING_CSS,
   TYPEFACE_CSS,
 } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
+import { emit, bool, reflect, text } from './shared.js';
 
 /** Width (px) of the shell from which the navigation is a persistent sidebar. */
 export const APP_SHELL_EXPANDED_MIN_WIDTH = 768;
@@ -353,22 +355,15 @@ export interface NavSelectDetail {
  * Accessibility: a "Skip to content" link is the first focusable element. The shell provides
  * the `header`, `nav` and `main` landmarks, so views inside it should not add another `main`.
  */
-export class WACTAppShell extends HTMLElement {
+export class WACTAppShell extends WACTElement {
   static readonly tagName = 'wact-app-shell' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   private _expanded = false;
   private _resizeObserver: ResizeObserver | null = null;
   private readonly _observer = new MutationObserver(() => this.syncItems());
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
 
     this.el('menu').addEventListener('click', () => this.openDrawer());
     this.el('close').addEventListener('click', () => this.closeDrawer());
@@ -383,9 +378,7 @@ export class WACTAppShell extends HTMLElement {
     this.addEventListener('keydown', (e) => this.onKeyDown(e));
   }
 
-  static get observedAttributes(): string[] {
-    return ['active', 'drawer-open', 'brand', 'nav-label'];
-  }
+  static readonly observedAttributes = ['active', 'drawer-open', 'brand', 'nav-label'] as const;
 
   /** Reads an item's value: `data-value`, else `href`, else its text. */
   static valueOf(item: Element): string {
@@ -415,20 +408,14 @@ export class WACTAppShell extends HTMLElement {
     this.setAttribute('active', value);
   }
 
-  get drawerOpen(): boolean {
-    return this.hasAttribute('drawer-open');
-  }
+  declare drawerOpen: boolean;
+  declare brand: string;
 
-  set drawerOpen(value: boolean) {
-    this.toggleAttribute('drawer-open', value);
-  }
-
-  get brand(): string {
-    return this.getAttribute('brand') ?? '';
-  }
-
-  set brand(value: string) {
-    this.setAttribute('brand', value);
+  static {
+    reflect(this, {
+      drawerOpen: bool('drawer-open'),
+      brand: text('brand'),
+    });
   }
 
   get navLabel(): string {
@@ -464,10 +451,6 @@ export class WACTAppShell extends HTMLElement {
     return this.root.querySelector('slot[name="nav"]') as HTMLSlotElement;
   }
 
-  private el<T extends HTMLElement = HTMLElement>(id: string): T {
-    return this.root.getElementById(id) as T;
-  }
-
   private onClick(e: MouseEvent): void {
     const item = this.items.find((candidate) => e.composedPath().includes(candidate));
     if (!item) return;
@@ -475,14 +458,7 @@ export class WACTAppShell extends HTMLElement {
       value: WACTAppShell.valueOf(item),
       href: item.getAttribute('href') ?? '',
     };
-    const allowed = this.dispatchEvent(
-      new CustomEvent<NavSelectDetail>('nav-select', {
-        detail,
-        bubbles: true,
-        composed: false,
-        cancelable: true,
-      }),
-    );
+    const allowed = emit<NavSelectDetail>(this, 'nav-select', detail, { cancelable: true });
     if (!allowed) e.preventDefault();
     if (this.drawerOpen) {
       this.closeDrawer();
@@ -581,21 +557,11 @@ export class WACTAppShell extends HTMLElement {
     this.syncBrand();
     this.syncDrawer(false);
     this.syncItems();
-    this._readyPromise ??= new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   disconnectedCallback(): void {
     this._observer.disconnect();
     this._resizeObserver?.disconnect();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

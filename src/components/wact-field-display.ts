@@ -1,5 +1,12 @@
 import type { Play, GameContext } from '../services/types.js';
 import { COLOR_CSS, LAYOUT_CSS, MOTION_CSS, SHAPE_CSS, TYPEFACE_CSS } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
+
+/** One end zone's label (a team's short name) and color. */
+export interface FieldEndzone {
+  label: string;
+  color: string;
+}
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -110,9 +117,12 @@ template.innerHTML = `
       width: var(--wact-comp-field-display-line-width);
       height: var(--wact-ref-layout-fit-container);
       background-color: var(--wact-comp-field-display-first-down-color);
-      display: none;
       z-index: var(--wact-comp-field-display-layer-first-down-line);
       transition: left var(--wact-sys-motion-duration-medium1) var(--wact-sys-motion-easing-standard);
+    }
+
+    [hidden] {
+      display: none !important;
     }
 
     #field__ball-marker {
@@ -124,7 +134,6 @@ template.innerHTML = `
       border-radius: var(--wact-sys-shape-corner-full);
       top: 50%;
       transform: translate(-50%, -50%);
-      display: none;
       z-index: var(--wact-comp-field-display-layer-ball-emoji);
       transition: left var(--wact-sys-motion-duration-medium1) var(--wact-sys-motion-easing-standard);
     }
@@ -213,8 +222,8 @@ template.innerHTML = `
     <div id="field__endzone-home">HOME</div>
     <div id="field__playing-area">
       <div id="field__drive-overlay"></div>
-      <div id="field__first-down-line"></div>
-      <div id="field__ball-marker"></div>
+      <div id="field__first-down-line" hidden></div>
+      <div id="field__ball-marker" hidden></div>
     </div>
     <div id="field__endzone-away">AWAY</div>
     <div id="field__animation-overlay"></div>
@@ -222,32 +231,22 @@ template.innerHTML = `
   </div>
 `;
 
-export class WACTFieldDisplay extends HTMLElement {
+export class WACTFieldDisplay extends WACTElement {
   static readonly tagName = 'wact-field-display' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
     this.renderYardLines();
   }
 
-  static get observedAttributes(): string[] {
-    return ['home-color', 'away-color'];
-  }
+  static readonly observedAttributes = ['home-color', 'away-color'] as const;
 
   private yardLineToPercent(yardLine: number): number {
     return (yardLine / 100) * 100;
   }
 
   private renderYardLines(): void {
-    const playingArea = this.root.getElementById('field__playing-area') as HTMLDivElement;
+    const playingArea = this.el<HTMLDivElement>('field__playing-area');
     const yardNumbers = [10, 20, 30, 40, 50, 40, 30, 20, 10];
 
     for (let i = 1; i <= 9; i++) {
@@ -267,8 +266,8 @@ export class WACTFieldDisplay extends HTMLElement {
   }
 
   setDrive(plays: Play[], context: GameContext): void {
-    const overlay = this.root.getElementById('field__drive-overlay') as HTMLDivElement;
-    overlay.innerHTML = '';
+    const overlay = this.el<HTMLDivElement>('field__drive-overlay');
+    overlay.replaceChildren();
 
     const homeColor = this.getAttribute('home-color') ?? '#1a5276';
     const awayColor = this.getAttribute('away-color') ?? '#922b21';
@@ -339,7 +338,7 @@ export class WACTFieldDisplay extends HTMLElement {
   updateMarkers(context: GameContext): void {
     this.setBallPosition(context.yard_line, context.home_positive_direction);
 
-    const firstDownLine = this.root.getElementById('field__first-down-line') as HTMLDivElement;
+    const firstDownLine = this.el<HTMLDivElement>('field__first-down-line');
     if (
       !context.next_play_kickoff &&
       !context.game_over &&
@@ -353,24 +352,24 @@ export class WACTFieldDisplay extends HTMLElement {
           : -context.distance);
       this.setFirstDownLine(firstDownYard);
     } else {
-      firstDownLine.style.display = 'none';
+      firstDownLine.hidden = true;
     }
   }
 
   setBallPosition(yardLine: number, _homePositiveDirection: boolean): void {
-    const marker = this.root.getElementById('field__ball-marker') as HTMLDivElement;
+    const marker = this.el<HTMLDivElement>('field__ball-marker');
     marker.style.left = `${this.yardLineToPercent(yardLine)}%`;
-    marker.style.display = 'block';
+    marker.hidden = false;
   }
 
   setFirstDownLine(yardLine: number): void {
-    const line = this.root.getElementById('field__first-down-line') as HTMLDivElement;
+    const line = this.el<HTMLDivElement>('field__first-down-line');
     if (yardLine <= 0 || yardLine >= 100) {
-      line.style.display = 'none';
+      line.hidden = true;
       return;
     }
     line.style.left = `${this.yardLineToPercent(yardLine)}%`;
-    line.style.display = 'block';
+    line.hidden = false;
   }
 
   showAnimation(
@@ -425,7 +424,7 @@ export class WACTFieldDisplay extends HTMLElement {
   }
 
   showTextOverlay(text: string, color: string, duration: number): void {
-    const overlay = this.root.getElementById('field__text-overlay') as HTMLDivElement;
+    const overlay = this.el<HTMLDivElement>('field__text-overlay');
     overlay.textContent = text;
     overlay.style.color = color;
     overlay.style.animation = 'none';
@@ -435,7 +434,7 @@ export class WACTFieldDisplay extends HTMLElement {
   }
 
   flashEndzone(side: 'home' | 'away', color: string, duration: number): void {
-    const animOverlay = this.root.getElementById('field__animation-overlay') as HTMLDivElement;
+    const animOverlay = this.el<HTMLDivElement>('field__animation-overlay');
     const flash = document.createElement('div');
     flash.className = `field__endzone-flash field__endzone-flash--${side}`;
     flash.style.backgroundColor = color;
@@ -445,7 +444,7 @@ export class WACTFieldDisplay extends HTMLElement {
   }
 
   fadeOutDrive(callback?: () => void): void {
-    const overlay = this.root.getElementById('field__drive-overlay') as HTMLDivElement;
+    const overlay = this.el<HTMLDivElement>('field__drive-overlay');
     const rects = overlay.querySelectorAll('.field__play-rect');
     if (rects.length === 0) {
       callback?.();
@@ -455,36 +454,52 @@ export class WACTFieldDisplay extends HTMLElement {
       rect.classList.add('field__drive-fade-out');
     }
     setTimeout(() => {
-      overlay.innerHTML = '';
+      overlay.replaceChildren();
       callback?.();
     }, 400);
   }
 
   clearAnimations(): void {
-    const textOverlay = this.root.getElementById('field__text-overlay') as HTMLDivElement;
+    const textOverlay = this.el<HTMLDivElement>('field__text-overlay');
     textOverlay.style.animation = 'none';
     textOverlay.textContent = '';
 
-    const animOverlay = this.root.getElementById('field__animation-overlay') as HTMLDivElement;
-    animOverlay.innerHTML = '';
+    const animOverlay = this.el<HTMLDivElement>('field__animation-overlay');
+    animOverlay.replaceChildren();
   }
 
   clear(): void {
-    const overlay = this.root.getElementById('field__drive-overlay') as HTMLDivElement;
-    overlay.innerHTML = '';
+    const overlay = this.el<HTMLDivElement>('field__drive-overlay');
+    overlay.replaceChildren();
 
-    const marker = this.root.getElementById('field__ball-marker') as HTMLDivElement;
-    marker.style.display = 'none';
+    const marker = this.el<HTMLDivElement>('field__ball-marker');
+    marker.hidden = true;
 
-    const line = this.root.getElementById('field__first-down-line') as HTMLDivElement;
-    line.style.display = 'none';
+    const line = this.el<HTMLDivElement>('field__first-down-line');
+    line.hidden = true;
 
     this.clearAnimations();
   }
 
+  /**
+   * Labels and colors the two end zones: `left` is the end zone at yard 0, `right` the one at
+   * yard 100. `flipEndzones()` swaps them when the teams change ends.
+   */
+  setEndzones(left: FieldEndzone, right: FieldEndzone): void {
+    const zones = [
+      ['field__endzone-home', left],
+      ['field__endzone-away', right],
+    ] as const;
+    for (const [id, zone] of zones) {
+      const endzone = this.el(id);
+      endzone.textContent = zone.label;
+      endzone.style.backgroundColor = zone.color;
+    }
+  }
+
   flipEndzones(): void {
-    const left = this.root.getElementById('field__endzone-home') as HTMLDivElement;
-    const right = this.root.getElementById('field__endzone-away') as HTMLDivElement;
+    const left = this.el<HTMLDivElement>('field__endzone-home');
+    const right = this.el<HTMLDivElement>('field__endzone-away');
 
     const tmpText = left.textContent;
     left.textContent = right.textContent;
@@ -503,12 +518,12 @@ export class WACTFieldDisplay extends HTMLElement {
     if (!this.root) return;
     switch (attribute.toLowerCase()) {
       case 'home-color': {
-        const homeEndzone = this.root.getElementById('field__endzone-home') as HTMLDivElement;
+        const homeEndzone = this.el<HTMLDivElement>('field__endzone-home');
         homeEndzone.style.backgroundColor = newValue ?? '#1a5276';
         break;
       }
       case 'away-color': {
-        const awayEndzone = this.root.getElementById('field__endzone-away') as HTMLDivElement;
+        const awayEndzone = this.el<HTMLDivElement>('field__endzone-away');
         awayEndzone.style.backgroundColor = newValue ?? '#922b21';
         break;
       }
@@ -518,16 +533,6 @@ export class WACTFieldDisplay extends HTMLElement {
   connectedCallback(): void {
     if (this._initialized) return;
     this._initialized = true;
-    this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this.resolveReady();
   }
 }

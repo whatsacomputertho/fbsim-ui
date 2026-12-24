@@ -23,6 +23,7 @@ import { WACTTr } from '../../components/wact-tr.js';
 import { WACTTh } from '../../components/wact-th.js';
 import { WACTTd } from '../../components/wact-td.js';
 import { WACTIcon } from '../../components/wact-icon.js';
+import { WACTTeamMark } from '../../components/wact-team-mark.js';
 
 // Seasons scheduled and played by fbsim-core: eight teams, with or without two conferences of
 // four. The pictures, playoffs and conference lists are what the component takes.
@@ -137,6 +138,7 @@ describe('WACTPlayoffPicture', () => {
       WACTTh,
       WACTTd,
       WACTIcon,
+      WACTTeamMark,
     ]) {
       if (!customElements.get(ctor.tagName)) customElements.define(ctor.tagName, ctor);
     }
@@ -393,8 +395,8 @@ describe('WACTPlayoffPicture', () => {
         p.picture = FINAL;
         p.playoffs = SEEDED;
         p.conferences = [
-          { name: 'East', divisions: [{ teams: [0, 1, 2, 3] }] },
-          { name: 'West', divisions: [{ teams: [4, 5, 6, 7] }] },
+          { name: 'East', divisions: [{ name: 'North', teams: [0, 1, 2, 3] }] },
+          { name: 'West', divisions: [{ name: 'South', teams: [4, 5, 6, 7] }] },
         ];
       });
       for (const row of rows(section('Playoff Seeding'))) {
@@ -410,8 +412,8 @@ describe('WACTPlayoffPicture', () => {
         p.playoffs = SEEDED;
         p.split = true;
         p.conferences = [
-          { name: 'East', divisions: [{ teams: [0, 1, 2, 3] }] },
-          { name: 'West', divisions: [{ teams: [4, 5, 6, 7] }] },
+          { name: 'East', divisions: [{ name: 'North', teams: [0, 1, 2, 3] }] },
+          { name: 'West', divisions: [{ name: 'South', teams: [4, 5, 6, 7] }] },
         ];
       });
       expect([...el.root.querySelectorAll('.block-heading')].map((h) => h.textContent)).toEqual([
@@ -584,6 +586,18 @@ describe('WACTPlayoffPicture', () => {
       row.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
       expect(opened).toBe(1);
     });
+
+    it("keeps focus on the same team's row when the picture is rebuilt", async () => {
+      await create((p) => (p.picture = RACE));
+      const row = rows(section('In Playoff Position'))[1];
+      const id = row.dataset.teamId;
+      row.focus();
+      expect(el.root.activeElement).toBe(row);
+      el.columns = 'seeding';
+      const focused = el.root.activeElement as HTMLElement;
+      expect(focused).not.toBe(row);
+      expect(focused.dataset.teamId).toBe(id);
+    });
   });
 
   describe('marks', () => {
@@ -596,7 +610,7 @@ describe('WACTPlayoffPicture', () => {
       expect(el.root.querySelector('.mark')).toBeNull();
     });
 
-    it('draws a logo, a color circle or an empty ring before each name', async () => {
+    it("draws each team's mark with wact-team-mark, first in the cell", async () => {
       const [a, b, c] = RACE.entries.map((e) => e.team_id);
       await create((p) => {
         p.picture = RACE;
@@ -605,50 +619,12 @@ describe('WACTPlayoffPicture', () => {
           [b, { color: 'rgb(46, 107, 48)' }],
         ]);
       });
-      const logo = markOf(a).querySelector('img') as HTMLImageElement;
-      expect(logo.getAttribute('src')).toBe(SHIELD);
-      expect(logo.alt).toBe('');
-      expect(markOf(a).querySelector('.swatch')).toBeNull();
-      expect((markOf(b).querySelector('.swatch') as HTMLElement).style.backgroundColor).toBe(
-        'rgb(46, 107, 48)',
-      );
-      expect(markOf(b).querySelector('img')).toBeNull();
-      expect((markOf(c).querySelector('.swatch') as HTMLElement).style.backgroundColor).toBe('');
-    });
-
-    it('hides the mark from screen readers and puts it first in the cell', async () => {
-      const id = RACE.entries[0].team_id;
-      await create((p) => {
-        p.picture = RACE;
-        p.marks = new Map([[id, { color: 'red' }]]);
-      });
-      const mark = markOf(id);
-      expect(mark.getAttribute('aria-hidden')).toBe('true');
-      expect(mark.parentElement?.firstElementChild).toBe(mark);
-    });
-
-    it('falls back to the color when the logo fails, and remembers it', async () => {
-      const id = RACE.entries[0].team_id;
-      await create((p) => {
-        p.picture = RACE;
-        p.marks = new Map([[id, { logo: '/missing.png', color: 'rgb(180, 83, 9)' }]]);
-      });
-      markOf(id).querySelector('img')?.dispatchEvent(new Event('error'));
-      expect(markOf(id).querySelector('img')).toBeNull();
-      expect((markOf(id).querySelector('.swatch') as HTMLElement).style.backgroundColor).toBe(
-        'rgb(180, 83, 9)',
-      );
-      el.columns = 'seeding';
-      expect(markOf(id).querySelector('img')).toBeNull();
-    });
-
-    it('ignores a value that is not a color', async () => {
-      const id = RACE.entries[0].team_id;
-      await create((p) => {
-        p.picture = RACE;
-        p.marks = new Map([[id, { color: 'not-a-color' }]]);
-      });
-      expect((markOf(id).querySelector('.swatch') as HTMLElement).style.backgroundColor).toBe('');
+      expect(markOf(a).localName).toBe('wact-team-mark');
+      expect(markOf(a).getAttribute('logo')).toBe(SHIELD);
+      expect(markOf(b).getAttribute('color')).toBe('rgb(46, 107, 48)');
+      // A team the map leaves out gets the empty ring.
+      expect(markOf(c).hasAttribute('logo') || markOf(c).hasAttribute('color')).toBe(false);
+      expect(markOf(a).parentElement?.firstElementChild).toBe(markOf(a));
     });
 
     it('copies the marks', async () => {

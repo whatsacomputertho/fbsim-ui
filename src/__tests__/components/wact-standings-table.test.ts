@@ -18,6 +18,7 @@ import { WACTTbody } from '../../components/wact-tbody.js';
 import { WACTTr } from '../../components/wact-tr.js';
 import { WACTTh } from '../../components/wact-th.js';
 import { WACTTd } from '../../components/wact-td.js';
+import { WACTTeamMark } from '../../components/wact-team-mark.js';
 
 // Seasons scheduled and played by fbsim-core: eight teams in East and West, each split into
 // North and South, or no conferences at all. The standings, teams and conference lists are what
@@ -108,6 +109,7 @@ describe('WACTStandingsTable', () => {
       WACTTr,
       WACTTh,
       WACTTd,
+      WACTTeamMark,
     ]) {
       if (!customElements.get(ctor.tagName)) customElements.define(ctor.tagName, ctor);
     }
@@ -368,6 +370,27 @@ describe('WACTStandingsTable', () => {
       await create((t) => (t.teams = new Map()));
       expect(cells(rows(el.root)[0])[1]).toBe(`Team ${STANDINGS[0][0]}`);
     });
+
+    it("keeps focus on the same team's row when the standings change", async () => {
+      await create(() => {});
+      const [first, second] = STANDINGS;
+      const row = rows(el.root)[1];
+      row.focus();
+      expect(el.root.activeElement).toBe(row);
+      // A week later the two teams have swapped places.
+      el.standings = [second, first, ...STANDINGS.slice(2)];
+      const focused = el.root.activeElement as HTMLElement;
+      expect(focused).not.toBe(row);
+      expect(Number(focused.dataset.teamId)).toBe(second[0]);
+      expect(rows(el.root).indexOf(focused)).toBe(0);
+    });
+
+    it('moves focus to the first row when the focused team is gone', async () => {
+      await create(() => {});
+      rows(el.root)[1].focus();
+      el.standings = STANDINGS.filter((_, index) => index !== 1);
+      expect(el.root.activeElement).toBe(rows(el.root)[0]);
+    });
   });
 
   describe('marks', () => {
@@ -379,38 +402,34 @@ describe('WACTStandingsTable', () => {
       expect(el.root.querySelector('.mark')).toBeNull();
     });
 
-    it('draws a logo, a color circle or an empty ring, hidden from screen readers', async () => {
-      const logo = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg"/%3E';
+    it("draws each team's mark with wact-team-mark, after the rank and before the name", async () => {
       await create((t) => {
         t.columns = 'compact';
         t.marks = new Map([
-          [0, { logo, color: '#1f4e79' }],
+          [0, { logo: '/bears.svg', color: '#1f4e79' }],
           [1, { color: 'rgb(46, 107, 48)' }],
         ]);
       });
-      expect(markOf(0).querySelector('img')?.getAttribute('src')).toBe(logo);
-      expect(markOf(0).querySelector('img')?.alt).toBe('');
-      expect((markOf(1).querySelector('.swatch') as HTMLElement).style.backgroundColor).toBe(
-        'rgb(46, 107, 48)',
-      );
-      expect((markOf(2).querySelector('.swatch') as HTMLElement).style.backgroundColor).toBe('');
-      expect(markOf(0).getAttribute('aria-hidden')).toBe('true');
-      // After the rank, before the name.
+      expect(markOf(0).localName).toBe('wact-team-mark');
+      expect(markOf(0).getAttribute('logo')).toBe('/bears.svg');
+      expect(markOf(1).getAttribute('color')).toBe('rgb(46, 107, 48)');
+      // A team the map leaves out gets the empty ring.
+      expect(markOf(2).hasAttribute('logo') || markOf(2).hasAttribute('color')).toBe(false);
       const index = STANDINGS.findIndex(([id]) => id === 0);
       expect(cells(rows(el.root)[index])[0]).toBe(`${index + 1}. Bears`);
-    });
-
-    it('falls back to the color when the logo fails', async () => {
-      await create((t) => (t.marks = new Map([[0, { logo: '/missing.png', color: 'red' }]])));
-      markOf(0).querySelector('img')?.dispatchEvent(new Event('error'));
-      expect(markOf(0).querySelector('img')).toBeNull();
-      expect((markOf(0).querySelector('.swatch') as HTMLElement).style.backgroundColor).toBe('red');
-      el.columns = 'compact';
-      expect(markOf(0).querySelector('img')).toBeNull();
     });
   });
 
   describe('properties', () => {
+    it('takes fbsim-core team objects as well as team data', async () => {
+      const bears = FootballTeam.fromOveralls('Bears', 'CHI', 70, 60);
+      await create((t) => (t.teams = new Map([[0, bears]])));
+      bears.free();
+      const index = STANDINGS.findIndex(([id]) => id === 0);
+      expect(cells(rows(el.root)[index])[1]).toBe('Bears');
+      expect(el.teams.get(0)?.name).toBe('Bears');
+    });
+
     it('copies what it is given', async () => {
       const standings = structuredClone(STANDINGS);
       await create((t) => (t.standings = standings));

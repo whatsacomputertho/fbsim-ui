@@ -1,21 +1,32 @@
 import type { FootballTeam, LeagueTeamRecord } from '@whatsacomputertho/fbsim-core/web';
 import { COLOR_CSS, LAYOUT_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
+import type { ConferenceData } from './core-stand-ins.js';
 import { conferenceLabel, divisionLabel } from './league-labels.js';
+import {
+  FOCUS_KEY,
+  VISUALLY_HIDDEN_CSS,
+  hiddenFromReaders,
+  keepingFocus,
+  plainCopy,
+  positiveInteger,
+  setOrRemove,
+  teamName,
+  visuallyHidden,
+  headingLevel,
+  emit,
+} from './shared.js';
+import { createMark, type TeamMark } from './wact-team-mark.js';
+import { WACTElement } from './wact-element.js';
 
 /**
  * TEMPORARY stand-ins for fbsim-core data and logic its WASM module does not expose yet. Delete
  * them and use the core instead once it does (doc/fbsim-core-requests.md): `StandingsEntry`
- * and `ConferenceData` (request 3) and `winPct()` (request 10). Do not add logic here.
+ * (request 3) and `winPct()` (request 10); `ConferenceData` is shared, in core-stand-ins.ts.
+ * Do not add logic here.
  */
 
 /** One entry of `LeagueSeason.standings`: a team id and its record. */
 type StandingsEntry = [number, LeagueTeamRecord];
-
-/** A conference as `LeagueSeason.conferences` lists it; only the parts read here. */
-interface ConferenceData {
-  name: string;
-  divisions: { name: string; teams: number[] }[];
-}
 
 /** Stand-in for the win percentage fbsim-core ranks by: ties count half, no games is 0. */
 function winPct(record: LeagueTeamRecord): number {
@@ -31,12 +42,6 @@ export type StandingsColumns = 'compact' | 'full';
 
 const GROUPINGS: readonly StandingsGrouping[] = ['league', 'conference', 'division'];
 const COLUMNS: readonly StandingsColumns[] = ['compact', 'full'];
-
-/** A team's logo and color, which fbsim-core's team does not hold yet (request 4). */
-export interface StandingsTeamMark {
-  logo?: string | null;
-  color?: string | null;
-}
 
 /** `team-open` detail: the team whose row was activated. */
 export interface StandingsTeamOpenDetail {
@@ -95,10 +100,6 @@ template.innerHTML = `
       --wact-comp-standings-table-record-width:   6.5em;
       --wact-comp-standings-table-mark-size:      var(--wact-ref-layout-px-20);
       --wact-comp-standings-table-mark-gap:       var(--wact-sys-spacing-sm);
-      --wact-comp-standings-table-swatch-ring-width: var(--wact-ref-layout-px-1);
-
-      /* Color palette */
-      --wact-comp-standings-table-swatch-ring-color: var(--wact-sys-color-outline);
     }
 
     :host([hidden]) {
@@ -127,50 +128,11 @@ template.innerHTML = `
 
     /* The team's mark, as on the matchup card: its logo, or its color in a circle. */
     .mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: var(--wact-comp-standings-table-mark-size);
-      height: var(--wact-comp-standings-table-mark-size);
+      --wact-comp-team-mark-size: var(--wact-comp-standings-table-mark-size);
       margin-inline-end: var(--wact-comp-standings-table-mark-gap);
-      vertical-align: middle;
     }
 
-    .logo {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .swatch {
-      box-sizing: border-box;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      /* A ring keeps a color close to the surface visible; with no color, only the ring shows. */
-      box-shadow: inset 0 0 0 var(--wact-comp-standings-table-swatch-ring-width)
-        var(--wact-comp-standings-table-swatch-ring-color);
-    }
-
-    @media (forced-colors: active) {
-      /* Keep the team color: it identifies the team, as a logo does. */
-      .swatch {
-        forced-color-adjust: none;
-        box-shadow: inset 0 0 0 var(--wact-comp-standings-table-swatch-ring-width) CanvasText;
-      }
-    }
-
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-      border: 0;
-    }
+    ${VISUALLY_HIDDEN_CSS}
   </style>
   <div id="body" part="body" class="groups"></div>
 `;
@@ -181,10 +143,11 @@ template.innerHTML = `
  * Properties (fbsim-core values, copied in):
  * - `standings`: `LeagueSeason.standings`, `[teamId, record]` pairs in fbsim-core's order (by
  *   win percentage, then wins). Each group keeps that order; ranks restart in each group.
- * - `teams`: `LeagueSeason.teams`, for the names.
+ * - `teams`: `LeagueSeason.teams`, for the names (team data or core `FootballTeam` objects).
  * - `conferences`: `LeagueSeason.conferences`, for the groups and their names.
- * - `marks`: each team's logo and color by team id, drawn before the name as on the matchup
- *   card, until fbsim-core's team holds them (request 4). Without it the rows have no marks.
+ * - `marks`: each team's logo and color (`TeamMark`) by team id, drawn before the name
+ *   (`wact-team-mark`), until fbsim-core's team holds them (request 4). Without it the rows
+ *   have no marks.
  *
  * Attributes:
  * - `grouping`: `league` (default; one table), `conference` (a table per conference under its
@@ -200,82 +163,70 @@ template.innerHTML = `
  *   level below their conference.
  *
  * Rows are interactive: a click or Enter fires `team-open`. The short headers (#, W, L, T,
- * PCT) are read out in full.
+ * PCT) are read out in full. A row that has focus when the data changes keeps it.
  *
  * Events (bubble, not composed): `team-open { id }`.
  */
-export class WACTStandingsTable extends HTMLElement {
+export class WACTStandingsTable extends WACTElement {
   static readonly tagName = 'wact-standings-table' as const;
-
-  readonly root: ShadowRoot;
 
   private _standings: StandingsEntry[] = [];
   private _teams: Map<number, FootballTeam> = new Map();
   private _conferences: ConferenceData[] = [];
-  private _marks: Map<number, StandingsTeamMark> | null = null;
-  /** Logo URLs that failed to load; their teams show their color instead. */
-  private _brokenLogos = new Set<string>();
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
+  private _marks: Map<number, TeamMark> | null = null;
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
     // A row's activation stays in this shadow root; the host names the team.
     this.root.addEventListener('row-activate', (e) => {
       const row = (e.target as HTMLElement).closest('[data-team-id]') as HTMLElement | null;
       if (!row) return;
       e.preventDefault();
-      this.dispatchEvent(
-        new CustomEvent<StandingsTeamOpenDetail>('team-open', {
-          detail: { id: Number(row.dataset.teamId) },
-          bubbles: true,
-          composed: false,
-        }),
-      );
+      emit<StandingsTeamOpenDetail>(this, 'team-open', { id: Number(row.dataset.teamId) });
     });
   }
 
-  static get observedAttributes(): string[] {
-    return ['grouping', 'columns', 'limit', 'label', 'heading-level'];
-  }
+  static readonly observedAttributes = [
+    'grouping',
+    'columns',
+    'limit',
+    'label',
+    'heading-level',
+  ] as const;
 
   get standings(): StandingsEntry[] {
-    return structuredClone(this._standings);
+    return plainCopy(this._standings);
   }
 
   set standings(value: readonly StandingsEntry[] | null | undefined) {
-    this._standings = structuredClone([...(value ?? [])]);
+    this._standings = plainCopy([...(value ?? [])]);
     this.render();
   }
 
   get teams(): Map<number, FootballTeam> {
-    return structuredClone(this._teams);
+    return plainCopy(this._teams);
   }
 
   set teams(value: ReadonlyMap<number, FootballTeam> | null | undefined) {
-    this._teams = new Map(structuredClone([...(value ?? [])]));
+    this._teams = plainCopy(new Map(value ?? []));
     this.render();
   }
 
   get conferences(): ConferenceData[] {
-    return structuredClone(this._conferences);
+    return plainCopy(this._conferences);
   }
 
   set conferences(value: readonly ConferenceData[] | null | undefined) {
-    this._conferences = structuredClone([...(value ?? [])]);
+    this._conferences = plainCopy([...(value ?? [])]);
     this.render();
   }
 
-  get marks(): Map<number, StandingsTeamMark> | null {
-    return this._marks ? structuredClone(this._marks) : null;
+  get marks(): Map<number, TeamMark> | null {
+    return this._marks ? plainCopy(this._marks) : null;
   }
 
-  set marks(value: ReadonlyMap<number, StandingsTeamMark> | null | undefined) {
-    this._marks = value ? new Map(structuredClone([...value])) : null;
+  set marks(value: ReadonlyMap<number, TeamMark> | null | undefined) {
+    this._marks = value ? plainCopy(new Map(value)) : null;
     this.render();
   }
 
@@ -299,13 +250,11 @@ export class WACTStandingsTable extends HTMLElement {
 
   /** The most rows in each table, or null for all of them. */
   get limit(): number | null {
-    const value = Number(this.getAttribute('limit'));
-    return this.hasAttribute('limit') && Number.isInteger(value) && value > 0 ? value : null;
+    return positiveInteger(this, 'limit');
   }
 
   set limit(value: number | null) {
-    if (value === null) this.removeAttribute('limit');
-    else this.setAttribute('limit', String(value));
+    setOrRemove(this, 'limit', value);
   }
 
   get label(): string {
@@ -317,8 +266,7 @@ export class WACTStandingsTable extends HTMLElement {
   }
 
   private get headingLevel(): number {
-    const level = Number(this.getAttribute('heading-level') ?? 2);
-    return Number.isInteger(level) ? Math.min(6, Math.max(2, level)) : 2;
+    return headingLevel(this, { min: 2, fallback: 2 });
   }
 
   // ── Groups ──────────────────────────────────────────────────────────────
@@ -370,9 +318,11 @@ export class WACTStandingsTable extends HTMLElement {
 
   private render(): void {
     if (!this._initialized) return;
-    const body = this.root.getElementById('body') as HTMLElement;
-    body.replaceChildren(
-      ...this.groups().map((group) => this.renderGroup(group, this.headingLevel)),
+    const body = this.el('body');
+    keepingFocus(this.root, () =>
+      body.replaceChildren(
+        ...this.groups().map((group) => this.renderGroup(group, this.headingLevel)),
+      ),
     );
   }
 
@@ -419,6 +369,7 @@ export class WACTStandingsTable extends HTMLElement {
       const tr = document.createElement('wact-tr');
       tr.setAttribute('interactive', '');
       tr.dataset.teamId = String(id);
+      tr.setAttribute(FOCUS_KEY, `team-${id}`);
       for (const column of columns) {
         const td = document.createElement('wact-td');
         td.className = column;
@@ -441,40 +392,13 @@ export class WACTStandingsTable extends HTMLElement {
   private teamCell(id: number, rank: number): Node[] {
     const nodes: Node[] = [];
     if (this.columns === 'compact') nodes.push(document.createTextNode(`${rank}. `));
-    if (this._marks) nodes.push(this.markFor(id));
-    nodes.push(document.createTextNode(this._teams.get(id)?.name ?? `Team ${id}`));
-    return nodes;
-  }
-
-  /** The team's logo, or its color in a circle when it has no logo or the logo fails. */
-  private markFor(teamId: number): HTMLElement {
-    const { logo, color } = this._marks?.get(teamId) ?? {};
-    const mark = document.createElement('span');
-    mark.className = 'mark';
-    mark.setAttribute('aria-hidden', 'true');
-    const url = logo?.trim() || null;
-    const swatch = (): HTMLElement => {
-      const el = document.createElement('span');
-      el.className = 'swatch';
-      const value = color?.trim();
-      const supports = typeof CSS !== 'undefined' && typeof CSS.supports === 'function';
-      if (value && (!supports || CSS.supports('color', value))) el.style.backgroundColor = value;
-      return el;
-    };
-    if (url && !this._brokenLogos.has(url)) {
-      const img = document.createElement('img');
-      img.className = 'logo';
-      img.alt = '';
-      img.src = url;
-      img.addEventListener('error', () => {
-        this._brokenLogos.add(url);
-        img.replaceWith(swatch());
-      });
-      mark.append(img);
-    } else {
-      mark.append(swatch());
+    if (this._marks) {
+      const mark = createMark(this._marks.get(id));
+      mark.className = 'mark';
+      nodes.push(mark);
     }
-    return mark;
+    nodes.push(document.createTextNode(teamName(this._teams.get(id)?.name, id)));
+    return nodes;
   }
 
   attributeChangedCallback(_name: string, oldValue: string | null, newValue: string | null): void {
@@ -485,19 +409,9 @@ export class WACTStandingsTable extends HTMLElement {
   connectedCallback(): void {
     if (!this._initialized) {
       this._initialized = true;
-      this._readyPromise ??= new Promise((r) => (this._resolveReady = r));
-      this._resolveReady?.();
+      this.resolveReady();
     }
     this.render();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }
 
@@ -525,18 +439,4 @@ function cellText(column: Column, record: LeagueTeamRecord, rank: number): strin
     default:
       return '';
   }
-}
-
-function hiddenFromReaders(text: string): HTMLElement {
-  const span = document.createElement('span');
-  span.setAttribute('aria-hidden', 'true');
-  span.textContent = text;
-  return span;
-}
-
-function visuallyHidden(text: string): HTMLElement {
-  const span = document.createElement('span');
-  span.className = 'visually-hidden';
-  span.textContent = text;
-  return span;
 }

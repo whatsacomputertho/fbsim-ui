@@ -1,5 +1,22 @@
 import type { FootballTeam, LeagueTeamRecord } from '@whatsacomputertho/fbsim-core/web';
 import { COLOR_CSS, LAYOUT_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
+import {
+  FOCUS_KEY,
+  VISUALLY_HIDDEN_CSS,
+  hiddenFromReaders,
+  keepingFocus,
+  plainCopy,
+  positiveInteger,
+  setOrRemove,
+  teamName,
+  visuallyHidden,
+  headingLevel,
+  emit,
+  bool,
+  reflect,
+} from './shared.js';
+import type { TeamMark } from './wact-team-mark.js';
+import { WACTElement } from './wact-element.js';
 
 /**
  * One team in the list. `team` and `record` are fbsim-core values as they are
@@ -7,14 +24,13 @@ import { COLOR_CSS, LAYOUT_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/inde
  */
 export interface TeamListTeam {
   id: number;
-  /** The team's ratings and name; without it, the name is "Team N" (its id). */
+  /** The team's ratings and name, as data or a core object; without it the name is "Team N". */
   team?: FootballTeam | null;
   record?: LeagueTeamRecord | null;
   /** The line under the name: "1 championship", "East · North". */
   supporting?: string | null;
-  /** Until fbsim-core's team holds a logo and color (doc/fbsim-core-requests.md, request 4). */
-  logo?: string | null;
-  color?: string | null;
+  /** Its logo and color, until fbsim-core's team holds them (doc/fbsim-core-requests.md, 4). */
+  mark?: TeamMark | null;
 }
 
 /** A labelled group of teams: a conference, a division, or teams outside every division. */
@@ -43,6 +59,7 @@ export interface TeamListGroupDetail {
 
 const DEFAULT_LABEL = 'Teams';
 const DEFAULT_EMPTY = 'No teams yet';
+const DEFAULT_HEADING_LEVEL = 2;
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -58,6 +75,8 @@ template.innerHTML = `
       font-family: var(--wact-sys-typeface-font-family);
       --wact-comp-team-list-footer-gap:  var(--wact-sys-spacing-md);
       --wact-comp-team-list-grid-gap:    var(--wact-sys-spacing-sm);
+      --wact-comp-team-list-group-gap:   var(--wact-sys-spacing-xl);
+      --wact-comp-team-list-action-gap:  var(--wact-sys-spacing-xs);
       --wact-comp-team-list-rank-width:  var(--wact-ref-layout-px-20);
       --wact-comp-team-list-card-line-gap: var(--wact-sys-spacing-xs);
 
@@ -106,6 +125,18 @@ template.innerHTML = `
       padding: 0;
     }
 
+    .grid-groups {
+      display: flex;
+      flex-direction: column;
+      gap: var(--wact-comp-team-list-group-gap);
+    }
+
+    .group-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--wact-comp-team-list-action-gap);
+    }
+
     .grid > [role="listitem"] {
       display: block;
       min-width: 0;
@@ -137,17 +168,7 @@ template.innerHTML = `
       width: 100%;
     }
 
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-      border: 0;
-    }
+    ${VISUALLY_HIDDEN_CSS}
   </style>
   <div id="body" part="body"></div>
 `;
@@ -169,39 +190,35 @@ template.innerHTML = `
  * - `group-action-label`: a button in each group's bar ("+ Add Team", "+ Assign Team"); its
  *   accessible name adds the group ("+ Add Team (East Conference)").
  * - `footer-action-label`: a button under the list ("+ Add Conference").
- * - `layout`: `list` (default) or `grid`, interactive cards for the league dashboard; the grid
- *   lists every team without group bars.
- * - `limit`: the most teams in each group (the top four on the league dashboard).
+ * - `layout`: `list` (default) or `grid`, interactive cards for the league dashboard. With
+ *   groups, each group's cards sit under its heading (a `wact-section`), with the group's
+ *   buttons or hint beside the heading.
+ * - `limit`: the most teams in each group, in either layout (the top four on the league
+ *   dashboard); without groups, the most teams.
+ * - `heading-level`: the level of the group headings in the grid (2 to 6, default 2).
  * - `label`: the list's accessible name (default "Teams").
  * - `empty-message`: shown when there are no teams and no groups (default "No teams yet").
  * - `group-empty-message`: shown in a group with no teams (default "No teams yet").
  *
- * A group with `actions: false` has neither button; its `hint` shows in the bar instead.
+ * A group with `actions: false` has neither button; its `hint` shows in the bar instead. A row,
+ * card or button that has focus when the teams change keeps it.
  *
  * Events (bubble, not composed): `team-open { id }`, `group-action { groupId }`,
  * `group-edit { groupId }`, `footer-action`.
  */
-export class WACTTeamList extends HTMLElement {
+export class WACTTeamList extends WACTElement {
   static readonly tagName = 'wact-team-list' as const;
-
-  readonly root: ShadowRoot;
 
   private _teams: TeamListTeam[] = [];
   private _groups: TeamListGroup[] | null = null;
 
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
     // Rows, cards and buttons fire inside this shadow root; the host says what they mean.
     const open = (e: Event): void => {
       const target = (e.target as HTMLElement).closest('[data-team-id]') as HTMLElement | null;
       if (!target) return;
-      this.emit<TeamListTeamOpenDetail>('team-open', { id: Number(target.dataset.teamId) });
+      emit<TeamListTeamOpenDetail>(this, 'team-open', { id: Number(target.dataset.teamId) });
     };
     this.root.addEventListener('item-activate', open);
     this.root.addEventListener('card-activate', open);
@@ -209,63 +226,56 @@ export class WACTTeamList extends HTMLElement {
       const button = (e.target as HTMLElement).closest('[data-action]') as HTMLElement | null;
       if (!button || button.hasAttribute('disabled')) return;
       const action = button.dataset.action;
-      if (action === 'footer') this.emit('footer-action', null);
+      if (action === 'footer') emit(this, 'footer-action');
       else if (action === 'group' || action === 'edit') {
-        this.emit<TeamListGroupDetail>(action === 'group' ? 'group-action' : 'group-edit', {
+        emit<TeamListGroupDetail>(this, action === 'group' ? 'group-action' : 'group-edit', {
           groupId: button.dataset.groupId ?? '',
         });
       }
     });
   }
 
-  static get observedAttributes(): string[] {
-    return [
-      'ranked',
-      'group-editable',
-      'group-action-label',
-      'footer-action-label',
-      'layout',
-      'limit',
-      'label',
-      'empty-message',
-      'group-empty-message',
-    ];
-  }
+  static readonly observedAttributes = [
+    'ranked',
+    'group-editable',
+    'group-action-label',
+    'footer-action-label',
+    'layout',
+    'limit',
+    'heading-level',
+    'label',
+    'empty-message',
+    'group-empty-message',
+  ] as const;
 
   get teams(): TeamListTeam[] {
-    return structuredClone(this._groups ? this._groups.flatMap((g) => g.teams) : this._teams);
+    return plainCopy(this._groups ? this._groups.flatMap((g) => g.teams) : this._teams);
   }
 
   set teams(value: readonly TeamListTeam[] | null | undefined) {
-    this._teams = structuredClone([...(value ?? [])]);
+    this._teams = plainCopy([...(value ?? [])]);
     this._groups = null;
     this.render();
   }
 
   get groups(): TeamListGroup[] | null {
-    return this._groups ? structuredClone(this._groups) : null;
+    return this._groups ? plainCopy(this._groups) : null;
   }
 
   set groups(value: readonly TeamListGroup[] | null | undefined) {
-    this._groups = value ? structuredClone([...value]) : null;
+    this._groups = value ? plainCopy([...value]) : null;
     this._teams = [];
     this.render();
   }
 
-  get ranked(): boolean {
-    return this.hasAttribute('ranked');
-  }
+  declare ranked: boolean;
+  declare groupEditable: boolean;
 
-  set ranked(value: boolean) {
-    this.toggleAttribute('ranked', value);
-  }
-
-  get groupEditable(): boolean {
-    return this.hasAttribute('group-editable');
-  }
-
-  set groupEditable(value: boolean) {
-    this.toggleAttribute('group-editable', value);
+  static {
+    reflect(this, {
+      ranked: bool('ranked'),
+      groupEditable: bool('group-editable'),
+    });
   }
 
   get layout(): TeamListLayout {
@@ -278,21 +288,19 @@ export class WACTTeamList extends HTMLElement {
 
   /** The most teams in each group, or null for all of them. */
   get limit(): number | null {
-    const value = Number(this.getAttribute('limit'));
-    return this.hasAttribute('limit') && Number.isInteger(value) && value > 0 ? value : null;
+    return positiveInteger(this, 'limit');
   }
 
   set limit(value: number | null) {
-    if (value === null) this.removeAttribute('limit');
-    else this.setAttribute('limit', String(value));
+    setOrRemove(this, 'limit', value);
+  }
+
+  private get headingLevel(): number {
+    return headingLevel(this, { min: 2, fallback: DEFAULT_HEADING_LEVEL });
   }
 
   private text(name: string, fallback = ''): string {
     return this.getAttribute(name)?.trim() || fallback;
-  }
-
-  private emit<T>(type: string, detail: T): void {
-    this.dispatchEvent(new CustomEvent<T>(type, { detail, bubbles: true, composed: false }));
   }
 
   // ── Rendering ───────────────────────────────────────────────────────────
@@ -303,7 +311,7 @@ export class WACTTeamList extends HTMLElement {
 
   private render(): void {
     if (!this._initialized) return;
-    const body = this.root.getElementById('body') as HTMLElement;
+    const body = this.el('body');
     const content = this.layout === 'grid' ? this.renderGrid() : this.renderList();
     const footerLabel = this.text('footer-action-label');
     const nodes: Node[] = [content];
@@ -311,10 +319,11 @@ export class WACTTeamList extends HTMLElement {
       const button = document.createElement('wact-button');
       button.className = 'footer-action';
       button.dataset.action = 'footer';
+      button.setAttribute(FOCUS_KEY, 'footer');
       button.textContent = footerLabel;
       nodes.push(button);
     }
-    body.replaceChildren(...nodes);
+    keepingFocus(this.root, () => body.replaceChildren(...nodes));
   }
 
   private renderList(): HTMLElement {
@@ -335,33 +344,9 @@ export class WACTTeamList extends HTMLElement {
     const el = document.createElement('wact-list-group');
     el.setAttribute('label', group.label);
     el.dataset.groupId = group.id;
-    const hasActions = group.actions !== false;
-    if (hasActions && this.groupEditable) {
-      const edit = document.createElement('wact-button');
-      edit.slot = 'action';
-      edit.dataset.action = 'edit';
-      edit.dataset.groupId = group.id;
-      edit.setAttribute('tooltip', `Edit ${group.label}`);
-      edit.append(hiddenFromReaders('✎'), visuallyHidden(`Edit ${group.label}`));
-      el.append(edit);
-    }
-    const actionLabel = this.text('group-action-label');
-    if (hasActions && actionLabel) {
-      const action = document.createElement('wact-button');
-      action.slot = 'action';
-      action.dataset.action = 'group';
-      action.dataset.groupId = group.id;
-      // The visible label comes first in the accessible name, then the group it acts on.
-      action.append(document.createTextNode(actionLabel), visuallyHidden(` (${group.label})`));
-      el.append(action);
-    }
-    const hint = group.hint?.trim();
-    if (!hasActions && hint) {
-      const span = document.createElement('span');
-      span.slot = 'action';
-      span.className = 'hint';
-      span.textContent = hint;
-      el.append(span);
+    for (const node of this.groupActions(group)) {
+      node.slot = 'action';
+      el.append(node);
     }
     const teams = this.capped(group.teams);
     if (teams.length === 0) el.append(this.emptyState('group-empty-message'));
@@ -369,11 +354,45 @@ export class WACTTeamList extends HTMLElement {
     return el;
   }
 
+  /** The group's ✎ and action buttons, or its hint when it has no actions. */
+  private groupActions(group: TeamListGroup): HTMLElement[] {
+    const nodes: HTMLElement[] = [];
+    const hasActions = group.actions !== false;
+    if (hasActions && this.groupEditable) {
+      const edit = document.createElement('wact-button');
+      edit.dataset.action = 'edit';
+      edit.dataset.groupId = group.id;
+      edit.setAttribute(FOCUS_KEY, `edit-${group.id}`);
+      edit.setAttribute('tooltip', `Edit ${group.label}`);
+      edit.append(hiddenFromReaders('✎'), visuallyHidden(`Edit ${group.label}`));
+      nodes.push(edit);
+    }
+    const actionLabel = this.text('group-action-label');
+    if (hasActions && actionLabel) {
+      const action = document.createElement('wact-button');
+      action.dataset.action = 'group';
+      action.dataset.groupId = group.id;
+      action.setAttribute(FOCUS_KEY, `group-${group.id}`);
+      // The visible label comes first in the accessible name, then the group it acts on.
+      action.append(document.createTextNode(actionLabel), visuallyHidden(` (${group.label})`));
+      nodes.push(action);
+    }
+    const hint = group.hint?.trim();
+    if (!hasActions && hint) {
+      const span = document.createElement('span');
+      span.className = 'hint';
+      span.textContent = hint;
+      nodes.push(span);
+    }
+    return nodes;
+  }
+
   private renderItem(entry: TeamListTeam, rank: number): HTMLElement {
     const item = document.createElement('wact-list-item');
     item.setAttribute('interactive', 'link');
     item.setAttribute('chevron', '');
     item.dataset.teamId = String(entry.id);
+    item.setAttribute(FOCUS_KEY, `team-${entry.id}`);
     if (this.ranked) {
       const span = document.createElement('span');
       span.slot = 'leading';
@@ -393,17 +412,51 @@ export class WACTTeamList extends HTMLElement {
   }
 
   private renderGrid(): HTMLElement {
-    const teams = this.capped(this._groups ? this._groups.flatMap((g) => g.teams) : this._teams);
+    const label = this.text('label', DEFAULT_LABEL);
+    if (!this._groups) return this.renderCards(this.capped(this._teams), label, 'empty-message');
+    if (this._groups.length === 0) return this.renderCards([], label, 'empty-message');
+
+    // One heading per group, its buttons beside it, then its own grid; `limit` is per group.
+    const wrapper = document.createElement('div');
+    wrapper.className = 'grid-groups';
+    wrapper.setAttribute('role', 'group');
+    wrapper.setAttribute('aria-label', label);
+    for (const group of this._groups) {
+      const section = document.createElement('wact-section');
+      section.setAttribute('label', group.label);
+      section.setAttribute('heading-level', String(this.headingLevel));
+      section.dataset.groupId = group.id;
+      const actions = this.groupActions(group);
+      if (actions.length > 0) {
+        const holder = document.createElement('span');
+        holder.slot = 'action';
+        holder.className = 'group-actions';
+        holder.append(...actions);
+        section.append(holder);
+      }
+      const cards = this.renderCards(this.capped(group.teams), group.label, 'group-empty-message');
+      section.append(cards);
+      wrapper.append(section);
+    }
+    return wrapper;
+  }
+
+  /** A grid of team cards named `label`, or the empty state when there are none. */
+  private renderCards(
+    teams: readonly TeamListTeam[],
+    label: string,
+    empty: 'empty-message' | 'group-empty-message',
+  ): HTMLElement {
     if (teams.length === 0) {
       const list = document.createElement('wact-list');
-      list.setAttribute('aria-label', this.text('label', DEFAULT_LABEL));
-      list.append(this.emptyState('empty-message'));
+      list.setAttribute('aria-label', label);
+      list.append(this.emptyState(empty));
       return list;
     }
     const grid = document.createElement('div');
     grid.className = 'grid';
     grid.setAttribute('role', 'list');
-    grid.setAttribute('aria-label', this.text('label', DEFAULT_LABEL));
+    grid.setAttribute('aria-label', label);
     for (const entry of teams) {
       const cell = document.createElement('div');
       cell.setAttribute('role', 'listitem');
@@ -411,6 +464,7 @@ export class WACTTeamList extends HTMLElement {
       card.setAttribute('interactive', 'link');
       card.setAttribute('chevron', '');
       card.dataset.teamId = String(entry.id);
+      card.setAttribute(FOCUS_KEY, `team-${entry.id}`);
       const content = document.createElement('div');
       content.className = 'card-body';
       content.append(identity(entry));
@@ -441,30 +495,20 @@ export class WACTTeamList extends HTMLElement {
   connectedCallback(): void {
     if (!this._initialized) {
       this._initialized = true;
-      this._readyPromise ??= new Promise((r) => (this._resolveReady = r));
-      this._resolveReady?.();
+      this.resolveReady();
     }
     this.render();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }
 
 /** The team's mark, name and supporting line. */
 function identity(entry: TeamListTeam): HTMLElement {
   const el = document.createElement('wact-team-identity');
-  el.setAttribute('name', entry.team?.name?.trim() || `Team ${entry.id}`);
+  el.setAttribute('name', teamName(entry.team?.name, entry.id));
   const attrs: [string, string | null | undefined][] = [
     ['meta', entry.supporting],
-    ['logo', entry.logo],
-    ['color', entry.color],
+    ['logo', entry.mark?.logo],
+    ['color', entry.mark?.color],
   ];
   for (const [name, value] of attrs) if (value?.trim()) el.setAttribute(name, value.trim());
   return el;
@@ -472,18 +516,4 @@ function identity(entry: TeamListTeam): HTMLElement {
 
 function recordText(record: LeagueTeamRecord): string {
   return `${record.wins}-${record.losses}-${record.ties}`;
-}
-
-function hiddenFromReaders(text: string): HTMLElement {
-  const span = document.createElement('span');
-  span.setAttribute('aria-hidden', 'true');
-  span.textContent = text;
-  return span;
-}
-
-function visuallyHidden(text: string): HTMLElement {
-  const span = document.createElement('span');
-  span.className = 'visually-hidden';
-  span.textContent = text;
-  return span;
 }

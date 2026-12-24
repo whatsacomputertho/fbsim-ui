@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import { FootballTeam, LeagueSeason, Rng } from '@whatsacomputertho/fbsim-core/web';
 import type { LeagueSeasonMatchup, LeagueSeasonWeek } from '@whatsacomputertho/fbsim-core/web';
 import { WACTBracketMatchup } from '../../components/wact-bracket-matchup.js';
+import { WACTTeamMark } from '../../components/wact-team-mark.js';
 
 // One seeded season, scheduled and simulated by fbsim-core: weeks 1-3 played, a game part-way
 // through in week 4, week 5 not started, then the rest played and a four-team playoff drawn.
@@ -149,8 +150,8 @@ describe('WACTBracketMatchup', () => {
   };
 
   beforeAll(() => {
-    if (!customElements.get(WACTBracketMatchup.tagName)) {
-      customElements.define(WACTBracketMatchup.tagName, WACTBracketMatchup);
+    for (const C of [WACTTeamMark, WACTBracketMatchup]) {
+      if (!customElements.get(C.tagName)) customElements.define(C.tagName, C);
     }
   });
 
@@ -339,66 +340,33 @@ describe('WACTBracketMatchup', () => {
   });
 
   describe('logo and color', () => {
-    const logo = (side: 'away' | 'home'): HTMLImageElement =>
-      row(side).querySelector('.logo') as HTMLImageElement;
-    const swatch = (side: 'away' | 'home'): HTMLElement =>
-      row(side).querySelector('.swatch') as HTMLElement;
+    const mark = (side: 'away' | 'home'): HTMLElement =>
+      row(side).querySelector('wact-team-mark') as HTMLElement;
 
-    it('shows the logo when a URL is given, and no swatch', async () => {
-      await create({ ...bracketGame(), attrs: { 'away-logo': '/away.png', 'away-color': 'red' } });
-      expect(logo('away').hidden).toBe(false);
-      expect(logo('away').getAttribute('src')).toBe('/away.png');
-      expect(logo('away').alt).toBe('');
-      expect(swatch('away').hidden).toBe(true);
-    });
-
-    it('shows the color in a circle when there is no logo', async () => {
-      await create({ ...bracketGame(), attrs: { 'home-color': '#1a5276' } });
-      expect(logo('home').hidden).toBe(true);
-      expect(logo('home').hasAttribute('src')).toBe(false);
-      expect(swatch('home').hidden).toBe(false);
-      expect(swatch('home').style.backgroundColor).not.toBe('');
-    });
-
-    it('shows an empty circle with neither a logo nor a color', async () => {
+    it("draws each side's mark with wact-team-mark", async () => {
       await create(bracketGame());
-      expect(logo('away').hidden).toBe(true);
-      expect(swatch('away').hidden).toBe(false);
-      expect(swatch('away').style.backgroundColor).toBe('');
+      el.awayMark = { logo: '/away.png', color: 'red' };
+      el.homeMark = { color: '#1a5276' };
+      expect(mark('away').getAttribute('logo')).toBe('/away.png');
+      expect(mark('away').getAttribute('color')).toBe('red');
+      expect(mark('home').getAttribute('color')).toBe('#1a5276');
+      expect(mark('home').hasAttribute('logo')).toBe(false);
     });
 
-    it('falls back to the color when the logo fails to load', async () => {
-      await create({
-        ...bracketGame(),
-        attrs: { 'away-logo': '/missing.png', 'away-color': 'green' },
-      });
-      logo('away').dispatchEvent(new Event('error'));
-      expect(logo('away').hidden).toBe(true);
-      expect(swatch('away').hidden).toBe(false);
-      expect(swatch('away').style.backgroundColor).toBe('green');
-    });
-
-    it('tries a new logo URL after one failed', async () => {
-      await create({ ...bracketGame(), attrs: { 'away-logo': '/missing.png' } });
-      logo('away').dispatchEvent(new Event('error'));
-      el.setAttribute('away-logo', '/found.png');
-      expect(logo('away').hidden).toBe(false);
-      expect(logo('away').getAttribute('src')).toBe('/found.png');
-    });
-
-    it('updates when the attributes change', async () => {
+    it('draws an empty ring without a mark, and copies marks in and out', async () => {
       await create(bracketGame());
-      el.setAttribute('home-color', 'blue');
-      expect(swatch('home').style.backgroundColor).toBe('blue');
-      el.setAttribute('home-logo', '/home.png');
-      expect(logo('home').hidden).toBe(false);
-      el.removeAttribute('home-logo');
-      expect(logo('home').hidden).toBe(true);
-      expect(swatch('home').style.backgroundColor).toBe('blue');
+      expect(mark('away').hasAttribute('logo')).toBe(false);
+      expect(mark('away').hasAttribute('color')).toBe(false);
+      const given = { color: 'blue' };
+      el.homeMark = given;
+      given.color = 'green';
+      expect(el.homeMark?.color).toBe('blue');
+      expect(mark('home').getAttribute('color')).toBe('blue');
     });
 
     it('draws no mark for an unknown side', async () => {
-      await create({ away: bracketGame().away, attrs: { 'home-color': 'red' } });
+      await create({ away: bracketGame().away });
+      el.homeMark = { color: 'red' };
       expect(getComputedStyle(row('home').querySelector('.mark') as HTMLElement).display).toBe(
         'none',
       );
@@ -406,7 +374,8 @@ describe('WACTBracketMatchup', () => {
 
     it('keeps the mark out of the accessible name', async () => {
       const game = bracketGame();
-      await create({ ...game, attrs: { ...game.attrs, 'away-logo': '/away.png' } });
+      await create(game);
+      el.awayMark = { logo: '/away.png' };
       expect(el.getAttribute('aria-label')).toBe(
         `${game.attrs['away-seed']} ${game.away.name}, ` +
           `${game.attrs['home-seed']} ${game.home.name}, pending`,
@@ -583,6 +552,16 @@ describe('WACTBracketMatchup', () => {
       setWidths('away', 80, 100);
       el.preview = false;
       expect(name.hasAttribute('title')).toBe(false);
+    });
+  });
+
+  describe('data', () => {
+    it('takes fbsim-core team objects as well as team data', async () => {
+      const bears = FootballTeam.fromOveralls('Bears', 'CHI', 70, 60);
+      await create({ away: bears });
+      bears.free();
+      expect(text('away', 'name')).toBe('Bears');
+      expect(el.awayTeam?.name).toBe('Bears');
     });
   });
 

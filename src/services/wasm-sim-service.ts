@@ -49,41 +49,44 @@ export class WasmSimService implements SimService, PlayByPlaySimService {
 
     const shortName = (name: string): string => name.substring(0, 4).toUpperCase();
 
-    const homeTeam = FootballTeam.fromOveralls(
-      matchup.home.name,
-      shortName(matchup.home.name),
-      matchup.home.offense_overall,
-      matchup.home.defense_overall,
-    );
-
-    const awayTeam = FootballTeam.fromOveralls(
-      matchup.away.name,
-      shortName(matchup.away.name),
-      matchup.away.offense_overall,
-      matchup.away.defense_overall,
-    );
-
-    const rng = new Rng();
-    const simulator = new GameSimulator();
-    const game = new Game();
-    const context = createGameContext();
-
-    const finalContext = simulator.simGame(homeTeam, awayTeam, context, game, rng);
-
-    const result: SimResult = {
-      home_team: matchup.home.name,
-      away_team: matchup.away.name,
-      home_score: finalContext.home_score,
-      away_score: finalContext.away_score,
+    // Every WASM object made here is freed when the simulation ends, also when one of the
+    // steps throws, so a failure does not leak the objects made before it.
+    const owned: { free(): void }[] = [];
+    const own = <T extends { free(): void }>(value: T): T => {
+      owned.push(value);
+      return value;
     };
-
-    game.free();
-    simulator.free();
-    homeTeam.free();
-    awayTeam.free();
-    rng.free();
-
-    return result;
+    try {
+      const homeTeam = own(
+        FootballTeam.fromOveralls(
+          matchup.home.name,
+          shortName(matchup.home.name),
+          matchup.home.offense_overall,
+          matchup.home.defense_overall,
+        ),
+      );
+      const awayTeam = own(
+        FootballTeam.fromOveralls(
+          matchup.away.name,
+          shortName(matchup.away.name),
+          matchup.away.offense_overall,
+          matchup.away.defense_overall,
+        ),
+      );
+      const rng = own(new Rng());
+      const simulator = own(new GameSimulator());
+      const game = own(new Game());
+      const context = createGameContext();
+      const finalContext = simulator.simGame(homeTeam, awayTeam, context, game, rng);
+      return {
+        home_team: matchup.home.name,
+        away_team: matchup.away.name,
+        home_score: finalContext.home_score,
+        away_score: finalContext.away_score,
+      } satisfies SimResult;
+    } finally {
+      for (const value of owned.reverse()) value.free();
+    }
   }
 
   createGame(config: MatchupConfig): GameState {

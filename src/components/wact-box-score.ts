@@ -1,8 +1,13 @@
-import { COLOR_CSS } from '../styles/index.js';
-import { ELEVATION_CSS } from '../styles/index.js';
-import { LAYOUT_CSS } from '../styles/index.js';
-import { SPACING_CSS } from '../styles/index.js';
-import { TYPEFACE_CSS } from '../styles/index.js';
+import {
+  COLOR_CSS,
+  ELEVATION_CSS,
+  LAYOUT_CSS,
+  SPACING_CSS,
+  TYPEFACE_CSS,
+} from '../styles/index.js';
+import { safeImageUrl } from '../safe-url.js';
+import { WACTElement } from './wact-element.js';
+import { nullableText, reflect } from './shared.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -78,6 +83,34 @@ template.innerHTML = `
       border-width: 0 0 0 var(--wact-comp-box-score-accent-width);
     }
 
+    :host([winner='home']) #box-score__home-wrapper,
+    :host([winner='away']) #box-score__away-wrapper {
+      background-color: var(--wact-comp-box-score-win-overlay-color);
+    }
+
+    :host([winner='home']) #box-score__home-score-wrapper,
+    :host([winner='away']) #box-score__away-score-wrapper {
+      border-color: var(--wact-comp-box-score-win-outline-color);
+    }
+
+    :host([winner='away']) #box-score__home-wrapper,
+    :host([winner='home']) #box-score__away-wrapper {
+      background-color: var(--wact-comp-box-score-lose-overlay-color);
+    }
+
+    :host([winner='away']) #box-score__home-score-wrapper,
+    :host([winner='home']) #box-score__away-score-wrapper {
+      border-color: var(--wact-comp-box-score-lose-outline-color);
+    }
+
+    :host([winner='tie']) :is(#box-score__home-wrapper, #box-score__away-wrapper) {
+      background-color: var(--wact-comp-box-score-tie-overlay-color);
+    }
+
+    :host([winner='tie']) :is(#box-score__home-score-wrapper, #box-score__away-score-wrapper) {
+      border-color: var(--wact-comp-box-score-tie-outline-color);
+    }
+
     #box-score__away-score-wrapper {
       border-width: 0 var(--wact-comp-box-score-accent-width) 0 0;
     }
@@ -126,152 +159,92 @@ template.innerHTML = `
   </div>
 `;
 
-export class WACTBoxScore extends HTMLElement {
+/** The two scores a box score shows; a `SimResult` or a `GameContext` can be passed as it is. */
+export interface BoxScoreScore {
+  home_score: number;
+  away_score: number;
+}
+
+/**
+ * A final score: each team's logo, name and score, the winner's panel green and the loser's
+ * red (grey both for a tie).
+ *
+ * Attributes: `home-team`, `away-team`, `home-logo`, `away-logo`. Property: `score`
+ * (`{ home_score, away_score }`, as a `SimResult` or fbsim-core `GameContext` holds them), or
+ * `null` for no score yet. The host reflects the outcome as `winner="home" | "away" | "tie"`,
+ * which the panel colors follow.
+ */
+export class WACTBoxScore extends WACTElement {
   static readonly tagName = 'wact-box-score' as const;
+  static readonly observedAttributes = [
+    'home-team',
+    'home-logo',
+    'away-team',
+    'away-logo',
+  ] as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
+  private _score: BoxScoreScore | null = null;
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
-  static get observedAttributes(): string[] {
-    return ['home-team', 'home-logo', 'home-score', 'away-team', 'away-logo', 'away-score'];
+  declare homeTeam: string | null;
+  declare homeLogo: string | null;
+  declare awayTeam: string | null;
+  declare awayLogo: string | null;
+
+  static {
+    reflect(this, {
+      homeTeam: nullableText('home-team'),
+      homeLogo: nullableText('home-logo'),
+      awayTeam: nullableText('away-team'),
+      awayLogo: nullableText('away-logo'),
+    });
   }
 
-  get homeTeam(): string | null {
-    return this.getAttribute('home-team');
+  get score(): BoxScoreScore | null {
+    return this._score;
   }
 
-  set homeTeam(value: string) {
-    this.setAttribute('home-team', value);
+  set score(value: BoxScoreScore | null) {
+    this._score = value ? { home_score: value.home_score, away_score: value.away_score } : null;
+    this.renderScore();
   }
 
-  get homeLogo(): string | null {
-    return this.getAttribute('home-logo');
+  /** The side that won, `tie`, or null without a score. */
+  get winner(): 'home' | 'away' | 'tie' | null {
+    const score = this._score;
+    if (!score) return null;
+    if (score.home_score === score.away_score) return 'tie';
+    return score.home_score > score.away_score ? 'home' : 'away';
   }
 
-  set homeLogo(value: string) {
-    this.setAttribute('home-logo', value);
-  }
-
-  get homeScore(): string | null {
-    return this.getAttribute('home-score');
-  }
-
-  set homeScore(value: string) {
-    this.setAttribute('home-score', value);
-  }
-
-  get awayTeam(): string | null {
-    return this.getAttribute('away-team');
-  }
-
-  set awayTeam(value: string) {
-    this.setAttribute('away-team', value);
-  }
-
-  get awayLogo(): string | null {
-    return this.getAttribute('away-logo');
-  }
-
-  set awayLogo(value: string) {
-    this.setAttribute('away-logo', value);
-  }
-
-  get awayScore(): string | null {
-    return this.getAttribute('away-score');
-  }
-
-  set awayScore(value: string) {
-    this.setAttribute('away-score', value);
-  }
-
-  calculateWinner(): void {
-    const homeScore = parseInt(
-      (this.root.getElementById('box-score__home-score') as HTMLParagraphElement).innerHTML,
-    );
-    const awayScore = parseInt(
-      (this.root.getElementById('box-score__away-score') as HTMLParagraphElement).innerHTML,
-    );
-
-    const homeWrapper = this.root.getElementById('box-score__home-wrapper') as HTMLDivElement;
-    const homeScoreWrapper = this.root.getElementById(
-      'box-score__home-score-wrapper',
-    ) as HTMLDivElement;
-    const awayWrapper = this.root.getElementById('box-score__away-wrapper') as HTMLDivElement;
-    const awayScoreWrapper = this.root.getElementById(
-      'box-score__away-score-wrapper',
-    ) as HTMLDivElement;
-
-    const style = getComputedStyle(this);
-    const winOverlay = style.getPropertyValue('--wact-comp-box-score-win-overlay-color').trim();
-    const winOutline = style.getPropertyValue('--wact-comp-box-score-win-outline-color').trim();
-    const loseOverlay = style.getPropertyValue('--wact-comp-box-score-lose-overlay-color').trim();
-    const loseOutline = style.getPropertyValue('--wact-comp-box-score-lose-outline-color').trim();
-    const tieOverlay = style.getPropertyValue('--wact-comp-box-score-tie-overlay-color').trim();
-    const tieOutline = style.getPropertyValue('--wact-comp-box-score-tie-outline-color').trim();
-
-    if (homeScore > awayScore) {
-      homeWrapper.style.backgroundColor = winOverlay;
-      homeScoreWrapper.style.borderColor = winOutline;
-      awayWrapper.style.backgroundColor = loseOverlay;
-      awayScoreWrapper.style.borderColor = loseOutline;
-    } else if (awayScore > homeScore) {
-      homeWrapper.style.backgroundColor = loseOverlay;
-      homeScoreWrapper.style.borderColor = loseOutline;
-      awayWrapper.style.backgroundColor = winOverlay;
-      awayScoreWrapper.style.borderColor = winOutline;
-    } else {
-      homeWrapper.style.backgroundColor = tieOverlay;
-      homeScoreWrapper.style.borderColor = tieOutline;
-      awayWrapper.style.backgroundColor = tieOverlay;
-      awayScoreWrapper.style.borderColor = tieOutline;
-    }
+  private renderScore(): void {
+    this.el('box-score__home-score').textContent = String(this._score?.home_score ?? 0);
+    this.el('box-score__away-score').textContent = String(this._score?.away_score ?? 0);
+    const winner = this.winner;
+    if (winner) this.setAttribute('winner', winner);
+    else this.removeAttribute('winner');
   }
 
   attributeChangedCallback(
-    attribute: string,
+    attribute: (typeof WACTBoxScore.observedAttributes)[number],
     _previousValue: string | null,
     newValue: string | null,
   ): void {
-    if (!this.root) return;
-    switch (attribute.toLowerCase()) {
+    switch (attribute) {
       case 'home-team':
-        (this.root.getElementById('box-score__home-team') as HTMLParagraphElement).innerHTML =
-          newValue ?? '';
-        break;
-      case 'home-logo':
-        (this.root.getElementById('box-score__home-logo') as HTMLImageElement).setAttribute(
-          'src',
-          newValue ?? '',
-        );
-        break;
-      case 'home-score':
-        (this.root.getElementById('box-score__home-score') as HTMLParagraphElement).innerHTML =
-          String(parseInt(newValue ?? '0'));
-        this.calculateWinner();
+        this.el('box-score__home-team').textContent = newValue ?? '';
         break;
       case 'away-team':
-        (this.root.getElementById('box-score__away-team') as HTMLParagraphElement).innerHTML =
-          newValue ?? '';
+        this.el('box-score__away-team').textContent = newValue ?? '';
+        break;
+      case 'home-logo':
+        this.el('box-score__home-logo').setAttribute('src', safeImageUrl(newValue));
         break;
       case 'away-logo':
-        (this.root.getElementById('box-score__away-logo') as HTMLImageElement).setAttribute(
-          'src',
-          newValue ?? '',
-        );
-        break;
-      case 'away-score':
-        (this.root.getElementById('box-score__away-score') as HTMLParagraphElement).innerHTML =
-          String(parseInt(newValue ?? '0'));
-        this.calculateWinner();
+        this.el('box-score__away-logo').setAttribute('src', safeImageUrl(newValue));
         break;
     }
   }
@@ -279,16 +252,7 @@ export class WACTBoxScore extends HTMLElement {
   connectedCallback(): void {
     if (this._initialized) return;
     this._initialized = true;
-    this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this.renderScore();
+    this.resolveReady();
   }
 }

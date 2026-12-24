@@ -6,6 +6,8 @@ import {
   SPACING_CSS,
   TYPEFACE_CSS,
 } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
+import { emit, bool, reflect, text } from './shared.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -118,19 +120,11 @@ export interface MenuItemActivateDetail {
  * Event (bubbles, not composed): `menu-item-activate` with `{ value }`, on click, Enter, or
  * Space released.
  */
-export class WACTMenuItem extends HTMLElement {
+export class WACTMenuItem extends WACTElement {
   static readonly tagName = 'wact-menu-item' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
 
     this.addEventListener('click', () => this.activate());
     this.addEventListener('keydown', (e) => this.onKeyDown(e));
@@ -138,28 +132,20 @@ export class WACTMenuItem extends HTMLElement {
     this.addEventListener('focusout', () => this.setPressed(false));
   }
 
-  static get observedAttributes(): string[] {
-    return ['disabled'];
-  }
+  static readonly observedAttributes = ['disabled'] as const;
 
-  get value(): string {
-    return this.getAttribute('value') ?? '';
-  }
+  declare value: string;
+  declare disabled: boolean;
 
-  set value(value: string) {
-    this.setAttribute('value', value);
-  }
-
-  get disabled(): boolean {
-    return this.hasAttribute('disabled');
-  }
-
-  set disabled(value: boolean) {
-    this.toggleAttribute('disabled', value);
+  static {
+    reflect(this, {
+      value: text('value'),
+      disabled: bool('disabled'),
+    });
   }
 
   private get item(): HTMLElement {
-    return this.root.getElementById('item') as HTMLElement;
+    return this.el('item');
   }
 
   private syncDisabled(): void {
@@ -196,13 +182,7 @@ export class WACTMenuItem extends HTMLElement {
 
   private activate(): void {
     if (this.disabled) return;
-    this.dispatchEvent(
-      new CustomEvent<MenuItemActivateDetail>('menu-item-activate', {
-        detail: { value: this.value },
-        bubbles: true,
-        composed: false,
-      }),
-    );
+    emit<MenuItemActivateDetail>(this, 'menu-item-activate', { value: this.value });
   }
 
   attributeChangedCallback(
@@ -222,18 +202,6 @@ export class WACTMenuItem extends HTMLElement {
     if (this._initialized) return;
     this._initialized = true;
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this.resolveReady();
   }
 }

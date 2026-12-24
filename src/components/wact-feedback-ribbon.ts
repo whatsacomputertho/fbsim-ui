@@ -6,6 +6,8 @@ import {
   SPACING_CSS,
   TYPEFACE_CSS,
 } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
+import { emit, bool, nullableText, reflect, text } from './shared.js';
 
 /** The kinds of message, each with its accent colour and icon. */
 export type FeedbackRibbonTone = 'error' | 'warning' | 'info' | 'success' | 'locked';
@@ -194,24 +196,16 @@ const TONES = Object.keys(TONE_ICONS) as FeedbackRibbonTone[];
  * Events (bubble, not composed): `ribbon-dismiss` when × is pressed, cancelable; unless it is
  * cancelled, the ribbon then removes itself.
  */
-export class WACTFeedbackRibbon extends HTMLElement {
+export class WACTFeedbackRibbon extends WACTElement {
   static readonly tagName = 'wact-feedback-ribbon' as const;
-
-  readonly root: ShadowRoot;
   private incrementTimeout: ReturnType<typeof setTimeout> | null = null;
   /** True while the pointer is over the ribbon or focus is inside it. */
   private hovered = false;
   private focused = false;
 
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
-    const removeButton = this.root.getElementById('remove-button') as HTMLElement;
+    super(template);
+    const removeButton = this.el('remove-button');
     removeButton.setAttribute('aria-label', DISMISS_LABEL);
     removeButton.setAttribute('tooltip', DISMISS_LABEL);
 
@@ -221,39 +215,30 @@ export class WACTFeedbackRibbon extends HTMLElement {
     this.addEventListener('focusout', () => (this.focused = false));
   }
 
-  static get observedAttributes(): string[] {
-    return [...OBSERVED_ATTRIBUTES];
+  static readonly observedAttributes = OBSERVED_ATTRIBUTES;
+
+  declare color: string | null;
+  declare removable: boolean;
+  declare lead: string;
+
+  static {
+    reflect(this, {
+      color: nullableText('color'),
+      removable: bool('removable'),
+      lead: text('lead'),
+    });
   }
 
-  get color(): string | null {
-    return this.getAttribute('color');
-  }
-
-  set color(value: string) {
-    this.setAttribute('color', value);
-  }
-
+  /** Seconds until removal; null without `duration`, or when it is not a positive number. */
   get duration(): number | null {
-    if (!this.hasAttribute('duration')) {
-      return null;
-    }
-    return Number(this.getAttribute('duration'));
+    const raw = this.getAttribute('duration');
+    if (raw === null || raw.trim() === '') return null;
+    const value = Number(raw);
+    return Number.isFinite(value) && value > 0 ? value : null;
   }
 
   set duration(value: number) {
     this.setAttribute('duration', String(value));
-  }
-
-  get removable(): boolean {
-    return this.hasAttribute('removable');
-  }
-
-  set removable(value: boolean) {
-    if (value) {
-      this.setAttribute('removable', '');
-    } else {
-      this.removeAttribute('removable');
-    }
   }
 
   /** The tone, or null for none (or a value that is not a tone). */
@@ -267,42 +252,28 @@ export class WACTFeedbackRibbon extends HTMLElement {
     else this.removeAttribute('tone');
   }
 
-  get lead(): string {
-    return this.getAttribute('lead') ?? '';
-  }
-
-  set lead(value: string) {
-    this.setAttribute('lead', value);
-  }
-
   /** True while the countdown should wait: the pointer is over the ribbon or focus is in it. */
   get paused(): boolean {
     return this.hovered || this.focused;
   }
 
   private toggleColor(_previousValue: string | null, newValue: string | null): void {
-    const sidebar = this.root.getElementById('color-sidebar') as HTMLDivElement;
-    const progressbar = this.root.getElementById('progress-bar') as HTMLDivElement;
+    const sidebar = this.el<HTMLDivElement>('color-sidebar');
+    const progressbar = this.el<HTMLDivElement>('progress-bar');
     sidebar.style.backgroundColor = newValue ?? '';
     progressbar.style.backgroundColor = newValue ?? '';
   }
 
   private removeProgressbar(): void {
-    const progressbar = this.root.getElementById('progress-bar') as HTMLDivElement;
-    progressbar.style.display = 'none';
-    const progressbarWrapper = this.root.getElementById('progress-bar-wrapper') as HTMLDivElement;
-    progressbarWrapper.style.display = 'none';
+    this.el('progress-bar-wrapper').hidden = true;
   }
 
   private addProgressbar(): void {
-    const progressbarWrapper = this.root.getElementById('progress-bar-wrapper') as HTMLDivElement;
-    progressbarWrapper.style.display = 'block';
-    const progressbar = this.root.getElementById('progress-bar') as HTMLDivElement;
-    progressbar.style.display = 'block';
+    this.el('progress-bar-wrapper').hidden = false;
   }
 
   private incrementProgressbar(timeElapsed: number = 0): void {
-    const progressbar = this.root.getElementById('progress-bar') as HTMLDivElement;
+    const progressbar = this.el<HTMLDivElement>('progress-bar');
     const duration = this.duration;
     if (duration == null) return;
 
@@ -330,13 +301,11 @@ export class WACTFeedbackRibbon extends HTMLElement {
   }
 
   private addRemoveButton(): void {
-    const removeButton = this.root.getElementById('remove-button') as HTMLElement;
-    removeButton.style.display = 'block';
+    this.el('remove-button').hidden = false;
   }
 
   private removeRemoveButton(): void {
-    const removeButton = this.root.getElementById('remove-button') as HTMLElement;
-    removeButton.style.display = 'none';
+    this.el('remove-button').hidden = true;
   }
 
   private removeElement(): void {
@@ -348,22 +317,20 @@ export class WACTFeedbackRibbon extends HTMLElement {
 
   /** × asks first: a listener can cancel `ribbon-dismiss` to keep the ribbon. */
   private dismiss(): void {
-    const proceed = this.dispatchEvent(
-      new CustomEvent('ribbon-dismiss', { bubbles: true, composed: false, cancelable: true }),
-    );
+    const proceed = emit(this, 'ribbon-dismiss', undefined, { cancelable: true });
     if (proceed) this.removeElement();
   }
 
   /** The icon for the tone, and the lead sentence. */
   private renderTone(): void {
     const tone = this.tone;
-    const icon = this.root.getElementById('icon') as HTMLElement;
+    const icon = this.el('icon');
     icon.hidden = !tone;
-    const glyph = this.root.getElementById('icon-glyph') as HTMLElement;
+    const glyph = this.el('icon-glyph');
     if (tone) glyph.setAttribute('icon', TONE_ICONS[tone]);
     else glyph.removeAttribute('icon');
 
-    const lead = this.root.getElementById('lead') as HTMLElement;
+    const lead = this.el('lead');
     lead.textContent = this.lead;
     lead.hidden = !this.lead;
     this.syncRole();
@@ -372,7 +339,7 @@ export class WACTFeedbackRibbon extends HTMLElement {
   /** A static ribbon is plain content; one that times out or can be dismissed is announced. */
   private syncRole(): void {
     const live = this.duration != null || this.removable;
-    const wrapper = this.root.getElementById('ribbon-progress-wrapper') as HTMLElement;
+    const wrapper = this.el('ribbon-progress-wrapper');
     wrapper.classList.toggle('static', !live);
     if (!live) {
       this.removeAttribute('role');
@@ -392,13 +359,16 @@ export class WACTFeedbackRibbon extends HTMLElement {
         break;
       case 'duration':
         this.syncRole();
-        if (newValue == null) {
+        // An invalid value ("abc", 0, a negative number) counts as no duration: no bar, no timer.
+        if (this.duration == null) {
           this.removeProgressbar();
+          if (this.incrementTimeout != null) {
+            clearTimeout(this.incrementTimeout);
+            this.incrementTimeout = null;
+          }
           return;
         }
-        if (previousValue == null) {
-          this.addProgressbar();
-        }
+        this.addProgressbar();
         if (this.incrementTimeout == null) {
           this.incrementTimeout = setTimeout(() => this.incrementProgressbar(), 100);
         }
@@ -419,10 +389,14 @@ export class WACTFeedbackRibbon extends HTMLElement {
   }
 
   connectedCallback(): void {
+    // A ribbon put back on the page starts its countdown again.
+    if (this.duration != null && this.incrementTimeout == null) {
+      this.incrementTimeout = setTimeout(() => this.incrementProgressbar(), 100);
+    }
     if (this._initialized) return;
     this._initialized = true;
 
-    const removeButton = this.root.getElementById('remove-button') as HTMLElement;
+    const removeButton = this.el('remove-button');
     removeButton.addEventListener('click', () => this.dismiss());
 
     if (this.duration == null) {
@@ -433,16 +407,12 @@ export class WACTFeedbackRibbon extends HTMLElement {
       this.removeRemoveButton();
     }
     this.renderTone();
-    this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+  /** A ribbon taken off the page stops counting down, so it never acts while detached. */
+  disconnectedCallback(): void {
+    if (this.incrementTimeout) clearTimeout(this.incrementTimeout);
+    this.incrementTimeout = null;
   }
 }

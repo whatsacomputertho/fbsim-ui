@@ -83,6 +83,15 @@ describe('WACTBreadcrumb', () => {
       expect(year.hasAttribute('aria-current')).toBe(false);
     });
 
+    it('renders a javascript: href as plain text, not a link', async () => {
+      const crumbs = await create(
+        '<wact-breadcrumb href="javascript:alert(1)">2025</wact-breadcrumb>' +
+          '<wact-breadcrumb>Teams</wact-breadcrumb>',
+      );
+      expect(part(crumbs[0], 'crumb').localName).toBe('span');
+      expect(part(crumbs[0], 'crumb').hasAttribute('href')).toBe(false);
+    });
+
     it('does not mark a middle crumb without href', async () => {
       const crumbs = await create(
         '<wact-breadcrumb href="/2025">2025</wact-breadcrumb>' +

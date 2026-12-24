@@ -16,6 +16,8 @@ import { skip } from './icons/skip.js';
 import { spinner } from './icons/spinner.js';
 import { upload } from './icons/upload.js';
 import { x } from './icons/x.js';
+import { WACTElement } from './wact-element.js';
+import { reflect, text } from './shared.js';
 
 const ICONS: Record<string, string> = {
   'alert-circle': alertCircle,
@@ -69,32 +71,26 @@ template.innerHTML = `
   <span id="icon__container"></span>
 `;
 
-export class WACTIcon extends HTMLElement {
+export class WACTIcon extends WACTElement {
   static readonly tagName = 'wact-icon' as const;
 
-  readonly root: ShadowRoot;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
-  static get observedAttributes(): string[] {
-    return ['icon'];
-  }
+  static readonly observedAttributes = ['icon'] as const;
 
-  get icon(): string {
-    return this.getAttribute('icon') ?? '';
-  }
+  declare icon: string;
 
-  set icon(value: string) {
-    this.setAttribute('icon', value);
+  static {
+    reflect(this, {
+      icon: text('icon'),
+    });
   }
 
   private render(): void {
-    const container = this.root.getElementById('icon__container') as HTMLSpanElement;
-    container.innerHTML = ICONS[this.icon] ?? '';
+    const container = this.el<HTMLSpanElement>('icon__container');
+    container.innerHTML = Object.hasOwn(ICONS, this.icon) ? ICONS[this.icon] : '';
   }
 
   attributeChangedCallback(
@@ -109,5 +105,6 @@ export class WACTIcon extends HTMLElement {
 
   connectedCallback(): void {
     this.render();
+    this.resolveReady();
   }
 }

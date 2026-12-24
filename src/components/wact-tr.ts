@@ -1,3 +1,5 @@
+import { WACTElement } from './wact-element.js';
+import { bool, reflect } from './shared.js';
 const template = document.createElement('template');
 template.innerHTML = `
   <style>
@@ -54,15 +56,11 @@ template.innerHTML = `
  *
  * Slot: default (`wact-th`, `wact-td`).
  */
-export class WACTTr extends HTMLElement {
+export class WACTTr extends WACTElement {
   static readonly tagName = 'wact-tr' as const;
 
-  readonly root: ShadowRoot;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
   get href(): string {
@@ -74,20 +72,14 @@ export class WACTTr extends HTMLElement {
     else this.removeAttribute('href');
   }
 
-  get interactive(): boolean {
-    return this.hasAttribute('interactive');
-  }
+  declare interactive: boolean;
+  declare muted: boolean;
 
-  set interactive(value: boolean) {
-    this.toggleAttribute('interactive', value);
-  }
-
-  get muted(): boolean {
-    return this.hasAttribute('muted');
-  }
-
-  set muted(value: boolean) {
-    this.toggleAttribute('muted', value);
+  static {
+    reflect(this, {
+      interactive: bool('interactive'),
+      muted: bool('muted'),
+    });
   }
 
   /** True when the row is one target (`href` or `interactive`). */
@@ -105,5 +97,6 @@ export class WACTTr extends HTMLElement {
 
   connectedCallback(): void {
     if (!this.hasAttribute('role')) this.setAttribute('role', 'row');
+    this.resolveReady();
   }
 }

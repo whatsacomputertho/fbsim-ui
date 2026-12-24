@@ -7,6 +7,8 @@ import {
   STATE_CSS,
   TYPEFACE_CSS,
 } from '../styles/index.js';
+import { VISUALLY_HIDDEN_CSS, emit, bool, reflect, text } from './shared.js';
+import { WACTFormControl, setAria } from './wact-form-control.js';
 
 /** The input types the field supports; anything else falls back to `text`. */
 export type FormFieldType = 'text' | 'url' | 'number';
@@ -206,17 +208,7 @@ template.innerHTML = `
       opacity: var(--wact-sys-state-layer-opacity-disabled);
     }
 
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-      border: 0;
-    }
+    ${VISUALLY_HIDDEN_CSS}
 
     [hidden] {
       display: none !important;
@@ -290,71 +282,58 @@ interface Verdict {
  *   PageUp / PageDown by ten steps, and Home / End go to `min` / `max`, clamped to the range;
  *   each fires `field-change`. `aria-valuenow`, `-valuemin` and `-valuemax` follow the value.
  */
-export class WACTFormField extends HTMLElement {
+export class WACTFormField extends WACTFormControl {
   // Typed as string so wact-rating-field can extend this class with its own tag.
   static readonly tagName: string = 'wact-form-field';
-  static readonly formAssociated = true;
-
-  readonly root: ShadowRoot;
   /** Validator for rules the attributes cannot express. */
   validator: FormFieldValidator | null = null;
 
-  private readonly _internals: ElementInternals | null;
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   private _defaultValue: string | null = null;
-  private _formDisabled = false;
   /** True once the user has edited the field, so leaving it checks the rules. */
   private _dirty = false;
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open', delegatesFocus: true });
-    this.root.append(template.content.cloneNode(true));
-    this._internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
+    super(template);
 
     this.input.addEventListener('input', () => this.onInput());
     this.input.addEventListener('keydown', (e) => this.onKeyDown(e));
     this.input.addEventListener('blur', () => this.onBlur());
   }
 
-  static get observedAttributes(): string[] {
-    return [
-      'name',
-      'label',
-      'value',
-      'type',
-      'placeholder',
-      'hint',
-      'help',
-      'error',
-      'disabled',
-      'readonly',
-      'required',
-      'minlength',
-      'maxlength',
-      'pattern',
-      'min',
-      'max',
-      'step',
-    ];
-  }
+  static readonly observedAttributes: readonly string[] = [
+    'name',
+    'label',
+    'value',
+    'type',
+    'placeholder',
+    'hint',
+    'help',
+    'error',
+    'disabled',
+    'readonly',
+    'required',
+    'minlength',
+    'maxlength',
+    'pattern',
+    'min',
+    'max',
+    'step',
+  ];
 
-  get name(): string {
-    return this.getAttribute('name') ?? '';
-  }
+  declare name: string;
+  declare label: string;
+  declare disabled: boolean;
+  declare readOnly: boolean;
+  declare required: boolean;
 
-  set name(value: string) {
-    this.setAttribute('name', value);
-  }
-
-  get label(): string {
-    return this.getAttribute('label') ?? '';
-  }
-
-  set label(value: string) {
-    this.setAttribute('label', value);
+  static {
+    reflect(this, {
+      name: text('name'),
+      label: text('label'),
+      disabled: bool('disabled'),
+      readOnly: bool('readonly'),
+      required: bool('required'),
+    });
   }
 
   /** The text as typed; an empty string while the field is empty. */
@@ -412,40 +391,6 @@ export class WACTFormField extends HTMLElement {
   set help(value: string) {
     if (value) this.setAttribute('help', value);
     else this.removeAttribute('help');
-  }
-
-  /** The error message shown under the field (set by the host or by `reportValidity()`). */
-  get error(): string {
-    return this.getAttribute('error') ?? '';
-  }
-
-  set error(value: string) {
-    if (value) this.setAttribute('error', value);
-    else this.removeAttribute('error');
-  }
-
-  get disabled(): boolean {
-    return this.hasAttribute('disabled');
-  }
-
-  set disabled(value: boolean) {
-    this.toggleAttribute('disabled', value);
-  }
-
-  get readOnly(): boolean {
-    return this.hasAttribute('readonly');
-  }
-
-  set readOnly(value: boolean) {
-    this.toggleAttribute('readonly', value);
-  }
-
-  get required(): boolean {
-    return this.hasAttribute('required');
-  }
-
-  set required(value: boolean) {
-    this.toggleAttribute('required', value);
   }
 
   /** Text types: the fewest characters allowed in a non-empty value, or null. */
@@ -508,26 +453,9 @@ export class WACTFormField extends HTMLElement {
     this.setAttribute('step', String(value));
   }
 
-  /** The owning form, when the browser supports form-associated custom elements. */
-  get form(): HTMLFormElement | null {
-    return this._internals?.form ?? null;
-  }
-
   /** The message for the current text, or an empty string when it is valid. */
   get validationMessage(): string {
     return this.validate().message;
-  }
-
-  /** True when the current text passes every rule. */
-  checkValidity(): boolean {
-    return this.validationMessage === '';
-  }
-
-  /** Checks the value and shows the message under the field (or clears it). */
-  reportValidity(): boolean {
-    const message = this.validationMessage;
-    this.error = message;
-    return message === '';
   }
 
   /** Numbers: moves the value by `steps` steps from code, clamped to the range. No event. */
@@ -572,11 +500,7 @@ export class WACTFormField extends HTMLElement {
   protected refresh(): void {}
 
   protected get input(): HTMLInputElement {
-    return this.root.getElementById('input') as HTMLInputElement;
-  }
-
-  protected get isDisabled(): boolean {
-    return this.disabled || this._formDisabled;
+    return this.el<HTMLInputElement>('input');
   }
 
   private get isNumber(): boolean {
@@ -699,17 +623,11 @@ export class WACTFormField extends HTMLElement {
   }
 
   private emitChange(): void {
-    this.dispatchEvent(
-      new CustomEvent<FormFieldChangeDetail>('field-change', {
-        detail: {
-          name: this.name,
-          value: this.value,
-          valueAsNumber: this.isNumber ? this.valueAsNumber : null,
-        },
-        bubbles: true,
-        composed: false,
-      }),
-    );
+    emit<FormFieldChangeDetail>(this, 'field-change', {
+      name: this.name,
+      value: this.value,
+      valueAsNumber: this.isNumber ? this.valueAsNumber : null,
+    });
   }
 
   private onInput(): void {
@@ -762,7 +680,7 @@ export class WACTFormField extends HTMLElement {
   }
 
   private get counterStatus(): HTMLElement {
-    return this.root.getElementById('counter-status') as HTMLElement;
+    return this.el('counter-status');
   }
 
   /** Says how many characters are left, once few remain (only for the user's own typing). */
@@ -782,7 +700,7 @@ export class WACTFormField extends HTMLElement {
   }
 
   private syncText(id: 'label-text' | 'hint' | 'help' | 'error', text: string): void {
-    const node = this.root.getElementById(id) as HTMLElement;
+    const node = this.el(id);
     node.textContent = text;
     if (id !== 'label-text') node.hidden = !text;
     if (id === 'help') this.syncFooter();
@@ -801,7 +719,7 @@ export class WACTFormField extends HTMLElement {
   }
 
   private syncCounter(): void {
-    const counter = this.root.getElementById('counter') as HTMLElement;
+    const counter = this.el('counter');
     const max = this.isNumber ? null : this.maxLength;
     counter.hidden = max === null;
     counter.textContent = max === null ? '' : `${this.input.value.length} / ${max}`;
@@ -809,8 +727,8 @@ export class WACTFormField extends HTMLElement {
   }
 
   private syncFooter(): void {
-    const counter = this.root.getElementById('counter') as HTMLElement;
-    (this.root.getElementById('footer') as HTMLElement).hidden = !this.help && counter.hidden;
+    const counter = this.el('counter');
+    this.el('footer').hidden = !this.help && counter.hidden;
   }
 
   /** Applies the type and its constraints to the input. */
@@ -850,29 +768,24 @@ export class WACTFormField extends HTMLElement {
     this.syncValue();
   }
 
-  private syncState(): void {
+  protected syncState(): void {
     const input = this.input;
     input.disabled = this.isDisabled;
     input.readOnly = this.readOnly;
     input.required = this.required;
-    const marker = this.root.getElementById('required') as HTMLElement;
+    const marker = this.el('required');
     marker.hidden = !this.required;
     marker.textContent = this.required ? ' *' : '';
-    if (this.readOnly) input.setAttribute('aria-readonly', 'true');
-    else input.removeAttribute('aria-readonly');
-    if (this.error) input.setAttribute('aria-invalid', 'true');
-    else input.removeAttribute('aria-invalid');
+    setAria(input, 'aria-readonly', this.readOnly);
+    setAria(input, 'aria-invalid', this.error !== '');
     this.syncForm();
   }
 
   private syncForm(): void {
     if (this._initialized) this.refresh();
-    if (!this._internals) return;
     const text = this.isNumber ? this.input.value.trim() : this.input.value;
-    this._internals.setFormValue(text === '' ? null : text);
     const { message, flags } = this.validate();
-    if (message) this._internals.setValidity(flags, message, this.input);
-    else this._internals.setValidity({});
+    this.reportToForm(text === '' ? null : text, null, message, flags, this.input);
   }
 
   attributeChangedCallback(
@@ -931,10 +844,7 @@ export class WACTFormField extends HTMLElement {
     this.syncState();
     this.refresh();
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   /** Form reset: back to the value the element started with, and no error. */
@@ -946,24 +856,9 @@ export class WACTFormField extends HTMLElement {
     this.counterStatus.textContent = '';
   }
 
-  /** A disabled ancestor `<fieldset>` disables the field too. */
-  formDisabledCallback(disabled: boolean): void {
-    this._formDisabled = disabled;
-    this.syncState();
-  }
-
   /** Restores the text the browser saved (back/forward navigation, autofill). */
   formStateRestoreCallback(state: string | File | FormData | null): void {
     if (typeof state === 'string') this.value = state;
     else this.removeAttribute('value');
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

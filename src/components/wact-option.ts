@@ -6,6 +6,8 @@ import {
   SPACING_CSS,
   TYPEFACE_CSS,
 } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
+import { bool, reflect } from './shared.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -158,24 +160,14 @@ template.innerHTML = `
  *
  * Slot: default (the label; it wraps rather than truncating).
  */
-export class WACTOption extends HTMLElement {
+export class WACTOption extends WACTElement {
   static readonly tagName = 'wact-option' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
-  static get observedAttributes(): string[] {
-    return ['selected', 'disabled', 'action'];
-  }
+  static readonly observedAttributes = ['selected', 'disabled', 'action'] as const;
 
   /** The text, with runs of white space collapsed. */
   get label(): string {
@@ -190,28 +182,16 @@ export class WACTOption extends HTMLElement {
     this.setAttribute('value', value);
   }
 
-  get selected(): boolean {
-    return this.hasAttribute('selected');
-  }
+  declare selected: boolean;
+  declare disabled: boolean;
+  declare action: boolean;
 
-  set selected(value: boolean) {
-    this.toggleAttribute('selected', value);
-  }
-
-  get disabled(): boolean {
-    return this.hasAttribute('disabled');
-  }
-
-  set disabled(value: boolean) {
-    this.toggleAttribute('disabled', value);
-  }
-
-  get action(): boolean {
-    return this.hasAttribute('action');
-  }
-
-  set action(value: boolean) {
-    this.toggleAttribute('action', value);
+  static {
+    reflect(this, {
+      selected: bool('selected'),
+      disabled: bool('disabled'),
+      action: bool('action'),
+    });
   }
 
   /** An option's text, also before it is upgraded. */
@@ -242,18 +222,6 @@ export class WACTOption extends HTMLElement {
     if (this._initialized) return;
     this._initialized = true;
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this.resolveReady();
   }
 }

@@ -1,4 +1,6 @@
 import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
+import { reflect, text } from './shared.js';
 
 export type ListGroupVariant = 'bar' | 'subtle';
 
@@ -115,32 +117,22 @@ template.innerHTML = `
  * an accessible label that names the group, e.g. "Edit East Conference"), default (the items,
  * or a `wact-empty-state` while the group has none).
  */
-export class WACTListGroup extends HTMLElement {
+export class WACTListGroup extends WACTElement {
   static readonly tagName = 'wact-list-group' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
     this.actionSlot.addEventListener('slotchange', () => this.syncActions());
   }
 
-  static get observedAttributes(): string[] {
-    return ['label', 'variant'];
-  }
+  static readonly observedAttributes = ['label', 'variant'] as const;
 
-  get label(): string {
-    return this.getAttribute('label') ?? '';
-  }
+  declare label: string;
 
-  set label(value: string) {
-    this.setAttribute('label', value);
+  static {
+    reflect(this, {
+      label: text('label'),
+    });
   }
 
   /** `bar` unless the attribute is `subtle`. */
@@ -154,10 +146,6 @@ export class WACTListGroup extends HTMLElement {
 
   private get actionSlot(): HTMLSlotElement {
     return this.root.querySelector('slot[name="action"]') as HTMLSlotElement;
-  }
-
-  private el(id: string): HTMLElement {
-    return this.root.getElementById(id) as HTMLElement;
   }
 
   private syncLabel(): void {
@@ -187,18 +175,6 @@ export class WACTListGroup extends HTMLElement {
     this.syncLabel();
     this.syncActions();
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this.resolveReady();
   }
 }

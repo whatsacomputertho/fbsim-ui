@@ -39,6 +39,7 @@ export {
   WACTPlayoffPicture,
   WACTStandingsTable,
   WACTTeamIdentity,
+  WACTTeamMark,
   WACTTeamList,
   WACTTeamSkills,
   WACTNav,
@@ -79,16 +80,15 @@ export type { MenuItemActivateDetail } from './components/wact-menu-item.js';
 export type { PlayoffOptionsChangeDetail } from './components/wact-playoff-options.js';
 export type {
   PlayoffPictureColumns,
-  PlayoffPictureTeamMark,
   PlayoffPictureTeamOpenDetail,
 } from './components/wact-playoff-picture.js';
 export type {
   StandingsColumns,
   StandingsGrouping,
-  StandingsTeamMark,
   StandingsTeamOpenDetail,
 } from './components/wact-standings-table.js';
 export type { TeamIdentitySize } from './components/wact-team-identity.js';
+export type { TeamMark } from './components/wact-team-mark.js';
 export type {
   TeamListGroup,
   TeamListGroupDetail,
@@ -132,5 +132,7 @@ export {
   initFbsimCore,
   ApiSimService,
   downloadGameFile,
+  parseGameFile,
   PlaybackSimService,
 } from './services/index.js';
+export { safeHref, safeImageUrl } from './safe-url.js';

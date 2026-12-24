@@ -1,4 +1,6 @@
 import { COLOR_CSS, LAYOUT_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
+import { reflect, text } from './shared.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -82,33 +84,24 @@ template.innerHTML = `
  * are not counted. The visible label is hidden from assistive technology, as the group's name
  * carries it.
  */
-export class WACTBracketRound extends HTMLElement {
+export class WACTBracketRound extends WACTElement {
   static readonly tagName = 'wact-bracket-round' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   private _observer: MutationObserver | null = null;
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
     this.root.querySelector('slot')?.addEventListener('slotchange', () => this.render());
   }
 
-  static get observedAttributes(): string[] {
-    return ['label'];
-  }
+  static readonly observedAttributes = ['label'] as const;
 
-  get label(): string {
-    return this.getAttribute('label') ?? '';
-  }
+  declare label: string;
 
-  set label(value: string) {
-    this.setAttribute('label', value);
+  static {
+    reflect(this, {
+      label: text('label'),
+    });
   }
 
   /** The round's games in bracket order, byes included. */
@@ -126,7 +119,7 @@ export class WACTBracketRound extends HTMLElement {
 
   private render(): void {
     const label = this.label.trim();
-    (this.root.getElementById('label') as HTMLElement).textContent = label;
+    this.el('label').textContent = label;
 
     const count = this.gameCount;
     const games = `${count} ${count === 1 ? 'game' : 'games'}`;
@@ -146,20 +139,10 @@ export class WACTBracketRound extends HTMLElement {
     this.render();
     if (this._initialized) return;
     this._initialized = true;
-    this._readyPromise ??= new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   disconnectedCallback(): void {
     this._observer?.disconnect();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

@@ -4,6 +4,7 @@ import type { LeagueSeasonMatchup, LeagueSeasonWeek } from '@whatsacomputertho/f
 import type { WACTMatchupCard } from '../components/wact-matchup-card.js';
 import { WACTMatchupList } from '../components/wact-matchup-list.js';
 import { initFbsimCore } from '../services/fbsim-core.js';
+import { markOf } from './shared.js';
 
 await Promise.all([initFbsimCore(), customElements.whenDefined(WACTMatchupList.tagName)]);
 
@@ -52,16 +53,6 @@ for (const conference of league.playoffs.teams.teams.values()) {
 league.free();
 rng.free();
 
-/** Team colors by id; fbsim-core's team has no color yet (doc/fbsim-core-requests.md, 4). */
-const COLORS: Record<number, string> = {
-  0: '#1f4e79',
-  1: '#7a1f3d',
-  2: '#2e6b30',
-  3: '#b45309',
-  4: '#4b3b8f',
-  5: '#0f766e',
-};
-
 const list = (id: string): WACTMatchupList => document.getElementById(id) as WACTMatchupList;
 
 /** Adds a card for a core matchup and its two teams, with seeds in a playoff game. */
@@ -70,8 +61,8 @@ function addCard(to: WACTMatchupList, matchup: LeagueSeasonMatchup, seeded = fal
   card.matchup = matchup;
   card.awayTeam = teams.get(matchup.away_team) ?? null;
   card.homeTeam = teams.get(matchup.home_team) ?? null;
-  card.setAttribute('away-color', COLORS[matchup.away_team] ?? '');
-  card.setAttribute('home-color', COLORS[matchup.home_team] ?? '');
+  card.awayMark = markOf(matchup.away_team);
+  card.homeMark = markOf(matchup.home_team);
   if (seeded) {
     card.setAttribute('away-seed', String(seeds.get(matchup.away_team)));
     card.setAttribute('home-seed', String(seeds.get(matchup.home_team)));

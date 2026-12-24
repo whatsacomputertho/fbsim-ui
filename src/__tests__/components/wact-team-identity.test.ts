@@ -1,6 +1,7 @@
-import { describe, it, expect, beforeAll, afterEach } from 'vitest';
+import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import { FootballTeam } from '@whatsacomputertho/fbsim-core/web';
 import { WACTTeamIdentity } from '../../components/wact-team-identity.js';
+import { WACTTeamMark } from '../../components/wact-team-mark.js';
 
 // The parent fills the attributes from fbsim-core's team.
 const TEAM = FootballTeam.fromOveralls('Bears', 'CHI', 70, 60);
@@ -14,8 +15,8 @@ describe('WACTTeamIdentity', () => {
   let el: WACTTeamIdentity;
 
   beforeAll(() => {
-    if (!customElements.get(WACTTeamIdentity.tagName)) {
-      customElements.define(WACTTeamIdentity.tagName, WACTTeamIdentity);
+    for (const C of [WACTTeamMark, WACTTeamIdentity]) {
+      if (!customElements.get(C.tagName)) customElements.define(C.tagName, C);
     }
   });
 
@@ -32,38 +33,48 @@ describe('WACTTeamIdentity', () => {
   };
 
   const part = (id: string): HTMLElement => el.root.getElementById(id) as HTMLElement;
-  const logo = (): HTMLImageElement => part('logo') as HTMLImageElement;
+
+  /** Gives the name element the widths a browser would measure. */
+  const setWidths = (scroll: number, client: number): HTMLElement => {
+    const name = part('name');
+    Object.defineProperty(name, 'scrollWidth', { configurable: true, value: scroll });
+    Object.defineProperty(name, 'clientWidth', { configurable: true, value: client });
+    return name;
+  };
 
   it('should have the correct tag name', () => {
     expect(WACTTeamIdentity.tagName).toBe('wact-team-identity');
   });
 
   describe('name', () => {
-    it('shows the name, with the full name as its title', async () => {
+    it('shows the name', async () => {
       await create({ name: NAME });
       expect(part('name').textContent).toBe('Bears');
-      expect(part('name').title).toBe('Bears');
     });
 
     it('updates when the name changes', async () => {
       await create({ name: NAME });
       el.name = 'The Extraordinarily Long Team Name Club';
       expect(part('name').textContent).toBe('The Extraordinarily Long Team Name Club');
-      expect(part('name').title).toBe('The Extraordinarily Long Team Name Club');
     });
 
-    it('has no title without a name', async () => {
-      await create();
+    it('shows the full name as a tooltip only while it is cut short', async () => {
+      await create({ name: NAME, conference: 'East' });
+      expect(part('name').hasAttribute('title')).toBe(false);
+      setWidths(300, 100);
+      el.meta = '6-2-0'; // forces a render
+      expect(part('name').title).toBe('Bears (East)');
+      setWidths(80, 100);
+      el.meta = null;
       expect(part('name').hasAttribute('title')).toBe(false);
     });
   });
 
   describe('conference', () => {
-    it('adds a tag after the name, in the text and the title', async () => {
+    it('adds a tag after the name', async () => {
       await create({ name: NAME, conference: 'East' });
       expect(part('tag').hidden).toBe(false);
       expect(part('name').textContent).toBe('Bears (East)');
-      expect(part('name').title).toBe('Bears (East)');
     });
 
     it('has no tag without a conference', async () => {
@@ -96,45 +107,20 @@ describe('WACTTeamIdentity', () => {
   });
 
   describe('mark', () => {
-    it('is hidden from screen readers', async () => {
-      await create({ name: NAME, logo: LOGO });
+    it('is a wact-team-mark, hidden from screen readers', async () => {
+      await create({ name: NAME });
+      expect(part('mark').localName).toBe('wact-team-mark');
       expect(part('mark').getAttribute('aria-hidden')).toBe('true');
-      expect(logo().alt).toBe('');
     });
 
-    it('shows the logo', async () => {
+    it('passes on the logo and color, and follows their changes', async () => {
       await create({ name: NAME, logo: LOGO, color: '#1f4e79' });
-      expect(logo().hidden).toBe(false);
-      expect(logo().getAttribute('src')).toBe(LOGO);
-      expect(part('swatch').hidden).toBe(true);
-    });
-
-    it('shows the color in a circle without a logo', async () => {
-      await create({ name: NAME, color: 'rgb(46, 107, 48)' });
-      expect(logo().hidden).toBe(true);
-      expect(logo().hasAttribute('src')).toBe(false);
-      expect(part('swatch').hidden).toBe(false);
-      expect(part('swatch').style.backgroundColor).toBe('rgb(46, 107, 48)');
-    });
-
-    it('is an empty ring with neither, or with a value that is not a color', async () => {
-      await create({ name: 'Team 0' });
-      expect(part('swatch').hidden).toBe(false);
-      expect(part('swatch').style.backgroundColor).toBe('');
-      el.color = 'not-a-color';
-      expect(part('swatch').style.backgroundColor).toBe('');
-    });
-
-    it('falls back to the color when the logo fails, until the logo changes', async () => {
-      await create({ name: NAME, logo: '/missing.png', color: 'red' });
-      logo().dispatchEvent(new Event('error'));
-      expect(logo().hidden).toBe(true);
-      expect(part('swatch').style.backgroundColor).toBe('red');
-      el.meta = '6-2-0';
-      expect(logo().hidden).toBe(true);
-      el.logo = LOGO;
-      expect(logo().hidden).toBe(false);
-      expect(logo().getAttribute('src')).toBe(LOGO);
+      expect(part('mark').getAttribute('logo')).toBe(LOGO);
+      expect(part('mark').getAttribute('color')).toBe('#1f4e79');
+      el.logo = null;
+      el.color = 'red';
+      expect(part('mark').hasAttribute('logo')).toBe(false);
+      expect(part('mark').getAttribute('color')).toBe('red');
     });
   });
 
@@ -175,6 +161,27 @@ describe('WACTTeamIdentity', () => {
       await el.whenReady();
       expect(part('name').textContent).toBe('Bears');
       expect(part('meta').textContent).toBe('2025 Champion');
+    });
+  });
+
+  describe('cleanup', () => {
+    it('watches the name only while connected', async () => {
+      const observe = vi.fn();
+      const disconnect = vi.fn();
+      const original = globalThis.ResizeObserver;
+      globalThis.ResizeObserver = class {
+        observe = observe;
+        unobserve(): void {}
+        disconnect = disconnect;
+      } as unknown as typeof ResizeObserver;
+      try {
+        await create({ name: NAME });
+        expect(observe).toHaveBeenCalledWith(part('name'));
+        el.remove();
+        expect(disconnect).toHaveBeenCalled();
+      } finally {
+        globalThis.ResizeObserver = original;
+      }
     });
   });
 });

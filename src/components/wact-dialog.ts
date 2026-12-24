@@ -9,6 +9,8 @@ import {
   TYPEFACE_CSS,
 } from '../styles/index.js';
 import type { WACTButton } from './wact-button.js';
+import { WACTElement } from './wact-element.js';
+import { headingLevel, emit, bool, reflect, text } from './shared.js';
 
 const DEFAULT_CONFIRM_LABEL = 'Confirm';
 const DEFAULT_CANCEL_LABEL = 'Cancel';
@@ -198,21 +200,16 @@ template.innerHTML = `
  * dialog. Focus moves to the dialog itself, named by its heading and described by the body
  * and detail; on close it returns to the element that had it.
  */
-export class WACTDialog extends HTMLElement {
+export class WACTDialog extends WACTElement {
   static readonly tagName = 'wact-dialog' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   private _opener: HTMLElement | null = null;
   private _closeTimer: ReturnType<typeof setTimeout> | null = null;
+  /** True while the dialog closes its native dialog itself, to show it as a modal again. */
+  private _reopening = false;
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
 
     this.el('cancel').addEventListener('click', () => this.cancel());
     this.el('confirm').addEventListener('click', () => this.confirm());
@@ -222,37 +219,29 @@ export class WACTDialog extends HTMLElement {
     detailSlot.addEventListener('slotchange', () => this.syncDetail());
   }
 
-  static get observedAttributes(): string[] {
-    return ['open', 'heading', 'confirm-label', 'cancel-label', 'busy', 'heading-level'];
-  }
+  static readonly observedAttributes = [
+    'open',
+    'heading',
+    'confirm-label',
+    'cancel-label',
+    'busy',
+    'heading-level',
+  ] as const;
 
-  get open(): boolean {
-    return this.hasAttribute('open');
-  }
+  declare open: boolean;
+  declare heading: string;
+  declare busy: boolean;
 
-  set open(value: boolean) {
-    this.toggleAttribute('open', value);
-  }
-
-  get heading(): string {
-    return this.getAttribute('heading') ?? '';
-  }
-
-  set heading(value: string) {
-    this.setAttribute('heading', value);
-  }
-
-  get busy(): boolean {
-    return this.hasAttribute('busy');
-  }
-
-  set busy(value: boolean) {
-    this.toggleAttribute('busy', value);
+  static {
+    reflect(this, {
+      open: bool('open'),
+      heading: text('heading'),
+      busy: bool('busy'),
+    });
   }
 
   get headingLevel(): number {
-    const level = Number(this.getAttribute('heading-level'));
-    return Number.isInteger(level) && level >= 1 && level <= 6 ? level : DEFAULT_HEADING_LEVEL;
+    return headingLevel(this, { fallback: DEFAULT_HEADING_LEVEL });
   }
 
   set headingLevel(value: number) {
@@ -270,26 +259,18 @@ export class WACTDialog extends HTMLElement {
   }
 
   private get dialog(): HTMLDialogElement {
-    return this.root.getElementById('dialog') as HTMLDialogElement;
-  }
-
-  private el<T extends HTMLElement = HTMLElement>(id: string): T {
-    return this.root.getElementById(id) as T;
-  }
-
-  private emit(type: 'dialog-confirm' | 'dialog-cancel'): void {
-    this.dispatchEvent(new CustomEvent(type, { bubbles: true, composed: false }));
+    return this.el<HTMLDialogElement>('dialog');
   }
 
   private confirm(): void {
     if (this.busy || !this.open) return;
-    this.emit('dialog-confirm');
+    emit(this, 'dialog-confirm');
   }
 
   private cancel(): void {
     if (this.busy || !this.open) return;
     this.open = false;
-    this.emit('dialog-cancel');
+    emit(this, 'dialog-cancel');
   }
 
   /** Escape: cancel through our own path (so the close animates), or ignore it while busy. */
@@ -300,13 +281,14 @@ export class WACTDialog extends HTMLElement {
 
   /** The browser closed the dialog on its own (e.g. a repeated Escape the page cannot block). */
   private onNativeClose(): void {
-    if (!this.open) return;
+    // Also ignored when the native dialog is open again (reopened after a move in the page).
+    if (!this.open || this.dialog.open || this._reopening) return;
     if (this.busy) {
       this.showNative();
       return;
     }
     this.open = false;
-    this.emit('dialog-cancel');
+    emit(this, 'dialog-cancel');
   }
 
   private showNative(): void {
@@ -322,6 +304,11 @@ export class WACTDialog extends HTMLElement {
 
   private syncOpen(): void {
     const dialog = this.dialog;
+    // showModal() throws while detached: opening waits for connectedCallback, closing is at once.
+    if (!this.isConnected) {
+      if (!this.open) this.closeNow();
+      return;
+    }
     if (this.open) {
       if (!dialog.open) this._opener = this.deepActiveElement();
       this.showNative();
@@ -355,6 +342,17 @@ export class WACTDialog extends HTMLElement {
     let active = document.activeElement;
     while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
     return active instanceof HTMLElement ? active : null;
+  }
+
+  /** Ends a close animation, or closes an open native dialog, without animating. */
+  private closeNow(): void {
+    const dialog = this.dialog;
+    if (this._closeTimer !== null) {
+      clearTimeout(this._closeTimer);
+      this._closeTimer = null;
+    }
+    dialog.classList.remove('closing');
+    if (dialog.open) dialog.close();
   }
 
   private restoreFocus(): void {
@@ -429,7 +427,25 @@ export class WACTDialog extends HTMLElement {
   }
 
   connectedCallback(): void {
-    if (this._initialized) return;
+    if (this._initialized) {
+      // Put back in the page: a removed modal dialog leaves the top layer but stays open, so
+      // show it as a modal again, or make sure it is closed.
+      if (this.open) {
+        if (this.dialog.open) {
+          // Our own close, to reopen as a modal: not the user closing it.
+          this._reopening = true;
+          try {
+            this.dialog.close();
+          } finally {
+            this._reopening = false;
+          }
+        }
+        this.showNative();
+      } else {
+        this.closeNow();
+      }
+      return;
+    }
     this._initialized = true;
 
     this.syncHeading();
@@ -438,25 +454,14 @@ export class WACTDialog extends HTMLElement {
     this.syncDetail();
     if (this.open) this.syncOpen();
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   disconnectedCallback(): void {
+    // Removed during its close animation: finish closing now, so it is not stuck half-closed.
     if (this._closeTimer !== null) {
-      clearTimeout(this._closeTimer);
-      this._closeTimer = null;
+      this.closeNow();
+      this.restoreFocus();
     }
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

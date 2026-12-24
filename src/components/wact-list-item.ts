@@ -7,6 +7,8 @@ import {
   STATE_CSS,
   TYPEFACE_CSS,
 } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
+import { ResizeWatch, titleIfTruncated, KeyActivation, emit, bool, reflect } from './shared.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -229,73 +231,45 @@ template.innerHTML = `
  *
  * Event (bubbles, not composed): `item-activate`.
  */
-export class WACTListItem extends HTMLElement {
+export class WACTListItem extends WACTElement {
   static readonly tagName = 'wact-list-item' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   private _tabStop = true;
-  private _resizeObserver: ResizeObserver | null = null;
+  private readonly _resize = new ResizeWatch(() => this.syncTooltips());
+
+  private readonly _keys: KeyActivation;
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
 
     const row = this.el('row');
     // On the host, so clicks on slotted content count wherever the events are dispatched.
     this.addEventListener('click', () => this.activate());
-    row.addEventListener('keydown', (e) => this.onKeyDown(e));
-    row.addEventListener('keyup', (e) => this.onKeyUp(e));
-    row.addEventListener('focusout', () => this.setPressed(false));
+    this._keys = new KeyActivation(row, {
+      target: (): HTMLElement => row,
+      enabled: (): boolean => this.enabled,
+      activate: (): void => this.activate(),
+    });
     for (const slot of this.root.querySelectorAll('slot')) {
       slot.addEventListener('slotchange', () => this.syncSlots());
     }
-    if (typeof ResizeObserver === 'function') {
-      this._resizeObserver = new ResizeObserver(() => this.syncTooltips());
-      this._resizeObserver.observe(this.el('title'));
-      this._resizeObserver.observe(this.el('supporting'));
-    }
   }
 
-  static get observedAttributes(): string[] {
-    return ['interactive', 'chevron', 'muted', 'disabled'];
-  }
+  static readonly observedAttributes = ['interactive', 'chevron', 'muted', 'disabled'] as const;
 
-  get interactive(): boolean {
-    return this.hasAttribute('interactive');
-  }
-
-  set interactive(value: boolean) {
-    this.toggleAttribute('interactive', value);
-  }
-
-  get chevron(): boolean {
-    return this.hasAttribute('chevron');
-  }
-
-  set chevron(value: boolean) {
-    this.toggleAttribute('chevron', value);
-  }
-
+  declare interactive: boolean;
+  declare chevron: boolean;
   /** Lower emphasis for an item that is still available, such as a read-only item. */
-  get muted(): boolean {
-    return this.hasAttribute('muted');
-  }
+  declare muted: boolean;
+  declare disabled: boolean;
 
-  set muted(value: boolean) {
-    this.toggleAttribute('muted', value);
-  }
-
-  get disabled(): boolean {
-    return this.hasAttribute('disabled');
-  }
-
-  set disabled(value: boolean) {
-    this.toggleAttribute('disabled', value);
+  static {
+    reflect(this, {
+      interactive: bool('interactive'),
+      chevron: bool('chevron'),
+      muted: bool('muted'),
+      disabled: bool('disabled'),
+    });
   }
 
   /** True when activating the row fires `item-activate`. A list skips the others. */
@@ -319,10 +293,6 @@ export class WACTListItem extends HTMLElement {
   /** Focuses the row when it is interactive and enabled. */
   override focus(options?: FocusOptions): void {
     if (this.enabled) this.el('row').focus(options);
-  }
-
-  private el<T extends HTMLElement = HTMLElement>(id: string): T {
-    return this.root.getElementById(id) as T;
   }
 
   private slotNamed(name: string): HTMLSlotElement {
@@ -365,7 +335,7 @@ export class WACTListItem extends HTMLElement {
     row.classList.toggle('disabled', this.disabled);
     // Disabled takes precedence over muted.
     row.classList.toggle('muted', this.muted && !this.disabled);
-    if (!this.enabled) this.setPressed(false);
+    if (!this.enabled) this._keys.release();
 
     this.el('chevron').hidden = !(this.chevron && interactive);
   }
@@ -380,51 +350,13 @@ export class WACTListItem extends HTMLElement {
 
   /** A truncated title or supporting line shows its full text as a tooltip. */
   private syncTooltips(): void {
-    for (const [id, name] of [
-      ['title', ''],
-      ['supporting', 'supporting'],
-    ] as const) {
-      const box = this.el(id);
-      const truncated = !box.hidden && box.scrollWidth > box.clientWidth;
-      const text = truncated ? this.slotText(name) : '';
-      if (text) {
-        box.setAttribute('title', text);
-      } else {
-        box.removeAttribute('title');
-      }
-    }
-  }
-
-  private setPressed(pressed: boolean): void {
-    this.el('row').classList.toggle('pressed', pressed);
-  }
-
-  private fromRow(e: KeyboardEvent): boolean {
-    return e.composedPath()[0] === this.el('row');
-  }
-
-  private onKeyDown(e: KeyboardEvent): void {
-    if (!this.enabled || !this.fromRow(e)) return;
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      this.activate();
-    } else if (e.key === ' ' && this.el('row').getAttribute('role') === 'button') {
-      // Space activates a button on release, as a native button does; stop the page scrolling.
-      e.preventDefault();
-      this.setPressed(true);
-    }
-  }
-
-  private onKeyUp(e: KeyboardEvent): void {
-    if (e.key !== ' ' || !this.fromRow(e)) return;
-    const wasPressed = this.el('row').classList.contains('pressed');
-    this.setPressed(false);
-    if (wasPressed && this.enabled) this.activate();
+    titleIfTruncated(this.el('title'), this.slotText(''));
+    titleIfTruncated(this.el('supporting'), this.slotText('supporting'));
   }
 
   private activate(): void {
     if (!this.enabled) return;
-    this.dispatchEvent(new CustomEvent('item-activate', { bubbles: true, composed: false }));
+    emit(this, 'item-activate');
   }
 
   attributeChangedCallback(
@@ -438,24 +370,18 @@ export class WACTListItem extends HTMLElement {
   connectedCallback(): void {
     // The list owns role="list"; each item is one of its entries.
     if (!this.hasAttribute('role')) this.setAttribute('role', 'listitem');
+    // Observed only while connected: lists that rebuild their rows must not pile up observers.
+    this._resize.watch(this.el('title'), this.el('supporting'));
     if (this._initialized) return;
     this._initialized = true;
 
     this.render();
     this.syncSlots();
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+  disconnectedCallback(): void {
+    this._resize.stop();
   }
 }

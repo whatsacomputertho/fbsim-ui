@@ -1,5 +1,7 @@
 import type { Play, Drive } from '../services/types.js';
 import { COLOR_CSS, MOTION_CSS, SHAPE_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
+import { safeImageUrl } from '../safe-url.js';
+import { WACTElement } from './wact-element.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -178,27 +180,15 @@ interface DriveData {
   element: HTMLDivElement;
 }
 
-export class WACTGameLog extends HTMLElement {
+export class WACTGameLog extends WACTElement {
   static readonly tagName = 'wact-game-log' as const;
-
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
 
   private drives: DriveData[] = [];
   private homeLogo = '';
   private awayLogo = '';
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
-  }
-
-  static get observedAttributes(): string[] {
-    return [];
+    super(template);
   }
 
   setTeamLogos(homeLogo: string, awayLogo: string): void {
@@ -222,7 +212,7 @@ export class WACTGameLog extends HTMLElement {
     this.addPlayToDOM(driveData, play);
     this.updateDriveHeader(driveData);
 
-    const drivesContainer = this.root.getElementById('game-log__drives') as HTMLDivElement;
+    const drivesContainer = this.el<HTMLDivElement>('game-log__drives');
     drivesContainer.scrollTop = 0;
   }
 
@@ -235,9 +225,10 @@ export class WACTGameLog extends HTMLElement {
 
   clear(): void {
     this.drives = [];
-    const drivesContainer = this.root.getElementById('game-log__drives') as HTMLDivElement;
-    drivesContainer.innerHTML =
-      '<div id="game-log__empty" class="game-log__empty">No plays yet</div>';
+    const drivesContainer = this.el<HTMLDivElement>('game-log__drives');
+    const empty = element('div', 'game-log__empty', 'No plays yet');
+    empty.id = 'game-log__empty';
+    drivesContainer.replaceChildren(empty);
   }
 
   collapseAll(): void {
@@ -251,19 +242,21 @@ export class WACTGameLog extends HTMLElement {
     driveEl.className = 'game-log__drive';
     driveEl.dataset.driveIndex = String(driveIndex);
 
-    driveEl.innerHTML = `
-      <div class="game-log__drive-header">
-        <img class="game-log__drive-logo" src="" alt="">
-        <div class="game-log__drive-info">
-          <div class="game-log__drive-result">Drive ${driveIndex + 1} - In Progress</div>
-          <div class="game-log__drive-stats"></div>
-        </div>
-        <span class="game-log__chevron game-log__chevron--expanded">&#9660;</span>
-      </div>
-      <div class="game-log__drive-plays game-log__drive-plays--expanded"></div>
-    `;
+    const header = element('div', 'game-log__drive-header');
+    const logo = element('img', 'game-log__drive-logo');
+    logo.alt = '';
+    const info = element('div', 'game-log__drive-info');
+    info.append(
+      element('div', 'game-log__drive-result', `Drive ${driveIndex + 1} - In Progress`),
+      element('div', 'game-log__drive-stats'),
+    );
+    header.append(
+      logo,
+      info,
+      element('span', 'game-log__chevron game-log__chevron--expanded', '\u25BC'),
+    );
+    driveEl.append(header, element('div', 'game-log__drive-plays game-log__drive-plays--expanded'));
 
-    const header = driveEl.querySelector('.game-log__drive-header') as HTMLDivElement;
     const driveData: DriveData = {
       index: driveIndex,
       plays: [],
@@ -276,7 +269,7 @@ export class WACTGameLog extends HTMLElement {
       this.setDriveExpanded(driveData, !driveData.expanded);
     });
 
-    const drivesContainer = this.root.getElementById('game-log__drives') as HTMLDivElement;
+    const drivesContainer = this.el<HTMLDivElement>('game-log__drives');
     drivesContainer.insertBefore(driveEl, drivesContainer.firstChild);
 
     this.drives.push(driveData);
@@ -293,12 +286,11 @@ export class WACTGameLog extends HTMLElement {
       desc = desc.slice(play.context_description.length).replace(/^[\s\-\u2013\u2014:]+/, '');
     }
 
-    const playEl = document.createElement('div');
-    playEl.className = 'game-log__play';
-    playEl.innerHTML = `
-      <div class="game-log__play-context">${this.escapeHtml(play.context_description)}</div>
-      <div class="game-log__play-description">${this.escapeHtml(desc)}</div>
-    `;
+    const playEl = element('div', 'game-log__play');
+    playEl.append(
+      element('div', 'game-log__play-context', play.context_description),
+      element('div', 'game-log__play-description', desc),
+    );
 
     playsContainer.insertBefore(playEl, playsContainer.firstChild);
   }
@@ -317,7 +309,7 @@ export class WACTGameLog extends HTMLElement {
     if (driveData.plays.length > 0) {
       const latestPlay = driveData.plays[driveData.plays.length - 1];
       const logoEl = driveData.element.querySelector('.game-log__drive-logo') as HTMLImageElement;
-      logoEl.src = latestPlay.context.home_possession ? this.homeLogo : this.awayLogo;
+      logoEl.src = safeImageUrl(latestPlay.context.home_possession ? this.homeLogo : this.awayLogo);
     }
   }
 
@@ -405,25 +397,21 @@ export class WACTGameLog extends HTMLElement {
     }
   }
 
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
-
   connectedCallback(): void {
     if (this._initialized) return;
     this._initialized = true;
-    this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
+    this.resolveReady();
   }
+}
 
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
-  }
+/** A new element with its classes and, optionally, its text (never parsed as HTML). */
+function element<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  className: string,
+  text?: string,
+): HTMLElementTagNameMap[K] {
+  const el = document.createElement(tag);
+  el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
 }

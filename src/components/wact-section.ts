@@ -1,4 +1,6 @@
 import { COLOR_CSS, SHAPE_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
+import { headingLevel, reflect, text } from './shared.js';
 
 export type SectionHeadingLevel = 2 | 3 | 4 | 5 | 6;
 
@@ -109,42 +111,28 @@ template.innerHTML = `
  * Slots: `meta` (a short summary, e.g. "7 of 9 complete"), `action` (one link or button,
  * after the meta; a link keeps the header at its plain-text height), default (the content).
  */
-export class WACTSection extends HTMLElement {
+export class WACTSection extends WACTElement {
   static readonly tagName = 'wact-section' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
     for (const name of ['meta', 'action']) {
       this.slotNamed(name).addEventListener('slotchange', () => this.syncSlots());
     }
   }
 
-  static get observedAttributes(): string[] {
-    return ['label', 'heading-level'];
-  }
+  static readonly observedAttributes = ['label', 'heading-level'] as const;
 
-  get label(): string {
-    return this.getAttribute('label') ?? '';
-  }
+  declare label: string;
 
-  set label(value: string) {
-    this.setAttribute('label', value);
+  static {
+    reflect(this, {
+      label: text('label'),
+    });
   }
 
   get headingLevel(): SectionHeadingLevel {
-    const value = this.getAttribute('heading-level');
-    if (value === null) return DEFAULT_HEADING_LEVEL;
-    const level = Math.round(Number(value));
-    if (!Number.isFinite(level)) return DEFAULT_HEADING_LEVEL;
-    return Math.min(6, Math.max(2, level)) as SectionHeadingLevel;
+    return headingLevel(this, { min: 2, fallback: DEFAULT_HEADING_LEVEL }) as SectionHeadingLevel;
   }
 
   set headingLevel(value: SectionHeadingLevel) {
@@ -153,10 +141,6 @@ export class WACTSection extends HTMLElement {
 
   private slotNamed(name: string): HTMLSlotElement {
     return this.root.querySelector(`slot[name="${name}"]`) as HTMLSlotElement;
-  }
-
-  private el(id: string): HTMLElement {
-    return this.root.getElementById(id) as HTMLElement;
   }
 
   private hasContent(name: string): boolean {
@@ -215,18 +199,6 @@ export class WACTSection extends HTMLElement {
     this.syncHeading();
     this.syncSlots();
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this.resolveReady();
   }
 }

@@ -39,6 +39,7 @@ export { WACTPlayoffOptions } from './wact-playoff-options.js';
 export { WACTPlayoffPicture } from './wact-playoff-picture.js';
 export { WACTStandingsTable } from './wact-standings-table.js';
 export { WACTTeamIdentity } from './wact-team-identity.js';
+export { WACTTeamMark } from './wact-team-mark.js';
 export { WACTTeamList } from './wact-team-list.js';
 export { WACTTeamSkills } from './wact-team-skills.js';
 export { WACTNav } from './wact-nav.js';

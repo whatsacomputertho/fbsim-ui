@@ -1,3 +1,5 @@
+import { WACTElement } from './wact-element.js';
+import { bool, reflect } from './shared.js';
 /** Cell styles shared by wact-td and wact-th; values come from the table's tokens. */
 export const TABLE_CELL_CSS = `
   :host {
@@ -47,23 +49,19 @@ template.innerHTML = `
  *
  * Slot: default (the content).
  */
-export class WACTTd extends HTMLElement {
+export class WACTTd extends WACTElement {
   static readonly tagName = 'wact-td' as const;
 
-  readonly root: ShadowRoot;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
-  get numeric(): boolean {
-    return this.hasAttribute('numeric');
-  }
+  declare numeric: boolean;
 
-  set numeric(value: boolean) {
-    this.toggleAttribute('numeric', value);
+  static {
+    reflect(this, {
+      numeric: bool('numeric'),
+    });
   }
 
   get sortValue(): string {
@@ -77,5 +75,6 @@ export class WACTTd extends HTMLElement {
 
   connectedCallback(): void {
     if (!this.hasAttribute('role')) this.setAttribute('role', 'cell');
+    this.resolveReady();
   }
 }

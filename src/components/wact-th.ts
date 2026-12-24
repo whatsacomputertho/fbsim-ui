@@ -1,4 +1,6 @@
 import { TABLE_CELL_CSS } from './wact-td.js';
+import { WACTElement } from './wact-element.js';
+import { bool, reflect } from './shared.js';
 
 /** The order of a sorted column. */
 export type TableSortDirection = 'ascending' | 'descending';
@@ -108,35 +110,23 @@ template.innerHTML = `
  *
  * Slot: default (the label).
  */
-export class WACTTh extends HTMLElement {
+export class WACTTh extends WACTElement {
   static readonly tagName = 'wact-th' as const;
 
-  readonly root: ShadowRoot;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
-  static get observedAttributes(): string[] {
-    return ['sortable', 'sort', 'scope'];
-  }
+  static readonly observedAttributes = ['sortable', 'sort', 'scope'] as const;
 
-  get numeric(): boolean {
-    return this.hasAttribute('numeric');
-  }
+  declare numeric: boolean;
+  declare sortable: boolean;
 
-  set numeric(value: boolean) {
-    this.toggleAttribute('numeric', value);
-  }
-
-  get sortable(): boolean {
-    return this.hasAttribute('sortable');
-  }
-
-  set sortable(value: boolean) {
-    this.toggleAttribute('sortable', value);
+  static {
+    reflect(this, {
+      numeric: bool('numeric'),
+      sortable: bool('sortable'),
+    });
   }
 
   /** The column's sort order, or null when it is not sorted. */
@@ -161,7 +151,7 @@ export class WACTTh extends HTMLElement {
 
   /** The sort button, while the header is sortable. */
   get sortButton(): HTMLButtonElement | null {
-    const button = this.root.getElementById('sort') as HTMLButtonElement;
+    const button = this.el<HTMLButtonElement>('sort');
     return button.hidden ? null : button;
   }
 
@@ -173,9 +163,9 @@ export class WACTTh extends HTMLElement {
 
   /** The label moves into the button while sortable, so the button is named by it. */
   private sync(): void {
-    const button = this.root.getElementById('sort') as HTMLButtonElement;
-    const content = this.root.getElementById('content') as HTMLElement;
-    const icon = this.root.getElementById('icon') as HTMLElement;
+    const button = this.el<HTMLButtonElement>('sort');
+    const content = this.el('content');
+    const icon = this.el('icon');
     const slot = this.root.querySelector('slot') as HTMLSlotElement;
     const sortable = this.sortable && this.scope !== 'row';
     if (sortable) {
@@ -204,5 +194,6 @@ export class WACTTh extends HTMLElement {
 
   connectedCallback(): void {
     this.sync();
+    this.resolveReady();
   }
 }

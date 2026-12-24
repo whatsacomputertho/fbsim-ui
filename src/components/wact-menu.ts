@@ -7,6 +7,8 @@ import {
   SPACING_CSS,
 } from '../styles/index.js';
 import type { MenuItemActivateDetail, WACTMenuItem } from './wact-menu-item.js';
+import { WACTElement } from './wact-element.js';
+import { emit, bool, reflect } from './shared.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -146,23 +148,16 @@ const ITEM_SELECTOR = 'wact-menu-item';
  * (`wact-menu-item`, `hr`).
  * Event (bubbles, not composed): `menu-select` with `{ value }`.
  */
-export class WACTMenu extends HTMLElement {
+export class WACTMenu extends WACTElement {
   static readonly tagName = 'wact-menu' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   /** Which item to focus when the menu opens: the first, or the last (opened with ↑). */
   private _focusOnOpen: 'first' | 'last' = 'first';
   private _observer = new MutationObserver(() => this.syncSeparators());
   private readonly _onOutsidePointer = (e: PointerEvent): void => this.onOutsidePointer(e);
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
 
     this.triggerSlot.addEventListener('slotchange', () => this.syncTrigger());
     // On the host, so events from slotted content count wherever they are dispatched.
@@ -177,16 +172,14 @@ export class WACTMenu extends HTMLElement {
     this.addEventListener('menu-item-activate', (e) => this.onItemActivate(e));
   }
 
-  static get observedAttributes(): string[] {
-    return ['open'];
-  }
+  static readonly observedAttributes = ['open'] as const;
 
-  get open(): boolean {
-    return this.hasAttribute('open');
-  }
+  declare open: boolean;
 
-  set open(value: boolean) {
-    this.toggleAttribute('open', value);
+  static {
+    reflect(this, {
+      open: bool('open'),
+    });
   }
 
   /** The element in the `trigger` slot. */
@@ -207,10 +200,6 @@ export class WACTMenu extends HTMLElement {
 
   private get triggerSlot(): HTMLSlotElement {
     return this.root.querySelector('slot[name="trigger"]') as HTMLSlotElement;
-  }
-
-  private el(id: string): HTMLElement {
-    return this.root.getElementById(id) as HTMLElement;
   }
 
   /** Opens the menu and focuses its first enabled item. */
@@ -377,13 +366,7 @@ export class WACTMenu extends HTMLElement {
     e.stopPropagation();
     const { value } = (e as CustomEvent<MenuItemActivateDetail>).detail;
     this.close();
-    this.dispatchEvent(
-      new CustomEvent<MenuSelectDetail>('menu-select', {
-        detail: { value },
-        bubbles: true,
-        composed: false,
-      }),
-    );
+    emit<MenuSelectDetail>(this, 'menu-select', { value });
   }
 
   private onOutsidePointer(e: PointerEvent): void {
@@ -417,23 +400,11 @@ export class WACTMenu extends HTMLElement {
     if (this._initialized) return;
     this._initialized = true;
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   disconnectedCallback(): void {
     this._observer.disconnect();
     document.removeEventListener('pointerdown', this._onOutsidePointer, true);
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

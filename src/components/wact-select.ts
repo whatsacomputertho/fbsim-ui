@@ -9,6 +9,8 @@ import {
   TYPEFACE_CSS,
 } from '../styles/index.js';
 import { WACTOption } from './wact-option.js';
+import { VISUALLY_HIDDEN_CSS, emit, bool, reflect, text } from './shared.js';
+import { WACTFormControl, setAria } from './wact-form-control.js';
 
 const OPTION_SELECTOR = 'wact-option';
 
@@ -246,17 +248,7 @@ template.innerHTML = `
       opacity: var(--wact-sys-state-layer-opacity-disabled);
     }
 
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-      border: 0;
-    }
+    ${VISUALLY_HIDDEN_CSS}
 
     [hidden] {
       display: none !important;
@@ -328,19 +320,11 @@ export type SelectValidator = (value: string) => string | null | undefined;
  * error sets `aria-invalid`; `required` sets `aria-required`. A native `<select>` is not used
  * because its open list can only be restyled in Chromium.
  */
-export class WACTSelect extends HTMLElement {
+export class WACTSelect extends WACTFormControl {
   static readonly tagName = 'wact-select' as const;
-  static readonly formAssociated = true;
-
-  readonly root: ShadowRoot;
   /** Validator for rules `required` cannot express. */
   validator: SelectValidator | null = null;
 
-  private readonly _internals: ElementInternals | null;
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-  private _formDisabled = false;
   /** The value to go back to on form reset, taken once there are options. */
   private _defaultValue: string | null = null;
   /** True once the user has chosen an option, so leaving the select checks the rules. */
@@ -350,10 +334,7 @@ export class WACTSelect extends HTMLElement {
   private readonly _onOutsidePointer = (e: PointerEvent): void => this.onOutsidePointer(e);
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open', delegatesFocus: true });
-    this.root.append(template.content.cloneNode(true));
-    this._internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
+    super(template);
 
     // On the host, so events from slotted options count wherever they are dispatched.
     this.addEventListener('click', (e) => this.onClick(e));
@@ -361,35 +342,35 @@ export class WACTSelect extends HTMLElement {
     this.addEventListener('focusout', (e) => this.onFocusOut(e));
   }
 
-  static get observedAttributes(): string[] {
-    return [
-      'name',
-      'label',
-      'placeholder',
-      'help',
-      'error',
-      'disabled',
-      'required',
-      'open',
-      'empty-label',
-      'hide-label',
-    ];
-  }
+  static readonly observedAttributes = [
+    'name',
+    'label',
+    'placeholder',
+    'help',
+    'error',
+    'disabled',
+    'required',
+    'open',
+    'empty-label',
+    'hide-label',
+  ] as const;
 
-  get name(): string {
-    return this.getAttribute('name') ?? '';
-  }
+  declare name: string;
+  declare label: string;
+  declare hideLabel: boolean;
+  declare disabled: boolean;
+  declare required: boolean;
+  declare open: boolean;
 
-  set name(value: string) {
-    this.setAttribute('name', value);
-  }
-
-  get label(): string {
-    return this.getAttribute('label') ?? '';
-  }
-
-  set label(value: string) {
-    this.setAttribute('label', value);
+  static {
+    reflect(this, {
+      name: text('name'),
+      label: text('label'),
+      hideLabel: bool('hide-label'),
+      disabled: bool('disabled'),
+      required: bool('required'),
+      open: bool('open'),
+    });
   }
 
   get placeholder(): string {
@@ -410,14 +391,6 @@ export class WACTSelect extends HTMLElement {
     else this.removeAttribute('empty-label');
   }
 
-  get hideLabel(): boolean {
-    return this.hasAttribute('hide-label');
-  }
-
-  set hideLabel(value: boolean) {
-    this.toggleAttribute('hide-label', value);
-  }
-
   get help(): string {
     return this.getAttribute('help') ?? '';
   }
@@ -425,40 +398,6 @@ export class WACTSelect extends HTMLElement {
   set help(value: string) {
     if (value) this.setAttribute('help', value);
     else this.removeAttribute('help');
-  }
-
-  /** The error message shown under the select (set by the host or by `reportValidity()`). */
-  get error(): string {
-    return this.getAttribute('error') ?? '';
-  }
-
-  set error(value: string) {
-    if (value) this.setAttribute('error', value);
-    else this.removeAttribute('error');
-  }
-
-  get disabled(): boolean {
-    return this.hasAttribute('disabled');
-  }
-
-  set disabled(value: boolean) {
-    this.toggleAttribute('disabled', value);
-  }
-
-  get required(): boolean {
-    return this.hasAttribute('required');
-  }
-
-  set required(value: boolean) {
-    this.toggleAttribute('required', value);
-  }
-
-  get open(): boolean {
-    return this.hasAttribute('open');
-  }
-
-  set open(value: boolean) {
-    this.toggleAttribute('open', value);
   }
 
   /** The selected option's value, or "" when none is selected. */
@@ -483,29 +422,12 @@ export class WACTSelect extends HTMLElement {
     );
   }
 
-  /** The owning form, when the browser supports form-associated custom elements. */
-  get form(): HTMLFormElement | null {
-    return this._internals?.form ?? null;
-  }
-
   /** The message for the current value, or an empty string when it is valid. */
   get validationMessage(): string {
     if (this.required && this.value === '') {
       return this.label ? `Choose an option for "${this.label}".` : 'Choose an option.';
     }
     return this.validator?.(this.value) || '';
-  }
-
-  /** True when the current value passes `required` and the `validator`. */
-  checkValidity(): boolean {
-    return this.validationMessage === '';
-  }
-
-  /** Checks the value and shows the message under the select (or clears it). */
-  reportValidity(): boolean {
-    const message = this.validationMessage;
-    this.error = message;
-    return message === '';
   }
 
   /** Opens the list and focuses the selected option. */
@@ -532,16 +454,8 @@ export class WACTSelect extends HTMLElement {
     return !option.hasAttribute('disabled') && !(option as HTMLElement).hidden;
   }
 
-  private el(id: string): HTMLElement {
-    return this.root.getElementById(id) as HTMLElement;
-  }
-
   private get trigger(): HTMLElement {
     return this.el('trigger');
-  }
-
-  private get isDisabled(): boolean {
-    return this.disabled || this._formDisabled;
   }
 
   private get ordinaryOptions(): WACTOption[] {
@@ -630,7 +544,7 @@ export class WACTSelect extends HTMLElement {
     if (id !== 'label-text') node.hidden = !text;
   }
 
-  private syncState(): void {
+  protected syncState(): void {
     const trigger = this.trigger;
     const disabled = this.isDisabled;
     if (disabled) {
@@ -645,37 +559,23 @@ export class WACTSelect extends HTMLElement {
     const marker = this.el('required');
     marker.hidden = !this.required;
     marker.textContent = this.required ? ' *' : '';
-    if (this.required) trigger.setAttribute('aria-required', 'true');
-    else trigger.removeAttribute('aria-required');
-    if (this.error) trigger.setAttribute('aria-invalid', 'true');
-    else trigger.removeAttribute('aria-invalid');
+    setAria(trigger, 'aria-required', this.required);
+    setAria(trigger, 'aria-invalid', this.error !== '');
     this.el('label-row').classList.toggle('visually-hidden', this.hideLabel);
     this.syncForm();
   }
 
   private syncForm(): void {
-    if (!this._internals) return;
-    this._internals.setFormValue(this._current ? this.value : null);
-    const message = this.validationMessage;
-    if (message) {
-      const flags =
-        this.required && this.value === '' ? { valueMissing: true } : { customError: true };
-      this._internals.setValidity(flags, message, this.trigger);
-    } else {
-      this._internals.setValidity({});
-    }
+    const flags =
+      this.required && this.value === '' ? { valueMissing: true } : { customError: true };
+    const value = this._current ? this.value : null;
+    this.reportToForm(value, null, this.validationMessage, flags, this.trigger);
   }
 
   private emitChange(): void {
     const detail = { name: this.name, value: this.value };
     for (const type of ['field-change', 'change']) {
-      this.dispatchEvent(
-        new CustomEvent<SelectChangeDetail>(type, {
-          detail: { ...detail },
-          bubbles: true,
-          composed: false,
-        }),
-      );
+      emit<SelectChangeDetail>(this, type, { ...detail });
     }
   }
 
@@ -832,13 +732,7 @@ export class WACTSelect extends HTMLElement {
     if (!WACTSelect.isFocusable(option)) return;
     this.close();
     if (WACTSelect.isAction(option)) {
-      this.dispatchEvent(
-        new CustomEvent<SelectActionDetail>('select-action', {
-          detail: { value: WACTSelect.valueOf(option) },
-          bubbles: true,
-          composed: false,
-        }),
-      );
+      emit<SelectActionDetail>(this, 'select-action', { value: WACTSelect.valueOf(option) });
       return;
     }
     if (option !== this._current) this.change(option);
@@ -929,10 +823,7 @@ export class WACTSelect extends HTMLElement {
     this.syncState();
     if (this.open) this.onOpenChange();
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   disconnectedCallback(): void {
@@ -947,23 +838,8 @@ export class WACTSelect extends HTMLElement {
     this.error = '';
   }
 
-  /** A disabled ancestor `<fieldset>` disables the select too. */
-  formDisabledCallback(disabled: boolean): void {
-    this._formDisabled = disabled;
-    this.syncState();
-  }
-
   /** Restores the value the browser saved (back/forward navigation). */
   formStateRestoreCallback(state: string | File | FormData | null): void {
     this.value = typeof state === 'string' ? state : '';
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

@@ -27,21 +27,20 @@ describe('WACTFeedbackRibbon', () => {
   });
 
   it('should hide progress bar by default (no duration)', () => {
-    const progressBar = el.root.getElementById('progress-bar') as HTMLDivElement;
+    // The bar sits inside its wrapper, so hiding the wrapper hides both.
     const progressBarWrapper = el.root.getElementById('progress-bar-wrapper') as HTMLDivElement;
-    expect(progressBar.style.display).toBe('none');
-    expect(progressBarWrapper.style.display).toBe('none');
+    expect(progressBarWrapper.hidden).toBe(true);
   });
 
   it('should hide remove button by default (no removable attr)', () => {
     const removeButton = el.root.getElementById('remove-button') as HTMLButtonElement;
-    expect(removeButton.style.display).toBe('none');
+    expect(removeButton.hidden).toBe(true);
   });
 
   it('should show remove button when removable attribute is set', () => {
     el.removable = true;
     const removeButton = el.root.getElementById('remove-button') as HTMLButtonElement;
-    expect(removeButton.style.display).toBe('block');
+    expect(removeButton.hidden).toBe(false);
   });
 
   it('should update sidebar and progress bar color when color attribute changes', () => {
@@ -55,7 +54,7 @@ describe('WACTFeedbackRibbon', () => {
   it('should show progress bar when duration is set', () => {
     el.duration = 10;
     const progressBarWrapper = el.root.getElementById('progress-bar-wrapper') as HTMLDivElement;
-    expect(progressBarWrapper.style.display).toBe('block');
+    expect(progressBarWrapper.hidden).toBe(false);
   });
 
   it('should remove element when remove button is clicked', () => {
@@ -224,5 +223,47 @@ describe('WACTFeedbackRibbon', () => {
         vi.useRealTimers();
       }
     });
+  });
+
+  it('stops counting down once removed, and starts again when put back', () => {
+    vi.useFakeTimers();
+    try {
+      el.duration = 2;
+      el.remove();
+      vi.advanceTimersByTime(5000);
+      // Nothing ran while it was off the page, so it is still whole when put back.
+      document.body.appendChild(el);
+      expect(document.body.contains(el)).toBe(true);
+      vi.advanceTimersByTime(5000);
+      expect(document.body.contains(el)).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it.each(['abc', '0', '-3', ''])('treats duration="%s" as no duration', (value) => {
+    vi.useFakeTimers();
+    try {
+      el.setAttribute('duration', value);
+      expect(el.duration).toBeNull();
+      const wrapper = el.root.getElementById('progress-bar-wrapper') as HTMLElement;
+      expect(wrapper.hidden).toBe(true);
+      vi.advanceTimersByTime(5000);
+      expect(document.body.contains(el)).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('stops the countdown when duration becomes invalid', () => {
+    vi.useFakeTimers();
+    try {
+      el.duration = 2;
+      el.setAttribute('duration', 'soon');
+      vi.advanceTimersByTime(5000);
+      expect(document.body.contains(el)).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

@@ -39,6 +39,7 @@ import { WACTPlayoffOptions } from './components/wact-playoff-options.js';
 import { WACTPlayoffPicture } from './components/wact-playoff-picture.js';
 import { WACTStandingsTable } from './components/wact-standings-table.js';
 import { WACTTeamIdentity } from './components/wact-team-identity.js';
+import { WACTTeamMark } from './components/wact-team-mark.js';
 import { WACTTeamList } from './components/wact-team-list.js';
 import { WACTTeamSkills } from './components/wact-team-skills.js';
 import { WACTNav } from './components/wact-nav.js';
@@ -98,6 +99,7 @@ const components = [
   WACTPlayoffPicture,
   WACTStandingsTable,
   WACTTeamIdentity,
+  WACTTeamMark,
   WACTTeamList,
   WACTTeamSkills,
   WACTNav,

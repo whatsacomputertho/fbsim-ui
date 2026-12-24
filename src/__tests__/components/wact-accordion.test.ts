@@ -88,10 +88,16 @@ describe('WACTAccordion', () => {
       expect(el.open).toBe(true);
     });
 
-    it.each(['0', '7', 'abc', '2.5'])('should fall back to h3 for heading-level="%s"', (value) => {
+    it.each([
+      ['abc', 3],
+      ['', 3],
+      ['0', 1],
+      ['7', 6],
+      ['2.4', 2],
+    ])('should read heading-level="%s" as h%i (rounded, clamped to 1–6)', (value, level) => {
       el.setAttribute('heading-level', value);
-      expect(el.headingLevel).toBe(3);
-      expect(heading().tagName).toBe('H3');
+      expect(el.headingLevel).toBe(level);
+      expect(heading().tagName).toBe(`H${level}`);
     });
 
     it('should honour heading-level set before connecting', async () => {

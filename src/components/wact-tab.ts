@@ -6,6 +6,8 @@ import {
   SPACING_CSS,
   TYPEFACE_CSS,
 } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
+import { bool, reflect } from './shared.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -150,25 +152,16 @@ let nextId = 0;
  *
  * Slot: default (the label; it wraps rather than truncating).
  */
-export class WACTTab extends HTMLElement {
+export class WACTTab extends WACTElement {
   static readonly tagName = 'wact-tab' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   private readonly _textObserver = new MutationObserver(() => this.syncLabel());
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
-  static get observedAttributes(): string[] {
-    return ['selected', 'controls'];
-  }
+  static readonly observedAttributes = ['selected', 'controls'] as const;
 
   /** The text, with runs of white space collapsed. */
   get label(): string {
@@ -192,12 +185,12 @@ export class WACTTab extends HTMLElement {
     else this.removeAttribute('controls');
   }
 
-  get selected(): boolean {
-    return this.hasAttribute('selected');
-  }
+  declare selected: boolean;
 
-  set selected(value: boolean) {
-    this.toggleAttribute('selected', value);
+  static {
+    reflect(this, {
+      selected: bool('selected'),
+    });
   }
 
   /** A tab's text, also before it is upgraded. */
@@ -244,22 +237,10 @@ export class WACTTab extends HTMLElement {
     if (this._initialized) return;
     this._initialized = true;
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   disconnectedCallback(): void {
     this._textObserver.disconnect();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

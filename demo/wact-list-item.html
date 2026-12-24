@@ -4,22 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Demo: wact-list-item</title>
+    <link rel="stylesheet" href="/demo/demo.css">
     <style>
-      body {
-        margin: auto;
-        background-color: #e0e0e0;
-        font-family: sans-serif;
-        color: #333;
-      }
       a { color: #2c4494; }
       @media (prefers-color-scheme: dark) {
         body { background-color: #11111f; color: #e0e0e0; }
         a { color: #7b9ef5; }
-      }
-      .demo-wrapper {
-        padding: 2em;
-        max-width: 960px;
-        margin: 0 auto;
       }
       .stack {
         display: flex;
@@ -44,15 +34,6 @@
         font-size: 0.85em;
       }
       .narrow { max-width: 320px; }
-      code {
-        font-size: 0.85em;
-        background-color: rgba(0, 0, 0, 0.08);
-        padding: 0.1em 0.4em;
-        border-radius: 3px;
-      }
-      @media (prefers-color-scheme: dark) {
-        code { background-color: rgba(255, 255, 255, 0.12); }
-      }
     </style>
   </head>
   <body>
@@ -72,7 +53,7 @@
           <wact-list>
             <wact-list-item interactive chevron data-name="Bears">
               <span slot="leading">1</span>
-              <img slot="leading" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23c83803'/%3E%3C/svg%3E">
+              <img slot="leading" alt="" width="24" height="24" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23c83803'/%3E%3C/svg%3E">
               Bears
               <span slot="supporting">1 championship</span>
               <span slot="trailing">6-2-0</span>
@@ -91,7 +72,7 @@
           <h3>Logo, title, trailing and chevron</h3>
           <wact-list>
             <wact-list-item interactive chevron data-name="Lions">
-              <img slot="leading" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%230076b6'/%3E%3C/svg%3E">
+              <img slot="leading" alt="" width="24" height="24" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%230076b6'/%3E%3C/svg%3E">
               Lions
               <span slot="trailing">5-3-0</span>
             </wact-list-item>
@@ -103,19 +84,19 @@
           <wact-list>
             <wact-list-item interactive chevron data-name="Steelers">
               <span slot="leading">1</span>
-              <img slot="leading" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffb612'/%3E%3C/svg%3E">
+              <img slot="leading" alt="" width="24" height="24" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffb612'/%3E%3C/svg%3E">
               Steelers
               <span slot="trailing">7-1-0</span>
             </wact-list-item>
             <wact-list-item interactive chevron data-name="Lions">
               <span slot="leading">2</span>
-              <img slot="leading" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%230076b6'/%3E%3C/svg%3E">
+              <img slot="leading" alt="" width="24" height="24" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%230076b6'/%3E%3C/svg%3E">
               Lions
               <span slot="trailing">5-3-0</span>
             </wact-list-item>
             <wact-list-item interactive chevron data-name="Packers">
               <span slot="leading">12</span>
-              <img slot="leading" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23203731'/%3E%3C/svg%3E">
+              <img slot="leading" alt="" width="24" height="24" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23203731'/%3E%3C/svg%3E">
               Packers
               <span slot="trailing">4-4-0</span>
             </wact-list-item>
@@ -137,7 +118,7 @@
           <h3>Long title truncates</h3>
           <wact-list class="narrow">
             <wact-list-item interactive chevron data-name="The Extraordinarily Long Team Name Club">
-              <img slot="leading" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23777777'/%3E%3C/svg%3E">
+              <img slot="leading" alt="" width="24" height="24" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23777777'/%3E%3C/svg%3E">
               The Extraordinarily Long Team Name Club
               <span slot="trailing">4-4-0</span>
             </wact-list-item>

@@ -1,5 +1,7 @@
 import { COLOR_CSS, LAYOUT_CSS, SHAPE_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
 import type { WACTButton } from './wact-button.js';
+import { WACTElement } from './wact-element.js';
+import { emit, bool, reflect } from './shared.js';
 
 const DEFAULT_SUBMIT_LABEL = 'Submit';
 const DEFAULT_CANCEL_LABEL = 'Cancel';
@@ -161,16 +163,11 @@ export interface FormValidityChangeDetail {
  * container above the buttons and clears on the next submit. While `busy`, submit shows the
  * button spinner, both buttons and every field are disabled, and the form is `aria-busy`.
  */
-export class WACTForm extends HTMLElement {
+export class WACTForm extends WACTElement {
   static readonly tagName = 'wact-form' as const;
-
-  readonly root: ShadowRoot;
   /** Rules across fields. */
   validator: FormValidator | null = null;
 
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   private _valid = true;
   /** True after the first submit: from then on the form's rules show on every field. */
   private _submitted = false;
@@ -185,9 +182,7 @@ export class WACTForm extends HTMLElement {
   private readonly _observer: MutationObserver;
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
 
     // A disabled wact-button can still see a click on its host; ignore it.
     const onClick = (id: 'submit' | 'cancel', action: () => void): void =>
@@ -205,24 +200,22 @@ export class WACTForm extends HTMLElement {
     this._observer = new MutationObserver(() => this.updateValidity());
   }
 
-  static get observedAttributes(): string[] {
-    return [
-      'submit-label',
-      'cancel-label',
-      'busy',
-      'submit-when',
-      'submit-hint',
-      'no-submit',
-      'error',
-    ];
-  }
+  static readonly observedAttributes = [
+    'submit-label',
+    'cancel-label',
+    'busy',
+    'submit-when',
+    'submit-hint',
+    'no-submit',
+    'error',
+  ] as const;
 
-  get busy(): boolean {
-    return this.hasAttribute('busy');
-  }
+  declare busy: boolean;
 
-  set busy(value: boolean) {
-    this.toggleAttribute('busy', value);
+  static {
+    reflect(this, {
+      busy: bool('busy'),
+    });
   }
 
   /** The error shown above the buttons (set by the host when submitting failed). */
@@ -278,13 +271,7 @@ export class WACTForm extends HTMLElement {
       invalid.focus();
       return;
     }
-    this.dispatchEvent(
-      new CustomEvent<FormSubmitDetail>('form-submit', {
-        detail: { values: this.values },
-        bubbles: true,
-        composed: false,
-      }),
-    );
+    emit<FormSubmitDetail>(this, 'form-submit', { values: this.values });
   }
 
   private static isControl(el: Element): el is FormControl {
@@ -301,7 +288,7 @@ export class WACTForm extends HTMLElement {
   }
 
   private button(id: 'submit' | 'cancel'): WACTButton {
-    return this.root.getElementById(id) as WACTButton;
+    return this.el<WACTButton>(id);
   }
 
   /** Disabled fields are out of validation and values, unless the form disabled them. */
@@ -320,7 +307,7 @@ export class WACTForm extends HTMLElement {
 
   private cancel(): void {
     if (this.busy) return;
-    this.dispatchEvent(new CustomEvent('form-cancel', { bubbles: true, composed: false }));
+    emit(this, 'form-cancel');
   }
 
   /**
@@ -362,13 +349,7 @@ export class WACTForm extends HTMLElement {
     this._valid = valid;
     this.syncSubmit();
     if (changed && this._initialized) {
-      this.dispatchEvent(
-        new CustomEvent<FormValidityChangeDetail>('validity-change', {
-          detail: { valid },
-          bubbles: true,
-          composed: false,
-        }),
-      );
+      emit<FormValidityChangeDetail>(this, 'validity-change', { valid });
     }
   }
 
@@ -411,7 +392,7 @@ export class WACTForm extends HTMLElement {
   }
 
   private syncError(): void {
-    const error = this.root.getElementById('error') as HTMLElement;
+    const error = this.el('error');
     error.textContent = this.error;
     error.hidden = !this.error;
   }
@@ -419,7 +400,7 @@ export class WACTForm extends HTMLElement {
   /** Submit: hidden with `no-submit`, disabled while busy or (opt-in) while invalid. */
   private syncSubmit(): void {
     const submit = this.button('submit');
-    const hint = this.root.getElementById('hint') as HTMLElement;
+    const hint = this.el('hint');
     const noSubmit = this.hasAttribute('no-submit');
     const blocked = this.submitWhenValid && !this._valid;
     const hintText = blocked ? (this.getAttribute('submit-hint') ?? '') : '';
@@ -433,7 +414,7 @@ export class WACTForm extends HTMLElement {
 
   private syncBusy(): void {
     const busy = this.busy;
-    (this.root.getElementById('form') as HTMLElement).setAttribute('aria-busy', String(busy));
+    this.el('form').setAttribute('aria-busy', String(busy));
     this.button('cancel').toggleAttribute('disabled', busy);
     if (busy) {
       for (const field of this.fields) {
@@ -489,22 +470,10 @@ export class WACTForm extends HTMLElement {
     this.updateValidity();
     if (this.busy) this.syncBusy();
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   disconnectedCallback(): void {
     this._observer.disconnect();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

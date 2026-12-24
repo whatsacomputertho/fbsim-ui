@@ -1,5 +1,4 @@
 import type {
-  LeagueSeasonMatchup,
   LeagueSeasonPlayoffs,
   LeagueSeasonWeek,
   LeagueTeamRecord,
@@ -8,28 +7,30 @@ import type {
   PlayoffStatus,
 } from '@whatsacomputertho/fbsim-core/web';
 import { COLOR_CSS, LAYOUT_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
+import { matchupWinner, type ConferenceData } from './core-stand-ins.js';
+import {
+  CONTAINER_WIDTH,
+  FOCUS_KEY,
+  VISUALLY_HIDDEN_CSS,
+  hiddenFromReaders,
+  keepingFocus,
+  plainCopy,
+  teamName,
+  visuallyHidden,
+  headingLevel,
+  emit,
+  bool,
+  reflect,
+} from './shared.js';
+import { createMark, type TeamMark } from './wact-team-mark.js';
+import { WACTElement } from './wact-element.js';
 
 /**
- * TEMPORARY stand-ins for fbsim-core data and logic its WASM module does not expose yet. Delete
- * them and use the core instead once it does (doc/fbsim-core-requests.md): `ConferenceData`
- * (request 3), `winnerOf()` (request 2), `pictureByConference()` (request 8) and
- * `playoffRun()` (request 9). Do not add logic here.
+ * TEMPORARY stand-ins for fbsim-core logic its WASM module does not expose yet. Delete them and
+ * use the core instead once it does (doc/fbsim-core-requests.md): `pictureByConference()`
+ * (request 8) and `playoffRun()` (request 9). `ConferenceData` and `matchupWinner()` are
+ * shared, in core-stand-ins.ts. Do not add logic here.
  */
-
-/** A conference as `LeagueSeason.conferences` lists it; only the parts read here. */
-interface ConferenceData {
-  name: string;
-  divisions: { teams: number[] }[];
-}
-
-/** Stand-in for `LeagueSeasonMatchup::winner()`: the winning team's id. */
-function winnerOf(matchup: LeagueSeasonMatchup): number | null {
-  const { context } = matchup;
-  if (!context.game_over) return null;
-  if (context.home_score > context.away_score) return matchup.home_team;
-  if (context.away_score > context.home_score) return matchup.away_team;
-  return null;
-}
 
 /**
  * Stand-in for the picture saying whether it is by conference. `LeagueSeason.playoffPicture()`
@@ -65,7 +66,7 @@ function playoffRun(
       (matchup) => matchup.home_team === teamId || matchup.away_team === teamId,
     );
     if (!game) continue;
-    const winner = winnerOf(game);
+    const winner = matchupWinner(game);
     if (winner === null) return { round, out: false, champion: false };
     if (winner !== teamId) return { round, out: true, champion: false };
     const last = round === totalRounds - 1;
@@ -154,7 +155,6 @@ template.innerHTML = `
       --wact-comp-playoff-picture-cell-padding:  var(--wact-sys-spacing-md);
       --wact-comp-playoff-picture-mark-size:     var(--wact-ref-layout-px-20);
       --wact-comp-playoff-picture-mark-gap:      var(--wact-sys-spacing-sm);
-      --wact-comp-playoff-picture-swatch-ring-width: var(--wact-ref-layout-px-1);
 
       /* Typeface */
       --wact-comp-playoff-picture-heading-size:  var(--wact-sys-typeface-title-small-size);
@@ -164,7 +164,6 @@ template.innerHTML = `
       /* Color palette */
       --wact-comp-playoff-picture-heading-color: var(--wact-sys-color-on-surface);
       --wact-comp-playoff-picture-muted-color:   var(--wact-sys-color-on-surface-variant);
-      --wact-comp-playoff-picture-swatch-ring-color: var(--wact-sys-color-outline);
     }
 
     :host([hidden]) {
@@ -212,7 +211,7 @@ template.innerHTML = `
       display: none;
     }
 
-    @container (min-width: 720px) {
+    @container (min-width: ${CONTAINER_WIDTH.wide}px) {
       .race .status {
         display: table-cell;
       }
@@ -226,37 +225,8 @@ template.innerHTML = `
 
     /* The team's mark, as on the matchup card: its logo, or its color in a circle. */
     .mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: var(--wact-comp-playoff-picture-mark-size);
-      height: var(--wact-comp-playoff-picture-mark-size);
+      --wact-comp-team-mark-size: var(--wact-comp-playoff-picture-mark-size);
       margin-inline-end: var(--wact-comp-playoff-picture-mark-gap);
-      vertical-align: middle;
-    }
-
-    .logo {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .swatch {
-      box-sizing: border-box;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      /* A ring keeps a color close to the surface visible; with no color, only the ring shows. */
-      box-shadow: inset 0 0 0 var(--wact-comp-playoff-picture-swatch-ring-width)
-        var(--wact-comp-playoff-picture-swatch-ring-color);
-    }
-
-    @media (forced-colors: active) {
-      /* Keep the team color: it identifies the team, as a logo does. */
-      .swatch {
-        forced-color-adjust: none;
-        box-shadow: inset 0 0 0 var(--wact-comp-playoff-picture-swatch-ring-width) CanvasText;
-      }
     }
 
     abbr {
@@ -274,17 +244,7 @@ template.innerHTML = `
       margin-top: var(--wact-comp-playoff-picture-legend-gap);
     }
 
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-      border: 0;
-    }
+    ${VISUALLY_HIDDEN_CSS}
 
     [hidden] {
       display: none !important;
@@ -293,15 +253,6 @@ template.innerHTML = `
   <div id="body" part="body"></div>
   <p id="legend" part="legend" hidden></p>
 `;
-
-/**
- * A team's logo and color, which fbsim-core's team does not hold yet
- * (doc/fbsim-core-requests.md, request 4). With neither, the mark is an empty ring.
- */
-export interface PlayoffPictureTeamMark {
-  logo?: string | null;
-  color?: string | null;
-}
 
 /** `team-open` detail: the team whose row was activated. */
 export interface PlayoffPictureTeamOpenDetail {
@@ -319,10 +270,10 @@ export interface PlayoffPictureTeamOpenDetail {
  * - `playoffs`: `LeagueSeason.playoffs`, for `columns="playoffs"`: seeds and each team's round.
  * - `conferences`: `LeagueSeason.conferences`, for the conference names: block headings, the
  *   `conference` filter and a tag after each team's name.
- * - `marks`: each team's logo and color by team id (`PlayoffPictureTeamMark`), drawn before the
- *   name as on the matchup card: the logo, or the color in a circle when there is no logo or it
- *   fails to load. Without `marks` the rows have no marks. It stands in until fbsim-core's team
- *   holds a logo and color (request 4); the picture then reads them from `LeagueSeason.teams`.
+ * - `marks`: each team's logo and color by team id (`TeamMark`), drawn before the name
+ *   (`wact-team-mark`): the logo, or the color in a circle when there is no logo or it fails
+ *   to load. Without `marks` the rows have no marks. It stands in until fbsim-core's team holds
+ *   a logo and color (request 4); the picture then reads them from `LeagueSeason.teams`.
  *
  * Attributes:
  * - `columns`: the phase. `race` (default; regular season): In Playoff Position (Seed, Team,
@@ -340,82 +291,65 @@ export interface PlayoffPictureTeamOpenDetail {
  *
  * With conferences and neither `split` nor `conference`, each team is tagged with its
  * conference. Each letter is an `<abbr>` with its meaning, and the row's team cell reads it out
- * ("Bears, clinched division"). Rows are interactive: a click or Enter fires `team-open`.
+ * ("Bears, clinched division"). Rows are interactive: a click or Enter fires `team-open`. A
+ * row that has focus when the data changes keeps it.
  *
  * Events (bubble, not composed): `team-open { id }`.
  */
-export class WACTPlayoffPicture extends HTMLElement {
+export class WACTPlayoffPicture extends WACTElement {
   static readonly tagName = 'wact-playoff-picture' as const;
-
-  readonly root: ShadowRoot;
 
   private _picture: PlayoffPicture | null = null;
   private _playoffs: LeagueSeasonPlayoffs | null = null;
   private _conferences: ConferenceData[] = [];
-  private _marks: Map<number, PlayoffPictureTeamMark> | null = null;
-  /** Logo URLs that failed to load; their teams show their color instead. */
-  private _brokenLogos = new Set<string>();
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
+  private _marks: Map<number, TeamMark> | null = null;
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
     // A row's activation stays in this shadow root; the host names the team.
     this.root.addEventListener('row-activate', (e) => {
       const row = (e.target as HTMLElement).closest('[data-team-id]') as HTMLElement | null;
       if (!row) return;
       e.preventDefault();
-      this.dispatchEvent(
-        new CustomEvent<PlayoffPictureTeamOpenDetail>('team-open', {
-          detail: { id: Number(row.dataset.teamId) },
-          bubbles: true,
-          composed: false,
-        }),
-      );
+      emit<PlayoffPictureTeamOpenDetail>(this, 'team-open', { id: Number(row.dataset.teamId) });
     });
   }
 
-  static get observedAttributes(): string[] {
-    return ['columns', 'split', 'conference', 'heading-level'];
-  }
+  static readonly observedAttributes = ['columns', 'split', 'conference', 'heading-level'] as const;
 
   get picture(): PlayoffPicture | null {
-    return this._picture ? structuredClone(this._picture) : null;
+    return this._picture ? plainCopy(this._picture) : null;
   }
 
   set picture(value: PlayoffPicture | null) {
-    this._picture = value ? structuredClone(value) : null;
+    this._picture = value ? plainCopy(value) : null;
     this.render();
   }
 
   get playoffs(): LeagueSeasonPlayoffs | null {
-    return this._playoffs ? structuredClone(this._playoffs) : null;
+    return this._playoffs ? plainCopy(this._playoffs) : null;
   }
 
   set playoffs(value: LeagueSeasonPlayoffs | null) {
-    this._playoffs = value ? structuredClone(value) : null;
+    this._playoffs = value ? plainCopy(value) : null;
     this.render();
   }
 
-  get marks(): Map<number, PlayoffPictureTeamMark> | null {
-    return this._marks ? structuredClone(this._marks) : null;
+  get marks(): Map<number, TeamMark> | null {
+    return this._marks ? plainCopy(this._marks) : null;
   }
 
-  set marks(value: ReadonlyMap<number, PlayoffPictureTeamMark> | null | undefined) {
-    this._marks = value ? new Map(structuredClone([...value])) : null;
+  set marks(value: ReadonlyMap<number, TeamMark> | null | undefined) {
+    this._marks = value ? plainCopy(new Map(value)) : null;
     this.render();
   }
 
   get conferences(): ConferenceData[] {
-    return structuredClone(this._conferences);
+    return plainCopy(this._conferences);
   }
 
   set conferences(value: readonly ConferenceData[] | null | undefined) {
-    this._conferences = structuredClone([...(value ?? [])]);
+    this._conferences = plainCopy([...(value ?? [])]);
     this.render();
   }
 
@@ -428,12 +362,12 @@ export class WACTPlayoffPicture extends HTMLElement {
     this.setAttribute('columns', value);
   }
 
-  get split(): boolean {
-    return this.hasAttribute('split');
-  }
+  declare split: boolean;
 
-  set split(value: boolean) {
-    this.toggleAttribute('split', value);
+  static {
+    reflect(this, {
+      split: bool('split'),
+    });
   }
 
   get conference(): string {
@@ -446,8 +380,7 @@ export class WACTPlayoffPicture extends HTMLElement {
   }
 
   private get headingLevel(): number {
-    const level = Number(this.getAttribute('heading-level') ?? 2);
-    return Number.isInteger(level) ? Math.min(6, Math.max(2, level)) : 2;
+    return headingLevel(this, { min: 2, fallback: 2 });
   }
 
   /** The index of each team's conference. */
@@ -468,7 +401,7 @@ export class WACTPlayoffPicture extends HTMLElement {
     const index = this.conferenceOf(teamId);
     return {
       teamId,
-      name: entry?.team_name ?? `Team ${teamId}`,
+      name: teamName(entry?.team_name, teamId),
       conference: index === null ? null : this._conferences[index].name,
       seed: entry ? seedOf(entry.status) : null,
       record: entry?.current_record ?? null,
@@ -611,8 +544,12 @@ export class WACTPlayoffPicture extends HTMLElement {
 
   private render(): void {
     if (!this._initialized) return;
-    const body = this.root.getElementById('body') as HTMLElement;
-    const legend = this.root.getElementById('legend') as HTMLElement;
+    keepingFocus(this.root, () => this.renderBody());
+  }
+
+  private renderBody(): void {
+    const body = this.el('body');
+    const legend = this.el('legend');
     body.replaceChildren();
 
     const hasData = this.columns === 'playoffs' ? this._playoffs !== null : this._picture !== null;
@@ -710,13 +647,18 @@ export class WACTPlayoffPicture extends HTMLElement {
       const tr = document.createElement('wact-tr');
       tr.setAttribute('interactive', '');
       tr.dataset.teamId = String(row.teamId);
+      tr.setAttribute(FOCUS_KEY, `team-${row.teamId}`);
       if (row.muted) tr.setAttribute('muted', '');
       for (const column of section.columns) {
         const td = document.createElement('wact-td');
         td.className = column;
         if (NUMERIC.has(column)) td.setAttribute('numeric', '');
         if (column === 'team') {
-          if (this._marks) td.append(this.markFor(row.teamId));
+          if (this._marks) {
+            const mark = createMark(this._marks.get(row.teamId));
+            mark.className = 'mark';
+            td.append(mark);
+          }
           td.append(...teamCell(row, tagged));
         } else td.textContent = cellText(row, column);
         tr.append(td);
@@ -728,37 +670,6 @@ export class WACTPlayoffPicture extends HTMLElement {
     return el;
   }
 
-  /** The team's logo, or its color in a circle when it has no logo or the logo fails. */
-  private markFor(teamId: number): HTMLElement {
-    const { logo, color } = this._marks?.get(teamId) ?? {};
-    const mark = document.createElement('span');
-    mark.className = 'mark';
-    mark.setAttribute('aria-hidden', 'true');
-    const url = logo?.trim() || null;
-    const swatch = (): HTMLElement => {
-      const el = document.createElement('span');
-      el.className = 'swatch';
-      const value = color?.trim();
-      const supports = typeof CSS !== 'undefined' && typeof CSS.supports === 'function';
-      if (value && (!supports || CSS.supports('color', value))) el.style.backgroundColor = value;
-      return el;
-    };
-    if (url && !this._brokenLogos.has(url)) {
-      const img = document.createElement('img');
-      img.className = 'logo';
-      img.alt = '';
-      img.src = url;
-      img.addEventListener('error', () => {
-        this._brokenLogos.add(url);
-        img.replaceWith(swatch());
-      });
-      mark.append(img);
-    } else {
-      mark.append(swatch());
-    }
-    return mark;
-  }
-
   attributeChangedCallback(_name: string, oldValue: string | null, newValue: string | null): void {
     if (oldValue === newValue) return;
     this.render();
@@ -767,19 +678,9 @@ export class WACTPlayoffPicture extends HTMLElement {
   connectedCallback(): void {
     if (!this._initialized) {
       this._initialized = true;
-      this._readyPromise ??= new Promise((r) => (this._resolveReady = r));
-      this._resolveReady?.();
+      this.resolveReady();
     }
     this.render();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }
 
@@ -881,18 +782,4 @@ function teamCell(row: Row, tagged: boolean): Node[] {
     nodes.push(tag);
   }
   return nodes;
-}
-
-function hiddenFromReaders(text: string): HTMLElement {
-  const span = document.createElement('span');
-  span.setAttribute('aria-hidden', 'true');
-  span.textContent = text;
-  return span;
-}
-
-function visuallyHidden(text: string): HTMLElement {
-  const span = document.createElement('span');
-  span.className = 'visually-hidden';
-  span.textContent = text;
-  return span;
 }

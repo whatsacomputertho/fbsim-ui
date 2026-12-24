@@ -7,6 +7,7 @@ import {
   STATE_CSS,
   TYPEFACE_CSS,
 } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
 
 /** What the placeholder stands in for. */
 export type SkeletonShape = 'text' | 'row' | 'card' | 'table';
@@ -179,24 +180,14 @@ template.innerHTML = `
  * Accessibility: the placeholder is decoration, so the host is `aria-hidden`. The view that
  * shows it sets `aria-busy="true"` on the region that is loading, and clears it with the data.
  */
-export class WACTSkeleton extends HTMLElement {
+export class WACTSkeleton extends WACTElement {
   static readonly tagName = 'wact-skeleton' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
-  static get observedAttributes(): string[] {
-    return ['shape', 'lines'];
-  }
+  static readonly observedAttributes = ['shape', 'lines'] as const;
 
   get shape(): SkeletonShape {
     const shape = this.getAttribute('shape') as SkeletonShape | null;
@@ -234,7 +225,7 @@ export class WACTSkeleton extends HTMLElement {
   }
 
   private render(): void {
-    const container = this.root.getElementById('skeleton') as HTMLElement;
+    const container = this.el('skeleton');
     const { shape, lines } = this;
     container.className = shape;
     container.replaceChildren();
@@ -286,18 +277,6 @@ export class WACTSkeleton extends HTMLElement {
     this._initialized = true;
     this.render();
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this.resolveReady();
   }
 }

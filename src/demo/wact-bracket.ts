@@ -10,6 +10,7 @@ import type { LeagueSeasonMatchup, LeagueSeasonWeek } from '@whatsacomputertho/f
 import { WACTBracket } from '../components/wact-bracket.js';
 import type { WACTBracketMatchup } from '../components/wact-bracket-matchup.js';
 import { initFbsimCore } from '../services/fbsim-core.js';
+import { markOf } from './shared.js';
 
 await Promise.all([initFbsimCore(), customElements.whenDefined(WACTBracket.tagName)]);
 
@@ -26,18 +27,6 @@ const TEAMS: readonly [string, string, number, number][] = [
   ['Seahawks', 'SEA', 60, 62],
   ['Saints', 'NO', 64, 61],
   ['Falcons', 'ATL', 59, 63],
-];
-
-/** A display color per team id; fbsim-core's team has no color yet (request 4). */
-const COLORS = [
-  '#1f4e79',
-  '#7a1f3d',
-  '#2e6b30',
-  '#b45309',
-  '#4b3b8f',
-  '#0f766e',
-  '#8a6d1f',
-  '#5b5b5b',
 ];
 
 /** A season of `count` teams with its regular season played; with conferences, East then West. */
@@ -127,7 +116,8 @@ function setSide(
   if (id === null) return;
   const seed = extras.seeds?.get(id);
   if (seed !== undefined) box.setAttribute(`${side}-seed`, String(seed));
-  box.setAttribute(`${side}-color`, COLORS[id]);
+  if (side === 'away') box.awayMark = markOf(id);
+  else box.homeMark = markOf(id);
   const tag = extras.tag?.(id);
   if (tag) box.setAttribute(`${side}-conference`, tag);
 }

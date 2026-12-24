@@ -7,6 +7,8 @@ import {
   STATE_CSS,
   TYPEFACE_CSS,
 } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
+import { headingLevel, emit, bool, reflect, text } from './shared.js';
 
 const DEFAULT_HEADING_LEVEL = 3;
 
@@ -183,54 +185,31 @@ export interface AccordionToggleDetail {
  * inside a heading at `heading-level`; the panel is a region labelled by the header.
  * Tab reaches the header, Enter or Space toggles. A disabled accordion is not focusable.
  */
-export class WACTAccordion extends HTMLElement {
+export class WACTAccordion extends WACTElement {
   static readonly tagName = 'wact-accordion' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
     this.header.addEventListener('click', () => this.onHeaderClick());
   }
 
-  static get observedAttributes(): string[] {
-    return ['label', 'open', 'disabled', 'heading-level'];
+  static readonly observedAttributes = ['label', 'open', 'disabled', 'heading-level'] as const;
+
+  declare label: string;
+  declare open: boolean;
+  declare disabled: boolean;
+
+  static {
+    reflect(this, {
+      label: text('label'),
+      open: bool('open'),
+      disabled: bool('disabled'),
+    });
   }
 
-  get label(): string {
-    return this.getAttribute('label') ?? '';
-  }
-
-  set label(value: string) {
-    this.setAttribute('label', value);
-  }
-
-  get open(): boolean {
-    return this.hasAttribute('open');
-  }
-
-  set open(value: boolean) {
-    this.toggleAttribute('open', value);
-  }
-
-  get disabled(): boolean {
-    return this.hasAttribute('disabled');
-  }
-
-  set disabled(value: boolean) {
-    this.toggleAttribute('disabled', value);
-  }
-
-  /** The heading level of the header, 1–6. Invalid or missing values fall back to 3. */
+  /** The heading level of the header: rounded and clamped to 1–6; 3 when missing or not a number. */
   get headingLevel(): number {
-    const level = Number(this.getAttribute('heading-level'));
-    return Number.isInteger(level) && level >= 1 && level <= 6 ? level : DEFAULT_HEADING_LEVEL;
+    return headingLevel(this, { fallback: DEFAULT_HEADING_LEVEL });
   }
 
   set headingLevel(value: number) {
@@ -238,23 +217,17 @@ export class WACTAccordion extends HTMLElement {
   }
 
   private get header(): HTMLButtonElement {
-    return this.root.getElementById('header') as HTMLButtonElement;
+    return this.el<HTMLButtonElement>('header');
   }
 
   private onHeaderClick(): void {
     if (this.disabled) return;
     this.open = !this.open;
-    this.dispatchEvent(
-      new CustomEvent<AccordionToggleDetail>('accordion-toggle', {
-        detail: { open: this.open },
-        bubbles: true,
-        composed: false,
-      }),
-    );
+    emit<AccordionToggleDetail>(this, 'accordion-toggle', { open: this.open });
   }
 
   private syncLabel(): void {
-    (this.root.getElementById('label') as HTMLSpanElement).textContent = this.label;
+    this.el<HTMLSpanElement>('label').textContent = this.label;
   }
 
   private syncOpen(): void {
@@ -308,23 +281,11 @@ export class WACTAccordion extends HTMLElement {
     this.syncDisabled();
     this.syncHeadingLevel();
 
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    }
-    this._resolveReady?.();
+    this.resolveReady();
   }
 
   /** Toggles the section from code. Does not fire `accordion-toggle`. */
   toggle(force?: boolean): void {
     this.open = force ?? !this.open;
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
   }
 }

@@ -1,6 +1,8 @@
 import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
 import type { WACTMatchupCard } from './wact-matchup-card.js';
 import type { WACTSection } from './wact-section.js';
+import { CONTAINER_WIDTH, emit, bool, reflect, text } from './shared.js';
+import { WACTElement } from './wact-element.js';
 
 const CARD_TAG = 'wact-matchup-card';
 
@@ -52,7 +54,7 @@ template.innerHTML = `
      * Expanded: two columns once two cards fit side by side, in the same order. Custom
      * properties cannot be used in a container condition, so the width is written out.
      */
-    @container (min-width: 640px) {
+    @container (min-width: ${CONTAINER_WIDTH.twoColumns}px) {
       #cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -108,82 +110,49 @@ template.innerHTML = `
  *
  * Events (bubble, not composed): `section-action`; `matchup-open` comes from the cards.
  */
-export class WACTMatchupList extends HTMLElement {
+export class WACTMatchupList extends WACTElement {
   static readonly tagName = 'wact-matchup-list' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   /** The cards this list made previews, so removing `preview` restores only those. */
   private _previewed = new WeakSet<WACTMatchupCard>();
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
 
     this.cardSlot.addEventListener('slotchange', () => this.syncCards());
     this.noteSlot.addEventListener('slotchange', () => this.syncNote());
     this.el('action').addEventListener('click', (e) => {
       // The list has no address to go to; the view handles the action.
       e.preventDefault();
-      this.dispatchEvent(new CustomEvent('section-action', { bubbles: true, composed: false }));
+      emit(this, 'section-action');
     });
   }
 
-  static get observedAttributes(): string[] {
-    return [
-      'label',
-      'heading-level',
-      'meta',
-      'action-label',
-      'preview',
-      'stacked',
-      'empty-message',
-    ];
-  }
+  static readonly observedAttributes = [
+    'label',
+    'heading-level',
+    'meta',
+    'action-label',
+    'preview',
+    'stacked',
+    'empty-message',
+  ] as const;
 
-  get label(): string {
-    return this.getAttribute('label') ?? '';
-  }
-
-  set label(value: string) {
-    this.setAttribute('label', value);
-  }
-
-  get meta(): string {
-    return this.getAttribute('meta') ?? '';
-  }
-
-  set meta(value: string) {
-    this.setAttribute('meta', value);
-  }
-
-  get actionLabel(): string {
-    return this.getAttribute('action-label') ?? '';
-  }
-
-  set actionLabel(value: string) {
-    this.setAttribute('action-label', value);
-  }
-
-  get preview(): boolean {
-    return this.hasAttribute('preview');
-  }
-
-  set preview(value: boolean) {
-    this.toggleAttribute('preview', value);
-  }
-
+  declare label: string;
+  declare meta: string;
+  declare actionLabel: string;
+  declare preview: boolean;
   /** One card per row at any width, instead of two columns once two cards fit. */
-  get stacked(): boolean {
-    return this.hasAttribute('stacked');
-  }
+  declare stacked: boolean;
 
-  set stacked(value: boolean) {
-    this.toggleAttribute('stacked', value);
+  static {
+    reflect(this, {
+      label: text('label'),
+      meta: text('meta'),
+      actionLabel: text('action-label'),
+      preview: bool('preview'),
+      stacked: bool('stacked'),
+    });
   }
 
   get emptyMessage(): string {
@@ -216,10 +185,6 @@ export class WACTMatchupList extends HTMLElement {
 
   private get noteSlot(): HTMLSlotElement {
     return this.root.querySelector('slot[name="note"]') as HTMLSlotElement;
-  }
-
-  private el<T extends HTMLElement = HTMLElement>(id: string): T {
-    return this.root.getElementById(id) as T;
   }
 
   private render(): void {
@@ -287,16 +252,6 @@ export class WACTMatchupList extends HTMLElement {
     this.render();
     if (this._initialized) return;
     this._initialized = true;
-    this._readyPromise ??= new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this.resolveReady();
   }
 }
