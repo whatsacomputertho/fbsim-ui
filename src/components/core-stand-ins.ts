@@ -1,6 +1,8 @@
 import type {
+  FootballTeam,
   GameContext,
   LeagueSeasonMatchup,
+  LeagueSeasonPlayoffs,
   LeagueSeasonWeek,
   OffensiveStats,
   PassingStats,
@@ -21,6 +23,68 @@ import type {
 export interface ConferenceData {
   name: string;
   divisions: { name: string; teams: number[] }[];
+}
+
+/**
+ * A season as `League.seasons` and `League.currentSeason` give it (the serialized
+ * `LeagueSeason`), until fbsim-core declares its type (request 3).
+ */
+export interface SeasonData {
+  year: number;
+  teams: Map<number, FootballTeam>;
+  conferences: ConferenceData[];
+  weeks: LeagueSeasonWeek[];
+  playoffs: LeagueSeasonPlayoffs;
+}
+
+/** The rounds a single-elimination bracket of `teams` needs, as the core's bracket builder. */
+function roundsFor(teams: number): number {
+  return teams > 1 ? Math.ceil(Math.log2(teams)) : 0;
+}
+
+/**
+ * Stand-in for `LeagueSeasonPlayoffs::champion()` (request 19): the winner of the last round,
+ * the winners bracket's with conference brackets, once that round is played; else null.
+ */
+export function playoffsChampion(playoffs: LeagueSeasonPlayoffs): number | null {
+  const brackets = [...playoffs.teams.teams.entries()];
+  if (brackets.length === 0) return null;
+  const conference = brackets.length > 1;
+  const rounds = conference
+    ? (playoffs.winners_bracket ?? [])
+    : (playoffs.conference_brackets.get(brackets[0][0]) ?? []);
+  const needed = roundsFor(conference ? brackets.length : brackets[0][1].size);
+  const final = needed > 0 ? rounds[needed - 1] : undefined;
+  if (!final || final.matchups.length !== 1) return null;
+  return matchupWinner(final.matchups[0]);
+}
+
+/** Stand-in for `needs_structured_scheduling` (request 16): game counts instead of weeks. */
+export function structuredSchedule(conferences: readonly ConferenceData[]): boolean {
+  return conferences.length > 1 || conferences.some((c) => c.divisions.length > 1);
+}
+
+/**
+ * Stand-in for the checks `LeagueSeason::generate_schedule` makes before any option matters
+ * (request 16): the reason the core would refuse to schedule the season, or null.
+ */
+export function scheduleIssue(
+  teamCount: number,
+  conferences: readonly ConferenceData[],
+): string | null {
+  if (teamCount < 4) {
+    return `A schedule needs at least 4 teams; the season has ${teamCount}.`;
+  }
+  if (!structuredSchedule(conferences) && teamCount % 2 !== 0) {
+    return `A schedule needs an even number of teams; the season has ${teamCount}.`;
+  }
+  for (const conference of conferences) {
+    const sizes = conference.divisions.map((d) => d.teams.length);
+    if (sizes.some((size) => size !== sizes[0])) {
+      return `${conference.name}'s divisions must be the same size to generate a schedule.`;
+    }
+  }
+  return null;
 }
 
 /** Stand-in for `GameContext::started()` (request 2). */

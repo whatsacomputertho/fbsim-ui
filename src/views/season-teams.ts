@@ -2,6 +2,7 @@ import type { LeagueTeamRecord } from '@whatsacomputertho/fbsim-core/web';
 import type { ConferenceData } from '../components/core-stand-ins.js';
 import type { TeamListGroup, TeamListTeam } from '../components/wact-team-list.js';
 import { conferenceLabel, divisionLabel } from '../components/league-labels.js';
+import { scheduleIssue } from '../components/core-stand-ins.js';
 import type { SeasonTeam } from './season-view.js';
 
 /** `LeagueSeason.standings`: `[teamId, record]` pairs in fbsim-core's order. */
@@ -167,3 +168,49 @@ export type SeasonTeamIntent =
       conference: number;
       division: number;
     };
+
+/**
+ * Where a team sits, in a few words for a card: "East · North", the conference alone when it
+ * shows no divisions ("West Conference"), the Default Conference before there are conferences,
+ * or "Unassigned".
+ */
+export function shortPlacementText(conferences: readonly ConferenceData[], teamId: number): string {
+  if (conferences.length === 0) return DEFAULT_CONFERENCE_LABEL;
+  const at = placementOf(conferences, teamId);
+  if (!at) return 'Unassigned';
+  const conference = conferences[at.conference];
+  return showsDivisions(conference)
+    ? `${conference.name} · ${conference.divisions[at.division].name}`
+    : conferenceLabel(conference.name);
+}
+
+/** The teams outside every division once the season has conferences, by id. */
+export function unplacedTeams(
+  teams: ReadonlyMap<number, unknown>,
+  conferences: readonly ConferenceData[],
+): number[] {
+  if (conferences.length === 0) return [];
+  return [...teams.keys()].filter((id) => placementOf(conferences, id) === null);
+}
+
+/** "Lions", "Lions and Packers", "Lions, Packers and Bears". */
+function nameList(names: string[]): string {
+  return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+}
+
+/**
+ * Why the season cannot be scheduled yet, or null: fbsim-core's own checks, then the UI's rule
+ * that every team is placed once the season has conferences (the core would leave a team in no
+ * division out of the schedule).
+ */
+export function scheduleBlock(
+  teams: ReadonlyMap<number, SeasonTeam>,
+  conferences: readonly ConferenceData[],
+): string | null {
+  const issue = scheduleIssue(teams.size, conferences);
+  if (issue) return issue;
+  const unplaced = unplacedTeams(teams, conferences);
+  if (unplaced.length === 0) return null;
+  const names = unplaced.map((id) => teams.get(id)?.name ?? `Team ${id}`);
+  return `${nameList(names)} ${names.length === 1 ? 'needs' : 'need'} a conference first.`;
+}

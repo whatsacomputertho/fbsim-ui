@@ -70,6 +70,12 @@ import { WACTSeasonTeamFormView } from './views/wact-season-team-form-view.js';
 import { WACTSeasonTeamView } from './views/wact-season-team-view.js';
 import { WACTSeasonTeamsView } from './views/wact-season-teams-view.js';
 import { WACTTeamStatsView } from './views/wact-team-stats-view.js';
+import { WACTSeasonDashboardView } from './views/wact-season-dashboard-view.js';
+import { WACTSeasonListView } from './views/wact-season-list-view.js';
+import { WACTSeasonSettingsView } from './views/wact-season-settings-view.js';
+import { WACTStandingsView } from './views/wact-standings-view.js';
+import { WACTLeagueTeamView } from './views/wact-league-team-view.js';
+import { WACTLeagueTeamsView } from './views/wact-league-teams-view.js';
 
 const components = [
   WACTIcon,
@@ -144,6 +150,12 @@ const components = [
   WACTSeasonTeamView,
   WACTSeasonTeamsView,
   WACTTeamStatsView,
+  WACTSeasonDashboardView,
+  WACTSeasonListView,
+  WACTSeasonSettingsView,
+  WACTStandingsView,
+  WACTLeagueTeamView,
+  WACTLeagueTeamsView,
 ] as const;
 
 for (const Component of components) {

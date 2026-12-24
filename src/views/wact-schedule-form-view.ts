@@ -9,6 +9,8 @@ import type { WACTFormField } from '../components/wact-form-field.js';
 import type { WACTPlayoffOptions } from '../components/wact-playoff-options.js';
 import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
 import { emit } from '../components/shared.js';
+import { structuredSchedule } from '../components/core-stand-ins.js';
+import { scheduleBlock } from './season-teams.js';
 import { SEASON_CRUMBS, SEASON_VIEW_CSS, SeasonView, seasonStageText } from './season-view.js';
 import type { SeasonTeam } from './season-view.js';
 
@@ -18,11 +20,6 @@ import type { SeasonTeam } from './season-view.js';
  * Delete them once the core exposes them. Do not add logic here.
  */
 
-/** Stand-in for `needs_structured_scheduling`: game counts instead of a number of weeks. */
-function structuredSchedule(conferences: readonly ConferenceData[]): boolean {
-  return conferences.length > 1 || conferences.some((c) => c.divisions.length > 1);
-}
-
 /** Stand-in for the round-robin week bounds and default: each opponent one to three times. */
 function roundRobinWeeks(teamCount: number): { min: number; max: number; fallback: number } {
   const opponents = Math.max(teamCount - 1, 0);
@@ -31,23 +28,6 @@ function roundRobinWeeks(teamCount: number): { min: number; max: number; fallbac
 
 /** Stand-in for the structured schedule's defaults (games per opponent, cross-conference total). */
 const STRUCTURED_DEFAULTS = { division_games: 2, conference_games: 1, cross_conference_games: 0 };
-
-/** Stand-in for the checks that refuse a schedule before any options matter. */
-function scheduleIssue(teamCount: number, conferences: readonly ConferenceData[]): string | null {
-  if (teamCount < 4) {
-    return `A schedule needs at least 4 teams; the season has ${teamCount}.`;
-  }
-  if (!structuredSchedule(conferences) && teamCount % 2 !== 0) {
-    return `A schedule needs an even number of teams; the season has ${teamCount}.`;
-  }
-  for (const conference of conferences) {
-    const sizes = conference.divisions.map((d) => d.teams.length);
-    if (sizes.some((size) => size !== sizes[0])) {
-      return `${conference.name}'s divisions must be the same size to generate a schedule.`;
-    }
-  }
-  return null;
-}
 
 /** `wact-league-intent` from the schedule form. */
 export interface ScheduleGenerateIntent {
@@ -294,7 +274,7 @@ export class WACTScheduleFormView extends SeasonView {
       playoffs.value = this._playoffOptions ?? {};
     }
 
-    const issue = scheduleIssue(teamCount, conferences);
+    const issue = scheduleBlock(teams, conferences);
     const form = this.byName('form');
     form.toggleAttribute('no-submit', issue !== null);
     if (issue) form.setAttribute('error', issue);

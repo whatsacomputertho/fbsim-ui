@@ -6,10 +6,14 @@ import type { WACTMatchupCard } from '../components/wact-matchup-card.js';
 import type { WACTMatchupList } from '../components/wact-matchup-list.js';
 import type { WACTSelect } from '../components/wact-select.js';
 import type { WACTTabs } from '../components/wact-tabs.js';
-import { weekComplete, weekStarted } from '../components/core-stand-ins.js';
 import { conferenceLabel } from '../components/league-labels.js';
 import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
-import { conferenceTag, fillSlot, playoffsLayout } from './playoff-bracket-layout.js';
+import {
+  conferenceTag,
+  fillSlot,
+  playoffsLayout,
+  playoffsStageText,
+} from './playoff-bracket-layout.js';
 import type { BracketRound, BracketSlot, PlayoffsLayout } from './playoff-bracket-layout.js';
 import {
   SEASON_ACTION_PARTS,
@@ -169,34 +173,6 @@ export class WACTPlayoffBracketView extends SeasonView {
     return playoffsLayout(this._playoffs, this._conferences);
   }
 
-  /** "Semifinals — In Progress": the latest round fbsim-core has generated, and how it stands. */
-  private stageText(layout: PlayoffsLayout): string {
-    const generated = (rounds: BracketRound[]): number =>
-      rounds.reduce((last, round, index) => (round.week ? index : last), -1);
-    let label: string;
-    let weeks: LeagueSeasonWeek[];
-    const winners = generated(layout.winners);
-    if (winners !== -1) {
-      label = layout.winners[winners].label;
-      weeks = [layout.winners[winners].week as LeagueSeasonWeek];
-    } else {
-      const index = Math.max(-1, ...layout.brackets.map((bracket) => generated(bracket.rounds)));
-      if (index === -1) return 'Not Started';
-      label = layout.brackets[0].rounds[index].label;
-      // Every conference plays the same round at once: "Conference Finals".
-      if (layout.brackets.length > 1 && label.endsWith('Final')) label += 's';
-      weeks = layout.brackets
-        .map((bracket) => bracket.rounds[index]?.week)
-        .filter((week): week is LeagueSeasonWeek => !!week);
-    }
-    const status = weeks.every(weekComplete)
-      ? 'Complete'
-      : weeks.some(weekStarted)
-        ? 'In Progress'
-        : 'Not Started';
-    return `${label} — ${status}`;
-  }
-
   protected renderHeader(): void {
     const count = this._conferences?.length ?? 0;
     const layout = this.layout();
@@ -207,7 +183,7 @@ export class WACTPlayoffBracketView extends SeasonView {
         count > 1 ? `${count} Conferences` : null,
         count > 1 && combined ? 'Combined bracket' : null,
         `${this.year} Season`,
-        layout ? this.stageText(layout) : null,
+        layout ? playoffsStageText(layout) : null,
       ]
         .filter(Boolean)
         .join(' · '),

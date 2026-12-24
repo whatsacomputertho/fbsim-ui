@@ -6,7 +6,7 @@ import type {
 import type { ConferenceData } from '../components/core-stand-ins.js';
 import type { WACTBracketMatchup } from '../components/wact-bracket-matchup.js';
 import type { WACTMatchupCard } from '../components/wact-matchup-card.js';
-import { matchupWinner } from '../components/core-stand-ins.js';
+import { matchupWinner, weekComplete, weekStarted } from '../components/core-stand-ins.js';
 import { bracketRounds, roundName } from '../components/league-labels.js';
 import { setOrRemove } from '../components/shared.js';
 import type { SeasonTeam } from './season-view.js';
@@ -202,6 +202,37 @@ export function playoffsLayout(
     placeholders = slots.map(() => null);
   }
   return { brackets, winners };
+}
+
+/** The index of the latest round fbsim-core has generated, or -1 before any. */
+export function latestRound(rounds: readonly BracketRound[]): number {
+  return rounds.reduce((last, round, index) => (round.week ? index : last), -1);
+}
+
+/** "Semifinals — In Progress": the latest round fbsim-core has generated, and how it stands. */
+export function playoffsStageText(layout: PlayoffsLayout): string {
+  let label: string;
+  let weeks: LeagueSeasonWeek[];
+  const winners = latestRound(layout.winners);
+  if (winners !== -1) {
+    label = layout.winners[winners].label;
+    weeks = [layout.winners[winners].week as LeagueSeasonWeek];
+  } else {
+    const index = Math.max(-1, ...layout.brackets.map((bracket) => latestRound(bracket.rounds)));
+    if (index === -1) return 'Not Started';
+    label = layout.brackets[0].rounds[index].label;
+    // Every conference plays the same round at once: "Conference Finals".
+    if (layout.brackets.length > 1 && label.endsWith('Final')) label += 's';
+    weeks = layout.brackets
+      .map((bracket) => bracket.rounds[index]?.week)
+      .filter((week): week is LeagueSeasonWeek => !!week);
+  }
+  const status = weeks.every(weekComplete)
+    ? 'Complete'
+    : weeks.some(weekStarted)
+      ? 'In Progress'
+      : 'Not Started';
+  return `${label} — ${status}`;
 }
 
 /**

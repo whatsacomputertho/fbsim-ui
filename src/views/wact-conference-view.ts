@@ -32,7 +32,7 @@ template.innerHTML = `
 
     #conference-view__standings {
       align-self: center;
-      color: var(--wact-sys-color-primary);
+      color: var(--wact-sys-color-link);
       font-family: var(--wact-sys-typeface-font-family);
       font-size: var(--wact-sys-typeface-body-medium-size);
     }

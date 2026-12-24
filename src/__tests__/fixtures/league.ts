@@ -5,6 +5,7 @@
  */
 import {
   FootballTeam,
+  League,
   LeagueConference,
   LeagueDivision,
   LeagueSeason,
@@ -21,7 +22,7 @@ import type {
 import type { GameFile } from '../../services/game-file.js';
 import type { Drive, MatchupConfig } from '../../services/types.js';
 import type { TeamMark } from '../../components/wact-team-mark.js';
-import type { ConferenceData } from '../../components/core-stand-ins.js';
+import type { ConferenceData, SeasonData } from '../../components/core-stand-ins.js';
 import { WasmSimService } from '../../services/wasm-sim-service.js';
 
 /** A season team as the views take it. */
@@ -256,6 +257,10 @@ export interface PlayoffSeason {
   pending: LeagueSeasonPlayoffs;
   /** The first game of the first round played. */
   started: LeagueSeasonPlayoffs;
+  /** Every round played. */
+  complete: LeagueSeasonPlayoffs;
+  /** The champion of `complete`, as fbsim-core's `teamWonChampionship` says. */
+  champion: number;
 }
 
 export interface PlayoffsFixture {
@@ -330,6 +335,12 @@ export function playoffsFixture(): PlayoffsFixture {
     const pending = season.playoffs as LeagueSeasonPlayoffs;
     season.simPlayoffMatchup(0, 0, 0, rng);
     const started = season.playoffs as LeagueSeasonPlayoffs;
+    season.simPlayoffs(rng);
+    const complete = season.playoffs as LeagueSeasonPlayoffs;
+    const champion = [...(season.teams as Map<number, unknown>).keys()].find((id) =>
+      season.teamWonChampionship(id),
+    );
+    if (champion === undefined) throw new Error('The fixture playoffs have no champion.');
     const teams = new Map<number, SeasonTeam>();
     for (const [id, team] of season.teams as Map<number, FootballTeam>) {
       teams.set(id, { ...team, color: COLORS[id % COLORS.length] } as SeasonTeam);
@@ -343,6 +354,8 @@ export function playoffsFixture(): PlayoffsFixture {
       picture,
       pending,
       started,
+      complete,
+      champion,
     };
     season.free();
     rng.free();
@@ -452,5 +465,132 @@ export function conferencesFixture(): ConferencesFixture {
   };
   pre.free();
   regular.free();
+  return fixture;
+}
+
+export interface LeagueFixture {
+  /**
+   * 2023 (two playoff teams, so two miss) and 2024 (all four), played through the playoffs, as
+   * `League.seasons` gives them.
+   */
+  seasons: SeasonData[];
+  /** Their champions, as fbsim-core's `teamWonChampionship` says, by year. */
+  champions: Map<number, string>;
+  /** 2025 as `League.currentSeason` gives it: scheduled, with three of six weeks played. */
+  current: SeasonData;
+  /** 2025 complete, through the playoffs. */
+  currentComplete: SeasonData;
+  /** What fbsim-core's `LeagueSeason` says of each season of the first league, by year. */
+  core: Map<number, { standings: [number, LeagueTeamRecord][]; inPlayoffs: number[] }>;
+  /** What fbsim-core's `League` says of each team of the first league, by id. */
+  history: Map<
+    number,
+    { playoffRecord: LeagueTeamRecord; championshipWins: number; championshipAppearances: number }
+  >;
+}
+
+/**
+ * A league's seasons as fbsim-core gives them: each season is played by fbsim-core, and the
+ * league is read back with `League.fromJSON`, which checks every season.
+ */
+export function leagueFixture(): LeagueFixture {
+  const names: [string, string, number, number][] = [
+    ['Bears', 'CHI', 62, 72],
+    ['Lions', 'DET', 68, 64],
+    ['Packers', 'GB', 64, 60],
+    ['Vikings', 'MIN', 56, 58],
+  ];
+  const champions = new Map<number, string>();
+  const core: LeagueFixture['core'] = new Map();
+  type Played = {
+    value: object;
+    champion?: string;
+    standings: [number, LeagueTeamRecord][];
+    inPlayoffs: number[];
+  };
+  const play = (seed: bigint, weeks: number | 'all', playoffTeams = 4): Played => {
+    const rng = Rng.fromSeed(seed);
+    const season = new LeagueSeason();
+    names.forEach(([name, short, offense, defense], id) =>
+      season.addTeam(id, FootballTeam.fromOveralls(name, short, offense, defense)),
+    );
+    season.generateSchedule(
+      {
+        weeks: 6,
+        shift: undefined,
+        permute: undefined,
+        division_games: undefined,
+        conference_games: undefined,
+        cross_conference_games: undefined,
+      },
+      rng,
+    );
+    if (weeks === 'all') {
+      season.simRegularSeason(rng);
+      season.generatePlayoffs(
+        {
+          num_playoff_teams: playoffTeams,
+          use_conference_brackets: false,
+          playoff_teams_per_conference: 2,
+          division_winners_guaranteed: false,
+        },
+        rng,
+      );
+      season.simPlayoffs(rng);
+    } else {
+      for (let week = 0; week < weeks; week++) season.simWeek(week, rng);
+    }
+    const champion = [0, 1, 2, 3].find((id) => season.teamWonChampionship(id));
+    const value = season.toJSON() as object;
+    const standings = season.standings as [number, LeagueTeamRecord][];
+    const inPlayoffs = [0, 1, 2, 3].filter((id) => season.teamInPlayoffs(id));
+    season.free();
+    rng.free();
+    return {
+      value,
+      champion: champion === undefined ? undefined : names[champion][0],
+      standings,
+      inPlayoffs,
+    };
+  };
+  const leagueOf = (current: object, ...past: [number, Played][]): League =>
+    League.fromJSON({
+      teams: new Map(names.map((_, id) => [id, {}])),
+      current_season: { ...current, year: 2025 },
+      seasons: past.map(([year, { value, champion }]) => {
+        if (champion) champions.set(year, champion);
+        return { ...value, year };
+      }),
+    });
+  const current = play(11n, 3);
+  const past: [number, Played][] = [
+    [2023, play(5n, 'all', 2)],
+    [2024, play(9n, 'all')],
+  ];
+  for (const [year, { standings, inPlayoffs }] of [...past, [2025, current] as [number, Played]]) {
+    core.set(year, { standings, inPlayoffs });
+  }
+  const league = leagueOf(current.value, ...past);
+  const history: LeagueFixture['history'] = new Map(
+    names.map((_, id) => [
+      id,
+      {
+        playoffRecord: league.teamPlayoffRecord(id) as LeagueTeamRecord,
+        championshipWins: league.teamChampionshipWins(id),
+        championshipAppearances: league.teamChampionshipAppearances(id),
+      },
+    ]),
+  );
+  const complete = leagueOf(play(13n, 'all').value);
+  const fixture: LeagueFixture = {
+    seasons: league.seasons as SeasonData[],
+    champions,
+    current: league.currentSeason as SeasonData,
+    currentComplete: complete.currentSeason as SeasonData,
+    core,
+    history,
+  };
+  league.free();
+  complete.free();
   return fixture;
 }

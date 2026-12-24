@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-league-teams-view</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+      }
+      .view-frame {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .view-frame { background-color: #1e1e2e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-league-teams-view</h1>
+      <p>
+        The league&rsquo;s teams across its seasons: 2023 and 2024 played through by <code>fbsim-core</code> and 2025 under way. Each card shows the team&rsquo;s championships (<code>League.teamChampionshipWins</code>) and its latest season&rsquo;s record. &ldquo;+ Add Team&rdquo; adds a bare league team with <code>League.addTeam()</code>; it has no name until it plays a season. <code>?empty</code> shows a new league with no teams.
+      </p>
+      <div class="controls">
+        <label><input type="checkbox" id="fail-next"> Fail the next new team</label>
+      </div>
+      <p id="event-log" role="status">Events from the view show here.</p>
+      <div class="view-frame">
+        <wact-league-teams-view id="league-teams-view"></wact-league-teams-view>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-league-teams-view.ts"></script>
+  </body>
+</html>

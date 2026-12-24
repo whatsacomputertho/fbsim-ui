@@ -8,7 +8,13 @@ import type { BreadcrumbNavigateDetail } from '../components/wact-page-header.js
 import type { WACTMatchupCard } from '../components/wact-matchup-card.js';
 import { WACTElement } from '../components/wact-element.js';
 import { emit } from '../components/shared.js';
-import { currentWeekIndex, weekComplete, weekStarted } from '../components/core-stand-ins.js';
+import {
+  currentWeekIndex,
+  playoffsChampion,
+  weekComplete,
+  weekStarted,
+} from '../components/core-stand-ins.js';
+import type { SeasonData } from '../components/core-stand-ins.js';
 import { regularSeasonPhase, seasonActions, SeasonActionsMenu } from './season-actions.js';
 import type { SeasonPhase } from './season-actions.js';
 
@@ -41,6 +47,30 @@ export function seasonStageText(phase: SeasonPhase, weeks: readonly LeagueSeason
   return current === null
     ? 'Regular Season · Complete'
     : `Regular Season · Week ${current + 1} of ${weeks.length}`;
+}
+
+/**
+ * The current week and how it stands: "Week 8 of 9 — In Progress", "Week 1 of 4 — Not
+ * Started"; null with no weeks or once every week is complete.
+ */
+export function weekStageText(weeks: readonly LeagueSeasonWeek[]): string | null {
+  const current = currentWeekIndex([...weeks]);
+  if (current === null) return null;
+  const status = weekStatusText(weeks[current]);
+  return `Week ${current + 1} of ${weeks.length} — ${status === 'Pending' ? 'Not Started' : status}`;
+}
+
+/**
+ * TEMPORARY stand-in for the phase of a season value (`League.seasons`, `League.currentSeason`),
+ * which only the `LeagueSeason` class can tell (`started`, `regularSeasonComplete`, `complete`)
+ * and a league gives as plain data (doc/fbsim-core-requests.md, request 19).
+ */
+export function seasonPhase(season: SeasonData): SeasonPhase {
+  if (season.weeks.length === 0) return 'pre-season';
+  if (season.playoffs.teams.teams.size > 0) {
+    return playoffsChampion(season.playoffs) === null ? 'playoffs' : 'complete';
+  }
+  return currentWeekIndex(season.weeks) === null ? 'regular-season-complete' : 'regular-season';
 }
 
 /** "Seasons / 2025 / …": the crumbs every season view starts with. */
