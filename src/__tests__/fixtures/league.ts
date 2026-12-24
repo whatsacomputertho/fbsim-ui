@@ -103,3 +103,55 @@ export async function gameFileOf(
   service.destroyGame();
   return file;
 }
+
+export interface ScheduleFixture {
+  year: number;
+  teams: Map<number, SeasonTeam>;
+  /** Five weeks: 1-3 final, 4 in progress (its first game final), 5 not started. */
+  weeks: LeagueSeasonWeek[];
+  /** The same season with every week played. */
+  completeWeeks: LeagueSeasonWeek[];
+}
+
+/** A seeded five-week season part-way through, and the same season finished. */
+export function scheduleFixture(): ScheduleFixture {
+  const build = (
+    finish: boolean,
+  ): { weeks: LeagueSeasonWeek[]; teams: Map<number, SeasonTeam> } => {
+    const rng = Rng.fromSeed(23n);
+    const season = new LeagueSeason();
+    season.addTeam(0, FootballTeam.fromOveralls('Packers', 'GB', 70, 58));
+    season.addTeam(1, FootballTeam.fromOveralls('Vikings', 'MIN', 68, 60));
+    season.addTeam(2, FootballTeam.fromOveralls('Lions', 'DET', 66, 64));
+    season.addTeam(3, FootballTeam.fromOveralls('Bears', 'CHI', 62, 70));
+    season.generateSchedule(
+      {
+        weeks: 5,
+        shift: undefined,
+        permute: undefined,
+        division_games: undefined,
+        conference_games: undefined,
+        cross_conference_games: undefined,
+      },
+      rng,
+    );
+    for (const week of [0, 1, 2]) season.simWeek(week, rng);
+    season.simMatchup(3, 0, rng);
+    if (finish) season.simRegularSeason(rng);
+    const weeks = season.weeks as LeagueSeasonWeek[];
+    const teams = new Map<number, SeasonTeam>();
+    for (const [id, team] of season.teams as Map<number, FootballTeam>) {
+      teams.set(id, { ...team, color: COLORS[id] } as SeasonTeam);
+    }
+    season.free();
+    rng.free();
+    return { weeks, teams };
+  };
+  const partial = build(false);
+  return {
+    year: 2025,
+    teams: partial.teams,
+    weeks: partial.weeks,
+    completeWeeks: build(true).weeks,
+  };
+}

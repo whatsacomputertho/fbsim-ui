@@ -57,6 +57,8 @@ import { WACTMatchupConfig } from './components/wact-matchup-config.js';
 import { WACTGameContext } from './components/wact-game-context.js';
 import { WACTGameSim } from './components/wact-game-sim.js';
 import { WACTMatchupView } from './components/league/wact-matchup-view.js';
+import { WACTScheduleView } from './components/league/wact-schedule-view.js';
+import { WACTWeekView } from './components/league/wact-week-view.js';
 
 const components = [
   WACTIcon,
@@ -118,6 +120,8 @@ const components = [
   WACTGameContext,
   WACTGameSim,
   WACTMatchupView,
+  WACTScheduleView,
+  WACTWeekView,
 ] as const;
 
 for (const Component of components) {

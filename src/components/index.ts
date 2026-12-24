@@ -57,3 +57,5 @@ export { WACTMatchupConfig } from './wact-matchup-config.js';
 export { WACTGameContext } from './wact-game-context.js';
 export { WACTGameSim } from './wact-game-sim.js';
 export { WACTMatchupView } from './league/wact-matchup-view.js';
+export { WACTScheduleView } from './league/wact-schedule-view.js';
+export { WACTWeekView } from './league/wact-week-view.js';

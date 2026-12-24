@@ -57,6 +57,8 @@ export {
   WACTGameContext,
   WACTGameSim,
   WACTMatchupView,
+  WACTScheduleView,
+  WACTWeekView,
 } from './components/index.js';
 export type { AccordionToggleDetail } from './components/wact-accordion.js';
 export type { CardFileSelectDetail } from './components/wact-card.js';
@@ -74,6 +76,15 @@ export type { GameContextFinalStats, GameContextView } from './components/wact-g
 export type { GameSummaryRow } from './components/game-summary.js';
 export { buildGameSummaryRows } from './components/game-summary.js';
 export type { MatchupPlayIntent } from './components/league/wact-matchup-view.js';
+export type {
+  SeasonAction,
+  SeasonActionConfirm,
+  SeasonActionsContext,
+  SeasonPhase,
+  SeasonSimIntent,
+} from './components/league/season-actions.js';
+export { seasonActions } from './components/league/season-actions.js';
+export type { SeasonTeam } from './components/league/season-view.js';
 export type {
   FormControl,
   FormSubmitDetail,

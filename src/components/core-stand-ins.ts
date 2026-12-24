@@ -1,4 +1,8 @@
-import type { GameContext, LeagueSeasonMatchup } from '@whatsacomputertho/fbsim-core/web';
+import type {
+  GameContext,
+  LeagueSeasonMatchup,
+  LeagueSeasonWeek,
+} from '@whatsacomputertho/fbsim-core/web';
 
 /*
  * TEMPORARY stand-ins for fbsim-core data and logic that several components need and its WASM
@@ -58,4 +62,26 @@ export function matchupWinner(matchup: LeagueSeasonMatchup): number | null {
 export function quarterSecondsLeft(context: GameContext): number {
   const { half_seconds: half, quarter } = context;
   return half < 900 || (half === 900 && quarter % 2 === 0 && quarter <= 4) ? half : half - 900;
+}
+
+/**
+ * Stand-in for `LeagueSeasonWeek::started()` (request 12): a week has started once one of its
+ * games is over (a game part-way through does not count, as in the core).
+ */
+export function weekStarted(week: LeagueSeasonWeek): boolean {
+  return week.matchups.some((matchup) => matchup.context.game_over);
+}
+
+/** Stand-in for `LeagueSeasonWeek::complete()` (request 12): every game over, and at least one. */
+export function weekComplete(week: LeagueSeasonWeek): boolean {
+  return week.matchups.length > 0 && week.matchups.every((matchup) => matchup.context.game_over);
+}
+
+/**
+ * Stand-in for the season's current week (request 12): the first week that is not complete,
+ * the only one `LeagueSeason::sim_week` accepts; `null` once every week is complete.
+ */
+export function currentWeekIndex(weeks: LeagueSeasonWeek[]): number | null {
+  const index = weeks.findIndex((week) => !weekComplete(week));
+  return index === -1 ? null : index;
 }
