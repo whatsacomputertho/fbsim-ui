@@ -1,12 +1,12 @@
 import type { LeagueSeasonWeek } from '@whatsacomputertho/fbsim-core/web';
-import type { ConferenceData } from '../core-stand-ins.js';
+import type { ConferenceData } from '../components/core-stand-ins.js';
 import type {
   TeamListGroupDetail,
   TeamListTeamOpenDetail,
   WACTTeamList,
-} from '../wact-team-list.js';
-import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../../styles/index.js';
-import { setOrRemove } from '../shared.js';
+} from '../components/wact-team-list.js';
+import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
+import { setOrRemove } from '../components/shared.js';
 import {
   SEASON_ACTION_PARTS,
   SEASON_ACTIONS_MENU,

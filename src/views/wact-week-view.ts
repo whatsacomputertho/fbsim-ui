@@ -1,7 +1,7 @@
 import type { LeagueSeasonWeek } from '@whatsacomputertho/fbsim-core/web';
-import type { WACTMatchupCard } from '../wact-matchup-card.js';
-import type { WACTMatchupList } from '../wact-matchup-list.js';
-import { SPACING_CSS, TYPEFACE_CSS, COLOR_CSS } from '../../styles/index.js';
+import type { WACTMatchupCard } from '../components/wact-matchup-card.js';
+import type { WACTMatchupList } from '../components/wact-matchup-list.js';
+import { SPACING_CSS, TYPEFACE_CSS, COLOR_CSS } from '../styles/index.js';
 import {
   SEASON_ACTION_PARTS,
   SEASON_ACTIONS_MENU,

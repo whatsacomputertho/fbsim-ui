@@ -1,7 +1,7 @@
 import type { LeagueTeamRecord } from '@whatsacomputertho/fbsim-core/web';
-import type { ConferenceData } from '../core-stand-ins.js';
-import type { TeamListGroup, TeamListTeam } from '../wact-team-list.js';
-import { conferenceLabel, divisionLabel } from '../league-labels.js';
+import type { ConferenceData } from '../components/core-stand-ins.js';
+import type { TeamListGroup, TeamListTeam } from '../components/wact-team-list.js';
+import { conferenceLabel, divisionLabel } from '../components/league-labels.js';
 import type { SeasonTeam } from './season-view.js';
 
 /** `LeagueSeason.standings`: `[teamId, record]` pairs in fbsim-core's order. */

@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import '../../register.js';
-import type { WACTSeasonTeamView } from '../../components/league/wact-season-team-view.js';
+import type { WACTSeasonTeamView } from '../../views/wact-season-team-view.js';
 import type { WACTSelect } from '../../components/wact-select.js';
 import type { WACTTeamSkills } from '../../components/wact-team-skills.js';
-import type { SeasonTeamIntent } from '../../components/league/season-teams.js';
+import type { SeasonTeamIntent } from '../../views/season-teams.js';
 import { teamsFixture } from '../fixtures/league.js';
 
 // One season team as the page drives it, on a season of two conferences made by fbsim-core.

@@ -5,11 +5,11 @@ import type {
   LeagueSeasonWeek,
   LeagueTeamRecord,
 } from '@whatsacomputertho/fbsim-core/web';
-import type { MatchupPlayIntent } from '../components/league/wact-matchup-view.js';
+import type { MatchupPlayIntent } from '../views/wact-matchup-view.js';
 import type { GameFile } from '../services/game-file.js';
 import type { Drive, MatchupConfig } from '../services/types.js';
 import type { TeamMark } from '../components/wact-team-mark.js';
-import { WACTMatchupView } from '../components/league/wact-matchup-view.js';
+import { WACTMatchupView } from '../views/wact-matchup-view.js';
 import { WasmSimService } from '../services/wasm-sim-service.js';
 import { initFbsimCore } from '../services/fbsim-core.js';
 import { markOf } from './shared.js';

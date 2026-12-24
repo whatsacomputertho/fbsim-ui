@@ -1,7 +1,7 @@
 import { FootballTeam, LeagueSeason, Rng } from '@whatsacomputertho/fbsim-core/web';
 import type { LeagueSeasonWeek } from '@whatsacomputertho/fbsim-core/web';
-import type { SeasonSimIntent } from '../components/league/season-actions.js';
-import type { SeasonTeam } from '../components/league/season-view.js';
+import type { SeasonSimIntent } from '../views/season-actions.js';
+import type { SeasonTeam } from '../views/season-view.js';
 import { markOf } from './shared.js';
 
 /*

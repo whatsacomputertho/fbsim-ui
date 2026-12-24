@@ -3,12 +3,12 @@ import type {
   LeagueSeasonMatchup,
   LeagueSeasonWeek,
 } from '@whatsacomputertho/fbsim-core/web';
-import type { TeamMark } from '../wact-team-mark.js';
-import type { BreadcrumbNavigateDetail } from '../wact-page-header.js';
-import type { WACTMatchupCard } from '../wact-matchup-card.js';
-import { WACTElement } from '../wact-element.js';
-import { emit } from '../shared.js';
-import { currentWeekIndex, weekComplete, weekStarted } from '../core-stand-ins.js';
+import type { TeamMark } from '../components/wact-team-mark.js';
+import type { BreadcrumbNavigateDetail } from '../components/wact-page-header.js';
+import type { WACTMatchupCard } from '../components/wact-matchup-card.js';
+import { WACTElement } from '../components/wact-element.js';
+import { emit } from '../components/shared.js';
+import { currentWeekIndex, weekComplete, weekStarted } from '../components/core-stand-ins.js';
 import { regularSeasonPhase, seasonActions, SeasonActionsMenu } from './season-actions.js';
 import type { SeasonPhase } from './season-actions.js';
 

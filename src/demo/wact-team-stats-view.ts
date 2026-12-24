@@ -1,5 +1,5 @@
 import '../register.js';
-import { WACTTeamStatsView } from '../components/league/wact-team-stats-view.js';
+import { WACTTeamStatsView } from '../views/wact-team-stats-view.js';
 import { initFbsimCore } from '../services/fbsim-core.js';
 
 await Promise.all([initFbsimCore(), customElements.whenDefined(WACTTeamStatsView.tagName)]);

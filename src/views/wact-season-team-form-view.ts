@@ -1,11 +1,11 @@
 import type { LeagueSeasonWeek } from '@whatsacomputertho/fbsim-core/web';
-import type { ConferenceData } from '../core-stand-ins.js';
-import type { WACTSelect } from '../wact-select.js';
-import type { WACTTeamConfig } from '../wact-team-config.js';
-import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../../styles/index.js';
-import { initFbsimCore } from '../../services/fbsim-core.js';
-import { conferenceLabel } from '../league-labels.js';
-import { emit, teamName } from '../shared.js';
+import type { ConferenceData } from '../components/core-stand-ins.js';
+import type { WACTSelect } from '../components/wact-select.js';
+import type { WACTTeamConfig } from '../components/wact-team-config.js';
+import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
+import { initFbsimCore } from '../services/fbsim-core.js';
+import { conferenceLabel } from '../components/league-labels.js';
+import { emit, teamName } from '../components/shared.js';
 import { SEASON_CRUMBS, SEASON_VIEW_CSS, SeasonView, seasonStageText } from './season-view.js';
 import type { SeasonTeam } from './season-view.js';
 import { DEFAULT_CONFERENCE_LABEL, type SeasonTeamIntent } from './season-teams.js';

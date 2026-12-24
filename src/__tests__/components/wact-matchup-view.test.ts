@@ -4,7 +4,7 @@ import '../../register.js';
 import type {
   WACTMatchupView,
   MatchupPlayIntent,
-} from '../../components/league/wact-matchup-view.js';
+} from '../../views/wact-matchup-view.js';
 import type { WACTGameSim } from '../../components/wact-game-sim.js';
 import type { WACTGameContext } from '../../components/wact-game-context.js';
 import type { GameFile } from '../../services/game-file.js';

@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import '../../register.js';
-import type { WACTWeekView } from '../../components/league/wact-week-view.js';
+import type { WACTWeekView } from '../../views/wact-week-view.js';
 import type { WACTMatchupCard } from '../../components/wact-matchup-card.js';
 import { scheduleFixture } from '../fixtures/league.js';
 

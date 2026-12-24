@@ -3,19 +3,19 @@ import type {
   LeagueSeasonMatchup,
   LeagueTeamRecord,
 } from '@whatsacomputertho/fbsim-core/web';
-import type { GameFile } from '../../services/game-file.js';
-import type { BreadcrumbNavigateDetail } from '../wact-page-header.js';
+import type { GameFile } from '../services/game-file.js';
+import type { BreadcrumbNavigateDetail } from '../components/wact-page-header.js';
 import type {
   GameStartDetail,
   GameStateChangeDetail,
   SimState,
   WACTGameSim,
-} from '../wact-game-sim.js';
-import type { TeamMark } from '../wact-team-mark.js';
-import { LAYOUT_CSS, SPACING_CSS } from '../../styles/index.js';
-import { WACTElement } from '../wact-element.js';
-import { gameStarted } from '../core-stand-ins.js';
-import { emit } from '../shared.js';
+} from '../components/wact-game-sim.js';
+import type { TeamMark } from '../components/wact-team-mark.js';
+import { LAYOUT_CSS, SPACING_CSS } from '../styles/index.js';
+import { WACTElement } from '../components/wact-element.js';
+import { gameStarted } from '../components/core-stand-ins.js';
+import { emit } from '../components/shared.js';
 
 /** A season team as the views take it: fbsim-core's team with the UI's logo and color. */
 type SeasonTeam = FootballTeam & TeamMark;

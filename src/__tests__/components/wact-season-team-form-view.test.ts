@@ -1,10 +1,10 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import '../../register.js';
-import type { WACTSeasonTeamFormView } from '../../components/league/wact-season-team-form-view.js';
+import type { WACTSeasonTeamFormView } from '../../views/wact-season-team-form-view.js';
 import type { WACTSelect } from '../../components/wact-select.js';
 import type { WACTTeamConfig } from '../../components/wact-team-config.js';
-import type { SeasonTeam } from '../../components/league/season-view.js';
-import type { SeasonTeamIntent } from '../../components/league/season-teams.js';
+import type { SeasonTeam } from '../../views/season-view.js';
+import type { SeasonTeamIntent } from '../../views/season-teams.js';
 import { teamsFixture } from '../fixtures/league.js';
 
 // The add team form as the page drives it: the season holds Packers and Vikings, and the league

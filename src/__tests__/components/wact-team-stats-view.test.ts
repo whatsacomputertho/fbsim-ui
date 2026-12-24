@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import '../../register.js';
-import type { WACTTeamStatsView } from '../../components/league/wact-team-stats-view.js';
+import type { WACTTeamStatsView } from '../../views/wact-team-stats-view.js';
 import { teamsFixture } from '../fixtures/league.js';
 
 // Team stats as the page drives them, totalled from a season played by fbsim-core.

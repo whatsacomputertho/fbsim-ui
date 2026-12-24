@@ -3,9 +3,9 @@ import type {
   LeagueSeasonMatchup,
   LeagueSeasonWeek,
 } from '@whatsacomputertho/fbsim-core/web';
-import type { BreadcrumbNavigateDetail } from '../wact-page-header.js';
-import { currentWeekIndex, weekComplete } from '../core-stand-ins.js';
-import { emit } from '../shared.js';
+import type { BreadcrumbNavigateDetail } from '../components/wact-page-header.js';
+import { currentWeekIndex, weekComplete } from '../components/core-stand-ins.js';
+import { emit } from '../components/shared.js';
 
 /*
  * The season actions menu (the header's ⋯), shared by every season view: which items each

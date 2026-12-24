@@ -1,11 +1,11 @@
 import type { LeagueSeasonWeek, OffensiveStats } from '@whatsacomputertho/fbsim-core/web';
-import type { TabChangeDetail } from '../wact-tabs.js';
-import type { TableSortChangeDetail } from '../wact-table.js';
-import type { TableSortDirection } from '../wact-th.js';
-import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../../styles/index.js';
-import { completionRate, teamStatTotals, weekStarted, yardsPerCarry } from '../core-stand-ins.js';
-import { teamName } from '../shared.js';
-import { WACTElement } from '../wact-element.js';
+import type { TabChangeDetail } from '../components/wact-tabs.js';
+import type { TableSortChangeDetail } from '../components/wact-table.js';
+import type { TableSortDirection } from '../components/wact-th.js';
+import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
+import { completionRate, teamStatTotals, weekStarted, yardsPerCarry } from '../components/core-stand-ins.js';
+import { teamName } from '../components/shared.js';
+import { WACTElement } from '../components/wact-element.js';
 import { SEASON_VIEW_CSS } from './season-view.js';
 import type { SeasonTeam } from './season-view.js';
 

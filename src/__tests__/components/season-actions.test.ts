@@ -4,8 +4,8 @@ import {
   regularSeasonPhase,
   seasonActions,
   SeasonActionsMenu,
-} from '../../components/league/season-actions.js';
-import type { SeasonAction, SeasonSimIntent } from '../../components/league/season-actions.js';
+} from '../../views/season-actions.js';
+import type { SeasonAction, SeasonSimIntent } from '../../views/season-actions.js';
 import { currentWeekIndex, weekComplete, weekStarted } from '../../components/core-stand-ins.js';
 import { scheduleFixture } from '../fixtures/league.js';
 

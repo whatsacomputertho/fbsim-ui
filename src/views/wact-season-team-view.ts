@@ -4,13 +4,13 @@ import type {
   OffensiveStats,
   PlayoffPictureEntry,
 } from '@whatsacomputertho/fbsim-core/web';
-import type { ConferenceData } from '../core-stand-ins.js';
-import type { WACTSelect } from '../wact-select.js';
-import type { WACTTeamSkills } from '../wact-team-skills.js';
-import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../../styles/index.js';
-import { gameStarted, matchupWinner, teamStatTotals } from '../core-stand-ins.js';
-import { conferenceLabel, divisionLabel, ordinal, playoffStatusShort } from '../league-labels.js';
-import { emit, recordText, teamName } from '../shared.js';
+import type { ConferenceData } from '../components/core-stand-ins.js';
+import type { WACTSelect } from '../components/wact-select.js';
+import type { WACTTeamSkills } from '../components/wact-team-skills.js';
+import { COLOR_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
+import { gameStarted, matchupWinner, teamStatTotals } from '../components/core-stand-ins.js';
+import { conferenceLabel, divisionLabel, ordinal, playoffStatusShort } from '../components/league-labels.js';
+import { emit, recordText, teamName } from '../components/shared.js';
 import { SEASON_CRUMBS, SEASON_VIEW_CSS, SeasonView } from './season-view.js';
 import type { SeasonTeam } from './season-view.js';
 import {

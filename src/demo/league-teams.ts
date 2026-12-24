@@ -12,9 +12,9 @@ import type {
   PlayoffPicture,
 } from '@whatsacomputertho/fbsim-core/web';
 import type { ConferenceData } from '../components/core-stand-ins.js';
-import type { SeasonSimIntent } from '../components/league/season-actions.js';
-import type { SeasonTeamIntent } from '../components/league/season-teams.js';
-import type { SeasonTeam } from '../components/league/season-view.js';
+import type { SeasonSimIntent } from '../views/season-actions.js';
+import type { SeasonTeamIntent } from '../views/season-teams.js';
+import type { SeasonTeam } from '../views/season-view.js';
 import { markOf } from './shared.js';
 
 /*

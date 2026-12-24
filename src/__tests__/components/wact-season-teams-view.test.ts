@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import '../../register.js';
-import type { WACTSeasonTeamsView } from '../../components/league/wact-season-teams-view.js';
+import type { WACTSeasonTeamsView } from '../../views/wact-season-teams-view.js';
 import type { WACTTeamList } from '../../components/wact-team-list.js';
 import type { ConferenceData } from '../../components/core-stand-ins.js';
 import { teamsFixture } from '../fixtures/league.js';

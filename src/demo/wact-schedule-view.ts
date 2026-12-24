@@ -1,6 +1,6 @@
 import '../register.js';
-import type { SeasonSimIntent } from '../components/league/season-actions.js';
-import { WACTScheduleView } from '../components/league/wact-schedule-view.js';
+import type { SeasonSimIntent } from '../views/season-actions.js';
+import { WACTScheduleView } from '../views/wact-schedule-view.js';
 import { initFbsimCore } from '../services/fbsim-core.js';
 
 await Promise.all([initFbsimCore(), customElements.whenDefined(WACTScheduleView.tagName)]);

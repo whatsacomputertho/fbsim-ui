@@ -79,21 +79,21 @@ export type {
 export type { GameContextFinalStats, GameContextView } from './components/wact-game-context.js';
 export type { GameSummaryRow } from './components/game-summary.js';
 export { buildGameSummaryRows } from './components/game-summary.js';
-export type { MatchupPlayIntent } from './components/league/wact-matchup-view.js';
+export type { MatchupPlayIntent } from './views/wact-matchup-view.js';
 export type {
   SeasonAction,
   SeasonActionConfirm,
   SeasonActionsContext,
   SeasonPhase,
   SeasonSimIntent,
-} from './components/league/season-actions.js';
-export { seasonActions } from './components/league/season-actions.js';
-export type { SeasonTeam } from './components/league/season-view.js';
-export type { SeasonTeamIntent, Standings } from './components/league/season-teams.js';
+} from './views/season-actions.js';
+export { seasonActions } from './views/season-actions.js';
+export type { SeasonTeam } from './views/season-view.js';
+export type { SeasonTeamIntent, Standings } from './views/season-teams.js';
 export type {
   TeamStatsCategory,
   TeamStatsScope,
-} from './components/league/wact-team-stats-view.js';
+} from './views/wact-team-stats-view.js';
 export type {
   FormControl,
   FormSubmitDetail,
