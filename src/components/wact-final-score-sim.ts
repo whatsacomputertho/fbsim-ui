@@ -2,6 +2,7 @@ import type { MatchupInput, SimService, SimResult } from '../services/types.js';
 import type { WACTMatchupSelect } from './wact-matchup-select.js';
 import type { WACTBoxScore } from './wact-box-score.js';
 import { DESIGN_TOKENS_CSS } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -26,8 +27,11 @@ template.innerHTML = `
       font-size: var(--wact-comp-final-score-sim-button-font-size);
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     #final-score-sim__result-wrapper {
-      display: none;
       margin-top: var(--wact-comp-final-score-sim-spacing);
     }
 
@@ -40,30 +44,18 @@ template.innerHTML = `
     <div id="final-score-sim__sim-button-wrapper" class="final-score-sim__sim-button-wrapper">
       <wact-button id="final-score-sim__sim-button" class="final-score-sim__sim-button" variant="primary">Simulate</wact-button>
     </div>
-    <div id="final-score-sim__result-wrapper" class="final-score-sim__result-wrapper">
+    <div id="final-score-sim__result-wrapper" class="final-score-sim__result-wrapper" hidden>
       <wact-box-score id="final-score-sim__result" class="final-score-sim__result"></wact-box-score>
     </div>
   </div>
 `;
 
-export class WACTFinalScoreSim extends HTMLElement {
+export class WACTFinalScoreSim extends WACTElement {
   static readonly tagName = 'wact-final-score-sim' as const;
-
-  readonly root: ShadowRoot;
   private simService: SimService | null = null;
 
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
-  }
-
-  static get observedAttributes(): string[] {
-    return [];
+    super(template);
   }
 
   setSimService(service: SimService): void {
@@ -102,41 +94,28 @@ export class WACTFinalScoreSim extends HTMLElement {
   }
 
   private displayBoxScore(result: SimResult): void {
-    const resultWrapper = this.root.getElementById(
-      'final-score-sim__result-wrapper',
-    ) as HTMLDivElement;
-    resultWrapper.style.display = 'none';
+    const resultWrapper = this.el<HTMLDivElement>('final-score-sim__result-wrapper');
+    resultWrapper.hidden = true;
 
-    const matchupSelect = this.root.getElementById('final-score-sim__select') as WACTMatchupSelect;
+    const matchupSelect = this.el<WACTMatchupSelect>('final-score-sim__select');
     const homeLogo = matchupSelect.homeLogo;
     const awayLogo = matchupSelect.awayLogo;
 
-    const boxScore = this.root.getElementById('final-score-sim__result') as WACTBoxScore;
+    const boxScore = this.el<WACTBoxScore>('final-score-sim__result');
     boxScore.setAttribute('home-team', result.home_team);
     boxScore.setAttribute('away-team', result.away_team);
-    boxScore.setAttribute('home-score', String(result.home_score));
-    boxScore.setAttribute('away-score', String(result.away_score));
     boxScore.setAttribute('home-logo', homeLogo);
     boxScore.setAttribute('away-logo', awayLogo);
+    boxScore.score = result;
 
-    resultWrapper.style.display = 'block';
+    resultWrapper.hidden = false;
   }
 
   connectedCallback(): void {
     if (this._initialized) return;
     this._initialized = true;
-    const simButton = this.root.getElementById('final-score-sim__sim-button') as HTMLElement;
+    const simButton = this.el('final-score-sim__sim-button');
     simButton.addEventListener('click', () => void this.getBoxScore());
-    this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this.resolveReady();
   }
 }

@@ -1,10 +1,10 @@
 <mxfile host="app.diagrams.net">
-  <diagram id="cmpwactnumberfiel" name="wact-number-field">
+  <diagram id="cmpwactnumberfiel" name="wact-form-field (number)">
     <mxGraphModel dx="1373" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="h1" parent="1" style="text;fontSize=20;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;" value="wact-number-field   ·   Layer 1 — Primitive" vertex="1">
+        <mxCell id="h1" parent="1" style="text;fontSize=20;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;" value="wact-form-field type=&quot;number&quot;   ·   Layer 1 — Primitive" vertex="1">
           <mxGeometry height="30" width="1200" x="20" y="20" as="geometry" />
         </mxCell>
         <mxCell id="h2" parent="1" style="text;fontSize=11;fontColor=#555555;align=left;verticalAlign=top;" value="Purpose: Number input; min, max, step, optional trailing hint (&quot;per conference&quot;) (attr hint, shown at the right of the label)&#xa;Used by: wact-rating-field, wact-playoff-options, schedule form view" vertex="1">
@@ -13,7 +13,7 @@
         <mxCell id="h3" parent="1" style="text;fontSize=10;fontStyle=2;fontColor=#888888;align=left;verticalAlign=top;" value="Frames show the component on its own, at real size, in each state. Blue outline = keyboard focus. Red = error. The grey box under each specimen is its markup; the text under that notes behavior and accessibility." vertex="1">
           <mxGeometry height="16" width="1200" x="20" y="94" as="geometry" />
         </mxCell>
-        <mxCell id="c1" parent="1" style="swimlane;startSize=24;" value="wact-number-field — Default" vertex="1">
+        <mxCell id="c1" parent="1" style="swimlane;startSize=24;" value="wact-form-field type=&quot;number&quot; — Default" vertex="1">
           <mxGeometry height="164" width="392" x="20" y="130" as="geometry" />
         </mxCell>
         <mxCell id="c2" parent="c1" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Weeks (3–9 for 4 teams)" vertex="1">
@@ -25,10 +25,10 @@
         <mxCell id="c4" parent="c1" style="text;fontSize=12;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="9" vertex="1">
           <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
         </mxCell>
-        <mxCell id="c38" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-number-field label=&quot;Weeks (3–9 for 4 teams)&quot; min=&quot;3&quot;&#xa;max=&quot;9&quot; value=&quot;9&quot;&gt;" vertex="1">
+        <mxCell id="c38" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-form-field type=&quot;number&quot; label=&quot;Weeks (3–9 for 4&#xa;teams)&quot; min=&quot;3&quot; max=&quot;9&quot; value=&quot;9&quot;&gt;" vertex="1">
           <mxGeometry height="38" width="360" x="16" y="106" as="geometry" />
         </mxCell>
-        <mxCell id="c5" parent="1" style="swimlane;startSize=24;" value="wact-number-field — With label hint" vertex="1">
+        <mxCell id="c5" parent="1" style="swimlane;startSize=24;" value="wact-form-field type=&quot;number&quot; — With label hint" vertex="1">
           <mxGeometry height="164" width="392" x="452" y="130" as="geometry" />
         </mxCell>
         <mxCell id="c6" parent="c5" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Playoff Teams" vertex="1">
@@ -43,10 +43,10 @@
         <mxCell id="c9" parent="c5" style="text;fontSize=12;fontColor=#333333;align=left;verticalAlign=middle;spacingLeft=2;spacingRight=0;spacingTop=0;spacingBottom=0;" value="2" vertex="1">
           <mxGeometry height="32" width="360" x="16" y="58" as="geometry" />
         </mxCell>
-        <mxCell id="c39" parent="c5" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-number-field label=&quot;Playoff Teams&quot; hint=&quot;per&#xa;conference&quot; min=&quot;1&quot; max=&quot;4&quot;&gt;" vertex="1">
+        <mxCell id="c39" parent="c5" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-form-field type=&quot;number&quot; label=&quot;Playoff Teams&quot;&#xa;hint=&quot;per conference&quot; min=&quot;1&quot; max=&quot;4&quot;&gt;" vertex="1">
           <mxGeometry height="38" width="360" x="16" y="106" as="geometry" />
         </mxCell>
-        <mxCell id="c10" parent="1" style="swimlane;startSize=24;" value="wact-number-field — Focus" vertex="1">
+        <mxCell id="c10" parent="1" style="swimlane;startSize=24;" value="wact-form-field type=&quot;number&quot; — Focus" vertex="1">
           <mxGeometry height="151" width="392" x="884" y="130" as="geometry" />
         </mxCell>
         <mxCell id="c11" parent="c10" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Division Games" vertex="1">
@@ -64,7 +64,7 @@
         <mxCell id="c40" parent="c10" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="↑ / ↓ step by step (default 1); inputmode=&quot;numeric&quot;." vertex="1">
           <mxGeometry height="25" width="360" x="16" y="106" as="geometry" />
         </mxCell>
-        <mxCell id="c15" parent="1" style="swimlane;startSize=24;" value="wact-number-field — Out of range" vertex="1">
+        <mxCell id="c15" parent="1" style="swimlane;startSize=24;" value="wact-form-field type=&quot;number&quot; — Out of range" vertex="1">
           <mxGeometry height="194" width="392" x="20" y="334" as="geometry" />
         </mxCell>
         <mxCell id="c16" parent="c15" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Weeks (3–9 for 4 teams)" vertex="1">
@@ -82,7 +82,7 @@
         <mxCell id="c41" parent="c15" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="Checked against min / max on blur; the value is kept so&#xa;the user can fix it. The underline and message turn error&#xa;red." vertex="1">
           <mxGeometry height="51" width="360" x="16" y="123" as="geometry" />
         </mxCell>
-        <mxCell id="c20" parent="1" style="swimlane;startSize=24;" value="wact-number-field — Help text" vertex="1">
+        <mxCell id="c20" parent="1" style="swimlane;startSize=24;" value="wact-form-field type=&quot;number&quot; — Help text" vertex="1">
           <mxGeometry height="135" width="392" x="452" y="334" as="geometry" />
         </mxCell>
         <mxCell id="c21" parent="c20" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Playoff Teams" vertex="1">
@@ -97,7 +97,7 @@
         <mxCell id="c24" parent="c20" style="text;fontSize=9.5;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams are seeded by record." vertex="1">
           <mxGeometry height="14" width="360" x="16" y="93" as="geometry" />
         </mxCell>
-        <mxCell id="c25" parent="1" style="swimlane;startSize=24;" value="wact-number-field — Compact input" vertex="1">
+        <mxCell id="c25" parent="1" style="swimlane;startSize=24;" value="wact-form-field type=&quot;number&quot; — Compact input" vertex="1">
           <mxGeometry height="151" width="392" x="884" y="334" as="geometry" />
         </mxCell>
         <mxCell id="c26" parent="c25" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Shift" vertex="1">
@@ -112,7 +112,7 @@
         <mxCell id="c42" parent="c25" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="Team skills use wact-rating-field, which wraps this field." vertex="1">
           <mxGeometry height="25" width="360" x="16" y="106" as="geometry" />
         </mxCell>
-        <mxCell id="c29" parent="1" style="swimlane;startSize=24;" value="wact-number-field — Disabled" vertex="1">
+        <mxCell id="c29" parent="1" style="swimlane;startSize=24;" value="wact-form-field type=&quot;number&quot; — Disabled" vertex="1">
           <mxGeometry height="151" width="392" x="20" y="568" as="geometry" />
         </mxCell>
         <mxCell id="c30" parent="c29" style="text;fontSize=10.5;fontColor=#aaaaaa;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Playoff Teams" vertex="1">
@@ -130,7 +130,7 @@
         <mxCell id="c43" parent="c29" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="wact-playoff-options disabled." vertex="1">
           <mxGeometry height="25" width="360" x="16" y="106" as="geometry" />
         </mxCell>
-        <mxCell id="c34" parent="1" style="swimlane;startSize=24;" value="wact-number-field — Readonly" vertex="1">
+        <mxCell id="c34" parent="1" style="swimlane;startSize=24;" value="wact-form-field type=&quot;number&quot; — Readonly" vertex="1">
           <mxGeometry height="151" width="392" x="452" y="568" as="geometry" />
         </mxCell>
         <mxCell id="c35" parent="c34" style="text;fontSize=10.5;fontColor=#666666;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Seed" vertex="1">

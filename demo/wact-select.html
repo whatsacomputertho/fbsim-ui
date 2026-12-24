@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-select</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel h3 {
+        margin: 0 0 16px;
+        font-size: 1em;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      .panel p {
+        margin: 12px 0 0;
+        font-size: 0.85em;
+      }
+      .panel form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .panel form wact-select {
+        align-self: stretch;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-select</h1>
+      <p>
+        A dropdown written like <code>&lt;select&gt;</code>: <code>wact-option</code> children,
+        grouped by <code>wact-optgroup</code>. It has the form-field look and API: a label above,
+        an underlined trigger, help text and an inline error. The trigger is a
+        <code>combobox</code> and the list a <code>listbox</code>; focus moves onto the options.
+      </p>
+      <p id="event-log" role="status">Choose an option to see its event here.</p>
+
+      <div class="stack">
+        <section class="panel">
+          <h3>Anatomy</h3>
+          <wact-select name="conference" label="Conference">
+            <wact-option value="default">Default Conference</wact-option>
+            <wact-option value="east" selected>East Conference</wact-option>
+            <wact-option value="west">West Conference</wact-option>
+          </wact-select>
+          <p>Enter, Space, &darr; or &uarr; open the list, with focus on the selected option. A letter on the closed trigger selects the next option starting with it.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Placeholder and help</h3>
+          <wact-select name="team" label="Team" placeholder="Choose a league team" help="Prefilled from the team's most recent season">
+            <wact-option value="bears">Bears</wact-option>
+            <wact-option value="lions">Lions</wact-option>
+            <wact-option value="packers">Packers</wact-option>
+            <wact-option value="vikings">Vikings</wact-option>
+          </wact-select>
+          <p>With nothing selected the placeholder shows in muted text and <code>value</code> is "".</p>
+        </section>
+
+        <section class="panel">
+          <h3>Option groups</h3>
+          <wact-select name="division" label="Division">
+            <wact-optgroup label="East Conference">
+              <wact-option value="east-north" selected>North Division</wact-option>
+              <wact-option value="east-south">South Division</wact-option>
+            </wact-optgroup>
+            <wact-optgroup label="West Conference">
+              <wact-option value="west-north">North Division</wact-option>
+              <wact-option value="west-south">South Division</wact-option>
+            </wact-optgroup>
+          </wact-select>
+          <p>Each group is named by its label; the arrow keys skip the labels.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Action option</h3>
+          <wact-select name="placement" label="Conference">
+            <wact-option value="default" selected>Default Conference</wact-option>
+            <wact-option value="east">East Conference</wact-option>
+            <wact-option value="new" action>+ Add Conference</wact-option>
+          </wact-select>
+          <p>An action is set apart by a separator and fires <code>select-action</code> instead of becoming the value.</p>
+        </section>
+
+        <section class="panel">
+          <h3>No options, action only</h3>
+          <wact-select name="league-team" label="Team" placeholder="Choose a league team" empty-label="No league teams yet">
+            <wact-option value="new" action>+ New League Team</wact-option>
+          </wact-select>
+          <p><code>empty-label</code> shows when there are no ordinary options. It cannot be chosen.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Disabled option</h3>
+          <wact-select name="move" label="Conference">
+            <wact-option value="east" selected>East Conference</wact-option>
+            <wact-option value="west" disabled>West Conference (full)</wact-option>
+          </wact-select>
+          <p>Shown dimmed and skipped by the arrow keys.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Choosing a view</h3>
+          <wact-select name="bracket" label="Bracket" hide-label>
+            <wact-option value="east" selected>East Conference</wact-option>
+            <wact-option value="west">West Conference</wact-option>
+            <wact-option value="winners">Winners Bracket</wact-option>
+          </wact-select>
+          <p><code>hide-label</code> keeps "Bracket" as the accessible name only; the value is bold.</p>
+        </section>
+
+        <section class="panel">
+          <h3>Disabled</h3>
+          <wact-select name="locked" label="Conference" help="Locked once the schedule is generated" disabled>
+            <wact-option value="east" selected>East Conference</wact-option>
+            <wact-option value="west">West Conference</wact-option>
+          </wact-select>
+        </section>
+
+        <section class="panel">
+          <h3>Required, with an error</h3>
+          <form id="required-form">
+            <wact-select name="required-team" label="Team" placeholder="Choose a league team" required>
+              <wact-option value="bears">Bears</wact-option>
+              <wact-option value="lions">Lions</wact-option>
+            </wact-select>
+            <wact-button id="check">Check</wact-button>
+          </form>
+          <p>Press Check with nothing selected to see the error. It clears once a team is chosen.</p>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/src/demo/wact-select.ts"></script>
+  </body>
+</html>

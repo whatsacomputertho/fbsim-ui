@@ -1,4 +1,6 @@
 import { COLOR_CSS, ELEVATION_CSS, LAYOUT_CSS, SHAPE_CSS, SPACING_CSS } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
+import { emit, bool, reflect } from './shared.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -179,36 +181,25 @@ template.innerHTML = `
 
 const SPEEDS = [1, 2, 5, 10, 100];
 
-export class WACTPlaybackControls extends HTMLElement {
+export class WACTPlaybackControls extends WACTElement {
   static readonly tagName = 'wact-playback-controls' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
   private currentSpeedIndex = 1;
 
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
+    super(template);
   }
 
-  static get observedAttributes(): string[] {
-    return ['playing', 'speed', 'disabled'];
-  }
+  static readonly observedAttributes = ['playing', 'speed', 'disabled'] as const;
 
-  get playing(): boolean {
-    return this.hasAttribute('playing');
-  }
+  declare playing: boolean;
+  declare disabled: boolean;
 
-  set playing(value: boolean) {
-    if (value) {
-      this.setAttribute('playing', '');
-    } else {
-      this.removeAttribute('playing');
-    }
+  static {
+    reflect(this, {
+      playing: bool('playing'),
+      disabled: bool('disabled'),
+    });
   }
 
   get speed(): number {
@@ -223,20 +214,8 @@ export class WACTPlaybackControls extends HTMLElement {
     }
   }
 
-  get disabled(): boolean {
-    return this.hasAttribute('disabled');
-  }
-
-  set disabled(value: boolean) {
-    if (value) {
-      this.setAttribute('disabled', '');
-    } else {
-      this.removeAttribute('disabled');
-    }
-  }
-
   private updatePlayPauseButton(): void {
-    const button = this.root.getElementById('playback__play-pause') as HTMLElement;
+    const button = this.el('playback__play-pause');
     const icon = button.querySelector('wact-icon') as HTMLElement;
     if (this.playing) {
       icon.setAttribute('icon', 'pause');
@@ -248,14 +227,14 @@ export class WACTPlaybackControls extends HTMLElement {
   }
 
   private updateSpeedDisplay(): void {
-    const display = this.root.getElementById('playback__speed-display') as HTMLButtonElement;
+    const display = this.el<HTMLButtonElement>('playback__speed-display');
     display.textContent = `${this.speed}x`;
     this.renderSpeedMenu();
   }
 
   private renderSpeedMenu(): void {
-    const menu = this.root.getElementById('playback__speed-menu') as HTMLDivElement;
-    menu.innerHTML = '';
+    const menu = this.el<HTMLDivElement>('playback__speed-menu');
+    menu.replaceChildren();
     for (let i = 0; i < SPEEDS.length; i++) {
       const option = document.createElement('button');
       option.className = 'playback__speed-option';
@@ -266,7 +245,7 @@ export class WACTPlaybackControls extends HTMLElement {
       option.addEventListener('click', () => {
         this.currentSpeedIndex = i;
         this.setAttribute('speed', String(SPEEDS[i]));
-        this.dispatchEvent(new CustomEvent('speed-change', { detail: SPEEDS[i] }));
+        emit(this, 'speed-change', SPEEDS[i]);
       });
       menu.appendChild(option);
     }
@@ -281,7 +260,7 @@ export class WACTPlaybackControls extends HTMLElement {
         button.removeAttribute('disabled');
       }
     }
-    const speedDisplay = this.root.getElementById('playback__speed-display') as HTMLButtonElement;
+    const speedDisplay = this.el<HTMLButtonElement>('playback__speed-display');
     speedDisplay.disabled = this.disabled;
   }
 
@@ -312,34 +291,24 @@ export class WACTPlaybackControls extends HTMLElement {
     if (this._initialized) return;
     this._initialized = true;
 
-    const playPause = this.root.getElementById('playback__play-pause') as HTMLElement;
+    const playPause = this.el('playback__play-pause');
     playPause.addEventListener('click', () => {
       if (this.playing) {
         this.playing = false;
-        this.dispatchEvent(new CustomEvent('pause'));
+        emit(this, 'pause');
       } else {
         this.playing = true;
-        this.dispatchEvent(new CustomEvent('play'));
+        emit(this, 'play');
       }
     });
 
-    const skipButton = this.root.getElementById('playback__skip') as HTMLElement;
+    const skipButton = this.el('playback__skip');
     skipButton.addEventListener('click', () => {
-      this.dispatchEvent(new CustomEvent('skip-to-end'));
+      emit(this, 'skip-to-end');
     });
 
     this.renderSpeedMenu();
 
-    this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this.resolveReady();
   }
 }

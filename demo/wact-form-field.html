@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-form-field</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      a { color: #2c4494; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #11111f; color: #e0e0e0; }
+        a { color: #7b9ef5; }
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        margin-bottom: 1.5em;
+      }
+      .compact { max-width: 160px; }
+      form .actions {
+        display: flex;
+        gap: 1em;
+        margin-top: 1em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-form-field</h1>
+      <p>
+        Single-line input with a label above and an underline, for <code>type="text"</code>
+        (the default), <code>type="url"</code> and <code>type="number"</code>. Rules are checked
+        when the field loses focus after a change; the typed value is kept so it can be fixed.
+      </p>
+      <p id="event-log" role="status">Change a field to see its <code>field-change</code> event.</p>
+
+      <h2>Text</h2>
+      <p>
+        <code>placeholder</code>, <code>minlength</code>, <code>maxlength</code> (with a counter)
+        and <code>pattern</code>.
+      </p>
+      <div class="stack">
+        <wact-form-field name="conference" label="Conference Name" placeholder="e.g., East Conference"></wact-form-field>
+        <wact-form-field name="conferenceFilled" label="Conference Name" value="East Conference"></wact-form-field>
+        <wact-form-field id="missing" name="conferenceRequired" label="Conference Name" placeholder="e.g., East Conference" required></wact-form-field>
+        <wact-form-field name="team" label="Team Name" value="Bears" help="Shown in schedules and standings"></wact-form-field>
+        <wact-form-field name="short" label="Short Name" value="CHI" help="Up to 4 characters" maxlength="4"></wact-form-field>
+        <wact-form-field name="logo" label="Logo URL" type="url" placeholder="https://example.com/logo.png"></wact-form-field>
+        <wact-form-field name="teamDisabled" label="Team Name" value="Packers" disabled></wact-form-field>
+        <wact-form-field name="teamReadonly" label="Team Name" value="Packers" readonly></wact-form-field>
+      </div>
+
+      <h2>Number</h2>
+      <p>
+        <code>min</code>, <code>max</code> and <code>step</code>, and an optional
+        <code>hint</code>. Up / Down step the value, PageUp / PageDown move ten steps, Home / End
+        go to the bounds.
+      </p>
+      <div class="stack">
+        <wact-form-field type="number" name="weeks" label="Weeks (3&ndash;9 for 4 teams)" min="3" max="9" value="9"></wact-form-field>
+        <wact-form-field type="number" name="playoffTeams" label="Playoff Teams" hint="per conference" min="1" max="4" value="2"></wact-form-field>
+        <wact-form-field type="number" id="out-of-range" name="weeksInvalid" label="Weeks (3&ndash;9 for 4 teams)" min="3" max="9" value="16"></wact-form-field>
+        <wact-form-field type="number" name="playoffTeamsHelp" label="Playoff Teams" min="1" max="8" value="4" help="Teams are seeded by record."></wact-form-field>
+        <div class="compact">
+          <wact-form-field type="number" name="shift" label="Shift" min="0" max="20" value="0"></wact-form-field>
+        </div>
+        <wact-form-field type="number" name="playoffTeamsLocked" label="Playoff Teams" hint="per conference" min="1" max="4" value="2" disabled></wact-form-field>
+        <wact-form-field type="number" name="seed" label="Seed" value="48213" readonly></wact-form-field>
+      </div>
+
+      <h2>In a plain form</h2>
+      <p>The fields submit their text under their names and block submission while invalid.</p>
+      <form id="demo-form" novalidate>
+        <div class="stack">
+          <wact-form-field name="name" label="Conference Name" placeholder="e.g., East Conference" required maxlength="32"></wact-form-field>
+          <wact-form-field name="abbreviation" label="Abbreviation" help="2 to 4 capital letters" minlength="2" maxlength="4" pattern="[A-Z]+"></wact-form-field>
+          <wact-form-field name="logo" label="Logo URL" type="url" placeholder="https://example.com/logo.png"></wact-form-field>
+          <wact-form-field type="number" name="weeks" label="Weeks" min="3" max="9" value="9" required></wact-form-field>
+        </div>
+        <div class="actions">
+          <button type="submit">Submit</button>
+          <button type="reset">Reset</button>
+        </div>
+      </form>
+    </div>
+
+    <script type="module" src="/src/demo/wact-form-field.ts"></script>
+  </body>
+</html>

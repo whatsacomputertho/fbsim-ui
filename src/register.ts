@@ -1,5 +1,47 @@
 import { WACTIcon } from './components/wact-icon.js';
 import { WACTButton } from './components/wact-button.js';
+import { WACTAccordion } from './components/wact-accordion.js';
+import { WACTCard } from './components/wact-card.js';
+import { WACTCheckbox } from './components/wact-checkbox.js';
+import { WACTDialog } from './components/wact-dialog.js';
+import { WACTEmptyState } from './components/wact-empty-state.js';
+import { WACTForm } from './components/wact-form.js';
+import { WACTFormField } from './components/wact-form-field.js';
+import { WACTRatingField } from './components/wact-rating-field.js';
+import { WACTList } from './components/wact-list.js';
+import { WACTListGroup } from './components/wact-list-group.js';
+import { WACTListItem } from './components/wact-list-item.js';
+import { WACTMenu } from './components/wact-menu.js';
+import { WACTMenuItem } from './components/wact-menu-item.js';
+import { WACTSection } from './components/wact-section.js';
+import { WACTSelect } from './components/wact-select.js';
+import { WACTOption } from './components/wact-option.js';
+import { WACTOptgroup } from './components/wact-optgroup.js';
+import { WACTSkeleton } from './components/wact-skeleton.js';
+import { WACTTable } from './components/wact-table.js';
+import { WACTThead } from './components/wact-thead.js';
+import { WACTTbody } from './components/wact-tbody.js';
+import { WACTTr } from './components/wact-tr.js';
+import { WACTTh } from './components/wact-th.js';
+import { WACTTd } from './components/wact-td.js';
+import { WACTTabs } from './components/wact-tabs.js';
+import { WACTTab } from './components/wact-tab.js';
+import { WACTAppShell } from './components/wact-app-shell.js';
+import { WACTBreadcrumb } from './components/wact-breadcrumb.js';
+import { WACTPageHeader } from './components/wact-page-header.js';
+import { WACTBracketMatchup } from './components/wact-bracket-matchup.js';
+import { WACTBracketRound } from './components/wact-bracket-round.js';
+import { WACTBracket } from './components/wact-bracket.js';
+import { WACTMatchupCard } from './components/wact-matchup-card.js';
+import { WACTMatchupList } from './components/wact-matchup-list.js';
+import { WACTMatchupGroups } from './components/wact-matchup-groups.js';
+import { WACTPlayoffOptions } from './components/wact-playoff-options.js';
+import { WACTPlayoffPicture } from './components/wact-playoff-picture.js';
+import { WACTStandingsTable } from './components/wact-standings-table.js';
+import { WACTTeamIdentity } from './components/wact-team-identity.js';
+import { WACTTeamMark } from './components/wact-team-mark.js';
+import { WACTTeamList } from './components/wact-team-list.js';
+import { WACTTeamSkills } from './components/wact-team-skills.js';
 import { WACTNav } from './components/wact-nav.js';
 import { WACTTeamSelect } from './components/wact-team-select.js';
 import { WACTMatchupSelect } from './components/wact-matchup-select.js';
@@ -18,6 +60,48 @@ import { WACTGameSim } from './components/wact-game-sim.js';
 const components = [
   WACTIcon,
   WACTButton,
+  WACTAccordion,
+  WACTCard,
+  WACTCheckbox,
+  WACTDialog,
+  WACTEmptyState,
+  WACTForm,
+  WACTFormField,
+  WACTRatingField,
+  WACTList,
+  WACTListGroup,
+  WACTListItem,
+  WACTMenu,
+  WACTMenuItem,
+  WACTSection,
+  WACTSelect,
+  WACTOption,
+  WACTOptgroup,
+  WACTSkeleton,
+  WACTTable,
+  WACTThead,
+  WACTTbody,
+  WACTTr,
+  WACTTh,
+  WACTTd,
+  WACTTabs,
+  WACTTab,
+  WACTAppShell,
+  WACTBreadcrumb,
+  WACTPageHeader,
+  WACTBracketMatchup,
+  WACTBracketRound,
+  WACTBracket,
+  WACTMatchupCard,
+  WACTMatchupList,
+  WACTMatchupGroups,
+  WACTPlayoffOptions,
+  WACTPlayoffPicture,
+  WACTStandingsTable,
+  WACTTeamIdentity,
+  WACTTeamMark,
+  WACTTeamList,
+  WACTTeamSkills,
   WACTNav,
   WACTTeamSelect,
   WACTMatchupSelect,

@@ -4,22 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Demo: wact-scoreboard</title>
+    <link rel="stylesheet" href="/demo/demo.css">
     <style>
-      body {
-        margin: auto;
-        background-color: #e0e0e0;
-        font-family: sans-serif;
-        color: #333;
-      }
       a { color: #2c4494; }
       @media (prefers-color-scheme: dark) {
         body { background-color: #11111f; color: #e0e0e0; }
         a { color: #7b9ef5; }
-      }
-      .demo-wrapper {
-        padding: 2em;
-        max-width: 900px;
-        margin: 0 auto;
       }
     </style>
   </head>
@@ -28,26 +18,19 @@
       <p><a href="/">&larr; Back to index</a></p>
       <h2>wact-scoreboard</h2>
       <p>Displays live game scoreboard with team info, scores, possession, quarter, clock, and down &amp; distance.</p>
+      <p>The team names, logos and status are attributes; the game itself is the <code>context</code> property, an fbsim-core <code>GameContext</code>.</p>
       <wact-scoreboard
+        id="live"
         home-team="PHI"
         away-team="DAL"
-        home-score="21"
-        away-score="14"
         home-logo="https://official-flc.com/img/default-club-picture.png"
         away-logo="https://official-flc.com/img/default-club-picture.png"
-        home-possession
-        quarter="3"
-        clock="924"
-        yard-line="35"
-        down="2"
-        distance="8"
       ></wact-scoreboard>
       <br>
       <wact-scoreboard
+        id="pregame"
         home-team="NYG"
         away-team="WAS"
-        home-score="0"
-        away-score="0"
         status="Pregame"
       ></wact-scoreboard>
     </div>

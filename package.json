@@ -68,5 +68,8 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/whatsacomputertho/fbsim-ui"
+  },
+  "allowScripts": {
+    "esbuild": true
   }
 }

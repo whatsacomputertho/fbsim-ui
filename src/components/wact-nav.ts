@@ -1,4 +1,5 @@
 import { COLOR_CSS, ELEVATION_CSS, LAYOUT_CSS } from '../styles/index.js';
+import { WACTElement } from './wact-element.js';
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -37,38 +38,16 @@ template.innerHTML = `
   </nav>
 `;
 
-export class WACTNav extends HTMLElement {
+export class WACTNav extends WACTElement {
   static readonly tagName = 'wact-nav' as const;
 
-  readonly root: ShadowRoot;
-
-  private _readyPromise: Promise<void> | null = null;
-  private _resolveReady: (() => void) | null = null;
-  private _initialized = false;
-
   constructor() {
-    super();
-    this.root = this.attachShadow({ mode: 'open' });
-    this.root.append(template.content.cloneNode(true));
-  }
-
-  static get observedAttributes(): string[] {
-    return [];
+    super(template);
   }
 
   connectedCallback(): void {
     if (this._initialized) return;
     this._initialized = true;
-    this._readyPromise = new Promise((r) => (this._resolveReady = r));
-    this._resolveReady?.();
-  }
-
-  whenReady(): Promise<void> {
-    if (!this._readyPromise) {
-      this._readyPromise = new Promise((resolve) => {
-        this._resolveReady = resolve;
-      });
-    }
-    return this._readyPromise;
+    this.resolveReady();
   }
 }

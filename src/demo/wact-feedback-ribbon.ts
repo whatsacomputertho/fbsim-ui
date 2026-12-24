@@ -1,9 +1,10 @@
-import { WACTButton } from '../components/wact-button.js';
-import { WACTFeedbackRibbon } from '../components/wact-feedback-ribbon.js';
+import '../register.js';
 
-if (!customElements.get(WACTButton.tagName)) {
-  customElements.define(WACTButton.tagName, WACTButton);
-}
-if (!customElements.get(WACTFeedbackRibbon.tagName)) {
-  customElements.define(WACTFeedbackRibbon.tagName, WACTFeedbackRibbon);
-}
+// Log each dismiss; the "keep" ribbon cancels its own, so it stays.
+const log = document.getElementById('event-log') as HTMLElement;
+document.addEventListener('ribbon-dismiss', (e) => {
+  const ribbon = e.target as HTMLElement;
+  const keep = ribbon.id === 'keep';
+  if (keep) e.preventDefault();
+  log.textContent = `ribbon-dismiss from "${ribbon.textContent?.trim()}"${keep ? ' (cancelled)' : ''}`;
+});

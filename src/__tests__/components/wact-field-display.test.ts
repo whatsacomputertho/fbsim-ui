@@ -40,21 +40,21 @@ describe('WACTFieldDisplay', () => {
   it('should show ball marker when setBallPosition is called', () => {
     el.setBallPosition(50, true);
     const marker = el.root.getElementById('field__ball-marker') as HTMLDivElement;
-    expect(marker.style.display).toBe('block');
+    expect(marker.hidden).toBe(false);
     expect(marker.style.left).toBe('50%');
   });
 
   it('should show first down line when setFirstDownLine is called', () => {
     el.setFirstDownLine(35);
     const line = el.root.getElementById('field__first-down-line') as HTMLDivElement;
-    expect(line.style.display).toBe('block');
+    expect(line.hidden).toBe(false);
     expect(line.style.left).toBe('35%');
   });
 
   it('should hide first down line for end zone yard lines', () => {
     el.setFirstDownLine(0);
     const line = el.root.getElementById('field__first-down-line') as HTMLDivElement;
-    expect(line.style.display).toBe('none');
+    expect(line.hidden).toBe(true);
   });
 
   it('should clear all overlays', () => {
@@ -63,8 +63,8 @@ describe('WACTFieldDisplay', () => {
     el.clear();
     const marker = el.root.getElementById('field__ball-marker') as HTMLDivElement;
     const line = el.root.getElementById('field__first-down-line') as HTMLDivElement;
-    expect(marker.style.display).toBe('none');
-    expect(line.style.display).toBe('none');
+    expect(marker.hidden).toBe(true);
+    expect(line.hidden).toBe(true);
   });
 
   it('should update endzone colors when attributes change', () => {

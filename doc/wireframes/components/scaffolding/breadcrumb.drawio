@@ -7,7 +7,7 @@
         <mxCell id="h1" parent="1" style="text;fontSize=20;fontStyle=1;fontColor=#333333;align=left;verticalAlign=top;" value="wact-breadcrumb   ·   Layer 2 — Scaffolding" vertex="1">
           <mxGeometry height="30" width="1200" x="20" y="20" as="geometry" />
         </mxCell>
-        <mxCell id="h2" parent="1" style="text;fontSize=11;fontColor=#555555;align=left;verticalAlign=top;" value="Purpose: One step of the page header's breadcrumb trail, written like a link: href holds the route and the text is the label. A list item (role=&quot;listitem&quot;) that renders an &lt;a&gt; with href, or&#xa;plain text without it; the last crumb is the current page (aria-current=&quot;page&quot;, not a tab stop). Draws the / separator before itself (aria-hidden). Links are muted grey, darken and underline&#xa;on hover, and show the focus ring; each link has a 48 × 48 px target (spec §3.3). Labels over 160 px truncate with an ellipsis, the full text kept as the accessible name and tooltip.&#xa;Activation is cancelled by wact-page-header, which emits wact-navigate { route: href }.&#xa;API sketch: attr: href; slot: default (label)&#xa;Used by: wact-page-header" vertex="1">
+        <mxCell id="h2" parent="1" style="text;fontSize=11;fontColor=#555555;align=left;verticalAlign=top;" value="Purpose: One step of the page header's breadcrumb trail, written like a link: href holds the route and the text is the label. A list item (role=&quot;listitem&quot;) that renders an &lt;a&gt; with href, or&#xa;plain text without it; the last crumb is the current page (aria-current=&quot;page&quot;, not a tab stop). Draws the / separator before itself (aria-hidden). Links are muted grey, darken and underline&#xa;on hover, and show the focus ring; each link has a 48 × 48 px target (spec §3.3). Labels over 160 px truncate with an ellipsis, the full text kept as the accessible name and tooltip.&#xa;Activation is cancelled by wact-page-header, which emits breadcrumb-navigate { route }.&#xa;API sketch: attr: href; slot: default (label)&#xa;Used by: wact-page-header" vertex="1">
           <mxGeometry height="96" width="1200" x="20" y="54" as="geometry" />
         </mxCell>
         <mxCell id="h3" parent="1" style="text;fontSize=10;fontStyle=2;fontColor=#888888;align=left;verticalAlign=top;" value="Frames show the component on its own, at real size, in each state. Blue outline = keyboard focus. Red = error. The grey box under each specimen is its markup; the text under that notes behavior and accessibility." vertex="1">
@@ -85,7 +85,7 @@
         <mxCell id="c24" parent="c1" style="ellipse;fillColor=#d08000;strokeColor=none;fontColor=#ffffff;fontSize=8;fontStyle=1;align=center;verticalAlign=middle;" value="4" vertex="1">
           <mxGeometry height="13" width="13" x="16" y="171" as="geometry" />
         </mxCell>
-        <mxCell id="c25" parent="c1" style="text;fontSize=9.5;fontColor=#555555;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="separator: CSS ::before, aria-hidden; not on the first item" vertex="1">
+        <mxCell id="c25" parent="c1" style="text;fontSize=9.5;fontColor=#555555;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="separator: a &quot;/&quot; span, aria-hidden; not on the first item" vertex="1">
           <mxGeometry height="15" width="600" x="34" y="170" as="geometry" />
         </mxCell>
         <mxCell id="c26" parent="c1" style="ellipse;fillColor=#d08000;strokeColor=none;fontColor=#ffffff;fontSize=8;fontStyle=1;align=center;verticalAlign=middle;" value="5" vertex="1">
@@ -100,7 +100,7 @@
         <mxCell id="c151" parent="c1" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-page-header heading=&quot;…&quot;&gt;&#xa;&lt;wact-breadcrumb href=&quot;/league/seasons&quot;&gt;Seasons&lt;/wact-breadcrumb&gt;&#xa;&lt;wact-breadcrumb href=&quot;/league/seasons/2025&quot;&gt;2025&lt;/wact-breadcrumb&gt;&#xa;&lt;wact-breadcrumb&gt;Teams&lt;/wact-breadcrumb&gt;&#xa;&lt;/wact-page-header&gt;" vertex="1">
           <mxGeometry height="77" width="620" x="16" y="237" as="geometry" />
         </mxCell>
-        <mxCell id="c152" parent="c1" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Each wact-breadcrumb is one list item (role=&quot;listitem&quot;). With href it renders an &lt;a href&gt; around its label;&#xa;without href it renders the label as text. The / separator is CSS before every item but the first&#xa;(aria-hidden). wact-page-header supplies the &lt;nav aria-label=&quot;Breadcrumb&quot;&gt;, the list role around the slot and&#xa;the ← link to the parent crumb." vertex="1">
+        <mxCell id="c152" parent="c1" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Each wact-breadcrumb is one list item (role=&quot;listitem&quot;). With href it renders an &lt;a href&gt; around its label;&#xa;without href it renders the label as text. A &quot;/&quot; separator comes before every item but the first&#xa;(aria-hidden). wact-page-header supplies the &lt;nav aria-label=&quot;Breadcrumb&quot;&gt;, the list role around the slot and&#xa;the ← link to the parent crumb." vertex="1">
           <mxGeometry height="56" width="620" x="16" y="322" as="geometry" />
         </mxCell>
         <mxCell id="c29" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — Link, rest" vertex="1">
@@ -127,7 +127,7 @@
         <mxCell id="c153" parent="c29" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="&lt;wact-breadcrumb&#xa;href=&quot;/league/seasons&quot;&gt;Seasons&lt;/wact-breadcrumb&gt;" vertex="1">
           <mxGeometry height="38" width="360" x="16" y="72" as="geometry" />
         </mxCell>
-        <mxCell id="c154" parent="c29" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Links are the muted grey of today's wireframes&#xa;(on-surface-variant); the current page is lighter&#xa;(on-surface-muted). No underline at rest." vertex="1">
+        <mxCell id="c154" parent="c29" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="Links are the muted grey of today's wireframes&#xa;(on-surface-variant); the current page is lighter&#xa;(on-surface-subtle, 4.5:1). No underline at rest." vertex="1">
           <mxGeometry height="43" width="360" x="16" y="118" as="geometry" />
         </mxCell>
         <mxCell id="c36" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — Link, hover" vertex="1">
@@ -232,13 +232,13 @@
         <mxCell id="c66" parent="c59" style="text;fontSize=10;fontColor=#999999;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="Teams" vertex="1">
           <mxGeometry height="16" width="30" x="186" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="c67" parent="c59" style="text;fontSize=10;fontStyle=1;fontColor=#d08000;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→ wact-navigate { route: &quot;/league/seasons/2025&quot; }" vertex="1">
+        <mxCell id="c67" parent="c59" style="text;fontSize=10;fontStyle=1;fontColor=#d08000;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" value="→ breadcrumb-navigate { route: &quot;/league/seasons/2025&quot; }" vertex="1">
           <mxGeometry height="16" width="360" x="16" y="62" as="geometry" />
         </mxCell>
-        <mxCell id="c158" parent="c59" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="pageHeader.addEventListener(&quot;wact-navigate&quot;, e =&gt; …)&#xa;// e.detail = { route: &quot;/league/seasons/2025&quot; }" vertex="1">
+        <mxCell id="c158" parent="c59" style="fillColor=#f7f7f7;strokeColor=#dddddd;dashed=1;rounded=1;arcSize=4;fontFamily=Courier New;fontSize=10;fontColor=#444444;align=left;verticalAlign=middle;spacingLeft=8;" value="pageHeader.addEventListener(&quot;breadcrumb-navigate&quot;, e =&gt; …)&#xa;// e.detail = { route: &quot;/league/seasons/2025&quot; }" vertex="1">
           <mxGeometry height="38" width="360" x="16" y="94" as="geometry" />
         </mxCell>
-        <mxCell id="c159" parent="c59" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The click (or Enter) is cancelled and wact-page-header emits&#xa;wact-navigate { route: href } (composed), so the league sim&#xa;never changes the URL. Modifier clicks are cancelled too: routes&#xa;are not page URLs." vertex="1">
+        <mxCell id="c159" parent="c59" style="text;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" value="The click (or Enter) is cancelled and wact-page-header emits&#xa;breadcrumb-navigate { route } (composed), so the league sim&#xa;never changes the URL. Modifier clicks are cancelled too: routes&#xa;are not page URLs." vertex="1">
           <mxGeometry height="56" width="360" x="16" y="140" as="geometry" />
         </mxCell>
         <mxCell id="c68" parent="1" style="swimlane;startSize=24;" value="wact-breadcrumb — Current page (last, no href)" vertex="1">

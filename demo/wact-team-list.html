@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-team-list</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 1.5em;
+      }
+      .panel {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { background-color: #1e1e2e; }
+      }
+      .panel.narrow { max-width: 420px; }
+      .panel h2 {
+        margin: 0 0 8px;
+        font-size: 1em;
+      }
+      .panel p {
+        margin: 8px 0 0;
+        font-size: 0.85em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-team-list</h1>
+      <p>
+        Teams flat, in groups, or as cards. Each entry's <code>team</code> and <code>record</code>
+        are <code>fbsim-core</code> values (<code>LeagueSeason.teams</code>,
+        <code>LeagueSeason.standings</code>); the groups, supporting lines, logos and colors are
+        what a view adds. Press a button or open a team to log its event.
+      </p>
+      <p id="event-log" role="status">Press a button or open a team to see its event here.</p>
+
+      <div class="stack">
+        <section class="panel">
+          <h2>Flat (league teams)</h2>
+          <wact-team-list id="flat" label="League teams"></wact-team-list>
+          <p>Each team is an interactive list item; <code>team-open { id }</code> on activate. The supporting line is <code>League.teamChampionshipWins</code>, 0 for every team until a league can finish a season (doc/fbsim-core-requests.md, request 11).</p>
+        </section>
+
+        <section class="panel">
+          <h2>Grouped, pre-season editing</h2>
+          <wact-team-list id="editing" group-editable group-action-label="+ Add Team" footer-action-label="+ Add Conference"></wact-team-list>
+          <p><code>group-edit { groupId }</code> from ✎, <code>group-action { groupId }</code> from "+ Add Team", <code>footer-action</code> from the footer button.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Empty group</h2>
+          <wact-team-list id="empty-group" group-editable group-action-label="+ Add Team" group-empty-message="No teams yet. Tap a team above to move it here, or add one."></wact-team-list>
+          <p>A newly added conference is visible before it has teams.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Unassigned group</h2>
+          <wact-team-list id="unassigned" group-editable group-action-label="+ Add Team"></wact-team-list>
+          <p>Teams outside every division (possible in CLI-built files): <code>actions: false</code>, so no ✎ or "+ Add Team", and a hint in the bar instead.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Ranked (regular season)</h2>
+          <wact-team-list id="ranked" ranked></wact-team-list>
+          <p>The rank column shows each team's position within its group.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Grouped by division with assign action</h2>
+          <wact-team-list id="divisions" group-action-label="+ Assign Team" footer-action-label="+ Add Division"></wact-team-list>
+          <p>Conference view. "+ Assign Team" fires <code>group-action { groupId }</code>; the view navigates to the division assign view.</p>
+        </section>
+
+        <section class="panel">
+          <h2>layout="grid" limit="4" (league dashboard, top 4)</h2>
+          <wact-team-list id="grid" layout="grid" limit="4" label="Top teams"></wact-team-list>
+          <p>Interactive cards; the same entries and the same <code>team-open</code>.</p>
+        </section>
+
+        <section class="panel">
+          <h2>No teams</h2>
+          <wact-team-list id="none"></wact-team-list>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-team-list.ts"></script>
+  </body>
+</html>

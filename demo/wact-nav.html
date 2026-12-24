@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Demo: wact-nav</title>
     <style>
+      /* As in demo.css: hide a component until it is defined. */
+      :not(:defined) {
+        visibility: hidden;
+      }
       body {
         margin: 0;
         background-color: #e0e0e0;
