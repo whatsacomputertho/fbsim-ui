@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-conference-form-view</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+      }
+      .view-frame {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .view-frame { background-color: #1e1e2e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-conference-form-view</h1>
+      <p>
+        Adds a conference to the 2025 pre-season. With <code>?edit</code> it edits East (<code>?conference=1</code> for West, whose one division is not shown); <code>?add-division</code> starts with a new empty division, as &ldquo;+ Add Division&rdquo; on the conference view opens it. Saving sends the change to this page, which rebuilds the season with <code>fbsim-core</code> and lists its conferences.
+      </p>
+      <div class="controls">
+        <label><input type="checkbox" id="fail-next"> Fail the next save</label>
+      </div>
+      <p id="event-log" role="status">Events from the view show here.</p>
+      <div class="view-frame">
+        <wact-conference-form-view id="conference-form-view"></wact-conference-form-view>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-conference-form-view.ts"></script>
+  </body>
+</html>

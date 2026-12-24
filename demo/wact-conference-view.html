@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-conference-view</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+      }
+      .view-frame {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .view-frame { background-color: #1e1e2e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-conference-view</h1>
+      <p>
+        East Conference of a 2025 pre-season: its North and South divisions, each with &ldquo;+ Assign Team&rdquo;, &ldquo;+ Add Division&rdquo; under the list and &#x270E; in the header. With <code>?regular-season</code>, the season scheduled and three weeks played by <code>fbsim-core</code>: each division ranked, and &ldquo;View full standings &rarr;&rdquo;. <code>?conference=1</code> shows West, a conference of one division.
+      </p>
+      <p id="event-log" role="status">Events from the view show here.</p>
+      <div class="view-frame">
+        <wact-conference-view id="conference-view"></wact-conference-view>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-conference-view.ts"></script>
+  </body>
+</html>

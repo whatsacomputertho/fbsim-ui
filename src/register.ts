@@ -56,6 +56,9 @@ import { WACTTeamConfig } from './components/wact-team-config.js';
 import { WACTMatchupConfig } from './components/wact-matchup-config.js';
 import { WACTGameContext } from './components/wact-game-context.js';
 import { WACTGameSim } from './components/wact-game-sim.js';
+import { WACTConferenceFormView } from './views/wact-conference-form-view.js';
+import { WACTConferenceView } from './views/wact-conference-view.js';
+import { WACTDivisionAssignView } from './views/wact-division-assign-view.js';
 import { WACTMatchupView } from './views/wact-matchup-view.js';
 import { WACTPlayoffBracketView } from './views/wact-playoff-bracket-view.js';
 import { WACTPlayoffPictureView } from './views/wact-playoff-picture-view.js';
@@ -128,6 +131,9 @@ const components = [
   WACTGameContext,
   WACTGameSim,
   WACTMatchupView,
+  WACTConferenceFormView,
+  WACTConferenceView,
+  WACTDivisionAssignView,
   WACTPlayoffBracketView,
   WACTPlayoffPictureView,
   WACTPlayoffsStartView,

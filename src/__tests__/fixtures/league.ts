@@ -362,3 +362,95 @@ export function playoffsFixture(): PlayoffsFixture {
     crossConference: seasonOf(true, options(false)),
   };
 }
+
+export interface ConferencesFixture {
+  year: number;
+  teams: Map<number, SeasonTeam>;
+  /**
+   * East (North: Bears, Vikings; South: Lions, Packers) and West (one division: Saints, Rams);
+   * Falcons in no division.
+   */
+  preSeason: {
+    weeks: LeagueSeasonWeek[];
+    conferences: ConferenceData[];
+    standings: [number, LeagueTeamRecord][];
+  };
+  /** The same conferences without Falcons, scheduled and three weeks played. */
+  regularSeason: {
+    weeks: LeagueSeasonWeek[];
+    conferences: ConferenceData[];
+    standings: [number, LeagueTeamRecord][];
+  };
+}
+
+/** A seeded season with a conference of two divisions, one of one, and an unplaced team. */
+export function conferencesFixture(): ConferencesFixture {
+  const names: [string, string, number, number][] = [
+    ['Bears', 'CHI', 62, 70],
+    ['Vikings', 'MIN', 68, 60],
+    ['Lions', 'DET', 66, 64],
+    ['Packers', 'GB', 70, 58],
+    ['Saints', 'NO', 64, 61],
+    ['Rams', 'LAR', 58, 66],
+    ['Falcons', 'ATL', 59, 63],
+  ];
+  const build = (schedule: boolean): LeagueSeason => {
+    const season = new LeagueSeason();
+    names.slice(0, schedule ? 6 : 7).forEach(([name, short, offense, defense], id) => {
+      season.addTeam(id, FootballTeam.fromOveralls(name, short, offense, defense));
+    });
+    const conference = (name: string, divisions: [string, number[]][]): LeagueConference => {
+      const c = LeagueConference.withName(name);
+      for (const [division, teams] of divisions) {
+        const d = LeagueDivision.withName(division);
+        for (const id of teams) d.addTeam(id);
+        c.addDivision(d);
+      }
+      return c;
+    };
+    season.addConference(
+      conference('East', [
+        ['North', [0, 1]],
+        ['South', [2, 3]],
+      ]),
+    );
+    season.addConference(conference('West', [['West', [4, 5]]]));
+    if (schedule) {
+      const rng = Rng.fromSeed(31n);
+      season.generateSchedule(
+        {
+          weeks: undefined,
+          shift: undefined,
+          permute: undefined,
+          division_games: undefined,
+          conference_games: undefined,
+          cross_conference_games: undefined,
+        },
+        rng,
+      );
+      for (const week of [0, 1, 2]) season.simWeek(week, rng);
+      rng.free();
+    }
+    return season;
+  };
+  const pre = build(false);
+  const regular = build(true);
+  const teams = new Map<number, SeasonTeam>();
+  for (const [id, team] of pre.teams as Map<number, FootballTeam>) {
+    teams.set(id, { ...team, color: COLORS[id % COLORS.length] } as SeasonTeam);
+  }
+  const values = (season: LeagueSeason): ConferencesFixture['preSeason'] => ({
+    weeks: season.weeks as LeagueSeasonWeek[],
+    conferences: season.conferences as ConferenceData[],
+    standings: season.standings as [number, LeagueTeamRecord][],
+  });
+  const fixture: ConferencesFixture = {
+    year: 2025,
+    teams,
+    preSeason: values(pre),
+    regularSeason: values(regular),
+  };
+  pre.free();
+  regular.free();
+  return fixture;
+}

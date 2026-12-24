@@ -70,21 +70,7 @@ export function conferenceGroups(
   standings: Standings,
   teams: ReadonlyMap<number, SeasonTeam>,
 ): TeamListGroup[] {
-  const records = new Map(standings.map(([id, record]) => [id, record]));
-  // Standings order first; a team the standings do not list yet follows, by id.
-  const order = [
-    ...standings.map(([id]) => id).filter((id) => teams.has(id)),
-    ...[...teams.keys()].filter((id) => !records.has(id)).sort((a, b) => a - b),
-  ];
-  const entry = (id: number): TeamListTeam => {
-    const team = teams.get(id) ?? null;
-    return {
-      id,
-      team,
-      record: records.get(id) ?? null,
-      mark: team ? { logo: team.logo, color: team.color } : null,
-    };
-  };
+  const { order, entry } = listEntries(standings, teams);
   if (conferences.length === 0) {
     return [{ id: DEFAULT_GROUP_ID, label: DEFAULT_CONFERENCE_LABEL, teams: order.map(entry) }];
   }
@@ -107,6 +93,58 @@ export function conferenceGroups(
     });
   }
   return groups;
+}
+
+/**
+ * The season's teams in the standings' order, then any team the standings do not list yet (by
+ * id), and the `wact-team-list` entry for each: team, record and mark.
+ */
+export function listEntries(
+  standings: Standings,
+  teams: ReadonlyMap<number, SeasonTeam>,
+): { order: number[]; entry: (id: number) => TeamListTeam } {
+  const records = new Map(standings.map(([id, record]) => [id, record]));
+  const order = [
+    ...standings.map(([id]) => id).filter((id) => teams.has(id)),
+    ...[...teams.keys()].filter((id) => !records.has(id)).sort((a, b) => a - b),
+  ];
+  const entry = (id: number): TeamListTeam => {
+    const team = teams.get(id) ?? null;
+    return {
+      id,
+      team,
+      record: records.get(id) ?? null,
+      mark: team ? { logo: team.logo, color: team.color } : null,
+    };
+  };
+  return { order, entry };
+}
+
+/**
+ * Whether the UI names a conference's divisions: only with two or more. A conference saved
+ * without divisions has one, because fbsim-core places teams only in divisions.
+ */
+export function showsDivisions(conference: ConferenceData): boolean {
+  return conference.divisions.length > 1;
+}
+
+/**
+ * Where a division is, as a heading: "East Conference · South Division", or "East Conference"
+ * for the one division of a conference that does not name its divisions.
+ */
+export function divisionPlaceText(conference: ConferenceData, division: number): string {
+  const name = conference.divisions[division]?.name;
+  return showsDivisions(conference) && name !== undefined
+    ? `${conferenceLabel(conference.name)} · ${divisionLabel(name)}`
+    : conferenceLabel(conference.name);
+}
+
+/** What the UI calls a division: "North Division", or the conference for its one division. */
+export function divisionName(conference: ConferenceData, division: number): string {
+  const name = conference.divisions[division]?.name;
+  return showsDivisions(conference) && name !== undefined
+    ? divisionLabel(name)
+    : conferenceLabel(conference.name);
 }
 
 /** `wact-league-intent` from the season team views: add a team, or move one. */
