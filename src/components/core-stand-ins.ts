@@ -2,6 +2,9 @@ import type {
   GameContext,
   LeagueSeasonMatchup,
   LeagueSeasonWeek,
+  OffensiveStats,
+  PassingStats,
+  RushingStats,
 } from '@whatsacomputertho/fbsim-core/web';
 
 /*
@@ -84,4 +87,52 @@ export function weekComplete(week: LeagueSeasonWeek): boolean {
 export function currentWeekIndex(weeks: LeagueSeasonWeek[]): number | null {
   const index = weeks.findIndex((week) => !weekComplete(week));
   return index === -1 ? null : index;
+}
+
+/**
+ * Stand-in for a team's stat totals over a run of weeks (request 13): its offense's stats summed
+ * over its finished games, field by field as the core's `OffensiveStats` has them (the fields are
+ * read from the stats themselves, not listed here). `null` when the team has no finished game.
+ */
+export function teamStatTotals(
+  weeks: readonly LeagueSeasonWeek[],
+  teamId: number,
+): OffensiveStats | null {
+  let total: OffensiveStats | null = null;
+  for (const week of weeks) {
+    for (const matchup of week.matchups) {
+      if (!matchup.context.game_over) continue;
+      const stats =
+        matchup.home_team === teamId
+          ? matchup.home_stats
+          : matchup.away_team === teamId
+            ? matchup.away_stats
+            : undefined;
+      if (!stats) continue;
+      total = total ? (addStats(total, stats) as OffensiveStats) : structuredClone(stats);
+    }
+  }
+  return total;
+}
+
+function addStats(a: unknown, b: unknown): unknown {
+  if (typeof a === 'number' && typeof b === 'number') return a + b;
+  if (a && b && typeof a === 'object' && typeof b === 'object') {
+    const sum: Record<string, unknown> = {};
+    for (const key of Object.keys(a)) {
+      sum[key] = addStats((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key]);
+    }
+    return sum;
+  }
+  return a;
+}
+
+/** Stand-in for the completion rate (request 13): completions per attempt, or null with none. */
+export function completionRate(passing: PassingStats): number | null {
+  return passing.attempts > 0 ? passing.completions / passing.attempts : null;
+}
+
+/** Stand-in for yards per carry (request 13), or null with no rushes. */
+export function yardsPerCarry(rushing: RushingStats): number | null {
+  return rushing.rushes > 0 ? rushing.yards / rushing.rushes : null;
 }

@@ -8,6 +8,7 @@ import type {
 } from '@whatsacomputertho/fbsim-core/web';
 import { COLOR_CSS, LAYOUT_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
 import { matchupWinner, type ConferenceData } from './core-stand-ins.js';
+import { seedOf } from './league-labels.js';
 import {
   CONTAINER_WIDTH,
   FOCUS_KEY,
@@ -686,18 +687,6 @@ export class WACTPlayoffPicture extends WACTElement {
 }
 
 // ── Formatting ────────────────────────────────────────────────────────────
-
-/** The seed a status holds, or null for teams out of position. */
-function seedOf(status: PlayoffStatus): number | null {
-  if (status === 'ClinchedTopSeed') return 1;
-  if (typeof status === 'object' && 'ClinchedPlayoffs' in status) {
-    return status.ClinchedPlayoffs.current_seed;
-  }
-  if (typeof status === 'object' && 'InPlayoffPosition' in status) {
-    return status.InPlayoffPosition.current_seed;
-  }
-  return null;
-}
 
 /** The letter a status earns. fbsim-core has no division status yet, so y never shows. */
 function clinchOf(status: PlayoffStatus): Clinch | null {

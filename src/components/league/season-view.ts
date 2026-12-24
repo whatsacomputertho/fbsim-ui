@@ -4,9 +4,11 @@ import type {
   LeagueSeasonWeek,
 } from '@whatsacomputertho/fbsim-core/web';
 import type { TeamMark } from '../wact-team-mark.js';
+import type { BreadcrumbNavigateDetail } from '../wact-page-header.js';
 import type { WACTMatchupCard } from '../wact-matchup-card.js';
 import { WACTElement } from '../wact-element.js';
-import { weekComplete, weekStarted } from '../core-stand-ins.js';
+import { emit } from '../shared.js';
+import { currentWeekIndex, weekComplete, weekStarted } from '../core-stand-ins.js';
 import { regularSeasonPhase, seasonActions, SeasonActionsMenu } from './season-actions.js';
 import type { SeasonPhase } from './season-actions.js';
 
@@ -25,6 +27,20 @@ const PHASES: readonly SeasonPhase[] = [
 export function weekStatusText(week: LeagueSeasonWeek): 'Final' | 'In Progress' | 'Pending' {
   if (weekComplete(week)) return 'Final';
   return weekStarted(week) ? 'In Progress' : 'Pending';
+}
+
+/**
+ * Where the season stands, for a subtitle: "Pre-Season", "Regular Season · Week 8 of 9",
+ * "Regular Season · Complete", "Playoffs" or "Complete".
+ */
+export function seasonStageText(phase: SeasonPhase, weeks: readonly LeagueSeasonWeek[]): string {
+  if (phase === 'pre-season') return 'Pre-Season';
+  if (phase === 'playoffs') return 'Playoffs';
+  if (phase === 'complete') return 'Complete';
+  const current = currentWeekIndex([...weeks]);
+  return current === null
+    ? 'Regular Season · Complete'
+    : `Regular Season · Week ${current + 1} of ${weeks.length}`;
 }
 
 /** "Seasons / 2025 / …": the crumbs every season view starts with. */
@@ -67,9 +83,10 @@ export const SEASON_VIEW_CSS = `
  * ribbon for a simulate action that failed, and one render per batch of property sets.
  *
  * A subclass's template holds, by its id prefix: `__header` (`wact-page-header`, with
- * `SEASON_CRUMBS` and `SEASON_ACTIONS_MENU`), `__crumb-season`, `__error` (a
- * `wact-feedback-ribbon tone="error" removable hidden`), `__body`, `__skeleton` and
- * `SEASON_ACTION_PARTS`.
+ * `SEASON_CRUMBS`), `__crumb-season`, `__error` (a
+ * `wact-feedback-ribbon tone="error" removable hidden`), `__body` and `__skeleton`. A view with
+ * the season actions menu adds `SEASON_ACTIONS_MENU` to its header and `SEASON_ACTION_PARTS`.
+ * A view that needs more values than the weeks and teams says when it has them (`dataReady`).
  */
 export abstract class SeasonView extends WACTElement {
   private _weeks: LeagueSeasonWeek[] | null = null;
@@ -88,6 +105,11 @@ export abstract class SeasonView extends WACTElement {
 
   /** Renders the header for what is known so far (`weeks` may still be `null`). */
   protected abstract renderHeader(): void;
+
+  /** Whether the view's own values, beyond the weeks and teams, are set. */
+  protected get dataReady(): boolean {
+    return true;
+  }
 
   get year(): number {
     return Number(this.getAttribute('year')) || 0;
@@ -146,6 +168,10 @@ export abstract class SeasonView extends WACTElement {
     return `/league/seasons/${this.year}`;
   }
 
+  protected navigate(route: string): void {
+    emit<BreadcrumbNavigateDetail>(this, 'breadcrumb-navigate', { route }, { composed: true });
+  }
+
   /** A card for a matchup, its teams looked up; it remembers its week and index. */
   protected matchupCard(
     matchup: LeagueSeasonMatchup,
@@ -181,14 +207,14 @@ export abstract class SeasonView extends WACTElement {
   private render(): void {
     const weeks = this._weeks;
     const teams = this._teams;
-    const ready = weeks !== null && teams !== null;
+    const ready = weeks !== null && teams !== null && this.dataReady;
     this.byName('body').setAttribute('aria-busy', String(!ready));
     this.byName('skeleton').hidden = ready;
     const crumb = this.byName('crumb-season');
     crumb.textContent = String(this.year);
     crumb.setAttribute('href', this.seasonRoute);
     this.renderHeader();
-    if (!ready) return;
+    if (!ready || weeks === null || teams === null) return;
     this.actions?.update(seasonActions(this.phase, { year: this.year, weeks, teams }));
     this.renderBody(weeks, teams);
   }
@@ -200,11 +226,10 @@ export abstract class SeasonView extends WACTElement {
   connectedCallback(): void {
     if (this._initialized) return;
     this._initialized = true;
-    this.actions = new SeasonActionsMenu({
-      host: this,
-      menu: this.byName('actions'),
-      dialog: this.byName('dialog'),
-    });
+    const menu = this.byName('actions') as HTMLElement | null;
+    if (menu) {
+      this.actions = new SeasonActionsMenu({ host: this, menu, dialog: this.byName('dialog') });
+    }
     // A dismissed error only hides, so the next one can show in the same place.
     this.byName('error').addEventListener('ribbon-dismiss', (event) => {
       event.preventDefault();

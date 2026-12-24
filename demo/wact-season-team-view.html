@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-season-team-view</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+      }
+      .view-frame {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .view-frame { background-color: #1e1e2e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-season-team-view</h1>
+      <p>
+        One team in a season: its record, playoff status, magic number and games left, its schedule (rows open the matchups) and its season stats, totalled from the finished games. <code>?team=3</code> opens another team. <code>?pre</code> opens the team in the 2026 pre-season, where Conference and Division save as soon as one is chosen (this page rebuilds the season with <code>fbsim-core</code>, which cannot move a team yet) and the team&rsquo;s skills show.
+      </p>
+      <div class="controls">
+        <label><input type="checkbox" id="fail-next"> Fail the next change</label>
+      </div>
+      <p id="event-log" role="status">Events from the view show here.</p>
+      <div class="view-frame">
+        <wact-season-team-view id="season-team-view"></wact-season-team-view>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-season-team-view.ts"></script>
+  </body>
+</html>

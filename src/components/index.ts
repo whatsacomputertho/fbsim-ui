@@ -59,3 +59,7 @@ export { WACTGameSim } from './wact-game-sim.js';
 export { WACTMatchupView } from './league/wact-matchup-view.js';
 export { WACTScheduleView } from './league/wact-schedule-view.js';
 export { WACTWeekView } from './league/wact-week-view.js';
+export { WACTSeasonTeamFormView } from './league/wact-season-team-form-view.js';
+export { WACTSeasonTeamView } from './league/wact-season-team-view.js';
+export { WACTSeasonTeamsView } from './league/wact-season-teams-view.js';
+export { WACTTeamStatsView } from './league/wact-team-stats-view.js';

@@ -59,6 +59,10 @@ export {
   WACTMatchupView,
   WACTScheduleView,
   WACTWeekView,
+  WACTSeasonTeamFormView,
+  WACTSeasonTeamView,
+  WACTSeasonTeamsView,
+  WACTTeamStatsView,
 } from './components/index.js';
 export type { AccordionToggleDetail } from './components/wact-accordion.js';
 export type { CardFileSelectDetail } from './components/wact-card.js';
@@ -85,6 +89,11 @@ export type {
 } from './components/league/season-actions.js';
 export { seasonActions } from './components/league/season-actions.js';
 export type { SeasonTeam } from './components/league/season-view.js';
+export type { SeasonTeamIntent, Standings } from './components/league/season-teams.js';
+export type {
+  TeamStatsCategory,
+  TeamStatsScope,
+} from './components/league/wact-team-stats-view.js';
 export type {
   FormControl,
   FormSubmitDetail,

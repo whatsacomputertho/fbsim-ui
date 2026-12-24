@@ -1,9 +1,7 @@
 import type { LeagueSeasonWeek } from '@whatsacomputertho/fbsim-core/web';
-import type { BreadcrumbNavigateDetail } from '../wact-page-header.js';
 import type { WACTMatchupCard } from '../wact-matchup-card.js';
 import type { WACTMatchupList } from '../wact-matchup-list.js';
 import { SPACING_CSS, TYPEFACE_CSS, COLOR_CSS } from '../../styles/index.js';
-import { emit } from '../shared.js';
 import {
   SEASON_ACTION_PARTS,
   SEASON_ACTIONS_MENU,
@@ -129,10 +127,6 @@ export class WACTWeekView extends SeasonView {
 
   private weekRoute(week: number): string {
     return `${this.seasonRoute}/weeks/${week}`;
-  }
-
-  private navigate(route: string): void {
-    emit<BreadcrumbNavigateDetail>(this, 'breadcrumb-navigate', { route }, { composed: true });
   }
 
   /** The week shown, or `undefined` while the weeks are unknown or it does not exist. */

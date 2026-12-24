@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-team-stats-view</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+      }
+      .view-frame {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .view-frame { background-color: #1e1e2e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-team-stats-view</h1>
+      <p>
+        Every team&rsquo;s stat totals, one category per tab, ranked by yards; press a header to sort by its column. The view totals the finished games of the <code>weeks</code> it is given. <code>?all-time</code> shows the league-wide variant; <code>?category=rushing</code> opens a tab.
+      </p>
+      <p id="event-log" role="status">Events from the view show here.</p>
+      <div class="view-frame">
+        <wact-team-stats-view id="team-stats-view"></wact-team-stats-view>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-team-stats-view.ts"></script>
+  </body>
+</html>

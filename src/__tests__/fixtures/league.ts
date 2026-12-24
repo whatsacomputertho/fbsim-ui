@@ -3,15 +3,23 @@
  * scheduled and partly simulated, and real game files played through the WASM sim service.
  * Nothing here is written by hand.
  */
-import { FootballTeam, LeagueSeason, Rng } from '@whatsacomputertho/fbsim-core/web';
+import {
+  FootballTeam,
+  LeagueConference,
+  LeagueDivision,
+  LeagueSeason,
+  Rng,
+} from '@whatsacomputertho/fbsim-core/web';
 import type {
   LeagueSeasonMatchup,
   LeagueSeasonWeek,
   LeagueTeamRecord,
+  PlayoffPicture,
 } from '@whatsacomputertho/fbsim-core/web';
 import type { GameFile } from '../../services/game-file.js';
 import type { Drive, MatchupConfig } from '../../services/types.js';
 import type { TeamMark } from '../../components/wact-team-mark.js';
+import type { ConferenceData } from '../../components/core-stand-ins.js';
 import { WasmSimService } from '../../services/wasm-sim-service.js';
 
 /** A season team as the views take it. */
@@ -154,4 +162,79 @@ export function scheduleFixture(): ScheduleFixture {
     weeks: partial.weeks,
     completeWeeks: build(true).weeks,
   };
+}
+
+export interface TeamsFixture {
+  year: number;
+  teams: Map<number, SeasonTeam>;
+  /** East (North: Packers, Bears) and West (South: Vikings, Lions). */
+  conferences: ConferenceData[];
+  preSeason: { weeks: LeagueSeasonWeek[]; standings: [number, LeagueTeamRecord][] };
+  /** Five weeks: 1-3 final, 4 in progress (its first game final), 5 not started. */
+  regularSeason: {
+    weeks: LeagueSeasonWeek[];
+    standings: [number, LeagueTeamRecord][];
+    picture: PlayoffPicture;
+  };
+}
+
+/** A seeded season of two conferences: before its schedule, and part-way through. */
+export function teamsFixture(): TeamsFixture {
+  const build = (schedule: boolean): LeagueSeason => {
+    const season = new LeagueSeason();
+    season.addTeam(0, FootballTeam.fromOveralls('Packers', 'GB', 70, 58));
+    season.addTeam(1, FootballTeam.fromOveralls('Vikings', 'MIN', 68, 60));
+    season.addTeam(2, FootballTeam.fromOveralls('Lions', 'DET', 66, 64));
+    season.addTeam(3, FootballTeam.fromOveralls('Bears', 'CHI', 62, 70));
+    const conference = (name: string, division: string, teams: number[]): LeagueConference => {
+      const c = LeagueConference.withName(name);
+      const d = LeagueDivision.withName(division);
+      for (const id of teams) d.addTeam(id);
+      c.addDivision(d);
+      return c;
+    };
+    season.addConference(conference('East', 'North', [0, 3]));
+    season.addConference(conference('West', 'South', [1, 2]));
+    if (schedule) {
+      const rng = Rng.fromSeed(23n);
+      season.generateSchedule(
+        {
+          weeks: 5,
+          shift: undefined,
+          permute: undefined,
+          division_games: 3,
+          conference_games: undefined,
+          cross_conference_games: 2,
+        },
+        rng,
+      );
+      for (const week of [0, 1, 2]) season.simWeek(week, rng);
+      season.simMatchup(3, 0, rng);
+      rng.free();
+    }
+    return season;
+  };
+  const pre = build(false);
+  const regular = build(true);
+  const teams = new Map<number, SeasonTeam>();
+  for (const [id, team] of pre.teams as Map<number, FootballTeam>) {
+    teams.set(id, { ...team, color: COLORS[id] } as SeasonTeam);
+  }
+  const fixture: TeamsFixture = {
+    year: 2025,
+    teams,
+    conferences: pre.conferences as ConferenceData[],
+    preSeason: {
+      weeks: pre.weeks as LeagueSeasonWeek[],
+      standings: pre.standings as [number, LeagueTeamRecord][],
+    },
+    regularSeason: {
+      weeks: regular.weeks as LeagueSeasonWeek[],
+      standings: regular.standings as [number, LeagueTeamRecord][],
+      picture: regular.playoffPicture(2) as PlayoffPicture,
+    },
+  };
+  pre.free();
+  regular.free();
+  return fixture;
 }
