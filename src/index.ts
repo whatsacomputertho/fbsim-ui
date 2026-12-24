@@ -77,6 +77,7 @@ export {
   WACTLeagueTeamView,
   WACTLeagueTeamsView,
   WACTLeagueDashboardView,
+  WACTLeagueHomeView,
 } from './components/index.js';
 export type { AccordionToggleDetail } from './components/wact-accordion.js';
 export type { CardFileSelectDetail } from './components/wact-card.js';
@@ -108,6 +109,12 @@ export type { SeasonCreateIntent } from './views/wact-season-list-view.js';
 export type { SeasonSettingsSaveIntent } from './views/wact-season-settings-view.js';
 export type { LeagueTeamCreateIntent } from './views/wact-league-teams-view.js';
 export type { LeagueSaveIntent } from './views/wact-league-dashboard-view.js';
+export type {
+  LeagueCreateIntent,
+  LeagueImportIntent,
+  LeagueOpenRecentIntent,
+  RecentLeague,
+} from './views/wact-league-home-view.js';
 export type { ScheduleGenerateIntent } from './views/wact-schedule-form-view.js';
 export type {
   ConferenceFormDivision,

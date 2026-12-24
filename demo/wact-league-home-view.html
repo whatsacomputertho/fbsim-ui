@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-league-home-view</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+      }
+      .view-frame {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .view-frame { background-color: #1e1e2e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-league-home-view</h1>
+      <p>
+        Where the league sim starts. New League makes a <code>League</code>. Open from File hands the file to <code>League.fromJSON</code>, which today refuses the CLI&rsquo;s own league files (their JSON keys are strings), so you will see <code>fbsim-core</code>&rsquo;s message. Dynasty League reopens by itself; the other recent leagues have no stored file handle, so the view asks you to choose the file again. <code>?no-import</code> hides Open from File; <code>?no-recent</code> shows no recent leagues.
+      </p>
+      <div class="controls">
+        <label><input type="checkbox" id="fail-next"> Fail the next open</label>
+      </div>
+      <p id="event-log" role="status">Events from the view show here.</p>
+      <div class="view-frame">
+        <wact-league-home-view id="league-home-view"></wact-league-home-view>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-league-home-view.ts"></script>
+  </body>
+</html>
