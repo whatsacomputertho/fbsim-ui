@@ -78,3 +78,4 @@ export { WACTLeagueTeamView } from '../views/wact-league-team-view.js';
 export { WACTLeagueTeamsView } from '../views/wact-league-teams-view.js';
 export { WACTLeagueDashboardView } from '../views/wact-league-dashboard-view.js';
 export { WACTLeagueHomeView } from '../views/wact-league-home-view.js';
+export { WACTLeagueSim } from '../apps/wact-league-sim.js';

@@ -73,7 +73,7 @@ template.innerHTML = `
         </wact-table>
       </wact-section>
       <wact-section label="Skills">
-        <wact-team-skills id="league-team-view__skills" readonly></wact-team-skills>
+        <wact-team-skills id="league-team-view__skills" readonly indicator="both" open="offense defense coach"></wact-team-skills>
         <p id="league-team-view__no-skills" class="note" hidden>A team's ratings come from the seasons it plays; it has played none yet.</p>
       </wact-section>
     </div>
@@ -92,7 +92,7 @@ const recordText = (record: LeagueTeamRecord, ties = true): string =>
  * Playoff Record, Playoff Appearances); a Season Log table, newest first (Year, Record,
  * Result: "Champion", "Lost in Semifinals", "Missed Playoffs", "In Progress"), each row
  * opening that season's team; and the team's ratings from its most recent season
- * (`wact-team-skills readonly`).
+ * (`wact-team-skills readonly`, each with its bar and letter grade, as in `wact-team-config`).
  *
  * Attribute `team`: the league team's id.
  * Properties (fbsim-core values, as the page has them): `latest` (the team as it was in its

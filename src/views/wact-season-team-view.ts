@@ -121,7 +121,7 @@ template.innerHTML = `
       </wact-section>
     </div>
     <wact-section id="season-team-view__skills" label="Skills" hidden>
-      <wact-team-skills id="season-team-view__skills-value" readonly indicator="both" open="coach"></wact-team-skills>
+      <wact-team-skills id="season-team-view__skills-value" readonly indicator="both" open="offense defense coach"></wact-team-skills>
     </wact-section>
   </div>
 `;
@@ -160,12 +160,13 @@ function statTables(stats: OffensiveStats): { label: string; rows: StatRow[] }[]
  *
  * - **Pre-season**: Placement (Conference and Division `wact-select`s that save as soon as one
  *   is chosen; Division only when the conference has more than one; the Conference menu ends
- *   with "+ Add Conference"), the schedule's empty state, and the team's skills
- *   (`wact-team-skills readonly`).
+ *   with "+ Add Conference"), and the schedule's empty state.
  * - **Later**: four text cards (Record, Playoff Status, Magic #, Games Left), the team's
  *   schedule as a `wact-table` whose rows open the matchups, and its season stats, a
  *   `wact-table` per category (Passing, Rushing) under its own heading, side by side with the
  *   schedule from 840 px.
+ * - **Always**: the team's skills (`wact-team-skills readonly`, each with its bar and letter
+ *   grade, as in `wact-team-config`).
  *
  * Attributes: `year`; `team` (the team's id, as in its route); `phase` (as on the other season
  * views; without it, it follows the weeks).
@@ -323,12 +324,12 @@ export class WACTSeasonTeamView extends SeasonView {
     show('cards', team !== undefined && !preSeason);
     show('placement', team !== undefined && preSeason);
     show('columns', team !== undefined);
-    show('skills', team !== undefined && preSeason);
+    show('skills', team !== undefined);
     if (!team) return;
 
+    this.byName<WACTTeamSkills>('skills-value').value = team;
     if (preSeason) {
       this.renderPlacement();
-      this.byName<WACTTeamSkills>('skills-value').value = team;
     } else {
       this.renderCards();
     }

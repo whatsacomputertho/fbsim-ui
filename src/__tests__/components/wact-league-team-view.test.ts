@@ -129,6 +129,9 @@ describe('WACTLeagueTeamView', () => {
     const skills = part<WACTTeamSkills>('skills');
     expect(skills.hidden).toBe(false);
     expect(skills.hasAttribute('readonly')).toBe(true);
+    // Each skill with its bar and letter grade, every group open, as in wact-team-config.
+    expect(skills.indicator).toBe('both');
+    expect(skills.getAttribute('open')).toBe('offense defense coach');
     expect(skills.value?.offense.passing).toBe(league.current.teams.get(0)!.offense.passing);
     expect(part('no-skills').hidden).toBe(true);
   });

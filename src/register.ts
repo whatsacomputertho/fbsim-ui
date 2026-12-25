@@ -78,6 +78,7 @@ import { WACTLeagueTeamView } from './views/wact-league-team-view.js';
 import { WACTLeagueTeamsView } from './views/wact-league-teams-view.js';
 import { WACTLeagueDashboardView } from './views/wact-league-dashboard-view.js';
 import { WACTLeagueHomeView } from './views/wact-league-home-view.js';
+import { WACTLeagueSim } from './apps/wact-league-sim.js';
 
 const components = [
   WACTIcon,
@@ -160,6 +161,7 @@ const components = [
   WACTLeagueTeamsView,
   WACTLeagueDashboardView,
   WACTLeagueHomeView,
+  WACTLeagueSim,
 ] as const;
 
 for (const Component of components) {

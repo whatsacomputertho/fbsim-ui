@@ -80,6 +80,16 @@ describe('WACTSeasonTeamView', () => {
     expect(part('header').getAttribute('subheading')).toBe('CHI · 1-3-0 · 2nd in North Division');
   });
 
+  it("shows the team's skills with their letter grades once the season is under way", async () => {
+    await show(0, 'regular');
+    const skills = part<WACTTeamSkills>('skills-value');
+    expect(part('skills').hidden).toBe(false);
+    expect(skills.hasAttribute('readonly')).toBe(true);
+    expect(skills.indicator).toBe('both');
+    expect(skills.getAttribute('open')).toBe('offense defense coach');
+    expect(skills.value).not.toBeNull();
+  });
+
   it('shows the record and the playoff picture entry on four cards', async () => {
     await show(0, 'regular');
     const heading = (name: string): string | null => part(name).getAttribute('heading');

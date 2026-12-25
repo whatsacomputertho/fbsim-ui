@@ -78,6 +78,7 @@ export {
   WACTLeagueTeamsView,
   WACTLeagueDashboardView,
   WACTLeagueHomeView,
+  WACTLeagueSim,
 } from './components/index.js';
 export type { AccordionToggleDetail } from './components/wact-accordion.js';
 export type { CardFileSelectDetail } from './components/wact-card.js';
@@ -115,6 +116,9 @@ export type {
   LeagueOpenRecentIntent,
   RecentLeague,
 } from './views/wact-league-home-view.js';
+export type { LeagueIntent } from './apps/wact-league-sim.js';
+export type { LeagueRoute, LeagueRouteName } from './apps/league-routes.js';
+export { matchLeagueRoute } from './apps/league-routes.js';
 export type { ScheduleGenerateIntent } from './views/wact-schedule-form-view.js';
 export type {
   ConferenceFormDivision,
@@ -189,6 +193,12 @@ export type {
   DriveResult,
   OffensiveStats,
   GameFile,
+  LeagueService,
+  LeagueSnapshot,
+  LeagueTeamHistory,
+  SeasonSnapshot,
+  MatchupRef,
+  RecentLeagueStore,
 } from './services/index.js';
 export {
   WasmSimService,
@@ -197,5 +207,7 @@ export {
   downloadGameFile,
   parseGameFile,
   PlaybackSimService,
+  WasmLeagueService,
+  LocalRecentLeagues,
 } from './services/index.js';
 export { safeHref, safeImageUrl } from './safe-url.js';
