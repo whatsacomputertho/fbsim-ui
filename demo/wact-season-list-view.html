@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-season-list-view</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+      }
+      .view-frame {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .view-frame { background-color: #1e1e2e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-season-list-view</h1>
+      <p>
+        The league&rsquo;s seasons: 2023 and 2024 played through by <code>fbsim-core</code>, and 2025 under way. <code>?none</code> shows a league with no current season, <code>?complete</code> one whose current season is complete. &ldquo;+ New Season&rdquo; starts the next one with <code>League.addSeason()</code>, copying the newest season&rsquo;s teams and conferences when the box is checked; with a season still under way, <code>fbsim-core</code> refuses.
+      </p>
+      <div class="controls">
+        <label><input type="checkbox" id="fail-next"> Fail the next new season</label>
+      </div>
+      <p id="event-log" role="status">Events from the view show here.</p>
+      <div class="view-frame">
+        <wact-season-list-view id="season-list-view"></wact-season-list-view>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-season-list-view.ts"></script>
+  </body>
+</html>

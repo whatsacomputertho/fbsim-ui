@@ -102,8 +102,8 @@ interface RatingFieldLike extends HTMLElement {
  * - `indicator`: `bar` (default), `grade` or `both`, passed to every field.
  * - `readonly`: the values as text, the indicator kept (season and league team views).
  * - `disabled`: every field disabled.
- * - `open`: the groups open at first, space-separated (`offense coach`); the user toggles
- *   them after that.
+ * - `open`: the groups that are open, space-separated (`offense coach`); the user toggles them,
+ *   and a new value opens and closes them again.
  * - `heading-level`: the accordions' heading level (default 3).
  * - `name`, `error`: as for a form field, so a `wact-form` can hold it; `error` shows under the
  *   accordions.
@@ -139,6 +139,7 @@ export class WACTTeamSkills extends WACTElement {
     'disabled',
     'heading-level',
     'error',
+    'open',
   ] as const;
 
   get value(): TeamSkills | null {
@@ -288,8 +289,15 @@ export class WACTTeamSkills extends WACTElement {
     error.hidden = !this.error;
   }
 
-  attributeChangedCallback(_name: string, oldValue: string | null, newValue: string | null): void {
+  attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void {
     if (oldValue === newValue || !this._initialized) return;
+    if (name === 'open') {
+      const open = (newValue ?? '').split(/\s+/);
+      for (const accordion of this.root.querySelectorAll<HTMLElement>('wact-accordion')) {
+        accordion.toggleAttribute('open', open.includes(accordion.dataset.group ?? ''));
+      }
+      return;
+    }
     this.sync();
   }
 

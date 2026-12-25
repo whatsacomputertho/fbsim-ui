@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-schedule-form-view</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+      }
+      .view-frame {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .view-frame { background-color: #1e1e2e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-schedule-form-view</h1>
+      <p>
+        Generates the 2026 pre-season&rsquo;s schedule. With two conferences the form asks for games per opponent; with <code>?no-conferences</code> it asks for the number of weeks, in the range the teams allow. Then the playoff format, and Advanced options (Shift, Seed, Permute). Generate Schedule sends the options to this page, which generates the schedule with <code>fbsim-core</code> and reports how many weeks it made; a refusal from the core shows on the form. <code>?copied</code> starts from a copied season&rsquo;s options.
+      </p>
+      <div class="controls">
+        <label><input type="checkbox" id="fail-next"> Fail the next generate</label>
+      </div>
+      <p id="event-log" role="status">Events from the view show here.</p>
+      <div class="view-frame">
+        <wact-schedule-form-view id="schedule-form-view"></wact-schedule-form-view>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-schedule-form-view.ts"></script>
+  </body>
+</html>

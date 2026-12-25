@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-season-team-form-view</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+      }
+      .view-frame {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .view-frame { background-color: #1e1e2e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-season-team-form-view</h1>
+      <p>
+        Adds a team to the 2026 pre-season: the League Team menu lists the league&rsquo;s teams not yet in the season and ends with + New League Team; choosing a team fills Team Info and the skills from its most recent season. Add Team sends the team to this page, which adds it with <code>fbsim-core</code>. <code>?conference=1</code> adds to the West Conference; <code>?new</code> shows a new league with no teams yet.
+      </p>
+      <div class="controls">
+        <label><input type="checkbox" id="fail-next"> Fail the next change</label>
+      </div>
+      <p id="event-log" role="status">Events from the view show here.</p>
+      <div class="view-frame">
+        <wact-season-team-form-view id="season-team-form-view"></wact-season-team-form-view>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-season-team-form-view.ts"></script>
+  </body>
+</html>

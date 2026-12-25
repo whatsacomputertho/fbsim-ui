@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-league-sim</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .view-frame {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .view-frame { background-color: #1e1e2e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-league-sim</h1>
+      <p>
+        The whole league sim, one view at a time, on <code>fbsim-core</code> in the page. The route is the URL&rsquo;s hash, so Back and Forward work. Start with New League, or open <a href="?sample">a league under way</a> or <a href="?sample=history">one with a finished season</a>. Save downloads the league; it cannot be opened again until <code>fbsim-core</code> can read its own files from JavaScript.
+      </p>
+      <p id="event-log" role="status">Navigation shows here.</p>
+      <div class="view-frame">
+        <wact-league-sim id="league-sim"></wact-league-sim>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-league-sim.ts"></script>
+  </body>
+</html>

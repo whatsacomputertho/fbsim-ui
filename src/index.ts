@@ -56,11 +56,78 @@ export {
   WACTMatchupConfig,
   WACTGameContext,
   WACTGameSim,
+  WACTMatchupView,
+  WACTConferenceFormView,
+  WACTConferenceView,
+  WACTDivisionAssignView,
+  WACTPlayoffBracketView,
+  WACTPlayoffPictureView,
+  WACTPlayoffsStartView,
+  WACTScheduleFormView,
+  WACTScheduleView,
+  WACTWeekView,
+  WACTSeasonTeamFormView,
+  WACTSeasonTeamView,
+  WACTSeasonTeamsView,
+  WACTTeamStatsView,
+  WACTSeasonDashboardView,
+  WACTSeasonListView,
+  WACTSeasonSettingsView,
+  WACTStandingsView,
+  WACTLeagueTeamView,
+  WACTLeagueTeamsView,
+  WACTLeagueDashboardView,
+  WACTLeagueHomeView,
+  WACTLeagueSim,
 } from './components/index.js';
 export type { AccordionToggleDetail } from './components/wact-accordion.js';
 export type { CardFileSelectDetail } from './components/wact-card.js';
 export type { CheckboxFieldChangeDetail, CheckboxValidator } from './components/wact-checkbox.js';
 export type { FeedbackRibbonTone } from './components/wact-feedback-ribbon.js';
+export type {
+  FinalGame,
+  GameSimMode,
+  GameStartDetail,
+  GameStateChangeDetail,
+  LoadGameFileOptions,
+  SimState,
+} from './components/wact-game-sim.js';
+export type { GameContextFinalStats, GameContextView } from './components/wact-game-context.js';
+export type { GameSummaryRow } from './components/game-summary.js';
+export { buildGameSummaryRows } from './components/game-summary.js';
+export type { MatchupPlayIntent } from './views/wact-matchup-view.js';
+export type {
+  SeasonAction,
+  SeasonActionConfirm,
+  SeasonActionsContext,
+  SeasonPhase,
+  SeasonSimIntent,
+} from './views/season-actions.js';
+export { seasonActions } from './views/season-actions.js';
+export type { SeasonTeam } from './views/season-view.js';
+export type { SeasonData } from './components/core-stand-ins.js';
+export type { SeasonCreateIntent } from './views/wact-season-list-view.js';
+export type { SeasonSettingsSaveIntent } from './views/wact-season-settings-view.js';
+export type { LeagueTeamCreateIntent } from './views/wact-league-teams-view.js';
+export type { LeagueSaveIntent } from './views/wact-league-dashboard-view.js';
+export type {
+  LeagueCreateIntent,
+  LeagueImportIntent,
+  LeagueOpenRecentIntent,
+  RecentLeague,
+} from './views/wact-league-home-view.js';
+export type { LeagueIntent } from './apps/wact-league-sim.js';
+export type { LeagueRoute, LeagueRouteName } from './apps/league-routes.js';
+export { matchLeagueRoute } from './apps/league-routes.js';
+export type { ScheduleGenerateIntent } from './views/wact-schedule-form-view.js';
+export type {
+  ConferenceFormDivision,
+  ConferenceFormIntent,
+  ConferenceFormMode,
+} from './views/wact-conference-form-view.js';
+export type { PlayoffsStartIntent, PlayoffsStartStep } from './views/wact-playoffs-start-view.js';
+export type { SeasonTeamIntent, Standings } from './views/season-teams.js';
+export type { TeamStatsCategory, TeamStatsScope } from './views/wact-team-stats-view.js';
 export type {
   FormControl,
   FormSubmitDetail,
@@ -126,6 +193,12 @@ export type {
   DriveResult,
   OffensiveStats,
   GameFile,
+  LeagueService,
+  LeagueSnapshot,
+  LeagueTeamHistory,
+  SeasonSnapshot,
+  MatchupRef,
+  RecentLeagueStore,
 } from './services/index.js';
 export {
   WasmSimService,
@@ -134,5 +207,7 @@ export {
   downloadGameFile,
   parseGameFile,
   PlaybackSimService,
+  WasmLeagueService,
+  LocalRecentLeagues,
 } from './services/index.js';
 export { safeHref, safeImageUrl } from './safe-url.js';

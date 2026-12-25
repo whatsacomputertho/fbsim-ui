@@ -8,6 +8,7 @@ import type {
 } from '@whatsacomputertho/fbsim-core/web';
 import { COLOR_CSS, LAYOUT_CSS, SPACING_CSS, TYPEFACE_CSS } from '../styles/index.js';
 import { matchupWinner, type ConferenceData } from './core-stand-ins.js';
+import { bracketRounds, roundName, seedOf } from './league-labels.js';
 import {
   CONTAINER_WIDTH,
   FOCUS_KEY,
@@ -21,6 +22,7 @@ import {
   emit,
   bool,
   reflect,
+  recordText,
 } from './shared.js';
 import { createMark, type TeamMark } from './wact-team-mark.js';
 import { WACTElement } from './wact-element.js';
@@ -686,18 +688,6 @@ export class WACTPlayoffPicture extends WACTElement {
 
 // ── Formatting ────────────────────────────────────────────────────────────
 
-/** The seed a status holds, or null for teams out of position. */
-function seedOf(status: PlayoffStatus): number | null {
-  if (status === 'ClinchedTopSeed') return 1;
-  if (typeof status === 'object' && 'ClinchedPlayoffs' in status) {
-    return status.ClinchedPlayoffs.current_seed;
-  }
-  if (typeof status === 'object' && 'InPlayoffPosition' in status) {
-    return status.InPlayoffPosition.current_seed;
-  }
-  return null;
-}
-
 /** The letter a status earns. fbsim-core has no division status yet, so y never shows. */
 function clinchOf(status: PlayoffStatus): Clinch | null {
   if (status === 'ClinchedTopSeed') return 'z';
@@ -725,22 +715,8 @@ function bySeed(a: Row, b: Row): number {
  */
 function roundCount(playoffs: LeagueSeasonPlayoffs): number {
   const brackets = [...playoffs.teams.teams.values()];
-  const roundsFor = (teams: number): number => (teams > 1 ? Math.ceil(Math.log2(teams)) : 0);
-  const conferenceRounds = Math.max(0, ...brackets.map((teams) => roundsFor(teams.size)));
-  return conferenceRounds + (brackets.length > 1 ? roundsFor(brackets.length) : 0);
-}
-
-/** A round's name, counted back from the last: Championship, Semifinals, Quarterfinals. */
-function roundName(round: number, total: number): string {
-  const fromEnd = total - 1 - round;
-  if (fromEnd === 0) return 'Championship';
-  if (fromEnd === 1) return 'Semifinals';
-  if (fromEnd === 2) return 'Quarterfinals';
-  return `Round ${round + 1}`;
-}
-
-function recordText(record: LeagueTeamRecord | null): string {
-  return record ? `${record.wins}-${record.losses}-${record.ties}` : '—';
+  const conferenceRounds = Math.max(0, ...brackets.map((teams) => bracketRounds(teams.size)));
+  return conferenceRounds + (brackets.length > 1 ? bracketRounds(brackets.length) : 0);
 }
 
 function cellText(row: Row, column: Column): string {
@@ -748,7 +724,7 @@ function cellText(row: Row, column: Column): string {
     case 'seed':
       return row.seed === null ? '' : String(row.seed);
     case 'record':
-      return recordText(row.record);
+      return row.record ? recordText(row.record) : '—';
     case 'magic':
       return row.magic;
     case 'gb':

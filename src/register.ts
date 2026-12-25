@@ -56,6 +56,29 @@ import { WACTTeamConfig } from './components/wact-team-config.js';
 import { WACTMatchupConfig } from './components/wact-matchup-config.js';
 import { WACTGameContext } from './components/wact-game-context.js';
 import { WACTGameSim } from './components/wact-game-sim.js';
+import { WACTConferenceFormView } from './views/wact-conference-form-view.js';
+import { WACTConferenceView } from './views/wact-conference-view.js';
+import { WACTDivisionAssignView } from './views/wact-division-assign-view.js';
+import { WACTMatchupView } from './views/wact-matchup-view.js';
+import { WACTPlayoffBracketView } from './views/wact-playoff-bracket-view.js';
+import { WACTPlayoffPictureView } from './views/wact-playoff-picture-view.js';
+import { WACTPlayoffsStartView } from './views/wact-playoffs-start-view.js';
+import { WACTScheduleFormView } from './views/wact-schedule-form-view.js';
+import { WACTScheduleView } from './views/wact-schedule-view.js';
+import { WACTWeekView } from './views/wact-week-view.js';
+import { WACTSeasonTeamFormView } from './views/wact-season-team-form-view.js';
+import { WACTSeasonTeamView } from './views/wact-season-team-view.js';
+import { WACTSeasonTeamsView } from './views/wact-season-teams-view.js';
+import { WACTTeamStatsView } from './views/wact-team-stats-view.js';
+import { WACTSeasonDashboardView } from './views/wact-season-dashboard-view.js';
+import { WACTSeasonListView } from './views/wact-season-list-view.js';
+import { WACTSeasonSettingsView } from './views/wact-season-settings-view.js';
+import { WACTStandingsView } from './views/wact-standings-view.js';
+import { WACTLeagueTeamView } from './views/wact-league-team-view.js';
+import { WACTLeagueTeamsView } from './views/wact-league-teams-view.js';
+import { WACTLeagueDashboardView } from './views/wact-league-dashboard-view.js';
+import { WACTLeagueHomeView } from './views/wact-league-home-view.js';
+import { WACTLeagueSim } from './apps/wact-league-sim.js';
 
 const components = [
   WACTIcon,
@@ -116,6 +139,29 @@ const components = [
   WACTMatchupConfig,
   WACTGameContext,
   WACTGameSim,
+  WACTMatchupView,
+  WACTConferenceFormView,
+  WACTConferenceView,
+  WACTDivisionAssignView,
+  WACTPlayoffBracketView,
+  WACTPlayoffPictureView,
+  WACTPlayoffsStartView,
+  WACTScheduleFormView,
+  WACTScheduleView,
+  WACTWeekView,
+  WACTSeasonTeamFormView,
+  WACTSeasonTeamView,
+  WACTSeasonTeamsView,
+  WACTTeamStatsView,
+  WACTSeasonDashboardView,
+  WACTSeasonListView,
+  WACTSeasonSettingsView,
+  WACTStandingsView,
+  WACTLeagueTeamView,
+  WACTLeagueTeamsView,
+  WACTLeagueDashboardView,
+  WACTLeagueHomeView,
+  WACTLeagueSim,
 ] as const;
 
 for (const Component of components) {

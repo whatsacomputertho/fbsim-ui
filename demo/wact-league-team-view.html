@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-league-team-view</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+      }
+      .view-frame {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .view-frame { background-color: #1e1e2e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-league-team-view</h1>
+      <p>
+        One league team across the seasons <code>fbsim-core</code> played: its playoff record and championships from <code>League</code>, a season log, and its latest ratings. <code>?team=N</code> opens another team.
+      </p>
+      <div class="controls">
+        <label>Team <select id="team-picker"><option value="0">Bears</option><option value="1">Lions</option><option value="2">Packers</option><option value="3">Vikings</option></select></label>
+      </div>
+      <p id="event-log" role="status">Events from the view show here.</p>
+      <div class="view-frame">
+        <wact-league-team-view id="league-team-view"></wact-league-team-view>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-league-team-view.ts"></script>
+  </body>
+</html>

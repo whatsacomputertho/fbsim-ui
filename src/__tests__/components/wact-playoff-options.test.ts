@@ -465,12 +465,12 @@ describe('WACTPlayoffOptions', () => {
     });
   });
 
-  describe('disabled (locked)', () => {
+  describe('locked', () => {
     it('disables every field and shows the lock notice first', async () => {
       await create((o) => {
         o.conferences = EQUAL;
         o.value = { use_conference_brackets: true };
-        o.disabled = true;
+        o.locked = true;
       });
       expect(count().hasAttribute('disabled')).toBe(true);
       expect(brackets().disabled).toBe(true);
@@ -484,13 +484,26 @@ describe('WACTPlayoffOptions', () => {
       );
     });
 
+    it('disables every field without the lock notice while only disabled', async () => {
+      await create((o) => {
+        o.conferences = EQUAL;
+        o.disabled = true;
+      });
+      expect(count().hasAttribute('disabled')).toBe(true);
+      expect(brackets().disabled).toBe(true);
+      expect(winners().disabled).toBe(true);
+      expect(part('locked').hidden).toBe(true);
+      el.disabled = false;
+      expect(count().hasAttribute('disabled')).toBe(false);
+    });
+
     it('takes a locked message and unlocks', async () => {
       await create((o) => {
-        o.disabled = true;
+        o.locked = true;
         o.lockedMessage = 'Locked for this season.';
       });
       expect(part('locked').textContent).toBe('Locked for this season.');
-      el.disabled = false;
+      el.locked = false;
       expect(part('locked').hidden).toBe(true);
       expect(count().hasAttribute('disabled')).toBe(false);
     });
@@ -498,9 +511,9 @@ describe('WACTPlayoffOptions', () => {
     it('keeps the bracket options off while unlocked conferences stay unequal', async () => {
       await create((o) => {
         o.conferences = UNEQUAL;
-        o.disabled = true;
+        o.locked = true;
       });
-      el.disabled = false;
+      el.locked = false;
       expect(brackets().disabled).toBe(true);
     });
   });

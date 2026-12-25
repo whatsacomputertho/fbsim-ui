@@ -28,6 +28,17 @@
       li {
         margin: 0.5em 0;
       }
+      h2 {
+        margin: 1.75em 0 0.25em;
+        padding-bottom: 0.25em;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+        font-size: 1.25em;
+      }
+      .category-note {
+        margin: 0.5em 0;
+        font-size: 0.9em;
+        opacity: 0.75;
+      }
       a {
         font-size: 1.1em;
       }
@@ -37,56 +48,107 @@
     <div class="index-wrapper">
       <h1>FBSim UI</h1>
       <p>Component demo pages. Select a component below to view it in isolation.</p>
-      <ul>
-        <li><a href="/demo/wact-button.html">wact-button</a> &mdash; Button with variants, loading &amp; confirm states</li>
-        <li><a href="/demo/wact-accordion.html">wact-accordion</a> &mdash; Expandable section with a header button</li>
-        <li><a href="/demo/wact-card.html">wact-card</a> &mdash; Text, interactive and file cards</li>
-        <li><a href="/demo/wact-checkbox.html">wact-checkbox</a> &mdash; Checkbox with label and help text</li>
-        <li><a href="/demo/wact-dialog.html">wact-dialog</a> &mdash; Modal confirm dialog</li>
-        <li><a href="/demo/wact-empty-state.html">wact-empty-state</a> &mdash; Muted message with an optional action</li>
-        <li><a href="/demo/wact-form.html">wact-form</a> &mdash; Form with field rules, cross-field rules and the action row</li>
-        <li><a href="/demo/wact-form-field.html">wact-form-field</a> &mdash; Text, URL and number input with validation</li>
-        <li><a href="/demo/wact-list.html">wact-list</a> &mdash; List with dividers, groups and arrow-key focus</li>
-        <li><a href="/demo/wact-list-group.html">wact-list-group</a> &mdash; Labelled group of list items with bar actions</li>
-        <li><a href="/demo/wact-list-item.html">wact-list-item</a> &mdash; List row with leading, title, supporting, trailing and chevron</li>
-        <li><a href="/demo/wact-menu.html">wact-menu</a> &mdash; Menu anchored to a trigger, with keyboard support</li>
-        <li><a href="/demo/wact-menu-item.html">wact-menu-item</a> &mdash; One menu entry with hover, focus and disabled states</li>
-        <li><a href="/demo/wact-section.html">wact-section</a> &mdash; Titled block with a heading, meta and action</li>
-        <li><a href="/demo/wact-select.html">wact-select</a> &mdash; Dropdown of wact-option choices, grouped by wact-optgroup</li>
-        <li><a href="/demo/wact-skeleton.html">wact-skeleton</a> &mdash; Pulsing loading placeholder shaped like text, rows, a card or a table</li>
-        <li><a href="/demo/wact-table.html">wact-table</a> &mdash; Table written like HTML, with sorting and interactive rows</li>
-        <li><a href="/demo/wact-tabs.html">wact-tabs</a> &mdash; Tab bar (segmented control) with keyboard navigation and optional panels</li>
-        <li><a href="/demo/wact-app-shell.html">wact-app-shell</a> &mdash; Responsive page frame: navigation drawer on compact widths, sidebar on expanded</li>
-        <li><a href="/demo/wact-breadcrumb.html">wact-breadcrumb</a> &mdash; One step of a breadcrumb trail: a link, or the current page</li>
-        <li><a href="/demo/wact-page-header.html">wact-page-header</a> &mdash; Breadcrumb trail, page title, subtitle and actions</li>
-        <li><a href="/demo/wact-bracket-matchup.html">wact-bracket-matchup</a> &mdash; One playoff game as a compact bracket box</li>
-        <li><a href="/demo/wact-bracket.html">wact-bracket</a> &mdash; A playoff bracket drawn left to right</li>
-        <li><a href="/demo/wact-matchup-card.html">wact-matchup-card</a> &mdash; One game in a list, as a single click target</li>
-        <li><a href="/demo/wact-matchup-list.html">wact-matchup-list</a> &mdash; A section of matchup cards</li>
-        <li><a href="/demo/wact-matchup-groups.html">wact-matchup-groups</a> &mdash; Matchup lists under one heading, one per conference</li>
-        <li><a href="/demo/wact-playoff-options.html">wact-playoff-options</a> &mdash; A season's playoff format: team count, conference brackets, division winners</li>
-        <li><a href="/demo/wact-playoff-picture.html">wact-playoff-picture</a> &mdash; The playoff race: seeds, clinch letters, magic numbers and each team's round</li>
-        <li><a href="/demo/wact-standings-table.html">wact-standings-table</a> &mdash; Standings by league, conference or division, compact or full</li>
-        <li><a href="/demo/wact-team-identity.html">wact-team-identity</a> &mdash; A team's logo or color, name, tag and meta line in three sizes</li>
-        <li><a href="/demo/wact-team-list.html">wact-team-list</a> &mdash; Teams flat, by conference or division, ranked, or as cards, with group actions</li>
-        <li><a href="/demo/wact-team-skills.html">wact-team-skills</a> &mdash; A team's Offense, Defense and Coach skills as rating fields, editable or read-only</li>
-        <li><a href="/demo/wact-rating-field.html">wact-rating-field</a> &mdash; Skill rating with bar and grade indicators</li>
-        <li><a href="/demo/wact-nav.html">wact-nav</a> &mdash; Sticky navigation bar</li>
-        <li><a href="/demo/wact-team-select.html">wact-team-select</a> &mdash; Team selection inputs</li>
-        <li><a href="/demo/wact-matchup-select.html">wact-matchup-select</a> &mdash; Home/away matchup selection</li>
-        <li><a href="/demo/wact-box-score.html">wact-box-score</a> &mdash; Game score display</li>
-        <li><a href="/demo/wact-final-score-sim.html">wact-final-score-sim</a> &mdash; Final score simulation</li>
-        <li><a href="/demo/wact-feedback-ribbon.html">wact-feedback-ribbon</a> &mdash; Feedback/notification ribbon</li>
-        <li><a href="/demo/wact-scoreboard.html">wact-scoreboard</a> &mdash; Live game scoreboard</li>
-        <li><a href="/demo/wact-game-log.html">wact-game-log</a> &mdash; Play-by-play game log</li>
-        <li><a href="/demo/wact-field-display.html">wact-field-display</a> &mdash; Football field visualization</li>
-        <li><a href="/demo/wact-playback-controls.html">wact-playback-controls</a> &mdash; Playback controls</li>
-        <li><a href="/demo/wact-team-config.html">wact-team-config</a> &mdash; Full team configuration</li>
-        <li><a href="/demo/wact-matchup-config.html">wact-matchup-config</a> &mdash; Home/away matchup configuration</li>
-        <li><a href="/demo/wact-game-context.html">wact-game-context</a> &mdash; Scoreboard + game log container</li>
-        <li><a href="/demo/wact-game-sim.html">wact-game-sim</a> &mdash; Play-by-play simulation orchestrator</li>
-        <li><a href="/demo/design-tokens.html">design-tokens</a> &mdash; Design token reference: palette, typography, shape, motion &amp; more</li>
-      </ul>
+      <section>
+        <h2>Primitives</h2>
+        <p class="category-note">General-purpose building blocks: surfaces, lists, data display, widgets and form fields. They know nothing about football.</p>
+        <ul>
+          <li><a href="/demo/wact-accordion.html">wact-accordion</a> &mdash; Expandable section with a header button</li>
+          <li><a href="/demo/wact-button.html">wact-button</a> &mdash; Button with variants, loading &amp; confirm states</li>
+          <li><a href="/demo/wact-card.html">wact-card</a> &mdash; Text, interactive and file cards</li>
+          <li><a href="/demo/wact-checkbox.html">wact-checkbox</a> &mdash; Checkbox with label and help text</li>
+          <li><a href="/demo/wact-dialog.html">wact-dialog</a> &mdash; Modal confirm dialog</li>
+          <li><a href="/demo/wact-empty-state.html">wact-empty-state</a> &mdash; Muted message with an optional action</li>
+          <li><a href="/demo/wact-feedback-ribbon.html">wact-feedback-ribbon</a> &mdash; Feedback/notification ribbon</li>
+          <li><a href="/demo/wact-form.html">wact-form</a> &mdash; Form with field rules, cross-field rules and the action row</li>
+          <li><a href="/demo/wact-form-field.html">wact-form-field</a> &mdash; Text, URL and number input with validation</li>
+          <li><a href="/demo/wact-list.html">wact-list</a> &mdash; List with dividers, groups and arrow-key focus</li>
+          <li><a href="/demo/wact-list-group.html">wact-list-group</a> &mdash; Labelled group of list items with bar actions</li>
+          <li><a href="/demo/wact-list-item.html">wact-list-item</a> &mdash; List row with leading, title, supporting, trailing and chevron</li>
+          <li><a href="/demo/wact-menu.html">wact-menu</a> &mdash; Menu anchored to a trigger, with keyboard support</li>
+          <li><a href="/demo/wact-menu-item.html">wact-menu-item</a> &mdash; One menu entry with hover, focus and disabled states</li>
+          <li><a href="/demo/wact-rating-field.html">wact-rating-field</a> &mdash; Skill rating with bar and grade indicators</li>
+          <li><a href="/demo/wact-section.html">wact-section</a> &mdash; Titled block with a heading, meta and action</li>
+          <li><a href="/demo/wact-select.html">wact-select</a> &mdash; Dropdown of wact-option choices, grouped by wact-optgroup</li>
+          <li><a href="/demo/wact-skeleton.html">wact-skeleton</a> &mdash; Pulsing loading placeholder shaped like text, rows, a card or a table</li>
+          <li><a href="/demo/wact-table.html">wact-table</a> &mdash; Table written like HTML, with sorting and interactive rows</li>
+          <li><a href="/demo/wact-tabs.html">wact-tabs</a> &mdash; Tab bar (segmented control) with keyboard navigation and optional panels</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Scaffolding</h2>
+        <p class="category-note">The frame around a page: the app shell, navigation bar, page header and breadcrumbs.</p>
+        <ul>
+          <li><a href="/demo/wact-app-shell.html">wact-app-shell</a> &mdash; Responsive page frame: navigation drawer on compact widths, sidebar on expanded</li>
+          <li><a href="/demo/wact-breadcrumb.html">wact-breadcrumb</a> &mdash; One step of a breadcrumb trail: a link, or the current page</li>
+          <li><a href="/demo/wact-nav.html">wact-nav</a> &mdash; Sticky navigation bar</li>
+          <li><a href="/demo/wact-page-header.html">wact-page-header</a> &mdash; Breadcrumb trail, page title, subtitle and actions</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Domain</h2>
+        <p class="category-note">Football components built from the primitives: teams, matchups, standings, playoffs and the game sim.</p>
+        <ul>
+          <li><a href="/demo/wact-box-score.html">wact-box-score</a> &mdash; Game score display</li>
+          <li><a href="/demo/wact-bracket.html">wact-bracket</a> &mdash; A playoff bracket drawn left to right</li>
+          <li><a href="/demo/wact-bracket-matchup.html">wact-bracket-matchup</a> &mdash; One playoff game as a compact bracket box</li>
+          <li><a href="/demo/wact-field-display.html">wact-field-display</a> &mdash; Football field visualization</li>
+          <li><a href="/demo/wact-final-score-sim.html">wact-final-score-sim</a> &mdash; Final score simulation</li>
+          <li><a href="/demo/wact-game-context.html">wact-game-context</a> &mdash; Scoreboard + game log container</li>
+          <li><a href="/demo/wact-game-log.html">wact-game-log</a> &mdash; Play-by-play game log</li>
+          <li><a href="/demo/wact-game-sim.html">wact-game-sim</a> &mdash; Play-by-play simulation orchestrator</li>
+          <li><a href="/demo/wact-matchup-card.html">wact-matchup-card</a> &mdash; One game in a list, as a single click target</li>
+          <li><a href="/demo/wact-matchup-config.html">wact-matchup-config</a> &mdash; Home/away matchup configuration</li>
+          <li><a href="/demo/wact-matchup-groups.html">wact-matchup-groups</a> &mdash; Matchup lists under one heading, one per conference</li>
+          <li><a href="/demo/wact-matchup-list.html">wact-matchup-list</a> &mdash; A section of matchup cards</li>
+          <li><a href="/demo/wact-matchup-select.html">wact-matchup-select</a> &mdash; Home/away matchup selection</li>
+          <li><a href="/demo/wact-playback-controls.html">wact-playback-controls</a> &mdash; Playback controls</li>
+          <li><a href="/demo/wact-playoff-options.html">wact-playoff-options</a> &mdash; A season's playoff format: team count, conference brackets, division winners</li>
+          <li><a href="/demo/wact-playoff-picture.html">wact-playoff-picture</a> &mdash; The playoff race: seeds, clinch letters, magic numbers and each team's round</li>
+          <li><a href="/demo/wact-scoreboard.html">wact-scoreboard</a> &mdash; Live game scoreboard</li>
+          <li><a href="/demo/wact-standings-table.html">wact-standings-table</a> &mdash; Standings by league, conference or division, compact or full</li>
+          <li><a href="/demo/wact-team-config.html">wact-team-config</a> &mdash; Full team configuration</li>
+          <li><a href="/demo/wact-team-identity.html">wact-team-identity</a> &mdash; A team's logo or color, name, tag and meta line in three sizes</li>
+          <li><a href="/demo/wact-team-list.html">wact-team-list</a> &mdash; Teams flat, by conference or division, ranked, or as cards, with group actions</li>
+          <li><a href="/demo/wact-team-select.html">wact-team-select</a> &mdash; Team selection inputs</li>
+          <li><a href="/demo/wact-team-skills.html">wact-team-skills</a> &mdash; A team's Offense, Defense and Coach skills as rating fields, editable or read-only</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Views</h2>
+        <p class="category-note">Whole league pages: a page header and a body composed from the domain components, set with fbsim-core values.</p>
+        <ul>
+          <li><a href="/demo/wact-conference-form-view.html">wact-conference-form-view</a> &mdash; The form that adds a conference to a season, or edits its name and divisions</li>
+          <li><a href="/demo/wact-conference-view.html">wact-conference-view</a> &mdash; One conference&rsquo;s teams by division, with Assign Team in the pre-season and ranks later</li>
+          <li><a href="/demo/wact-division-assign-view.html">wact-division-assign-view</a> &mdash; Choosing a team to put in a division, grouped by where the teams are now</li>
+          <li><a href="/demo/wact-league-dashboard-view.html">wact-league-dashboard-view</a> &mdash; The open league&rsquo;s home: teams, the season under way, past seasons, Save</li>
+          <li><a href="/demo/wact-league-home-view.html">wact-league-home-view</a> &mdash; Where the league sim starts: New League, Open from File and recent leagues</li>
+          <li><a href="/demo/wact-league-sim.html">wact-league-sim</a> &mdash; The whole league sim: every league view, routed, on fbsim-core in the page</li>
+          <li><a href="/demo/wact-league-team-view.html">wact-league-team-view</a> &mdash; One league team across its seasons: history, season log and its latest ratings</li>
+          <li><a href="/demo/wact-league-teams-view.html">wact-league-teams-view</a> &mdash; The league&rsquo;s teams with their championships, and adding one</li>
+          <li><a href="/demo/wact-matchup-view.html">wact-matchup-view</a> &mdash; One season matchup: locked pre-game, played back, or final stats only</li>
+          <li><a href="/demo/wact-season-dashboard-view.html">wact-season-dashboard-view</a> &mdash; A season&rsquo;s home page: teams and schedule, this week and standings, the playoffs, or the champion</li>
+          <li><a href="/demo/wact-season-list-view.html">wact-season-list-view</a> &mdash; The league&rsquo;s current and previous seasons, and starting a new one</li>
+          <li><a href="/demo/wact-season-settings-view.html">wact-season-settings-view</a> &mdash; A season&rsquo;s playoff format, editable until the playoffs start, and its schedule options</li>
+          <li><a href="/demo/wact-season-team-form-view.html">wact-season-team-form-view</a> &mdash; The form that adds a league team, or a new one, to a season</li>
+          <li><a href="/demo/wact-season-team-view.html">wact-season-team-view</a> &mdash; One team in a season: its cards, schedule and season stats, or its placement in the pre-season</li>
+          <li><a href="/demo/wact-season-teams-view.html">wact-season-teams-view</a> &mdash; A season's teams by conference, ranked in the season, editable in the pre-season</li>
+          <li><a href="/demo/wact-playoff-bracket-view.html">wact-playoff-bracket-view</a> &mdash; The playoff bracket from the first round to the champion, one round at a time on narrow screens</li>
+          <li><a href="/demo/wact-playoff-picture-view.html">wact-playoff-picture-view</a> &mdash; The playoff race during the regular season, by conference with conference brackets</li>
+          <li><a href="/demo/wact-playoffs-start-view.html">wact-playoffs-start-view</a> &mdash; Starting the playoffs in three steps: format, seeding and the first round</li>
+          <li><a href="/demo/wact-schedule-form-view.html">wact-schedule-form-view</a> &mdash; The form that generates a season's schedule and sets its playoff format</li>
+          <li><a href="/demo/wact-schedule-view.html">wact-schedule-view</a> &mdash; A season's week tiles and the current week's games, with the season actions</li>
+          <li><a href="/demo/wact-standings-view.html">wact-standings-view</a> &mdash; A season&rsquo;s full standings, by conference or by division</li>
+          <li><a href="/demo/wact-team-stats-view.html">wact-team-stats-view</a> &mdash; Every team's stat totals by category, sortable, for a season or all time</li>
+          <li><a href="/demo/wact-week-view.html">wact-week-view</a> &mdash; One week's games with a pager to the weeks either side, and the season actions</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Reference</h2>
+        <p class="category-note">The design tokens every component is styled with.</p>
+        <ul>
+          <li><a href="/demo/design-tokens.html">design-tokens</a> &mdash; Design token reference: palette, typography, shape, motion &amp; more</li>
+        </ul>
+      </section>
     </div>
   </body>
 </html>

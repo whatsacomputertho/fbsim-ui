@@ -11,7 +11,9 @@ import {
 import { safeImageUrl } from '../safe-url.js';
 import { WACTElement } from './wact-element.js';
 import type { TeamSkills, WACTTeamSkills } from './wact-team-skills.js';
-import { plainCopy, bool, reflect } from './shared.js';
+import type { TeamMark } from './wact-team-mark.js';
+import type { FootballTeam } from '@whatsacomputertho/fbsim-core/web';
+import { plainCopy, bool, reflect, nullableText, headingLevel } from './shared.js';
 import { initFbsimCore } from '../services/fbsim-core.js';
 
 const template = document.createElement('template');
@@ -27,7 +29,7 @@ template.innerHTML = `
 
     :host {
       display: block;
-      font-family: var(--wact-sys-typescale-font-family);
+      font-family: var(--wact-sys-typeface-font-family);
       --wact-comp-team-config-container-color:            var(--wact-sys-color-surface);
       --wact-comp-team-config-on-container-color:         var(--wact-sys-color-on-surface);
       --wact-comp-team-config-label-color:                var(--wact-sys-color-on-surface-muted);
@@ -50,11 +52,11 @@ template.innerHTML = `
       --wact-comp-team-config-z-index-content:            2;
       --wact-comp-team-config-row-gap:                    var(--wact-sys-spacing-xs);
       --wact-comp-team-config-input-padding:              var(--wact-sys-spacing-xs);
-      --wact-comp-team-config-input-font-size:            var(--wact-sys-typescale-body-default-size);
+      --wact-comp-team-config-input-font-size:            var(--wact-sys-typeface-body-medium-size);
       --wact-comp-team-config-input-height:               var(--wact-ref-layout-px-32);
       --wact-comp-team-config-btn-margin-top:             var(--wact-sys-spacing-sm);
       --wact-comp-team-config-btn-padding:                var(--wact-sys-spacing-lg);
-      --wact-comp-team-config-btn-font-size:              var(--wact-sys-typescale-body-medium-size);
+      --wact-comp-team-config-btn-font-size:              var(--wact-sys-typeface-body-medium-size);
     }
 
     #team-config__wrapper {
@@ -72,8 +74,22 @@ template.innerHTML = `
     }
 
     #team-config__header-label {
-      font-weight: var(--wact-sys-typescale-weight-bold);
-      font-size: var(--wact-sys-typescale-title-large-size);
+      font-weight: var(--wact-sys-typeface-weight-bold);
+      font-size: var(--wact-sys-typeface-title-large-size);
+    }
+
+    #team-config__record {
+      align-self: center;
+      color: var(--wact-comp-team-config-label-color);
+      font-size: var(--wact-sys-typeface-body-small-size);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Locked: only Color can change, so the logo address and file loading go. */
+    :host([locked]) #team-config__logo-url-wrapper,
+    :host([locked]) #team-config__load-btn,
+    :host([locked]) #team-config__image-overlay {
+      display: none;
     }
 
     .team-config__row {
@@ -93,7 +109,7 @@ template.innerHTML = `
     }
 
     .team-config__input-group label {
-      font-size: var(--wact-sys-typescale-body-small-size);
+      font-size: var(--wact-sys-typeface-body-small-size);
       color: var(--wact-comp-team-config-label-color);
       margin-bottom: var(--wact-comp-team-config-row-gap);
     }
@@ -173,7 +189,7 @@ template.innerHTML = `
 
     #team-config__logo-url-label {
       color: var(--wact-comp-team-config-logo-input-on-color);
-      font-size: var(--wact-sys-typescale-body-medium-size);
+      font-size: var(--wact-sys-typeface-body-medium-size);
       margin-left: var(--wact-sys-spacing-xs);
     }
 
@@ -184,7 +200,7 @@ template.innerHTML = `
       border-bottom: 2px solid var(--wact-comp-team-config-logo-input-outline-color);
       color: var(--wact-comp-team-config-logo-input-on-color);
       padding: var(--wact-sys-spacing-xs);
-      font-size: var(--wact-sys-typescale-body-medium-size);
+      font-size: var(--wact-sys-typeface-body-medium-size);
       transition: border-color var(--wact-sys-motion-duration-short2) var(--wact-sys-motion-easing-standard);
     }
 
@@ -219,7 +235,7 @@ template.innerHTML = `
 
     #team-config__error {
       color: var(--wact-comp-team-config-error-label-color);
-      font-size: var(--wact-sys-typescale-body-small-size);
+      font-size: var(--wact-sys-typeface-body-small-size);
       margin-top: var(--wact-sys-spacing-xs);
       padding: var(--wact-sys-spacing-xs) var(--wact-sys-spacing-sm);
       background-color: var(--wact-comp-team-config-error-container-color);
@@ -235,7 +251,8 @@ template.innerHTML = `
   </style>
   <div id="team-config__wrapper">
     <div id="team-config__header-wrapper">
-      <span id="team-config__header-label">Home</span>
+      <div id="team-config__header-label" role="heading" aria-level="2">Home</div>
+      <span id="team-config__record" hidden></span>
     </div>
     <div class="team-config__row">
       <div class="team-config__input-group">
@@ -274,13 +291,26 @@ template.innerHTML = `
  * (`FootballTeam.fromJSON`) before anything is changed; the file's `logo` and `color`, which
  * the core does not keep, are taken as well.
  *
- * Attribute `away`: the away side (its header, default name and color).
- * Properties: `teamConfig` (the team as the game services take it), `logo`.
+ * Attributes:
+ * - `away`: the away side (its header, default name and color).
+ * - `locked`: for a season game: every field is read-only except Color, which can change for
+ *   this game; the logo address and "Load from file" are removed and the skills are read-only.
+ * - `heading`: the header text, in place of "Home" / "Away".
+ * - `record`: shown beside the header, as given ("4-4-0").
+ * - `heading-level`: the header's heading level (default 2); the skills sit one below.
+ * Properties: `team` (fbsim-core's `FootballTeam` with logo and color, to set or read the whole
+ * team), `teamConfig` (the team as the game services take it), `logo`.
  * `whenReady()` resolves once the default skills are in.
  */
 export class WACTTeamConfig extends WACTElement {
   static readonly tagName = 'wact-team-config' as const;
-  static readonly observedAttributes = ['away'] as const;
+  static readonly observedAttributes = [
+    'away',
+    'locked',
+    'heading',
+    'record',
+    'heading-level',
+  ] as const;
 
   private imageUrlTimeout: ReturnType<typeof setTimeout> | null = null;
   /** The skills last set, for `teamConfig` before the skills field is defined. */
@@ -291,11 +321,52 @@ export class WACTTeamConfig extends WACTElement {
   }
 
   declare away: boolean;
+  declare locked: boolean;
+  declare heading: string | null;
+  declare record: string | null;
 
   static {
     reflect(this, {
       away: bool('away'),
+      locked: bool('locked'),
+      heading: nullableText('heading'),
+      record: nullableText('record'),
     });
+  }
+
+  /**
+   * The team, as fbsim-core's `FootballTeam` with the UI's logo and color: setting it fills
+   * every field (a core object or its JSON can be passed); reading it gives the fields as edited.
+   */
+  get team(): FootballTeam & TeamMark {
+    const { name, short_name, logo, color, offense, defense, coach } = this.teamConfig;
+    return { name, short_name, logo, color, offense, defense, coach } as unknown as FootballTeam &
+      TeamMark;
+  }
+
+  set team(value: FootballTeam & TeamMark) {
+    // The marks are read from the value itself: a core object's toJSON() would drop them.
+    const { logo, color } = value as { logo?: unknown; color?: unknown };
+    const team = {
+      ...(plainCopy(value) as unknown as { name?: unknown; short_name?: unknown }),
+      logo,
+      color,
+    };
+    if (typeof team.name === 'string')
+      this.el<HTMLInputElement>('team-config__name').value = team.name;
+    if (typeof team.short_name === 'string') {
+      this.el<HTMLInputElement>('team-config__short-name').value = team.short_name;
+    }
+    if (typeof team.color === 'string' && /^#[0-9a-f]{6}$/i.test(team.color)) {
+      this.el<HTMLInputElement>('team-config__color').value = team.color;
+    }
+    if (typeof team.logo === 'string' && team.logo) {
+      if (this.imageUrlTimeout) clearTimeout(this.imageUrlTimeout);
+      this.imageUrlTimeout = null;
+      this.el<HTMLInputElement>('team-config__logo-url-input').value = team.logo;
+      this.setLogo(team.logo);
+    }
+    this.setSkills(value);
   }
 
   get logo(): string {
@@ -317,14 +388,39 @@ export class WACTTeamConfig extends WACTElement {
     return this.el<WACTTeamSkills>('team-config__skills');
   }
 
+  /**
+   * Keeps only the skill groups of `skills`: a whole team (core's JSON has its name too) would
+   * otherwise override the edited fields when `teamConfig` spreads the skills.
+   */
   private setSkills(skills: TeamSkills): void {
-    this._skills = plainCopy(skills);
+    const { offense, defense, coach } = plainCopy(skills);
+    this._skills = { offense, defense, coach };
     this.skillsField.value = this._skills;
+  }
+
+  private renderHeader(): void {
+    const label = this.el('team-config__header-label');
+    label.textContent = this.heading || (this.away ? 'Away' : 'Home');
+    const level = headingLevel(this, { min: 1, max: 5, fallback: 2 });
+    label.setAttribute('aria-level', String(level));
+    this.skillsField.setAttribute('heading-level', String(level + 1));
+    const record = this.el('team-config__record');
+    record.textContent = this.record ?? '';
+    record.hidden = !this.record;
+  }
+
+  private renderLocked(): void {
+    for (const id of ['team-config__name', 'team-config__short-name']) {
+      this.el<HTMLInputElement>(id).readOnly = this.locked;
+    }
+    this.skillsField.toggleAttribute('readonly', this.locked);
+    // A season game's skills are for reference, so they start collapsed (the wireframe).
+    this.skillsField.setAttribute('open', this.locked ? '' : 'offense defense coach');
   }
 
   private toggleAway(): void {
     const homeAwayText = this.away ? 'Away' : 'Home';
-    this.el('team-config__header-label').textContent = homeAwayText;
+    this.renderHeader();
     this.el<HTMLInputElement>('team-config__name').value = `${homeAwayText} Team`;
     this.el<HTMLInputElement>('team-config__short-name').value = homeAwayText
       .substring(0, 4)
@@ -389,9 +485,11 @@ export class WACTTeamConfig extends WACTElement {
     }
   }
 
-  attributeChangedCallback(): void {
-    // Only `away` is observed; before the first connection the defaults are set then.
-    if (this._initialized) this.toggleAway();
+  attributeChangedCallback(attribute: (typeof WACTTeamConfig.observedAttributes)[number]): void {
+    if (attribute === 'locked') this.renderLocked();
+    else if (attribute !== 'away') this.renderHeader();
+    // Before the first connection the away defaults are set then.
+    else if (this._initialized) this.toggleAway();
   }
 
   connectedCallback(): void {
@@ -407,6 +505,8 @@ export class WACTTeamConfig extends WACTElement {
     fileInput.addEventListener('change', () => void this.handleFileChange(fileInput));
 
     if (this.away) this.toggleAway();
+    this.renderHeader();
+    this.renderLocked();
     this.refreshImageUrl();
 
     // The default skills are fbsim-core's default team's.

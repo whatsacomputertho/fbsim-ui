@@ -114,6 +114,17 @@ describe('WACTTeamSkills', () => {
       expect(accordions().map((a) => a.hasAttribute('open'))).toEqual([true, false, true]);
     });
 
+    it('opens and closes the groups again when open changes', async () => {
+      await create((s) => {
+        s.setAttribute('open', 'offense coach');
+        s.value = SKILLS;
+      });
+      el.setAttribute('open', 'defense');
+      expect(accordions().map((a) => a.hasAttribute('open'))).toEqual([false, true, false]);
+      el.setAttribute('open', '');
+      expect(accordions().every((a) => !a.hasAttribute('open'))).toBe(true);
+    });
+
     it('passes heading-level to the accordions', async () => {
       await create((s) => {
         s.setAttribute('heading-level', '4');

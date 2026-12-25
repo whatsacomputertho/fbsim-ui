@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-schedule-view</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+      }
+      .view-frame {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .view-frame { background-color: #1e1e2e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-schedule-view</h1>
+      <p>
+        A season&rsquo;s schedule: a tile per week (its status beneath, the current week highlighted, finished weeks recessed, weeks to come subdued), then the current week&rsquo;s games with View week. The season actions menu (&#x22EF;) simulates through a confirmation dialog, and this page answers with <code>fbsim-core</code>. The view takes the season&rsquo;s <code>weeks</code> and <code>teams</code> as <code>fbsim-core</code> gives them; <code>?empty</code> shows a season with no schedule yet.
+      </p>
+      <div class="controls">
+        <label><input type="checkbox" id="fail-next"> Fail the next simulate action</label>
+      </div>
+      <p id="event-log" role="status">Events from the view show here.</p>
+      <div class="view-frame">
+        <wact-schedule-view id="schedule-view"></wact-schedule-view>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-schedule-view.ts"></script>
+  </body>
+</html>

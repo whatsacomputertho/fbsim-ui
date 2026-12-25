@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-playoffs-start-view</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+      }
+      .view-frame {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .view-frame { background-color: #1e1e2e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-playoffs-start-view</h1>
+      <p>
+        Starting the playoffs of a completed regular season, in three steps. Next on the format step asks this page for a preview, which it works out with <code>fbsim-core</code> on a copy of the season; Start Playoffs generates the bracket on the season itself and reports its first-round games. With <code>?conferences</code>, two conferences starting from conference brackets.
+      </p>
+      <div class="controls">
+        <label><input type="checkbox" id="fail-next"> Fail the next step</label>
+      </div>
+      <p id="event-log" role="status">Events from the view show here.</p>
+      <div class="view-frame">
+        <wact-playoffs-start-view id="playoffs-start-view"></wact-playoffs-start-view>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-playoffs-start-view.ts"></script>
+  </body>
+</html>

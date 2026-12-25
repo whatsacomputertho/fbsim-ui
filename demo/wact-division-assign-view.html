@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-division-assign-view</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+      }
+      .view-frame {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .view-frame { background-color: #1e1e2e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-division-assign-view</h1>
+      <p>
+        Choosing a team to put in East&rsquo;s North Division: Falcons, in no division yet, come first, then the teams of the other divisions. Choosing one sends it to this page, which rebuilds the season with <code>fbsim-core</code>. <code>?conference=1&amp;division=0</code> assigns to West; <code>?fresh</code> starts with no team placed; <code>?full</code> with every team already in North Division.
+      </p>
+      <div class="controls">
+        <label><input type="checkbox" id="fail-next"> Fail the next assignment</label>
+      </div>
+      <p id="event-log" role="status">Events from the view show here.</p>
+      <div class="view-frame">
+        <wact-division-assign-view id="division-assign-view"></wact-division-assign-view>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-division-assign-view.ts"></script>
+  </body>
+</html>

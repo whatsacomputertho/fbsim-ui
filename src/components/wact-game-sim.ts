@@ -1,3 +1,4 @@
+import type { GameContext } from '@whatsacomputertho/fbsim-core/web';
 import type {
   PlayByPlaySimService,
   GameState,
@@ -20,8 +21,40 @@ import {
   TYPEFACE_CSS,
 } from '../styles/index.js';
 import { WACTElement } from './wact-element.js';
+import { buildGameSummaryRows, fillGameSummaryBody } from './game-summary.js';
+import { winningSideOf } from './core-stand-ins.js';
+import { emit, nullableText, reflect, headingLevel } from './shared.js';
 
-type SimState = 'select' | 'config' | 'pregame' | 'playing' | 'paused' | 'postgame';
+/** The game sim's views, in order; also its `data-state` attribute. */
+export type SimState = 'select' | 'config' | 'pregame' | 'playing' | 'paused' | 'postgame';
+
+/** `game-state-change`: the view the game sim moved to. */
+export interface GameStateChangeDetail {
+  state: SimState;
+}
+
+/** Where the game sim is used: on its own, or for a league game. */
+export type GameSimMode = 'standalone' | 'season';
+
+/** `game-start` (season mode): the colors chosen for this game. */
+export interface GameStartDetail {
+  colors: { home: string; away: string };
+}
+
+/** A completed game with no play-by-play, for `loadFinal()`. */
+export interface FinalGame {
+  matchupConfig: MatchupConfig;
+  /** The final `GameContext`: score, quarter, clock. */
+  context: GameContext;
+  /** Each team's stats; when either is missing the table stays empty. */
+  homeStats?: OffensiveStats;
+  awayStats?: OffensiveStats;
+}
+
+/** `loadGameFile()` options: `at: 'end'` opens the game finished, its log complete. */
+export interface LoadGameFileOptions {
+  at?: 'start' | 'end';
+}
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -50,8 +83,6 @@ template.innerHTML = `
       --wact-comp-game-sim-postgame-score-color:        var(--wact-sys-color-on-surface-variant);
       --wact-comp-game-sim-stats-container-color:       var(--wact-sys-color-surface);
       --wact-comp-game-sim-stats-on-container-color:    var(--wact-sys-color-on-surface);
-      --wact-comp-game-sim-stats-outline-color:         var(--wact-sys-color-outline);
-      --wact-comp-game-sim-stats-header-color:          var(--wact-sys-color-tertiary-status);
       --wact-comp-game-sim-error-label-color:           var(--wact-sys-color-error);
       --wact-comp-game-sim-error-container-color:       var(--wact-sys-color-error-container);
       --wact-comp-game-sim-container-shape:             var(--wact-sys-shape-corner-medium);
@@ -257,6 +288,10 @@ template.innerHTML = `
       margin-bottom: var(--wact-sys-spacing-xl);
     }
 
+    :host([data-final-only]) #game-sim__postgame-actions {
+      display: none;
+    }
+
     #game-sim__postgame-actions {
       display: flex;
       gap: var(--wact-sys-spacing-sm);
@@ -279,7 +314,7 @@ template.innerHTML = `
     #game-sim__new-game-button {
       display: block;
       width: var(--wact-sys-layout-fit-container);
-      font-size: var(--wact-sys-typeface-body-default-size);
+      font-size: var(--wact-sys-typeface-body-medium-size);
       --btn-padding: var(--wact-comp-game-sim-btn-padding-lg);
     }
 
@@ -292,26 +327,8 @@ template.innerHTML = `
       color: var(--wact-comp-game-sim-stats-on-container-color);
     }
 
-    #game-sim__stats-view h3 {
-      margin-top: 0;
-      text-align: center;
-    }
-
-    #game-sim__stats-table {
-      width: var(--wact-sys-layout-fit-container);
-      border-collapse: collapse;
-      font-size: var(--wact-sys-typeface-body-medium-size);
-    }
-
-    #game-sim__stats-table th,
-    #game-sim__stats-table td {
-      padding: var(--wact-sys-spacing-xs) var(--wact-sys-spacing-md);
-      text-align: center;
-      border-bottom: 1px solid var(--wact-comp-game-sim-stats-outline-color);
-    }
-
-    #game-sim__stats-table th {
-      color: var(--wact-comp-game-sim-stats-header-color);
+    #game-sim__stats-section {
+      margin-bottom: var(--wact-sys-spacing-md);
     }
 
     #game-sim__stats-back-button {
@@ -450,24 +467,54 @@ template.innerHTML = `
 
     <!-- Stats view -->
     <div id="game-sim__stats-view">
-      <h3>Game Summary</h3>
-      <table id="game-sim__stats-table">
-        <thead>
-          <tr>
-            <th>Stat</th>
-            <th id="game-sim__stats-home-header">Home</th>
-            <th id="game-sim__stats-away-header">Away</th>
-          </tr>
-        </thead>
-        <tbody id="game-sim__stats-body"></tbody>
-      </table>
+      <wact-section id="game-sim__stats-section" label="Game Summary">
+        <wact-table id="game-sim__stats-table" caption="Game summary">
+          <wact-thead>
+            <wact-tr>
+              <wact-th>Stat</wact-th>
+              <wact-th id="game-sim__stats-home-header" numeric>Home</wact-th>
+              <wact-th id="game-sim__stats-away-header" numeric>Away</wact-th>
+            </wact-tr>
+          </wact-thead>
+          <wact-tbody id="game-sim__stats-body"></wact-tbody>
+        </wact-table>
+      </wact-section>
       <wact-button id="game-sim__stats-back-button">Back</wact-button>
     </div>
   </div>
 `;
 
+/**
+ * A football game: pick or configure a matchup, watch it play out on the field with its
+ * scoreboard and log, then the result, a Game Summary and an export.
+ *
+ * Attributes:
+ * - `mode`: `standalone` (default) starts at New Game / Replay and simulates with the injected
+ *   service. `season` is for a league game: it starts at the matchup (set `homeTeam` etc. on its
+ *   `matchupConfig`, locked), Start Game fires `game-start { colors }` and waits for
+ *   `loadGameFile()` (or `startFailed()`), and the postgame button fires `game-exit`.
+ * - `exit-label`: the postgame button's label in season mode ("Back to Week 8").
+ * - `heading-level`: the level of its headings (default 2): each team in the matchup form,
+ *   Game Summary and Final Stats; the team skills sit one below.
+ *
+ * Methods: `loadMatchup()`, `loadGameFile(file, { at })`, `loadFinal()` (a completed game with
+ * no play-by-play: its final stats in place of the log), `startFailed(message)`, `reset()`,
+ * `exportGame()`.
+ * Events (bubble, not composed): `game-start { colors }` and `game-exit`, in season mode;
+ * `game-state-change { state }` whenever it moves to another view (`data-state`).
+ */
 export class WACTGameSim extends WACTElement {
   static readonly tagName = 'wact-game-sim' as const;
+  static readonly observedAttributes = ['mode', 'exit-label', 'heading-level'] as const;
+
+  declare exitLabel: string | null;
+
+  static {
+    reflect(this, { exitLabel: nullableText('exit-label') });
+  }
+
+  /** Season mode: Start Game was pressed and the game file has not come yet. */
+  private awaitingStart = false;
   private simService: PlayByPlaySimService | null = null;
   private state: SimState = 'select';
   private playbackTimer: ReturnType<typeof setTimeout> | null = null;
@@ -475,7 +522,7 @@ export class WACTGameSim extends WACTElement {
   private matchupConfig: MatchupConfig | null = null;
   private lastDriveCount = 0;
   private lastHomePositiveDirection: boolean | null = null;
-  private mode: 'simulate' | 'playback' = 'simulate';
+  private source: 'simulate' | 'playback' = 'simulate';
   private finalGameState: GameState | null = null;
   private selectedGameFile: File | null = null;
 
@@ -487,6 +534,19 @@ export class WACTGameSim extends WACTElement {
     this.simService = service;
   }
 
+  get mode(): GameSimMode {
+    return this.getAttribute('mode') === 'season' ? 'season' : 'standalone';
+  }
+
+  set mode(value: GameSimMode) {
+    this.setAttribute('mode', value);
+  }
+
+  /** The matchup form, for setting the teams in season mode. */
+  get matchupConfigElement(): WACTMatchupConfig {
+    return this.el<WACTMatchupConfig>('game-sim__matchup-config');
+  }
+
   // --- Public API ---
 
   async loadMatchup(config: MatchupConfig): Promise<void> {
@@ -495,7 +555,7 @@ export class WACTGameSim extends WACTElement {
       this.simService.destroyGame();
     }
 
-    if (!this.simService || this.mode === 'playback') {
+    if (!this.simService || this.source === 'playback') {
       const { WasmSimService } = await import('../services/wasm-sim-service.js');
       this.simService = new WasmSimService();
     }
@@ -507,23 +567,15 @@ export class WACTGameSim extends WACTElement {
     const gameState = this.simService.createGame(config);
 
     this.matchupConfig = config;
-    this.mode = 'simulate';
+    this.source = 'simulate';
     this.lastDriveCount = 0;
     this.lastHomePositiveDirection = null;
     this.finalGameState = null;
 
-    this.setupScoreboard(gameState);
-    this.setupField(gameState.context.home_positive_direction);
-
-    const context = this.el<WACTGameContext>('game-sim__context');
-    context.scoreboard.setAttribute('status', 'Pregame');
-    context.gameLog.clear();
-    context.gameLog.setTeamLogos(this.matchupConfig.home.logo, this.matchupConfig.away.logo);
-
-    this.transitionTo('pregame');
+    this.showGame(gameState);
   }
 
-  async loadGameFile(source: File | GameFile): Promise<void> {
+  async loadGameFile(source: File | GameFile, options: LoadGameFileOptions = {}): Promise<void> {
     let data: unknown = source;
     if (source instanceof File) {
       const text = await source.text();
@@ -550,21 +602,76 @@ export class WACTGameSim extends WACTElement {
     }
 
     this.simService = svc;
-    this.mode = 'playback';
+    this.source = 'playback';
     this.matchupConfig = gameFile.matchupConfig;
     this.lastDriveCount = 0;
     this.lastHomePositiveDirection = null;
     this.finalGameState = null;
 
+    this.finishStart();
+    this.showGame(gameState);
+    if (options.at === 'end') this.skipToEnd();
+  }
+
+  /**
+   * Opens a completed game that has no play-by-play: the field with a "FINAL" caption, the
+   * final score, the final stats in place of the game log, and the result. Playback, Game
+   * Summary and Export are off, since there are no plays.
+   */
+  loadFinal(game: FinalGame): void {
+    this.clearTimer();
+    if (this.simService?.hasActiveGame()) this.simService.destroyGame();
+    this.simService = null;
+    this.source = 'playback';
+    this.matchupConfig = game.matchupConfig;
+    this.lastDriveCount = 0;
+    this.lastHomePositiveDirection = null;
+    this.finishStart();
+
+    const gameState: GameState = {
+      context: game.context,
+      latestPlay: undefined,
+      driveCount: 0,
+      playCount: 0,
+      complete: true,
+    };
     this.setupScoreboard(gameState);
-    this.setupField(gameState.context.home_positive_direction);
+    this.setupField(game.context.home_positive_direction);
+    this.el<WACTFieldDisplay>('game-sim__field').setAttribute('caption', 'FINAL');
 
     const context = this.el<WACTGameContext>('game-sim__context');
-    context.scoreboard.setAttribute('status', 'Pregame');
+    context.scoreboard.setAttribute('status', 'Final');
     context.gameLog.clear();
-    context.gameLog.setTeamLogos(this.matchupConfig.home.logo, this.matchupConfig.away.logo);
+    context.homeName = game.matchupConfig.home.name;
+    context.awayName = game.matchupConfig.away.name;
+    context.finalStats =
+      game.homeStats && game.awayStats ? { home: game.homeStats, away: game.awayStats } : null;
+    context.view = 'final-stats';
 
-    this.transitionTo('pregame');
+    this.toggleAttribute('data-final-only', true);
+    this.showPostgame(gameState);
+  }
+
+  /**
+   * Drops the game, if any, and goes back to the first view: New Game / Replay, or in season
+   * mode the matchup form (with any Start Game wait ended).
+   */
+  reset(): void {
+    this.finishStart();
+    this.newGame();
+  }
+
+  /**
+   * Season mode: the game could not be started (the league could not play it). Shows the
+   * message under Start Game, which can be pressed again.
+   */
+  startFailed(message: string): void {
+    if (!this.awaitingStart) return;
+    this.awaitingStart = false;
+    const errorEl = this.el('game-sim__error');
+    errorEl.textContent = message;
+    errorEl.hidden = false;
+    this.el<WACTButton>('game-sim__start-button').stopLoading();
   }
 
   async exportGame(filename?: string): Promise<void> {
@@ -590,6 +697,51 @@ export class WACTGameSim extends WACTElement {
 
   // --- Internal UI methods ---
 
+  /** Shows a freshly loaded game at its start, undoing what a final-only game changed. */
+  private showGame(gameState: GameState): void {
+    this.setupScoreboard(gameState);
+    this.setupField(gameState.context.home_positive_direction);
+    this.el<WACTFieldDisplay>('game-sim__field').removeAttribute('caption');
+    this.removeAttribute('data-final-only');
+
+    const context = this.el<WACTGameContext>('game-sim__context');
+    context.view = 'log';
+    context.finalStats = null;
+    context.scoreboard.setAttribute('status', 'Pregame');
+    context.gameLog.clear();
+    context.gameLog.setTeamLogos(this.matchupConfig!.home.logo, this.matchupConfig!.away.logo);
+
+    this.transitionTo('pregame');
+  }
+
+  /** Season mode: the game Start Game asked for has come, so Start Game is done. */
+  private finishStart(): void {
+    if (!this.awaitingStart) return;
+    this.awaitingStart = false;
+    const errorEl = this.el('game-sim__error');
+    errorEl.textContent = '';
+    errorEl.hidden = true;
+    this.el<WACTButton>('game-sim__start-button').reset();
+  }
+
+  /** The state a fresh game sim opens in: season mode skips New Game / Replay. */
+  private get startState(): SimState {
+    return this.mode === 'season' ? 'config' : 'select';
+  }
+
+  /** The level of the sim's headings: the teams, Game Summary and Final Stats. */
+  private renderHeadingLevel(): void {
+    const level = String(headingLevel(this, { min: 2, max: 5, fallback: 2 }));
+    for (const id of ['game-sim__matchup-config', 'game-sim__context', 'game-sim__stats-section']) {
+      this.el(id).setAttribute('heading-level', level);
+    }
+  }
+
+  private renderExitButton(): void {
+    const button = this.el('game-sim__new-game-button');
+    button.textContent = this.mode === 'season' ? this.exitLabel || 'Back' : 'New Game';
+  }
+
   private resetSelectView(): void {
     this.selectedGameFile = null;
     const replayCard = this.el('game-sim__replay-card');
@@ -605,15 +757,20 @@ export class WACTGameSim extends WACTElement {
   }
 
   private transitionTo(newState: SimState): void {
+    const changed = newState !== this.state;
     this.state = newState;
     // The view shown follows data-state, in CSS; any move closes the stats view.
     this.dataset.state = newState;
     this.removeAttribute('data-stats');
     if (newState === 'select') this.resetSelectView();
-    if (newState === 'select' || newState === 'config') return;
+    if (newState === 'select' || newState === 'config') {
+      if (changed) emit<GameStateChangeDetail>(this, 'game-state-change', { state: newState });
+      return;
+    }
     const controls = this.el<WACTPlaybackControls>('game-sim__controls');
     controls.disabled = newState === 'postgame';
     controls.playing = newState === 'playing';
+    if (changed) emit<GameStateChangeDetail>(this, 'game-state-change', { state: newState });
   }
 
   private async startGame(): Promise<void> {
@@ -624,6 +781,15 @@ export class WACTGameSim extends WACTElement {
 
     const matchupConfigEl = this.el<WACTMatchupConfig>('game-sim__matchup-config');
     const config = matchupConfigEl.matchupConfig;
+
+    if (this.mode === 'season') {
+      // The league plays the game; loadGameFile() or startFailed() ends the wait.
+      this.awaitingStart = true;
+      emit<GameStartDetail>(this, 'game-start', {
+        colors: { home: config.home.color, away: config.away.color },
+      });
+      return;
+    }
 
     try {
       await this.loadMatchup(config);
@@ -862,20 +1028,17 @@ export class WACTGameSim extends WACTElement {
     const winnerBanner = this.el<HTMLDivElement>('game-sim__winner-banner');
     const finalScore = this.el<HTMLDivElement>('game-sim__final-score');
 
-    const homeScore = gameState.context.home_score;
-    const awayScore = gameState.context.away_score;
-    const homeName = this.matchupConfig!.home.name;
-    const awayName = this.matchupConfig!.away.name;
-
-    if (homeScore > awayScore) {
-      winnerBanner.textContent = `${homeName} Win!`;
-    } else if (awayScore > homeScore) {
-      winnerBanner.textContent = `${awayName} Win!`;
-    } else {
-      winnerBanner.textContent = 'Tie Game!';
-    }
-
-    finalScore.textContent = `${homeName} ${homeScore} - ${awayName} ${awayScore}`;
+    const { home, away } = this.matchupConfig!;
+    const { home_score: homeScore, away_score: awayScore } = gameState.context;
+    const winner = winningSideOf(gameState.context);
+    winnerBanner.textContent =
+      winner === null ? 'Tie game' : `${(winner === 'home' ? home : away).name} win!`;
+    const homeLine = `${home.short_name} ${homeScore}`;
+    const awayLine = `${awayScore} ${away.short_name}`;
+    finalScore.textContent =
+      winner === 'away'
+        ? `${away.short_name} ${awayScore} – ${homeScore} ${home.short_name}`
+        : `${homeLine} – ${awayLine}`;
 
     this.transitionTo('postgame');
   }
@@ -921,69 +1084,14 @@ export class WACTGameSim extends WACTElement {
     const homeStats = this.simService.getHomeStats();
     const awayStats = this.simService.getAwayStats();
 
-    const homeHeader = this.el<HTMLTableCellElement>('game-sim__stats-home-header');
-    const awayHeader = this.el<HTMLTableCellElement>('game-sim__stats-away-header');
-    homeHeader.textContent = this.matchupConfig!.home.short_name;
-    awayHeader.textContent = this.matchupConfig!.away.short_name;
-
-    const tbody = this.el<HTMLTableSectionElement>('game-sim__stats-body');
-    tbody.replaceChildren();
-
-    const statsRows = this.buildStatsRows(homeStats, awayStats);
-    for (const row of statsRows) {
-      const tr = document.createElement('tr');
-      for (const text of [row.label, row.home, row.away]) {
-        const td = document.createElement('td');
-        td.textContent = String(text);
-        tr.appendChild(td);
-      }
-      tbody.appendChild(tr);
-    }
+    this.el('game-sim__stats-home-header').textContent = this.matchupConfig!.home.name;
+    this.el('game-sim__stats-away-header').textContent = this.matchupConfig!.away.name;
+    fillGameSummaryBody(
+      this.el('game-sim__stats-body'),
+      buildGameSummaryRows(homeStats, awayStats),
+    );
 
     this.toggleAttribute('data-stats', true);
-  }
-
-  private buildStatsRows(
-    home: OffensiveStats,
-    away: OffensiveStats,
-  ): { label: string; home: string; away: string }[] {
-    return [
-      {
-        label: 'Passing',
-        home: `${home.passing.completions}/${home.passing.attempts}, ${home.passing.yards} yds`,
-        away: `${away.passing.completions}/${away.passing.attempts}, ${away.passing.yards} yds`,
-      },
-      {
-        label: 'Pass TDs',
-        home: String(home.passing.touchdowns),
-        away: String(away.passing.touchdowns),
-      },
-      {
-        label: 'Interceptions',
-        home: String(home.passing.interceptions),
-        away: String(away.passing.interceptions),
-      },
-      {
-        label: 'Rushing',
-        home: `${home.rushing.rushes} att, ${home.rushing.yards} yds`,
-        away: `${away.rushing.rushes} att, ${away.rushing.yards} yds`,
-      },
-      {
-        label: 'Rush TDs',
-        home: String(home.rushing.touchdowns),
-        away: String(away.rushing.touchdowns),
-      },
-      {
-        label: 'Fumbles',
-        home: String(home.rushing.fumbles + home.receiving.fumbles),
-        away: String(away.rushing.fumbles + away.receiving.fumbles),
-      },
-      {
-        label: 'Total Yards',
-        home: String(home.passing.yards + home.rushing.yards),
-        away: String(away.passing.yards + away.rushing.yards),
-      },
-    ];
   }
 
   private hideStats(): void {
@@ -1004,8 +1112,8 @@ export class WACTGameSim extends WACTElement {
     this.lastHomePositiveDirection = null;
     this.matchupConfig = null;
     this.finalGameState = null;
-    this.mode = 'simulate';
-    this.transitionTo('select');
+    this.source = 'simulate';
+    this.transitionTo(this.startState);
   }
 
   private clearTimer(): void {
@@ -1015,12 +1123,29 @@ export class WACTGameSim extends WACTElement {
     }
   }
 
+  attributeChangedCallback(attribute: (typeof WACTGameSim.observedAttributes)[number]): void {
+    if (attribute === 'heading-level') {
+      this.renderHeadingLevel();
+      return;
+    }
+    this.renderExitButton();
+    // Switching mode before a game is loaded moves to that mode's first view.
+    if (
+      attribute === 'mode' &&
+      this._initialized &&
+      (this.state === 'select' || this.state === 'config')
+    ) {
+      this.transitionTo(this.startState);
+    }
+  }
+
   connectedCallback(): void {
     if (this._initialized) return;
     this._initialized = true;
 
-    // Initialize display state via inline styles
-    this.transitionTo(this.state);
+    this.renderExitButton();
+    this.renderHeadingLevel();
+    this.transitionTo(this.state === 'select' ? this.startState : this.state);
 
     // Select view — Start card
     const startCard = this.el('game-sim__start-card');
@@ -1111,7 +1236,10 @@ export class WACTGameSim extends WACTElement {
     summaryButton.addEventListener('click', () => this.showStats());
 
     const newGameButton = this.el('game-sim__new-game-button');
-    newGameButton.addEventListener('click', () => this.newGame());
+    newGameButton.addEventListener('click', () => {
+      if (this.mode === 'season') emit(this, 'game-exit');
+      else this.newGame();
+    });
 
     const exportButton = this.el('game-sim__export-button');
     exportButton.addEventListener('click', () => void this.handleExportClick());

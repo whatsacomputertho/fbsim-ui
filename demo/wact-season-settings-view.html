@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: wact-season-settings-view</title>
+    <link rel="stylesheet" href="/demo/demo.css">
+    <style>
+      .controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+      }
+      .view-frame {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f5f5f5;
+      }
+      @media (prefers-color-scheme: dark) {
+        .view-frame { background-color: #1e1e2e; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <p><a href="/">&larr; Back to index</a></p>
+      <h1>wact-season-settings-view</h1>
+      <p>
+        Settings of a season of two conferences, scheduled by <code>fbsim-core</code> with seed 21 and its default options, three weeks played. The playoff format can change and Save Settings sends it to this page; the schedule options are listed as they were generated. <code>?locked</code> shows the season once the playoffs have started: the format is locked and the form has only Back.
+      </p>
+      <div class="controls">
+        <label><input type="checkbox" id="fail-next"> Fail the next save</label>
+      </div>
+      <p id="event-log" role="status">Events from the view show here.</p>
+      <div class="view-frame">
+        <wact-season-settings-view id="season-settings-view"></wact-season-settings-view>
+      </div>
+    </div>
+    <script type="module" src="/src/demo/wact-season-settings-view.ts"></script>
+  </body>
+</html>
